@@ -20,6 +20,7 @@ Elke week het nieuwe in Zcenery in gewone woorden, de nieuwste week bovenaan. Al
 
 ### De website
 
+- **De code is open:** de broncode van Zcenery staat nu openbaar op [GitHub](https://github.com/ta100rik/Zcenery).
 - **Prijs en onderdelen:** de configurator lijkt nu op de homepagina, en de volgende pagina toont de open prijs van je tafel, regel voor regel, met de onderdelenlijst. Bestellen komt later.
 
 ## Week van 14 tot 20 december 2026
