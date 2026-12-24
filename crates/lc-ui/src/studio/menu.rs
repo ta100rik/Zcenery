@@ -318,7 +318,7 @@ impl App {
                 if ui.button(name).clicked() {
                     to_use = Some(*layout);
                 }
-                if ui.small_button("✕").on_hover_text(tr("Delete")).clicked() {
+                if lc_widgets::icons::delete_button(ui, tr("Delete"), 1).clicked() {
                     to_delete = Some(index);
                 }
             });

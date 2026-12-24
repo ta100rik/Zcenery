@@ -193,7 +193,7 @@ fn buttons(ui: &mut Ui, engine: &mut Engine, id: u32) {
             let copies = engine.mirror_fixtures(&[id]);
             engine.select(copies);
         }
-        if btn(ui, tr("Delete"), false, PROG).clicked() {
+        if lc_widgets::icons::delete_button(ui, tr("Delete"), 1).clicked() {
             engine.delete_fixtures(&[id]);
         }
     });

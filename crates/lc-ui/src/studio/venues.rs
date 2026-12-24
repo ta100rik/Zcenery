@@ -155,7 +155,7 @@ impl App {
                     if ui.button(tr("New show here")).clicked() {
                         self.new_show_at(engine, &venue);
                     }
-                    if ui.button(tr("Delete")).clicked() {
+                    if lc_widgets::icons::delete_button(ui, tr("Delete"), 1).clicked() {
                         let path = self.venues_dir().join(format!("{venue}.zhow"));
                         self.sui.venue.note = Some(match std::fs::remove_file(path) {
                             Ok(()) => (trf("Deleted the venue template {}", &[&venue]), false),

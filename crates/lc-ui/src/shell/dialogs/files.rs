@@ -139,12 +139,13 @@ impl App {
     fn delete_file_button(&mut self, ui: &mut Ui, place: Place, name: &str) {
         let key = format!("file:{}:{name}", place.name());
         let sure = self.confirm.as_deref() == Some(key.as_str());
-        let label = if sure {
-            tr("Sure? Tap again")
+        // The bin first; the second tap asks in words, because it can't be undone.
+        let tapped = if sure {
+            btn(ui, tr("Sure? Tap again"), true, PROG).clicked()
         } else {
-            tr("Delete")
+            lc_widgets::icons::delete_button(ui, tr("Delete"), 1).clicked()
         };
-        if !btn(ui, label, sure, PROG).clicked() {
+        if !tapped {
             return;
         }
         if !sure {
