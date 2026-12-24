@@ -76,3 +76,27 @@ fn what_is_not_a_qlc_fixture_is_refused() {
     assert!(read("<GDTF/>").is_err());
     assert!(read("not xml").is_err());
 }
+
+/// A maintenance channel whose "Shutter reset" QLC+ marks as ShutterOpen, as in Chauvet's
+/// Intimidator Beam 140SR V2.
+const WITH_RESET: &str = r#"<FixtureDefinition>
+ <Manufacturer>Acme</Manufacturer>
+ <Model>Beam</Model>
+ <Type>Moving Head</Type>
+ <Channel Name="Function">
+  <Group Byte="0">Maintenance</Group>
+  <Capability Min="0" Max="159">No function</Capability>
+  <Capability Min="160" Max="167" Preset="ShutterOpen">Shutter reset</Capability>
+ </Channel>
+ <Channel Name="Dimmer" Preset="IntensityDimmer"/>
+ <Mode Name="2 Channel">
+  <Channel Number="0">Function</Channel>
+  <Channel Number="1">Dimmer</Channel>
+ </Mode>
+</FixtureDefinition>"#;
+
+#[test]
+fn a_maintenance_channel_is_never_held_on_its_reset() {
+    let real = read(WITH_RESET).unwrap();
+    assert!(real.modes[0].3.is_empty(), "nothing held: no constant reset");
+}

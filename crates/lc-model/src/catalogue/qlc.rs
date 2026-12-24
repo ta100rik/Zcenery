@@ -138,9 +138,15 @@ fn read_channel(node: Node) -> Channel {
         .attribute("Preset")
         .map(preset_letter)
         .unwrap_or_else(|| group_letter(group_name, &child_text(node, "Colour"), is_fine));
-    let open_at = children(node, "Capability")
-        .find(|capability| capability.attribute("Preset") == Some("ShutterOpen"))
-        .and_then(|capability| capability.attribute("Min")?.parse().ok());
+    let open_at = if group_name == "Maintenance" {
+        // A maintenance channel's "open" is a command, such as "Shutter reset": holding it
+        // would keep resetting the light, so it is never held.
+        None
+    } else {
+        children(node, "Capability")
+            .find(|capability| capability.attribute("Preset") == Some("ShutterOpen"))
+            .and_then(|capability| capability.attribute("Min")?.parse().ok())
+    };
     Channel {
         letter,
         open_at,
