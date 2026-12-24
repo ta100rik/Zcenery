@@ -10,7 +10,7 @@ Every week, the new things in Zcenery in plain words, newest week first. Everyth
 
 ### The console
 
-- **Coming in the next update: start with a Behringer X-Touch.** The cheap way to start: the X-Touch or X-Touch Compact's 8 motor faders play the song's scenes and its main fader is the master. SELECT, SOLO and MUTE are Go, Flash and Back, ◀◀ ▶▶ change the song and BANK the page. The Compact needs Mackie Control mode (hold the first SELECT key at power-on). The Zcenery wing is the upgrade, and wins when both are plugged in. Tested on a simulated X-Touch so far.
+- **Start with a Behringer X-Touch (0.2.5).** The cheap way to start: the X-Touch or X-Touch Compact's 8 motor faders play the song's scenes and its main fader is the master. SELECT, SOLO and MUTE are Go, Flash and Back, ◀◀ ▶▶ change the song and BANK the page. The Compact needs Mackie Control mode (hold the first SELECT key at power-on). The Zcenery wing is the upgrade, and wins when both are plugged in. Tested on a simulated X-Touch so far.
 
 ### Simpler
 
@@ -43,7 +43,7 @@ Every week, the new things in Zcenery in plain words, newest week first. Everyth
 - **Fog and haze in Studio:** set a song's Fog and haze timer (seconds on, seconds off, output) in its detail; Studio shows the full-output minutes per hour. The event detail has an optional Fog and haze limit, off by default, from 1 to 60 minutes.
 - **Zcenery Live in one click:** when Studio writes a USB stick, it downloads the newest Zcenery Live (the console software) itself and checks it.
 - **A calmer Studio:** the line-up and the tools sit under the 3D stage and show up only when you need them; Problems is a badge in the status bar, and the command line appears only while you type.
-- **Coming in the next Studio update: set up a Raspberry Pi 5 (in testing).** Studio downloads the Zcenery Live image for the Pi and writes the SD card for you. No other tool needed.
+- **Coming: set up a Raspberry Pi 5 (in testing).** Studio already has the button: once a release has the Pi image, Studio downloads it and writes the SD card for you. No other tool needed.
 - **Free 3D handles (Studio 0.2.3).** Turn any piece in any direction, resize it by dragging, and stand things on top of a stage deck.
 - **Hang several at once (Studio 0.2.3).** Add several of the same fixture in one go: Studio spreads them evenly on the truss, gives them DMX addresses one after another, and can make them a group right away. The console's Fixtures step can do it too.
 - **Groups and a library switch (Studio 0.2.3).** Make and name your own groups in Studio for Zcenery Live, and switch the fixture library between Generic and Online.
@@ -61,9 +61,10 @@ Every week, the new things in Zcenery in plain words, newest week first. Everyth
 - **Fixture health:** during the show the console asks RDM fixtures about errors, temperature and lamp hours, and notices when one stops answering. A ⚠ chip in the top bar opens the list. Nothing in it stops the show. Tested on a simulated line so far.
 - **Timecode follows the backing track:** with LTC on the audio input the console jumps to the right song and cue by itself. If the signal drops, the clock runs on for 10 seconds, then stops and you go on by hand; timecode takes over again when it is back. *Removed again on 24 December.*
 - **Fog and haze timers:** each song can switch fog or haze on and off at set times, at the level you pick. You can set a limit per hour to keep the room clear (there is none by default). Fog and haze stop by themselves on blackout, at the end of the show, above a set limit and when the console quits or restarts.
+- **Copy a whole truss (Studio 0.2.5).** Select a truss, press Ctrl+C and Ctrl+V (or use the Edit menu): the copy comes with its fixtures and new DMX addresses, on a free spot next to it.
 - **Show clock:** screen 2 shows the time, what's left of the song and the set, and the next song.
 - **Palettes in Live:** big colour and position buttons.
-- **Coming in the next update: palettes and groups by touch.** Live › Palettes gets big group buttons and "+ Store colour" and "+ Store position" pads, so it works without a keyboard. Groups you name in Studio show up there.
+- **Palettes and groups by touch (0.2.5).** Live › Palettes gets big group buttons and "+ Store colour" and "+ Store position" pads, so it works without a keyboard. Groups you name in Studio show up there.
 - **Effects in Live:** pick a group, a shape (chase, sine wave, fan or random), a speed in beats that follows the tempo, and a size. Several effects can run at once.
 - **Follows the DJ's tempo:** plug in a DJ mixer, a controller or a USB-MIDI cable and the console follows its MIDI clock. It goes before Tap and Follow the music, and when the clock stops the last tempo stays. The Tap pad shows MIDI and the BPM. *Removed again on 24 December.*
 - **A faster start-up.**

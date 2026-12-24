@@ -10,7 +10,7 @@ Elke week het nieuwe in Zcenery in gewone woorden, de nieuwste week bovenaan. Al
 
 ### De lichttafel
 
-- **Komt in de volgende update: begin met een Behringer X-Touch.** De goedkope manier om te beginnen: de 8 motorfaders van de X-Touch of X-Touch Compact spelen de scènes van het nummer en de hoofdfader is de master. SELECT, SOLO en MUTE zijn Go, Flash en Terug, ◀◀ ▶▶ wisselen van nummer en BANK van pagina. De Compact moet in Mackie Control-modus (houd de eerste SELECT-toets ingedrukt bij het aanzetten). De Zcenery-wing is de upgrade, en wint als ze allebei zijn aangesloten. Tot nu toe getest met een gesimuleerde X-Touch.
+- **Begin met een Behringer X-Touch (0.2.5).** De goedkope manier om te beginnen: de 8 motorfaders van de X-Touch of X-Touch Compact spelen de scènes van het nummer en de hoofdfader is de master. SELECT, SOLO en MUTE zijn Go, Flash en Terug, ◀◀ ▶▶ wisselen van nummer en BANK van pagina. De Compact moet in Mackie Control-modus (houd de eerste SELECT-toets ingedrukt bij het aanzetten). De Zcenery-wing is de upgrade, en wint als ze allebei zijn aangesloten. Tot nu toe getest met een gesimuleerde X-Touch.
 
 ### Simpeler
 
@@ -43,7 +43,7 @@ Elke week het nieuwe in Zcenery in gewone woorden, de nieuwste week bovenaan. Al
 - **Rook en haze in Studio:** stel de Rook- en hazetimer van een nummer in bij het nummer (seconden aan, seconden uit, sterkte); Studio toont de minuten op vol per uur. Bij het evenement staat een Grens voor rook en haze, standaard uit, van 1 tot 60 minuten.
 - **Zcenery Live in één klik:** als Studio een USB-stick schrijft, haalt hij zelf de nieuwste Zcenery Live (de consolesoftware) op en controleert hem.
 - **Een rustiger Studio:** de line-up en het gereedschap staan onder het 3D-podium en verschijnen alleen als je ze nodig hebt; Problemen is een badge in de statusbalk, en de opdrachtregel verschijnt alleen terwijl je typt.
-- **Komt in de volgende Studio-update: een Raspberry Pi 5 instellen (wordt getest).** Studio downloadt het Zcenery Live-image voor de Pi en schrijft de SD-kaart voor je. Geen ander programma nodig.
+- **Binnenkort: een Raspberry Pi 5 instellen (wordt getest).** De knop zit al in Studio: zodra een release het Pi-image heeft, downloadt Studio het en schrijft hij de SD-kaart voor je. Geen ander programma nodig.
 - **Vrije 3D-handvatten (Studio 0.2.3).** Draai elk onderdeel in elke richting, maak het groter of kleiner door te slepen, en zet dingen bovenop een podiumdeel.
 - **Meerdere tegelijk ophangen (Studio 0.2.3).** Voeg meerdere van hetzelfde armatuur in één keer toe: Studio verdeelt ze gelijk over de truss, geeft ze DMX-adressen achter elkaar en kan er meteen een groep van maken. De stap Armaturen op de lichttafel kan het ook.
 - **Groepen en een bibliotheekschakelaar (Studio 0.2.3).** Maak en benoem je eigen groepen in Studio voor Zcenery Live, en schakel de armaturenbibliotheek tussen Algemeen en Online.
@@ -61,9 +61,10 @@ Elke week het nieuwe in Zcenery in gewone woorden, de nieuwste week bovenaan. Al
 - **Gezondheid armaturen:** tijdens de show vraagt de lichttafel RDM-armaturen naar fouten, temperatuur en lampuren, en merkt hij het als er een niet meer antwoordt. Een ⚠-knopje in de bovenbalk opent de lijst. Niets daarin stopt de show. Tot nu toe getest op een gesimuleerde lijn.
 - **Timecode volgt de backingtrack:** met LTC op de audio-ingang springt de lichttafel zelf naar het juiste nummer en de juiste cue. Valt het signaal weg, dan loopt de klok nog 10 seconden door, stopt dan, en ga je met de hand verder; timecode neemt het weer over zodra hij terug is. *Weer verwijderd op 24 december.*
 - **Timers voor rook en haze:** elk nummer kan rook of haze op vaste tijden aan- en uitzetten, op de sterkte die je kiest. Met een grens per uur houd je de zaal helder (standaard is er geen). Rook en haze stoppen vanzelf bij blackout, aan het eind van de show, boven een ingestelde grens en als de lichttafel afsluit of opnieuw start.
+- **Kopieer een hele truss (Studio 0.2.5).** Selecteer een truss, druk op Ctrl+C en Ctrl+V (of gebruik het menu Edit): de kopie komt met zijn armaturen en nieuwe DMX-adressen, op een vrije plek ernaast.
 - **Showklok:** scherm 2 toont de tijd, wat er over is van het nummer en de set, en het volgende nummer.
 - **Paletten in Live:** grote knoppen voor kleur en positie.
-- **Komt in de volgende update: paletten en groepen met touch.** Live › Paletten krijgt grote groepsknoppen en de knoppen "+ Store colour" en "+ Store position", zodat het zonder toetsenbord werkt. Groepen die je in Studio een naam geeft, staan daar ook.
+- **Paletten en groepen met touch (0.2.5).** Live › Paletten krijgt grote groepsknoppen en de knoppen "+ Store colour" en "+ Store position", zodat het zonder toetsenbord werkt. Groepen die je in Studio een naam geeft, staan daar ook.
 - **Effecten in Live:** kies een groep, een vorm (chase, sinusgolf, waaier of willekeurig), een snelheid in tellen die het tempo volgt, en een grootte. Meerdere effecten kunnen tegelijk lopen.
 - **Volgt het tempo van de DJ:** sluit een DJ-mixer, een controller of een USB-MIDI-kabel aan en de tafel volgt zijn MIDI-klok. Die gaat voor Tap en Volg de muziek, en stopt de klok, dan blijft het laatste tempo staan. Het Tap-vlak toont MIDI en de BPM. *Weer verwijderd op 24 december.*
 - **Sneller opstarten.**

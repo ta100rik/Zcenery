@@ -6,7 +6,7 @@
 
 ## 1. What you need
 
-- A **64-bit Intel or AMD laptop or PC** that can start from USB (8 GB RAM recommended). Apple Silicon Macs can't start the console (Studio runs on them, and on a Raspberry Pi 4 or 5). Raspberry Pi 5 support is coming and in testing (from the next Studio update, Studio downloads the Pi image and writes the SD card for you): if you have a Pi 5 and want to help test it, tell us. At its first start the Pi checks its screens, DMX interface and touch panel and tells you what's missing; send us `logs/selfcheck.txt` from the card with your feedback.
+- A **64-bit Intel or AMD laptop or PC** that can start from USB (8 GB RAM recommended). Apple Silicon Macs can't start the console (Studio runs on them, and on a Raspberry Pi 4 or 5). Raspberry Pi 5 support is coming and in testing (once a release has the Pi image, Studio downloads it and writes the SD card for you): if you have a Pi 5 and want to help test it, tell us. At its first start the Pi checks its screens, DMX interface and touch panel and tells you what's missing; send us `logs/selfcheck.txt` from the card with your feedback.
 - A **DMX interface**: Enttec DMX USB Pro or Open DMX USB, or an Art-Net or sACN node on a network cable. No interface? Ask us, we can lend one.
 - Your fixtures.
 - Optional: a **second screen**. Any monitor works: use it with the mouse and keyboard. A touchscreen works too; for touch, connect its **USB data cable as well as the video cable**: power alone gives no touch.
