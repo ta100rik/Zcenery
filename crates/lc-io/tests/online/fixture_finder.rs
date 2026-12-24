@@ -41,6 +41,39 @@ impl Web for Fake {
                 cookies: Vec::new(),
             });
         }
+        if url == qlc::QLC_DOWNLOAD {
+            let qxf = |maker: &str, model: &str, kind: &str| {
+                format!(
+                    "<!DOCTYPE FixtureDefinition><FixtureDefinition><Manufacturer>{maker}</Manufacturer><Model>{model}</Model><Type>{kind}</Type></FixtureDefinition>"
+                )
+            };
+            let (same, laser) = (
+                qxf("Cameo", "Flat Pro 18", "Color Changer"),
+                qxf("Acme", "Laser 1", "Laser"),
+            );
+            let gz = crate::online::tar_gz::tests::tar_gz(&[
+                (
+                    "qlcplus-master/resources/fixtures/Cameo/Cameo-Flat-Pro-18.qxf",
+                    &same,
+                ),
+                (
+                    "qlcplus-master/resources/fixtures/Acme/Acme-Laser-1.qxf",
+                    &laser,
+                ),
+                (
+                    "qlcplus-master/resources/fixtures/FixturesMap.xml",
+                    "<FixturesMap/>",
+                ),
+            ]);
+            return Ok(Reply {
+                status: 200,
+                body: gz,
+                cookies: Vec::new(),
+            });
+        }
+        if url == format!("{}Acme/Acme-Laser-1.qxf", qlc::QLC_RAW) {
+            return reply(200, "<FixtureDefinition/>");
+        }
         if url.ends_with("cameo/flat-pro-18.json") {
             return reply(200, r#"{"name":"Flat Pro 18"}"#);
         }
@@ -200,8 +233,33 @@ fn fixtures_are_browsed_by_their_type_of_light() {
         .iter()
         .map(|t| (t.name.as_str(), t.fixtures))
         .collect();
-    assert_eq!(named, [("Color Changer", 2), ("Moving Head", 1)]);
+    assert_eq!(
+        named,
+        [("Color Changer", 2), ("Laser", 1), ("Moving Head", 1)],
+        "the QLC+ copy of the Flat Pro 18 is not counted twice"
+    );
     let heads = online.group(Grouping::Type, "moving head");
     assert_eq!(heads.hits.len(), 1);
     assert_eq!(heads.hits[0].model, "Spot 300");
+}
+
+#[test]
+fn qlc_needs_no_account_and_a_fixture_both_libraries_have_shows_once() {
+    let dir = temp("qlc");
+    let online = online(&dir, false);
+    let Found { hits, errors, .. } = online.search("acme laser");
+    assert!(errors.is_empty(), "{errors:?}");
+    assert_eq!(hits.len(), 1);
+    assert_eq!(hits[0].source, Source::Qlc);
+    assert_eq!(
+        online.fetch(&hits[0]).unwrap(),
+        Fetched::Qlc("<FixtureDefinition/>".into())
+    );
+    let flat = online.search("flat pro 18").hits;
+    let sources: Vec<Source> = flat.iter().map(|hit| hit.source).collect();
+    assert_eq!(
+        sources,
+        [Source::Ofl],
+        "once, from the Open Fixture Library"
+    );
 }

@@ -86,6 +86,7 @@ fn column_hit(ui: &mut Ui, hit: &Hit, state: &OnlineUi) -> bool {
             let source = match hit.source {
                 Source::Ofl => tr("Open Fixture Library"),
                 Source::GdtfShare => tr("GDTF Share"),
+                Source::Qlc => tr("QLC+"),
             };
             add_pressed = ui
                 .add_enabled(state.busy.is_none(), egui::Button::new(tr("Add")))
@@ -162,21 +163,32 @@ impl App {
         }
     }
 
+    /// Adds a GDTF or QLC+ fixture once its file was read; Some when it was added.
+    fn add_read(
+        &mut self,
+        engine: &mut Engine,
+        hit: &Hit,
+        read: Result<lc_model::CatalogueFixture, String>,
+    ) -> Option<String> {
+        match read {
+            Ok(real) => {
+                self.add_real_fixture(engine, real);
+                Some(String::new())
+            }
+            Err(err) => {
+                self.sui.online.errors = vec![format!("{} {}: {err}", hit.maker, hit.model)];
+                None
+            }
+        }
+    }
+
     fn add_fetched(&mut self, engine: &mut Engine, hit: &Hit, fetched: Fetched) {
         let added = match fetched {
             Fetched::Ofl(text) => engine.import_ofl(&text).inspect(|key| {
                 self.add_type.clone_from(key);
             }),
-            Fetched::Gdtf(bytes) => match lc_model::gdtf::read(&bytes) {
-                Ok(real) => {
-                    self.add_real_fixture(engine, real);
-                    Some(String::new())
-                }
-                Err(err) => {
-                    self.sui.online.errors = vec![format!("{} {}: {err}", hit.maker, hit.model)];
-                    None
-                }
-            },
+            Fetched::Gdtf(bytes) => self.add_read(engine, hit, lc_model::gdtf::read(&bytes)),
+            Fetched::Qlc(text) => self.add_read(engine, hit, lc_model::qlc::read(&text)),
         };
         if added.is_some() {
             self.sui
@@ -191,7 +203,7 @@ impl App {
         self.online_done(engine);
         self.head(ui, tr("Find fixtures online"));
         ui.label(theme::dim(tr(
-            "Searches the Open Fixture Library and, when you're signed in, GDTF Share. A fixture you add comes with its real channels and shows first under Real fixtures.",
+            "Searches the Open Fixture Library and QLC+, and when you're signed in, GDTF Share. A fixture you add comes with its real channels and shows first under Real fixtures.",
         )));
         ui.add_space(6.0);
         let ctx = ui.ctx().clone();
@@ -250,6 +262,7 @@ impl App {
                         (Source::Ofl, _) => tr("Open Fixture Library"),
                         (Source::GdtfShare, true) => tr("GDTF Share, by the maker"),
                         (Source::GdtfShare, false) => tr("GDTF Share, by a user"),
+                        (Source::Qlc, _) => tr("QLC+"),
                     };
                     let done = self.sui.online.is_added(hit);
                     let fill = if n % 2 == 0 {
@@ -330,6 +343,7 @@ impl App {
             )));
             self.online_column_state(ui);
             self.browse(ui, &ctx);
+            qlc_credit(ui);
             return;
         }
         self.back_to_browsing(ui);
@@ -338,6 +352,7 @@ impl App {
         if let Some(hit) = self.online_column_hits(ui) {
             self.download_fixture(&ctx, hit);
         }
+        qlc_credit(ui);
         if is_busy {
             ctx.request_repaint_after(std::time::Duration::from_millis(200));
         }
@@ -387,7 +402,7 @@ impl App {
             return;
         }
         ui.label(RichText::new(tr(
-            "Only the Open Fixture Library is searched. GDTF Share has many more fixtures, with a free account:",
+            "The Open Fixture Library and QLC+ are searched. GDTF Share has more fixtures, with a free account:",
         ))
         .small()
         .color(AMBER));
@@ -468,6 +483,7 @@ impl App {
         }
         ui.add_space(4.0);
         ui.label(RichText::new(tr("Powered by GDTF")).small().color(DIM));
+        qlc_credit(ui);
     }
 }
 
@@ -479,4 +495,14 @@ fn how_many_shown(ui: &mut Ui, state: &OnlineUi) {
             &[&state.hits.len(), &state.total],
         )));
     }
+}
+
+/// The credit QLC+ is owed for its fixture library (Apache License 2.0).
+fn qlc_credit(ui: &mut Ui) {
+    ui.hyperlink_to(
+        RichText::new(tr("Fixtures from QLC+ (qlcplus.org), Apache License 2.0"))
+            .small()
+            .color(DIM),
+        "https://www.qlcplus.org",
+    );
 }
