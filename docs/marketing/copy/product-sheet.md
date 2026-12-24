@@ -38,7 +38,7 @@ Zcenery also runs without the wing: a laptop, a DMX interface or Art-Net node, a
 - One round colour picker: colour and saturation in one touch
 - Programmer: tap to pick one fixture, double-press to add or remove, drag a box in 3D; Next/Prev step through the selection; Clear all in one tap; dim to 0 is a light out
 - Effects in two taps from the top bar: pick a kind (intensity, colour, movement, beam), tap a preset; keep your own as presets
-- Fixtures: all 657 fixtures of the **Open Fixture Library** (138 brands), browsed A to Z by brand, on their real DMX channels, colour wheels included; OFL import; one-channel lamps may share a dimmer channel; swap a fixture type and every scene keeps working
+- Fixtures: the **Open Fixture Library** built in, browsed A to Z by brand; online (Studio 0.2.6) 2,301 fixtures from 217 brands from the Open Fixture Library and **QLC+**, no account needed, by brand or type of light; on their real DMX channels, colour wheels included; OFL import; one-channel lamps may share a dimmer channel; swap a fixture type and every scene keeps working
 - **Stage in three steps:** 1 the room (width, depth, height in metres, or a ready-made club, school hall, theatre or festival stage), 2 trusses and scenery, 3 fixtures; 3D, top, front and side views at once; sizes typed to the centimetre; spread evenly, mirror, measure, view from the audience, warnings, undo every stage edit
 - Real-time **3D stage**; trusses named where they hang (Front, Mid, Back, sides); fixtures under a truss, on its legs or on the floor; rig check one fixture at a time
 - Walk-in and walk-out lamps light the room as soon as the console starts

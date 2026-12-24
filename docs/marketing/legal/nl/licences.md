@@ -49,7 +49,7 @@ Onze eigen code is copyright **Bites & Bytes** en gebruikt de **Apache License 2
 - Iedereen die code bijdraagt, geeft elke gebruiker ook een licentie op de octrooien die die code nodig heeft.
 - De software komt zonder garantie.
 
-Het OS-image bevat andere opensourcesoftware (bijvoorbeeld het Debian-basissysteem, de Linux-kernel en de sway-compositor) onder hun eigen licenties, zoals de GNU GPL. Die licenties gelden voor die delen, en het OS zal ze vermelden met hun broncode. Armatuurprofielen uit de Open Fixture Library blijven onder de eigen licentie van die bibliotheek.
+Het OS-image bevat andere opensourcesoftware (bijvoorbeeld het Debian-basissysteem, de Linux-kernel en de sway-compositor) onder hun eigen licenties, zoals de GNU GPL. Die licenties gelden voor die delen, en het OS zal ze vermelden met hun broncode. Armatuurprofielen uit de Open Fixture Library blijven onder de eigen licentie van die bibliotheek. Armaturen uit de QLC+-armatuurbibliotheek (qlcplus.org) vallen onder de Apache License 2.0; Studio downloadt ze als je ze gebruikt en levert ze niet mee.
 
 De server van de website gebruikt **busboy** (MIT) en **nodemailer** (MIT-0). De website gebruikt de lettertypen **Inter**, **Space Grotesk** en **JetBrains Mono** (SIL Open Font License 1.1), vanaf onze eigen site. De 3D-wing in de configurator gebruikt **three.js** (MIT), ook vanaf onze eigen site.
 
