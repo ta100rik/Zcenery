@@ -66,6 +66,21 @@ pub fn delete_button(ui: &mut Ui, tip: &str, count: usize) -> Response {
     response
 }
 
+/// The bin at the end of a list row: the same red bin, small enough for the row.
+pub fn row_delete_button(ui: &mut Ui, tip: &str) -> Response {
+    // The touch-sized buttons of the theme would make every row twice as tall.
+    let response = ui
+        .scope(|ui| {
+            ui.spacing_mut().interact_size.y = 22.0;
+            ui.spacing_mut().button_padding = Vec2::new(4.0, 2.0);
+            ui.add(egui::Button::new("").min_size(Vec2::new(26.0, 22.0)))
+        })
+        .inner
+        .on_hover_text(tip);
+    paint(ui, response.rect.center(), 6.5, Icon::Delete, PROG);
+    response
+}
+
 /// A line in a right-click menu that deletes: the bin, then `text`.
 pub fn delete_item(ui: &mut Ui, text: &str) -> Response {
     let response = ui.add(egui::Button::new(format!("      {text}")));

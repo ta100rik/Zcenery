@@ -61,26 +61,40 @@ fn fixture_row(
     // Only the address beside the name, so a long name still fits; the type on hover.
     let note = format!("{}.{}", fixture.universe, fixture.addr);
     let is_selected = selection.contains(&fixture.id);
-    let row = pic_row_response(ui, icons::fixture(look), &fixture.name, &note, is_selected)
-        .on_hover_text(type_name);
+    // The ones a delete here takes: the whole selection when this row is part of it.
+    let ids = if is_selected {
+        selection.to_vec()
+    } else {
+        vec![fixture.id]
+    };
+    let delete_tip = if ids.len() > 1 {
+        trf("Delete {} fixtures", &[&ids.len()])
+    } else {
+        tr("Delete").to_owned()
+    };
+    // The bin right after the address (Zyad, 24 Dec), then the name in what is left.
+    let size = egui::vec2(ui.available_width(), 26.0);
+    let right = egui::Layout::right_to_left(egui::Align::Center);
+    let row = ui
+        .allocate_ui_with_layout(size, right, |ui| {
+            if icons::row_delete_button(ui, &delete_tip).clicked() {
+                taps.delete = ids.clone();
+            }
+            ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                pic_row_response(ui, icons::fixture(look), &fixture.name, &note, is_selected)
+                    .on_hover_text(type_name)
+            })
+            .inner
+        })
+        .inner;
     if row.clicked() {
         let adds = ui.input(|input| input.modifiers.command || input.modifiers.shift);
         taps.pick = Some((fixture.id, adds));
     }
+    // The right-click menu works on the same fixtures as the bin.
     row.context_menu(|ui| {
-        // The menu works on the selection when the row is part of it, else on this row.
-        let ids = if is_selected {
-            selection.to_vec()
-        } else {
-            vec![fixture.id]
-        };
-        let label = if ids.len() > 1 {
-            trf("Delete {} fixtures", &[&ids.len()])
-        } else {
-            tr("Delete").to_owned()
-        };
-        if icons::delete_item(ui, &label).clicked() {
-            taps.delete = ids;
+        if icons::delete_item(ui, &delete_tip).clicked() {
+            taps.delete = ids.clone();
             ui.close();
         }
     });

@@ -33,6 +33,11 @@ pub struct Fixture {
     /// faces the audience. A moving head's pan counts from here, a par shines this way.
     #[serde(default, skip_serializing_if = "is_zero")]
     pub rot: f64,
+    /// How far a light without motors is tilted by hand, in degrees from straight down
+    /// (hanging) or straight up (standing) towards the way it is turned (Zyad, 24 Dec:
+    /// aimed in Scenery, not by DMX). None: its type's usual aim.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tilt: Option<f64>,
     /// Its RDM id, once a scan of the DMX line found it (D211); the health watch asks it
     /// how it is doing during the show (D226).
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -78,10 +83,32 @@ impl TrussSide {
     }
 }
 
+/// How far a hanging light without motors points away from straight down, when neither
+/// it nor its type says.
+pub const HANGING_TILT: f64 = 25.0;
+
+/// The most a fixed light can be tilted by hand: level.
+pub const MAX_TILT: f64 = 90.0;
+
 impl Show {
     #[must_use]
     pub fn fixture(&self, id: u32) -> Option<&Fixture> {
         self.fixtures.iter().find(|fixture| fixture.id == id)
+    }
+
+    /// How far a light without motors is tilted: its own tilt, else its type's aim when it
+    /// hangs, else straight down a little ([`HANGING_TILT`]) or straight up when it stands.
+    #[must_use]
+    pub fn fixed_tilt(&self, fixture: &Fixture) -> f64 {
+        fixture.tilt.unwrap_or_else(|| {
+            if fixture.truss.is_none() {
+                0.0
+            } else {
+                self.fixture_type(&fixture.kind)
+                    .and_then(|kind_type| kind_type.aim)
+                    .unwrap_or(HANGING_TILT)
+            }
+        })
     }
 
     #[must_use]
@@ -165,6 +192,7 @@ impl Show {
         let addr = self.next_free(None, universe, n)?;
         Some(Fixture {
             extra: Default::default(),
+            tilt: None,
             id,
             name: format!("{} {}", kind_type.name, id - kind_type.base + 1),
             kind: kind.into(),

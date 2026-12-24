@@ -14,6 +14,7 @@ impl App {
             mode_row(ui, engine, &with_the_selection(engine, id));
             self.personality(ui, engine, &fixture);
             turn_stepper(ui, engine, &fixture);
+            tilt_stepper(ui, engine, &fixture);
             if fixture.truss.is_some() {
                 place_on_truss_stepper(ui, engine, &fixture);
                 hang_side_row(ui, engine, &fixture);
@@ -107,11 +108,29 @@ fn mode_text(name: &str, channels: u16) -> String {
 }
 
 /// Which way it is turned (Zyad, 20 Dec): 15° a tap, every selected fixture with it.
-fn turn_stepper(ui: &mut Ui, engine: &mut Engine, fixture: &Fixture) {
+pub(super) fn turn_stepper(ui: &mut Ui, engine: &mut Engine, fixture: &Fixture) {
     let taps = theme::stepper(ui, tr("Turned"), &format!("{:.0}°", fixture.rot));
     if taps != 0 {
         let ids = with_the_selection(engine, fixture.id);
         engine.turn_fixtures(&ids, f64::from(taps) * 15.0);
+    }
+}
+
+/// How far a light without motors is tilted by hand (Zyad, 24 Dec: in Scenery, not by
+/// DMX): 5° a tap, every selected fixture with it. A moving head is aimed in scenes.
+pub(super) fn tilt_stepper(ui: &mut Ui, engine: &mut Engine, fixture: &Fixture) {
+    let is_fixed = engine
+        .show
+        .fixture_type(&fixture.kind)
+        .is_some_and(|kind_type| !kind_type.pan_tilt && !kind_type.haze);
+    if !is_fixed {
+        return;
+    }
+    let tilt = engine.show.fixed_tilt(fixture);
+    let taps = theme::stepper(ui, tr("Tilted"), &format!("{tilt:.0}°"));
+    if taps != 0 {
+        let ids = with_the_selection(engine, fixture.id);
+        engine.tilt_fixtures(&ids, f64::from(taps) * 5.0);
     }
 }
 

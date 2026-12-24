@@ -499,3 +499,47 @@ fn fixtures_change_to_another_dmx_mode_together() {
         && second.addr < first.addr + wider.1;
     assert!(!overlap, "moved to a free address");
 }
+
+/// A light without motors is tilted by hand, from where its type aims it, never past
+/// level; a moving head is left alone (it is aimed by pan and tilt in scenes).
+#[test]
+fn a_fixed_light_is_tilted_by_hand_and_a_moving_head_is_not() {
+    let mut engine = Engine::example();
+    let par = engine
+        .show
+        .fixtures
+        .iter()
+        .find(|f| {
+            f.truss.is_some()
+                && engine
+                    .show
+                    .fixture_type(&f.kind)
+                    .is_some_and(|t| !t.pan_tilt && !t.haze)
+        })
+        .map(|f| f.id)
+        .expect("a hanging par");
+    let before = engine.show.fixed_tilt(engine.show.fixture(par).unwrap());
+    engine.tilt_fixtures(&[par], 10.0);
+    let fixture = engine.show.fixture(par).unwrap();
+    assert_eq!(fixture.tilt, Some(before + 10.0));
+    engine.tilt_fixtures(&[par], 500.0);
+    assert_eq!(
+        engine.show.fixture(par).unwrap().tilt,
+        Some(lc_model::MAX_TILT)
+    );
+
+    let head = engine
+        .show
+        .fixtures
+        .iter()
+        .find(|f| {
+            engine
+                .show
+                .fixture_type(&f.kind)
+                .is_some_and(|t| t.pan_tilt)
+        })
+        .map(|f| f.id)
+        .expect("a moving head");
+    engine.tilt_fixtures(&[head], 10.0);
+    assert_eq!(engine.show.fixture(head).unwrap().tilt, None);
+}

@@ -221,20 +221,17 @@ pub(super) fn fixtures(
                 },
                 up,
             )
-        } else if up {
-            if fixture_type.haze {
-                models::turn([0.0, 0.0, 1.0], fixture.rot)
-            } else {
-                [0.0, 1.0, 0.0]
-            }
+        } else if up && fixture_type.haze {
+            models::turn([0.0, 0.0, 1.0], fixture.rot)
         } else {
+            // A fixed light the way it is turned, tilted by hand in Scenery.
             aim(
                 &FixtureLook {
                     pan: fixture.rot,
-                    tilt: fixture_type.aim.unwrap_or(25.0),
+                    tilt: engine.show.fixed_tilt(fixture),
                     ..out
                 },
-                false,
+                up,
             )
         };
         let lit = ((out.dim / 100.0) as f32).min(1.0);

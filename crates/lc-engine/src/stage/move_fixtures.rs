@@ -112,6 +112,34 @@ impl Engine {
         }
     }
 
+    /// Tilts lights without motors by hand by `degrees` (Zyad, 24 Dec), each from where it
+    /// points now, between straight down (or up) and level. Moving heads are aimed by pan
+    /// and tilt in scenes instead, so they are left as they are.
+    pub fn tilt_fixtures(&mut self, ids: &[u32], degrees: f64) {
+        self.undo_push_stage();
+        let fixed: Vec<(u32, f64)> = self
+            .show
+            .fixtures
+            .iter()
+            .filter(|fixture| ids.contains(&fixture.id))
+            .filter(|fixture| {
+                self.show
+                    .fixture_type(&fixture.kind)
+                    .is_some_and(|kind_type| !kind_type.pan_tilt && !kind_type.haze)
+            })
+            .map(|fixture| (fixture.id, self.show.fixed_tilt(fixture)))
+            .collect();
+        if fixed.is_empty() {
+            return self.warn(tr("Only lights without motors are tilted by hand"));
+        }
+        for (id, now) in fixed {
+            if let Some(fixture) = self.show.fixtures.iter_mut().find(|f| f.id == id) {
+                fixture.tilt = Some((now + degrees).round().clamp(0.0, lc_model::MAX_TILT));
+            }
+        }
+        self.changed();
+    }
+
     pub fn raise_fixture(&mut self, id: u32, distance: f64) {
         self.undo_push_stage();
         let Some(fixture) = self
