@@ -17,6 +17,7 @@ use crate::theme::{self, BRAND, DIM, LINE, SEL};
 
 mod camera;
 mod controls;
+mod delete;
 mod drag;
 mod gizmo;
 mod input;

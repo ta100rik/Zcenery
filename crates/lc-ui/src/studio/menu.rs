@@ -124,7 +124,7 @@ fn item(ui: &mut Ui, text: &str, keys: &str) -> bool {
 }
 
 impl App {
-    /// Edit › Copy and Paste of the selected stage piece (see `clipboard.rs`).
+    /// Edit › Copy and Paste of the selected stage piece (see `clipboard.rs`), and Delete.
     fn copy_paste_items(&mut self, ui: &mut Ui, engine: &mut Engine) {
         let copy = ui
             .add_enabled_ui(self.can_copy_piece(), |ui| item(ui, tr("Copy"), "Ctrl+C"))
@@ -137,6 +137,14 @@ impl App {
             .inner;
         if paste {
             self.paste_piece(engine);
+        }
+        // Delete what is selected on the stage: fixtures, else the piece (Zyad, 24 Dec).
+        let can_delete = self.mode == Mode::Scenery && self.stage.can_delete(engine);
+        let delete = ui
+            .add_enabled_ui(can_delete, |ui| item(ui, tr("Delete"), "Del"))
+            .inner;
+        if delete {
+            self.stage.delete_selected(engine);
         }
     }
 

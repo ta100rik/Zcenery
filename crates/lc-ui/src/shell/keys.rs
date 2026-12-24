@@ -237,6 +237,13 @@ impl App {
             {
                 self.nudge_piece(key, modifiers.shift, engine);
             }
+            // In Scenery the Delete and Backspace keys take away what is selected on the
+            // stage; Ctrl+Z brings it back.
+            K::Delete | K::Backspace
+                if self.mode == Mode::Scenery && self.stage.can_delete(engine) =>
+            {
+                self.stage.delete_selected(engine);
+            }
             K::Space => self.act(engine, Act::Go),
             K::N if modifiers.shift => engine.wing_prev(),
             K::N => self.act(engine, Act::Next),

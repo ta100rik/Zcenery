@@ -3,6 +3,88 @@
 
 use super::*;
 
+/// The fixtures in the show now (Zyad, 24 Dec): a click selects one on the stage, Ctrl or
+/// Shift+click adds one to the selection or takes it out, and the selected ones can be
+/// deleted here, by right-click, or with the Delete key. Ctrl+Z brings them back.
+pub(super) fn in_this_show(
+    ui: &mut Ui,
+    engine: &Engine,
+    (find, types): (&str, &[(String, FixtureType)]),
+    taps: &mut StockTaps,
+) {
+    let fixtures = &engine.show.fixtures;
+    let selection = &engine.programmer.selection;
+    let found: Vec<&lc_model::Fixture> = fixtures
+        .iter()
+        .filter(|fixture| matches(find, &format!("{} {}", fixture.name, fixture.kind)))
+        .collect();
+    section(
+        ui,
+        "stock-in-show",
+        true,
+        (Icon::Blinder, BRAND),
+        tr("In this show"),
+        Some(fixtures.len()),
+        |ui| {
+            if fixtures.is_empty() {
+                ui.label(theme::dim(tr("The fixtures you add show up here.")));
+            }
+            for fixture in found {
+                fixture_row(ui, fixture, types, selection, taps);
+            }
+            if !selection.is_empty() {
+                let label = trf("Delete {} selected", &[&selection.len()]);
+                let button = egui::Button::new(RichText::new(label).color(theme::PROG));
+                if ui.add(button).clicked() {
+                    taps.delete = selection.clone();
+                }
+            }
+            if !fixtures.is_empty() {
+                ui.label(theme::dim(tr(
+                    "Ctrl+click selects more. Delete or right-click deletes; Ctrl+Z brings it back.",
+                )));
+            }
+        },
+    );
+}
+
+/// One fixture of the show: its picture, name, type and address.
+fn fixture_row(
+    ui: &mut Ui,
+    fixture: &lc_model::Fixture,
+    types: &[(String, FixtureType)],
+    selection: &[u32],
+    taps: &mut StockTaps,
+) {
+    let kind = types.iter().find(|(key, _)| *key == fixture.kind);
+    let look = kind.map_or(fixture.kind.as_str(), |(key, kind)| kind.look_key(key));
+    let type_name = kind.map_or(fixture.kind.as_str(), |(_, kind)| kind.name.as_str());
+    let note = format!("{type_name} · {}.{}", fixture.universe, fixture.addr);
+    let is_selected = selection.contains(&fixture.id);
+    let row = pic_row_response(ui, icons::fixture(look), &fixture.name, &note, is_selected);
+    if row.clicked() {
+        let adds = ui.input(|input| input.modifiers.command || input.modifiers.shift);
+        taps.pick = Some((fixture.id, adds));
+    }
+    row.context_menu(|ui| {
+        // The menu works on the selection when the row is part of it, else on this row.
+        let ids = if is_selected {
+            selection.to_vec()
+        } else {
+            vec![fixture.id]
+        };
+        let label = if ids.len() > 1 {
+            trf("Delete {} fixtures", &[&ids.len()])
+        } else {
+            tr("Delete").to_owned()
+        };
+        if ui.button(label).clicked() {
+            taps.delete = ids;
+            ui.close();
+        }
+    });
+}
+
 /// Your own fixtures: imported from a file or found online.
 pub(super) fn my_fixtures(ui: &mut Ui, engine: &Engine, find: &str, taps: &mut StockTaps) {
     let own_types = &engine.show.types;
@@ -29,9 +111,14 @@ pub(super) fn my_fixtures(ui: &mut Ui, engine: &Engine, find: &str, taps: &mut S
                     .clone()
                     .unwrap_or_else(|| format!("{} ch", kind.footprint()));
                 let picture = icons::fixture(kind.look_key(key));
-                if pic_row(ui, picture, &kind.name, &note, false) {
+                let row = pic_row_response(ui, picture, &kind.name, &note, false);
+                if row.clicked() {
                     taps.fixture = Some((*key).clone());
                 }
+                remove_type_menu(&row, engine, key, taps);
+            }
+            if !found.is_empty() {
+                ui.label(theme::dim(tr("Right-click one to remove it.")));
             }
             ui.label(theme::dim(tr(
                 "Or drop a .gdtf or Open Fixture Library .json file anywhere on Studio.",
@@ -42,6 +129,24 @@ pub(super) fn my_fixtures(ui: &mut Ui, engine: &Engine, find: &str, taps: &mut S
             });
         },
     );
+}
+
+/// Right-click on one of My fixtures: take it out of the library. Not while fixtures in
+/// the show still use it: those have to go first.
+fn remove_type_menu(row: &egui::Response, engine: &Engine, key: &str, taps: &mut StockTaps) {
+    row.context_menu(|ui| {
+        let used = engine.fixtures_of_type(key);
+        let item = ui
+            .add_enabled(used == 0, egui::Button::new(tr("Remove from My fixtures")))
+            .on_disabled_hover_text(trf(
+                "{} fixtures in the show use this type. Delete them first",
+                &[&used],
+            ));
+        if item.clicked() {
+            taps.remove_type = Some(key.to_owned());
+            ui.close();
+        }
+    });
 }
 
 fn name_and_maker(kind: &FixtureType) -> String {

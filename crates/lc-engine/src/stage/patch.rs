@@ -226,6 +226,33 @@ impl Engine {
         ));
         key
     }
+
+    /// How many fixtures in the show are of this type.
+    #[must_use]
+    pub fn fixtures_of_type(&self, key: &str) -> usize {
+        self.show
+            .fixtures
+            .iter()
+            .filter(|fixture| fixture.kind == key)
+            .count()
+    }
+
+    /// Takes one of My fixtures out of the show's fixture library, with one undo step.
+    /// A type that fixtures in the show still use stays: delete those fixtures first.
+    pub fn remove_type(&mut self, key: &str) {
+        let used = self.fixtures_of_type(key);
+        if used > 0 {
+            return self.warn(&trf(
+                "{} fixtures in the show use this type. Delete them first",
+                &[&used],
+            ));
+        }
+        self.undo_push_stage();
+        if let Some(removed) = self.show.types.remove(key) {
+            self.changed();
+            self.say(&trf("{} taken out of My fixtures", &[&removed.name]));
+        }
+    }
 }
 
 /// The name of a fixture type, if the show knows it.

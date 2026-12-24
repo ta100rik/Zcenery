@@ -447,3 +447,28 @@ fn a_smaller_room_shrinks_the_stage_with_it_and_one_undo_brings_both_back() {
     engine.set_room(30.0, 20.0, 12.0);
     assert_eq!(engine.show.scenery, before.scenery);
 }
+
+/// One of My fixtures can be taken out of the library, but only once no fixture in the
+/// show uses it; one undo brings it back.
+#[test]
+fn a_type_still_in_use_stays_in_my_fixtures() {
+    let mut engine = Engine::new(Show::example());
+    let real = lc_model::open_fixture_library::catalogue()
+        .iter()
+        .find(|real| real.key == "robe/robin-600e-spot")
+        .expect("in the catalogue");
+    let key = engine.add_real(real, 1);
+    let id = engine.order()[0];
+    engine.swap_type(&[id], &key);
+    engine.remove_type(&key);
+    assert!(
+        engine.show.types.contains_key(&key),
+        "a fixture still uses it"
+    );
+    engine.delete_fixtures(&[id]);
+    engine.now += 2.0;
+    engine.remove_type(&key);
+    assert!(!engine.show.types.contains_key(&key));
+    engine.undo();
+    assert!(engine.show.types.contains_key(&key), "undo brings it back");
+}

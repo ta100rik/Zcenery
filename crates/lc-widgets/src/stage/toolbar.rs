@@ -35,12 +35,7 @@ impl Stage {
             }
         }
         if delete {
-            if !engine.programmer.selection.is_empty() {
-                let ids = engine.programmer.selection.clone();
-                engine.delete_fixtures(&ids);
-            } else if let Some(id) = self.piece.take() {
-                engine.delete_piece(&id);
-            }
+            self.delete_selected(engine);
         }
         if add && shift {
             self.add_menu = !self.add_menu;

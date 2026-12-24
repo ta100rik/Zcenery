@@ -13,7 +13,7 @@ use lc_widgets::stage::Adding;
 use lc_widgets::theme::{self, BRAND, CUE, DIM, GRP, SEL};
 
 use super::library::LibTab;
-use super::tree::{pic_row, section};
+use super::tree::{pic_row, pic_row_response, section};
 use crate::App;
 use crate::shared::screen2::SceneryStep;
 
@@ -34,6 +34,12 @@ struct StockTaps {
     piece: Option<PieceKind>,
     import_a_file: bool,
     my_files: bool,
+    /// A fixture in the show was clicked: select it, or with Ctrl/Shift add or take it out.
+    pick: Option<(u32, bool)>,
+    /// Fixtures to delete from the show.
+    delete: Vec<u32>,
+    /// One of My fixtures to take out of the library.
+    remove_type: Option<String>,
 }
 
 impl App {
@@ -61,6 +67,7 @@ impl App {
             .show(ui, |ui| {
                 ui.spacing_mut().item_spacing.y = 2.0;
                 let types = engine.show.all_types();
+                sections::in_this_show(ui, engine, (&find, &types), &mut taps);
                 sections::my_fixtures(ui, engine, &find, &mut taps);
                 let found_real_fixtures = sections::real_fixtures(ui, &find, &mut taps);
                 if !found_real_fixtures {
@@ -91,6 +98,21 @@ impl App {
     /// A set piece waits for a click on the stage; a fixture hangs on the selected truss,
     /// or where there is room.
     fn apply_stock_taps(&mut self, engine: &mut Engine, taps: StockTaps) {
+        if let Some((id, adds)) = taps.pick {
+            self.stage.piece = None;
+            if adds {
+                engine.toggle(id);
+            } else {
+                engine.select(vec![id]);
+            }
+        }
+        if !taps.delete.is_empty() {
+            engine.delete_fixtures(&taps.delete);
+            engine.programmer.selection.clear();
+        }
+        if let Some(key) = taps.remove_type {
+            engine.remove_type(&key);
+        }
         if taps.import_a_file {
             self.scenery_step = SceneryStep::Fixtures;
         }
