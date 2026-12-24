@@ -1,14 +1,12 @@
 // Draws the home page's 3D stage with three.js (global THREE). It draws only while something changes,
 // so a page that stands still costs nothing: an always-moving background made the old page lag.
 import { GROUPS } from './looks.mjs';
+import { FIRST_STILL_STEP, Quality, drawsWithoutGraphicsCard } from './quality.mjs';
 
 const DECK = { width: 13, height: 1, depth: 7 };
 const EASE_PER_SECOND = 5;      // how fast lamps and camera follow
+const FIRST_FRAME = 16;         // milliseconds that a movement's first frame stands for
 const STILL = 0.002;            // smaller changes than this are not worth a frame
-const MAX_PIXEL_RATIO = 1.5;
-const MIN_PIXEL_RATIO = 0.6;
-const SLOW_FRAME = 0.04;         // seconds; a computer that needs longer gets a coarser picture
-const SLOW_FRAMES = 10;
 const NARROW = 0.9;             // below this width/height the text stands under the stage, not beside it
 
 const spread = (count, width) => Array.from({ length: count }, (_, i) => (i / (count - 1) - 0.5) * width);
@@ -35,7 +33,7 @@ const BEAM_FRAGMENT = `
   varying float along; varying vec3 normalToEye; varying vec3 toEye;
   void main() {
     float softEdge = pow(abs(dot(normalize(normalToEye), normalize(toEye))), 1.6);
-    gl_FragColor = vec4(color, level * 0.62 * softEdge * pow(1.0 - along, 1.5));
+    gl_FragColor = vec4(color, level * 1.1 * softEdge * pow(1.0 - along, 1.5));
   }`;
 const WALL_FRAGMENT = `
   uniform vec3 color; uniform float level; uniform float beat;
@@ -52,7 +50,7 @@ const WALL_FRAGMENT = `
 const WALL_VERTEX = `varying vec2 place; void main() { place = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 
 const glow = (uniforms, vertexShader, fragmentShader) => new THREE.ShaderMaterial({
-  uniforms, vertexShader, fragmentShader, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+  uniforms, vertexShader, fragmentShader, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
 });
 
 function box(scene, material, [w, h, d], [x, y, z]) {
@@ -192,14 +190,15 @@ class Lamp {
 }
 
 export class Stage {
-  constructor(canvas, { calm = false, textRoom = { beside: 0.17, under: 0.2 } } = {}) {
+  constructor(canvas, { calm = false, textRoom = { beside: 0.17, under: 0.2 }, onGiveUp = () => {} } = {}) {
     this.canvas = canvas;
-    this.calm = calm;               // the visitor asked for less motion: jump instead of glide
     this.textRoom = textRoom;       // part of the picture kept free for the text, beside or under the stage
-    this.sharpness = Math.min(MAX_PIXEL_RATIO, window.devicePixelRatio);
-    this.slowFrames = 0;
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' });
+    this.onGiveUp = onGiveUp;       // called when this device is better off with the still picture
+    const sharpScreen = window.devicePixelRatio >= 2;   // smooths thin lines by itself
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !sharpScreen, powerPreference: 'low-power' });
     this.renderer.setClearColor(0x07090F);
+    const startStill = calm || drawsWithoutGraphicsCard(this.rendererName());
+    this.quality = new Quality(startStill ? FIRST_STILL_STEP : 0);
     this.scene = new THREE.Scene();
     this.scene.fog = new THREE.Fog(0x07090F, 22, 48);
     this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
@@ -207,8 +206,23 @@ export class Stage {
     this.beat = { value: 0 };
     this.movingUntil = 0;
     this.visible = true;
+    canvas.addEventListener('webglcontextlost', () => this.giveUp());
     this.buildScene();
     this.resize();
+  }
+
+  // False on slow devices and for visitors who asked for less motion: then every change is one jump.
+  get glides() { return this.quality.glides; }
+
+  rendererName() {
+    const gl = this.renderer.getContext();
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    return String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  }
+
+  giveUp() {
+    this.setVisible(false);
+    this.onGiveUp();
   }
 
   buildScene() {
@@ -251,13 +265,14 @@ export class Stage {
   }
 
   setCamera(view) {
+    if (this.view && String(view.from) === String(this.view.from)) return;   // scrolling, but the camera stays put
     this.view = view;
     this.wake();
   }
 
   // Lets the beams sweep for a moment, as when a scene starts.
   sweep(seconds) {
-    if (this.calm) return;
+    if (!this.glides) return;
     this.sweepSeconds = seconds;
     this.movingUntil = performance.now() + seconds * 1000;
     this.wake();
@@ -266,13 +281,22 @@ export class Stage {
   setVisible(visible) {
     this.visible = visible;
     if (visible) this.wake();
+    else this.sleep();
+  }
+
+  sleep() {
+    cancelAnimationFrame(this.frame);
+    this.frame = 0;
   }
 
   resize() {
     const { clientWidth: width, clientHeight: height } = this.canvas;
-    if (!width || !height) return;
+    const sharpness = Math.min(window.devicePixelRatio, this.quality.sharpness);
+    const size = [width, height, sharpness].join();
+    if (!width || !height || size === this.size) return;   // phones say "resize" whenever their address bar hides
+    this.size = size;
     this.narrow = width / height < NARROW;
-    this.renderer.setPixelRatio(this.sharpness);
+    this.renderer.setPixelRatio(sharpness);
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / height;
     const [right, up] = this.narrow ? [0, this.textRoom.under] : [this.textRoom.beside, 0];
@@ -282,29 +306,26 @@ export class Stage {
 
   wake() {
     if (this.frame || !this.visible) return;
-    this.last = performance.now();
+    this.last = 0;
     this.frame = requestAnimationFrame((time) => this.tick(time));
   }
 
   tick(time) {
     this.frame = 0;
-    const seconds = Math.min(0.1, Math.max(0, time - this.last) / 1000);
-    const step = this.calm ? 1 : 1 - Math.exp(-EASE_PER_SECOND * seconds);
+    const passed = this.last ? time - this.last : 0;   // 0 for the first frame after standing still
+    const step = this.glides ? 1 - Math.exp(-EASE_PER_SECOND * Math.min(0.1, (passed || FIRST_FRAME) / 1000)) : 1;
     const lampsMove = this.moveLamps(step, time);
     const cameraMoves = this.moveCamera(step);
     this.renderer.render(this.scene, this.camera);
-    if (!lampsMove && !cameraMoves) return;
-    this.keepUp(seconds);
+    if (passed && this.quality.frameTook(passed)) this.changeQuality();
+    if (!this.visible || !(lampsMove || cameraMoves)) return;
     this.wake();
     this.last = time;
   }
 
-  // Draws fewer pixels when this computer can't keep up, so the page never lags.
-  keepUp(seconds) {
-    this.slowFrames = seconds > SLOW_FRAME ? this.slowFrames + 1 : 0;
-    if (this.slowFrames < SLOW_FRAMES || this.sharpness <= MIN_PIXEL_RATIO) return;
-    this.slowFrames = 0;
-    this.sharpness = Math.max(MIN_PIXEL_RATIO, this.sharpness * 0.7);
+  changeQuality() {
+    if (this.quality.pictureOnly) { this.giveUp(); return; }
+    if (!this.glides) this.movingUntil = 0;
     this.resize();
   }
 

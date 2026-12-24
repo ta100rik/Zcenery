@@ -5,7 +5,7 @@
 .home h1 { font-size: clamp(3.1rem, 7.4vw, 7.2rem); line-height: .95; letter-spacing: -.045em; }
 .home h2 { font-size: clamp(2.3rem, 5.2vw, 4.8rem); line-height: 1; letter-spacing: -.04em; max-width: 15ch; text-wrap: balance; }
 .home section { padding-block: clamp(72px, 10vw, 144px); }
-.home .site-header { position: fixed; inset-inline: 0; background: rgba(7, 9, 15, .9); border-bottom-color: transparent; }
+.home .site-header { position: fixed; inset-inline: 0; background: rgba(7, 9, 15, .92); backdrop-filter: none; border-bottom-color: transparent; }  /* blurring a moving stage is slow */
 .text-link { color: var(--haze); font: 600 1.1rem var(--head); text-decoration-color: var(--amber); text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .text-link:hover { color: var(--amber); }
 
