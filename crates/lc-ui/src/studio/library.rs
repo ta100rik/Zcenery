@@ -3,6 +3,8 @@
 //! (again with the same name is a new version); see and take out your own files.
 //! The website keeps a read-only library. The console stays offline and never shows this.
 
+mod report;
+
 use std::sync::mpsc::{Receiver, TryRecvError, channel};
 
 use eframe::egui::{self, RichText, Ui};
@@ -40,6 +42,7 @@ enum Job {
     Shared,
     Gone,
     Starred,
+    Reported,
 }
 
 /// What the library dialog holds between frames.
@@ -58,6 +61,8 @@ pub(crate) struct LibraryUi {
     note: String,
     tags: String,
     changes: String,
+    /// The file about to be reported, while Studio asks whether to.
+    report: Option<report::Report>,
     busy: Option<(Job, Receiver<Result<Value, String>>)>,
     error: String,
     done: String,
@@ -109,6 +114,7 @@ impl App {
     pub(crate) fn open_library(&mut self, tab: LibTab) {
         self.sui.library.tab = tab;
         self.sui.library.asked = false;
+        self.sui.library.report = None;
         self.sui.library.error.clear();
         self.sui.library.done.clear();
         self.open_dialog(crate::Dialog::Library);
@@ -199,6 +205,10 @@ impl App {
             }
             Job::Gone => self.library_mine(),
             Job::Starred => self.library_find(),
+            Job::Reported => {
+                self.library_find();
+                self.sui.library.done = tr("Reported: thank you, someone will look at it").into();
+            }
         }
     }
 
@@ -262,8 +272,10 @@ impl App {
                     self.sui.library.error.clear();
                 }
             }
+            self.library_rules_link(ui);
         });
         ui.add_space(6.0);
+        library_news(ui, &self.sui.library);
         match self.sui.library.tab {
             LibTab::Find => self.library_find_ui(ui),
             LibTab::Share | LibTab::Mine if !signed_in => {
@@ -274,19 +286,6 @@ impl App {
             }
             LibTab::Share => self.library_share_ui(ui, engine),
             LibTab::Mine => self.library_mine_ui(ui),
-        }
-        let state = &self.sui.library;
-        if state.busy.is_some() {
-            ui.horizontal(|ui| {
-                ui.spinner();
-                ui.label(theme::dim(tr("Asking the library…")));
-            });
-        }
-        if !state.error.is_empty() {
-            ui.label(RichText::new(&state.error).color(PROG));
-        }
-        if !state.done.is_empty() {
-            ui.label(RichText::new(&state.done).color(CUE));
         }
     }
 
@@ -315,13 +314,15 @@ impl App {
             self.library_find();
         }
         ui.add_space(4.0);
-        let signed_in = self.profile().is_some();
+        self.report_question(ui);
+        let user = self.profile().map(|profile| profile.name.clone());
         let found = self.sui.library.found.clone();
         if found.is_empty() && self.sui.library.busy.is_none() {
             ui.label(theme::dim(tr("Nothing found")));
         }
         let mut take = None;
         let mut star = None;
+        let mut reported = None;
         egui::Grid::new("library-found")
             .striped(true)
             .num_columns(4)
@@ -352,13 +353,21 @@ impl App {
                         if ui.button(label).clicked() {
                             take = Some((text(item, "id"), kind.clone()));
                         }
-                        if signed_in && ui.button("★").on_hover_text(tr("Star")).clicked() {
+                        if user.is_some() && ui.button("★").on_hover_text(tr("Star")).clicked() {
                             star = Some(text(item, "id"));
+                        }
+                        if report::can_report(item, user.as_deref())
+                            && ui.button(theme::dim(tr("Report"))).clicked()
+                        {
+                            reported = Some(report::Report::of(item));
                         }
                     });
                     ui.end_row();
                 }
             });
+        if reported.is_some() {
+            self.sui.library.report = reported;
+        }
         if let Some((id, kind)) = take {
             let path = format!("/api/library/{}?file", encode(&id));
             self.library_call(Job::Take(kind), move |library| library.get(&path));
@@ -456,6 +465,22 @@ impl App {
             let path = format!("/api/library/{}", encode(&id));
             self.library_call(Job::Gone, move |library| library.delete(&path));
         }
+    }
+}
+
+/// What the library is doing or just did, above the list: that can be longer than the window.
+fn library_news(ui: &mut Ui, state: &LibraryUi) {
+    if state.busy.is_some() {
+        ui.horizontal(|ui| {
+            ui.spinner();
+            ui.label(theme::dim(tr("Asking the library…")));
+        });
+    }
+    if !state.error.is_empty() {
+        ui.label(RichText::new(&state.error).color(PROG));
+    }
+    if !state.done.is_empty() {
+        ui.label(RichText::new(&state.done).color(CUE));
     }
 }
 
