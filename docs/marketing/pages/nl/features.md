@@ -20,7 +20,7 @@ Alles wat Zcenery nu kan, op één plek. Zcenery bestaat uit twee delen: **Zcene
 
 ## Bouw het podium zoals je het zou ophangen.
 
-Eerst de zaal, dan de trussen, dan de lampen. Maten in meters, en het podium van vier kanten tegelijk, zodat je altijd ziet of een lamp aan het dak hangt, op de vloer staat of aan de zijkant zit.
+Eerst de zaal, dan de trussen, dan de lampen. Maten in meters, en het podium van vier kanten tegelijk, zodat je altijd ziet of een lamp aan het dak hangt, op de vloer staat of aan de zijkant zit. Nog zo'n truss nodig? Ctrl+C, Ctrl+V, en de lampen gaan mee.
 
 - **De zaal:** Typ de breedte, diepte en hoogte, of kies Klein, Zaal of Groot. Of begin met een kant-en-klaar podium: een club, een schoolaula, een theater of het hoofdpodium van een festival.
 - **Trussen en decor:** Podiumdelen, trussen, trappen en ledwanden, en de zaal eromheen: doeken, rijen stoelen, de bar, de FOH-tafel. Sleep ze in 3D, bovenaanzicht, voor- en zijaanzicht; niets springt weg onder je vinger.
@@ -72,7 +72,7 @@ Een lichttafel is meestal één kast: gaat er één onderdeel stuk of heb je mee
 - **Wissel één module:** Een kapotte fadermodule klik je los en repareer of vervang je los van de rest. De rest van je tafel blijft werken.
 - **Geen computer ingebouwd:** Zcenery gebruikt de laptop die je al hebt, en is gemaakt om ook op oudere te draaien: een van onze testdoelen is een laptop uit 2015. Geen extra computer in de tafel die kan verslijten.
 - **Print je eigen reserveonderdelen:** Behuizingsdelen zijn gemaakt voor een gewone 3D-printer. Een gebarsten paneel is een print, geen nieuwe tafel.
-- **Begin goedkoop met een Behringer X-Touch (komt in de volgende update):** Sluit een Behringer X-Touch of X-Touch Compact aan op je laptop en de 8 motorfaders spelen de scènes van het nummer, met de hoofdfader als master. SELECT, SOLO en MUTE zijn Go, Flash en Terug, ◀◀ ▶▶ wisselen van nummer en BANK wisselt de pagina; de motors volgen elk nieuw nummer. De Compact moet in Mackie Control-modus: houd de eerste SELECT-toets ingedrukt terwijl je hem aanzet. Later is de Zcenery-wing de upgrade: zijn ze allebei aangesloten, dan wint de wing. Tot nu toe getest met een gesimuleerde X-Touch.
+- **Begin goedkoop met een Behringer X-Touch :** Sluit een Behringer X-Touch of X-Touch Compact aan op je laptop en de 8 motorfaders spelen de scènes van het nummer, met de hoofdfader als master. SELECT, SOLO en MUTE zijn Go, Flash en Terug, ◀◀ ▶▶ wisselen van nummer en BANK wisselt de pagina; de motors volgen elk nieuw nummer. De Compact moet in Mackie Control-modus: houd de eerste SELECT-toets ingedrukt terwijl je hem aanzet. Later is de Zcenery-wing de upgrade: zijn ze allebei aangesloten, dan wint de wing. Tot nu toe getest met een gesimuleerde X-Touch.
 - **Groei door toe te voegen:** Meer faders of universes? Klik een module erbij, of steek een USB-DMX-interface in je laptop. Niets wat je al hebt raakt verouderd.
 - **Open ontwerpen overleven ons:** De hardware-ontwerpen zijn open, dus iedereen kan Zcenery blijven bouwen en repareren, ook als wij stoppen.
 - **Je shows blijven werken:** Showbestanden zijn open JSON met versies, en nieuwe versies zijn gemaakt om oude shows te blijven openen.
@@ -103,7 +103,7 @@ De lichtmotor loopt op zijn eigen klok, los van de schermen. Hangt de bediening,
 - Rook en haze op een timer per nummer: aan- en uittijden en een sterkte, en een grens per uur als je die wilt. Ze stoppen vanzelf bij blackout, aan het eind van de show, boven een ingestelde grens en als de lichttafel afsluit. In Studio: Rook- en hazetimer bij het nummer, Grens voor rook en haze bij het evenement
 - Scherm 2 toont een showklok: de tijd, wat er over is van het nummer en de set, en het volgende nummer
 - Notities uit Studio staan in beeld zolang het nummer speelt: "blinders op de drop"
-- Een tabblad Paletten in Live: grote knoppen voor kleur en positie, één tik voor de hele rig. Komt in de volgende update: grote groepsknoppen en "+ Store colour" / "+ Store position", alles met touch, met de groepen die je in Studio een naam geeft
+- Een tabblad Paletten in Live: grote knoppen voor kleur en positie, één tik voor de hele rig. Ook grote groepsknoppen en "+ Store colour" / "+ Store position", alles met touch, met de groepen die je in Studio een naam geeft
 - Een tabblad Effecten in Live: kies een groep, een vorm (chase, sinusgolf, waaier of willekeurig), een snelheid in tellen die het tempo volgt, en een grootte; meerdere effecten kunnen tegelijk lopen. In Studio zet je dezelfde vormen in een scène en zie je ze meteen in de 3D-weergave
 - De geïsoleerde DMX-poort beschermt je laptop
 - Trek scherm 2 eruit en steek het terug: vensters en touch gaan vanzelf terug naar hun eigen scherm. Instellingen › Schermen &amp; wing laat je monitoren zien: wissel ze om, of kies bij welke monitor het touchpaneel hoort
@@ -138,7 +138,7 @@ De wing die de community als eerste bouwt. Optioneel: Zcenery draait ook zonder.
 | **Uitgangen** | 1 geïsoleerde DMX-poort op 5-pins XLR (universe 1); meer universes met USB-DMX-interfaces in de laptop (Enttec DMX USB Pro, Open DMX USB); Art-Net 4, sACN (E1.31) |
 | **Aansluiting** | 1 × USB-C naar je laptop (data en opladen) en 1 × HDMI |
 | **Stroom** | Eén stroomkabel voor de hele tafel, de laptop inbegrepen |
-| **Computer** | x86_64-laptop of -pc die van USB kan starten. Raspberry Pi 5 komt eraan: het image is gebouwd en wordt getest, en vanaf de volgende Studio-update downloadt Studio het en schrijft de SD-kaart voor je. Bij de eerste start controleert hij zijn schermen, DMX-interface en touchpaneel, en zegt hij wat er ontbreekt. |
+| **Computer** | x86_64-laptop of -pc die van USB kan starten. Raspberry Pi 5 komt eraan: het image is gebouwd en wordt getest, en zodra een release het image heeft, downloadt Studio het en schrijft hij de SD-kaart voor je. Bij de eerste start controleert hij zijn schermen, DMX-interface en touchpaneel, en zegt hij wat er ontbreekt. |
 | **Showbestanden** | <code>.zhow</code>, open JSON met versies (artiesten, nummers en scènes als <code>.zinger</code>, <code>.zong</code>, <code>.zcene</code>), automatisch bewaren na elke wijziging met de laatste 20 versies; een ondertekende geschiedenis van elke Store en elke keer Bewaren, die met de show meereist op de USB-stick |
 | **Behuizing** | 3D-geprint, onderdelen op maat voor een printbed van 256 × 256 mm |
 

@@ -20,7 +20,7 @@ Everything Zcenery does today, in one place. Zcenery has two parts: **Zcenery St
 
 ## Build the stage the way you'd hang it.
 
-First the room, then the trusses, then the lights. Sizes in metres, and the stage seen from four sides at once, so you always know if a lamp hangs from the roof, stands on the floor or sits on the side.
+First the room, then the trusses, then the lights. Sizes in metres, and the stage seen from four sides at once, so you always know if a lamp hangs from the roof, stands on the floor or sits on the side. Need the same truss again? Ctrl+C, Ctrl+V, and its lights come along.
 
 - **The room:** Type its width, depth and height, or pick Small, Hall or Big. Or start from a ready-made stage: a club, a school hall, a theatre or a festival main stage.
 - **Trusses and scenery:** Decks, trusses, stairs and LED walls, and the venue around them: curtains, rows of chairs, the bar, the FOH desk. Drag them in 3D, top, front and side views; nothing jumps away from your finger.
@@ -72,7 +72,7 @@ A lighting console usually lives as one box: when one part fails or you need mor
 - **Swap one module:** A broken fader module unclips and can be repaired or swapped on its own. The rest of your console keeps working.
 - **No computer built in:** Zcenery uses the laptop you already have, and is designed to run on older ones too: one of our test targets is a 2015 laptop. No extra computer inside the console to wear out.
 - **Print your own spare parts:** Case parts are designed for a desktop 3D printer. A cracked panel is a print, not a new console.
-- **Start cheap with a Behringer X-Touch (coming in the next update):** Plug a Behringer X-Touch or X-Touch Compact into your laptop and its 8 motor faders play the song's scenes, with the main fader as the master. SELECT, SOLO and MUTE are Go, Flash and Back, ◀◀ ▶▶ change the song and BANK changes the page; the motors follow every new song. The Compact needs Mackie Control mode: hold its first SELECT key while you switch it on. Later, the Zcenery wing is the upgrade: if both are plugged in, the wing wins. Tested on a simulated X-Touch so far.
+- **Start cheap with a Behringer X-Touch :** Plug a Behringer X-Touch or X-Touch Compact into your laptop and its 8 motor faders play the song's scenes, with the main fader as the master. SELECT, SOLO and MUTE are Go, Flash and Back, ◀◀ ▶▶ change the song and BANK changes the page; the motors follow every new song. The Compact needs Mackie Control mode: hold its first SELECT key while you switch it on. Later, the Zcenery wing is the upgrade: if both are plugged in, the wing wins. Tested on a simulated X-Touch so far.
 - **Grow by adding:** More faders or universes? Clip on a module, or plug a USB DMX interface into your laptop. Nothing you already have becomes obsolete.
 - **Open designs outlive us:** Hardware designs are open, so anyone can keep building and repairing Zcenery, even if we stop.
 - **Your shows keep working:** Show files are open, versioned JSON, and new versions are designed to keep opening old shows.
@@ -103,7 +103,7 @@ The light engine runs on its own clock, separate from the screens. If the interf
 - Fog and haze on a timer per song: on and off times and an output level, and an optional limit per hour. They stop by themselves on blackout, at the end of the show, above a set limit and when the console quits. In Studio: Fog and haze timer in the song detail, Fog and haze limit in the event detail
 - Screen 2 shows a show clock: the time, what's left of the song and the set, and the next song
 - Notes from Studio show on screen while the song plays: "blinders on the drop"
-- A Palettes tab in Live: big colour and position buttons, one tap for the whole rig. Coming in the next update: big group buttons and "+ Store colour" / "+ Store position" pads, all by touch, with the groups you name in Studio
+- A Palettes tab in Live: big colour and position buttons, one tap for the whole rig. Also big group buttons and "+ Store colour" / "+ Store position" pads, all by touch, with the groups you name in Studio
 - An Effects tab in Live: pick a group, a shape (chase, sine wave, fan or random), a speed in beats that follows the tempo, and a size; several effects can run at once. In Studio you add the same shapes to a scene and see them run in the 3D view
 - The isolated DMX port protects your laptop
 - Pull out screen 2 and plug it back in: windows and touch go back to their own screen by themselves. Settings › Screens &amp; wing shows your monitors: swap them, or pick which one the touch panel belongs to
@@ -138,7 +138,7 @@ The wing the community is building first. Optional: Zcenery also runs without it
 | **Outputs** | 1 isolated DMX port on 5-pin XLR (universe 1); more universes with USB DMX interfaces in the laptop (Enttec DMX USB Pro, Open DMX USB); Art-Net 4, sACN (E1.31) |
 | **Connection** | 1 × USB-C to your laptop (data and charging) and 1 × HDMI |
 | **Power** | One power cable for the whole console, the laptop included |
-| **Computer** | x86_64 laptop or PC that boots from USB. Raspberry Pi 5 support is coming: the image is built and in testing, and from the next Studio update, Studio downloads it and writes the SD card for you. At its first start it checks its screens, DMX interface and touch panel, and tells you what's missing. |
+| **Computer** | x86_64 laptop or PC that boots from USB. Raspberry Pi 5 support is coming: the image is built and in testing, and once a release has the image, Studio downloads it and writes the SD card for you. At its first start it checks its screens, DMX interface and touch panel, and tells you what's missing. |
 | **Show files** | <code>.zhow</code>, open and versioned JSON (artists, songs and scenes as <code>.zinger</code>, <code>.zong</code>, <code>.zcene</code>), auto-save after every change with the last 20 versions; a signed history of every Store and Save that travels with the show on the USB stick |
 | **Case** | 3D-printed, parts sized for a 256 × 256 mm print bed |
 
