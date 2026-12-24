@@ -163,7 +163,9 @@ impl Engine {
             })
             .filter(|(_, ids)| !ids.is_empty())
             .collect();
-        groups.sort_by_key(|(_, ids)| ids.len());
+        // Smallest first; of two the same size, the operator's own group wins, so a scene
+        // says "Back pars" and not the automatic "Front pars" for the same fixtures.
+        groups.sort_by_key(|(name, ids)| (ids.len(), !self.is_own_group(name, Some(artist))));
         let mut taken: Vec<u32> = Vec::new();
         let mut out = Vec::new();
         for (name, ids) in groups {
