@@ -24,10 +24,10 @@ Eerst de zaal, dan de trussen, dan de lampen. Maten in meters, en het podium van
 
 - **De zaal:** Typ de breedte, diepte en hoogte, of kies Klein, Zaal of Groot. Of begin met een kant-en-klaar podium: een club, een schoolaula, een theater of het hoofdpodium van een festival.
 - **Trussen en decor:** Podiumdelen, trussen, trappen en ledwanden, en de zaal eromheen: doeken, rijen stoelen, de bar, de FOH-tafel. Sleep ze in 3D, bovenaanzicht, voor- en zijaanzicht; niets springt weg onder je vinger.
-- **Armaturen:** Elk armatuur uit de Open Fixture Library, van A tot Z, en online 2.301 armaturen van 217 merken (Open Fixture Library en QLC+, zonder account), per merk of per soort lamp. Hang ze aan een truss, verdeel ze gelijkmatig, spiegel ze naar de andere kant en patch op het volgende vrije adres.
+- **Armaturen:** 14 echte lampen klaar in de bibliotheek (moving heads, vaste lampen en effecten), elk armatuur uit de Open Fixture Library, van A tot Z, en online 2.301 armaturen van 217 merken (Open Fixture Library en QLC+, zonder account), per merk of per soort lamp. Hang ze aan een truss, verdeel ze gelijkmatig, spiegel ze naar de andere kant en patch op het volgende vrije adres. Kies de DMX-modus van een echte lamp, kantel en draai lampen zonder motoren, vind elke lamp in de lijst **In this show**, en maak van algemene lampen echte met **Real fixture** op hun kaart.
 
 
-Meet tussen twee punten, kijk vanuit het publiek op ooghoogte, krijg een waarschuwing als decor buiten de zaal steekt of een armatuur zijn truss kwijt is, en maak elke wijziging ongedaan.
+Meet tussen twee punten, kijk vanuit het publiek op ooghoogte, krijg een waarschuwing als decor buiten de zaal steekt of een armatuur zijn truss kwijt is, en maak elke wijziging ongedaan. Dubbelklik op iets om het te hernoemen; Delete, rechtsklik of de rode prullenbak haalt het weg.
 
 
 ## Je hele avond, als bouwblokken.

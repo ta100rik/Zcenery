@@ -12,6 +12,17 @@ Elke week het nieuwe in Zcenery in gewone woorden, de nieuwste week bovenaan. Al
 
 - **Begin met een Behringer X-Touch (0.2.5).** De goedkope manier om te beginnen: de 8 motorfaders van de X-Touch of X-Touch Compact spelen de scènes van het nummer en de hoofdfader is de master. SELECT, SOLO en MUTE zijn Go, Flash en Terug, ◀◀ ▶▶ wisselen van nummer en BANK van pagina. De Compact moet in Mackie Control-modus (houd de eerste SELECT-toets ingedrukt bij het aanzetten). De Zcenery-wing is de upgrade, en wint als ze allebei zijn aangesloten. Tot nu toe getest met een gesimuleerde X-Touch.
 
+### Studio 0.2.7
+
+- **14 echte lampen ingebouwd.** De bibliotheek begint met echte lampen van Showtec, Chauvet DJ, Martin, Eurolite, Robe, cameo, ETC en Stairville: zes moving heads, zes vaste lampen en twee effecten. Ze werken offline. De algemene lampen zijn weggevouwen onder Generic.
+- **Real fixture:** kies op de kaart van een algemene lamp welke echte lamp het moet zijn. Selecteer er eerst meer en ze veranderen allemaal tegelijk, met één keer ongedaan maken.
+- **Echte lampen in de voorbeelden:** de voorbeeldshows Koningsdag en Polderpop gebruiken nu echte lampen, met dezelfde plekken, scènes en line-up.
+- **Verwijder het zoals jij wilt.** Druk op Delete, klik met rechts, of klik op de rode prullenbak: elke verwijderknop in Studio is nu dezelfde prullenbak. Ctrl+Z haalt het terug.
+- **In this show:** een lijst met elke lamp in je show, bovenaan de bibliotheekkolom. Klik er een aan om hem op het podium te selecteren, Ctrl+klik om er meer bij te nemen.
+- **DMX-modi:** de kaart van een echte lamp heeft een lijst DMX mode. Verander één lamp of meerdere tegelijk, en je scènes blijven staan.
+- **Lampen zonder motoren richten:** kantel en draai pars en andere vaste lampen in Scenery, één of meerdere tegelijk. De 3D-bundel volgt.
+- **Dubbelklik om te hernoemen:** lampen, decorstukken, artiesten, nummers, scènes en groepen.
+
 ### Studio 0.2.6
 
 - **2.301 armaturen online, zonder account.** Armaturen online zoeken zoekt nu in de Open Fixture Library en de QLC+-armatuurbibliotheek: 2.301 armaturen van 217 merken. Blader per merk of per soort lamp (moving heads, LED-pars, lasers, strobes en meer). Log in bij GDTF Share voor ook de eigen bestanden van de makers.

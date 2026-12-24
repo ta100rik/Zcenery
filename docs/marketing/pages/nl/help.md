@@ -33,9 +33,9 @@ Zcenery Studio is de gratis app waarin je je show voorbereidt en de USB-stick vo
 De software van de tafel, **Zcenery Live**, draait vanaf een USB-stick. Studio maakt die stick voor je.
 
 1. Steek een USB-stick van **8 GB of meer** in. Alles erop wordt gewist.
-2. Klik in Studio op **USB-stick schrijven…** in de werkbalk.
-3. Klik bij stap 2, *Zcenery Live, de consolesoftware*, op **Zcenery Live downloaden**. Studio haalt de nieuwste versie op en controleert die.
-4. Kies de stick, typ de naam ervan en het wachtwoord van je computer als daarom gevraagd wordt, en klik op **De stick schrijven**.
+2. Klik in Studio in de werkbalk op **Set up Zcenery Live…** en laat **Computer: USB stick** aan.
+3. Klik bij stap 2, *Zcenery Live, de consolesoftware*, op **Download Zcenery Live**. Studio haalt de nieuwste versie op en controleert die.
+4. Kies de stick, typ de naam ervan en het wachtwoord van je computer als daarom gevraagd wordt, en klik op **Write the stick**.
 
 Studio toont alleen USB-sticks, nooit de schijf waar je computer vanaf draait. Het leest elke byte terug om de stick te controleren en zet je show in de map **shows** op de stick.
 
@@ -65,11 +65,23 @@ Controleer dit op volgorde:
 1. **Staat DMX aan?** Open op de tafel **Instellingen › DMX**. Kies je USB-interface (bijvoorbeeld een Enttec DMX USB Pro), of zet **Art-Net** of **sACN** aan voor een netwerknode.
 2. **Kabels en stroom:** de lampen hebben stroom, en de DMX-kabel loopt van de interface naar de eerste lamp en zo van lamp naar lamp. Een terminator op de laatste lamp helpt bij lange lijnen.
 3. **Adressen:** het DMX-adres op het display van elke lamp moet gelijk zijn aan het adres in Studio. De lijst **Problemen** in Studio waarschuwt voor overlappende kanalen en lampen voorbij kanaal 512.
-4. **Modus:** de kanaalmodus van de lamp (bijvoorbeeld 8 of 16 kanalen) moet gelijk zijn aan die in Studio.
+4. **Modus:** de kanaalmodus van de lamp (bijvoorbeeld 8 of 16 kanalen) moet gelijk zijn aan die in Studio. Pas hem in Studio aan met **DMX mode** op de kaart van de lamp.
 5. **Art-Net/sACN:** de laptop van de tafel en de node moeten op hetzelfde bekabelde netwerk en universe zitten.
 6. **Blackout:** zorg dat blackout niet aan staat en de grandmaster omhoog staat.
 
 Nog steeds donker? [Mail ons](#mail) het model van de lamp, de interface en een foto van het display van de lamp.
+
+</details>
+
+<details class="help-item" markdown="1">
+<summary>Hoe selecteer, richt, hernoem of verwijder ik een lamp in Studio?</summary>
+
+- **Selecteren:** klik op een lamp op het 3D-podium, of in de lijst **In this show** bovenaan de bibliotheekkolom. Met **Ctrl+klik** of **Shift+klik** voeg je een lamp toe of haal je hem er weer af.
+- **Een lamp zonder motoren richten:** selecteer hem in **1 Scenery** en gebruik **Tilted** op zijn kaart (5° per tik) en **Turned**. Het werkt ook voor meerdere lampen tegelijk.
+- **Hernoemen:** dubbelklik op een lamp, een decorstuk, een artiest, een nummer, een scène of een groep, typ de nieuwe naam en druk op Enter. Escape annuleert.
+- **DMX-modus:** een echte lamp met meer dan één modus heeft een lijst **DMX mode** op zijn kaart. Kies dezelfde modus als op het display van de lamp. Je scènes blijven staan.
+- **Maak een algemene lamp echt:** een algemene lamp (uit **Generic** in de bibliotheek, of uit een oudere show) heeft een lijst **Real fixture** op zijn kaart. Kies welke echte lamp het moet zijn. Selecteer er eerst meer om ze allemaal tegelijk te veranderen.
+- **Verwijderen:** druk op **Delete**, klik met rechts en kies de rode prullenbak, of klik op de prullenbak in de rij van de lamp in **In this show**. **Ctrl+Z** haalt hem terug.
 
 </details>
 
