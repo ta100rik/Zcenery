@@ -19,15 +19,11 @@ Studio runs on Intel and Apple Silicon Macs (.dmg), Windows (setup .exe), Linux 
 
 The beta installers aren't signed yet, so the first start shows a warning. **Mac:** open Studio once, then go to System Settings › Privacy &amp; Security and click **Open Anyway**. **Windows:** on "Windows protected your PC" click **More info**, then **Run anyway**.
 
-## 2. Tell Studio who you are
+## 2. Open Studio
 
-At the first start Studio asks whether you are a DJ or artist, an event or festival maker, a venue technician or a lighting designer. The toolbar then shows the steps to a finished show for your role, and each step turns green when it is done. You can change your role later in View › Role.
+Studio opens on its start page: start a new show, open one, or pick a recent show, one of your venue templates or an example show. File › New show or example… brings you back to it. The toolbar shows the six steps to a finished show: Stage, Fixtures, DMX patch, Line-up, Scenes and Check. Each step gets a tick when your show has it.
 
-![Studio asks: Who are you? DJ or artist, Event or festival maker, Venue technician, or Lighting designer.]({up}assets/showcase/s01-role.jpg?v=20261224)
-
-Then Studio opens on its start page: start a new show, open one, or pick a recent show, one of your venue templates or an example show. File › New show or example… brings you back to it.
-
-![The Studio start page: New show, Open a show, recent shows and example shows.]({up}assets/showcase/s02-start.jpg?v=20261224)
+![The Studio start page: New show, Open a show, recent shows and example shows.]({up}assets/showcase/s02-start-norole.jpg?v=20261224)
 
 ## Try it: your first set in 10 minutes
 
