@@ -33,9 +33,8 @@ pub(super) fn in_this_show(
                 fixture_row(ui, fixture, types, selection, taps);
             }
             if !selection.is_empty() {
-                let label = trf("Delete {} selected", &[&selection.len()]);
-                let button = egui::Button::new(RichText::new(label).color(theme::PROG));
-                if ui.add(button).clicked() {
+                let tip = trf("Delete {} selected", &[&selection.len()]);
+                if icons::delete_button(ui, &tip, selection.len()).clicked() {
                     taps.delete = selection.clone();
                 }
             }
@@ -80,7 +79,7 @@ fn fixture_row(
         } else {
             tr("Delete").to_owned()
         };
-        if ui.button(label).clicked() {
+        if icons::delete_item(ui, &label).clicked() {
             taps.delete = ids;
             ui.close();
         }
@@ -139,7 +138,10 @@ fn remove_type_menu(row: &egui::Response, engine: &Engine, key: &str, taps: &mut
     row.context_menu(|ui| {
         let used = engine.fixtures_of_type(key);
         let item = ui
-            .add_enabled(used == 0, egui::Button::new(tr("Remove from My fixtures")))
+            .add_enabled_ui(used == 0, |ui| {
+                icons::delete_item(ui, tr("Remove from My fixtures"))
+            })
+            .inner
             .on_disabled_hover_text(trf(
                 "{} fixtures in the show use this type. Delete them first",
                 &[&used],

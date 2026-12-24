@@ -43,10 +43,11 @@ impl Stage {
     pub(super) fn right_click_menu(&mut self, resp: &Response, engine: &mut Engine) {
         resp.context_menu(|ui| {
             let label = self.delete_label(engine);
-            let item = ui.add_enabled(
-                self.can_delete(engine),
-                egui::Button::new(label).shortcut_text("Del"),
-            );
+            let item = ui
+                .add_enabled_ui(self.can_delete(engine), |ui| {
+                    crate::icons::delete_item(ui, &label)
+                })
+                .inner;
             if item.clicked() {
                 self.delete_selected(engine);
                 ui.close();

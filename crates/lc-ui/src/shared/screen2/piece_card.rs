@@ -42,7 +42,7 @@ impl App {
             {
                 self.stage.piece = Some(copy);
             }
-            if btn(ui, tr("Delete"), false, PROG).clicked() {
+            if lc_widgets::icons::delete_button(ui, tr("Delete"), 1).clicked() {
                 engine.delete_piece(&piece.id);
                 if engine.show.piece(&piece.id).is_none() {
                     self.stage.piece = None;

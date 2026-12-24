@@ -53,7 +53,7 @@ impl App {
             {
                 engine.refill_group(index);
             }
-            if btn(ui, tr("Delete"), false, theme::PROG).clicked() {
+            if lc_widgets::icons::delete_button(ui, tr("Delete"), 1).clicked() {
                 match n {
                     lc_engine::Named::Palette(index) => engine.delete_palette(index),
                     lc_engine::Named::Preset(index) => engine.delete_preset(index),

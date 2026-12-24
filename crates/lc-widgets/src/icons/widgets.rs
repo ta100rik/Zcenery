@@ -3,7 +3,7 @@
 
 use super::icon::Icon;
 use super::shapes::paint;
-use crate::theme::{BG, INK, head};
+use crate::theme::{BG, INK, PROG, head};
 use eframe::egui::{self, Color32, ImageSource, Rect, Response, RichText, Sense, Ui, Vec2};
 
 /// A picture (scenery piece, fixture, start-screen tile) in its own colours.
@@ -41,6 +41,40 @@ pub fn button(ui: &mut Ui, icon: Icon, tip: &str, on: bool, accent: Color32) -> 
         10.0,
         icon,
         if on { BG } else { accent },
+    );
+    response
+}
+
+/// The delete button, the same everywhere (Zyad, 24 Dec: "delete function should be a
+/// icon of a bin"): a red bin, `tip` (such as "Delete") on hover, and how many it deletes
+/// beside the bin when that is more than one.
+pub fn delete_button(ui: &mut Ui, tip: &str, count: usize) -> Response {
+    let text = if count > 1 {
+        RichText::new(format!("      {count}")).color(PROG)
+    } else {
+        RichText::new("")
+    };
+    let response = ui
+        .add(egui::Button::new(text).min_size(Vec2::new(40.0, 32.0)))
+        .on_hover_text(tip);
+    let at = if count > 1 {
+        response.rect.left_center() + Vec2::new(16.0, 0.0)
+    } else {
+        response.rect.center()
+    };
+    paint(ui, at, 8.0, Icon::Delete, PROG);
+    response
+}
+
+/// A line in a right-click menu that deletes: the bin, then `text`.
+pub fn delete_item(ui: &mut Ui, text: &str) -> Response {
+    let response = ui.add(egui::Button::new(format!("      {text}")));
+    paint(
+        ui,
+        response.rect.left_center() + Vec2::new(12.0, 0.0),
+        6.0,
+        Icon::Delete,
+        PROG,
     );
     response
 }
