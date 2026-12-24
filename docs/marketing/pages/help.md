@@ -33,7 +33,7 @@ Zcenery Studio is the free app where you prepare your show and make the USB stic
 The console software, **Zcenery Live**, runs from a USB stick. Studio makes that stick for you.
 
 1. Plug in a USB stick of **8 GB or more**. Everything on it is erased.
-2. In Studio, click **Write USB stick…** in the toolbar.
+2. In Studio, click **Set up Zcenery Live…** in the toolbar and keep **Computer: USB stick**.
 3. At step 2, *Zcenery Live, the console software*, click **Download Zcenery Live**. Studio gets the newest version and checks it.
 4. Pick the stick, type its name and your computer's password when asked, and click **Write the stick**.
 
@@ -65,11 +65,22 @@ Check these in order:
 1. **Is DMX on?** On the console, open **Settings › DMX**. Pick your USB interface (for example an Enttec DMX USB Pro), or turn on **Art-Net** or **sACN** for a network node.
 2. **Cables and power:** the fixtures have power, and the DMX cable runs from the interface to the first fixture and on from fixture to fixture. A terminator on the last fixture helps on long lines.
 3. **Addresses:** each fixture's DMX address on its own display must match the address in Studio. Studio's **Problems** list warns about overlapping channels and fixtures past channel 512.
-4. **Mode:** the fixture's channel mode (for example 8-channel or 16-channel) must match the one in Studio.
+4. **Mode:** the fixture's channel mode (for example 8-channel or 16-channel) must match the one in Studio. Change it in Studio with **DMX mode** on the fixture's card.
 5. **Art-Net/sACN:** the console laptop and the node must be on the same wired network and universe.
 6. **Blackout:** make sure blackout isn't on and the grand master is up.
 
 Still dark? [Mail us](#mail) the fixture model, the interface and a photo of the fixture's display.
+
+</details>
+
+<details class="help-item" markdown="1">
+<summary>How do I select, aim, rename or delete a light in Studio?</summary>
+
+- **Select:** click a light on the 3D stage, or in the **In this show** list at the top of the library column. **Ctrl+click** or **Shift+click** adds a light or takes it out again.
+- **Aim a light without motors:** select it in **1 Scenery** and use **Tilted** on its card (5° a tap) and **Turned**. It works for several lights at once.
+- **Rename:** double-click a light, a set piece, an artist, a song, a scene or a group, type the new name and press Enter. Escape cancels.
+- **DMX mode:** a real fixture with more than one mode has a **DMX mode** list on its card. Pick the same mode as on the light's own display. Your scenes stay.
+- **Delete:** press **Delete**, right-click and pick the red bin, or click the bin on the light's row in **In this show**. **Ctrl+Z** brings it back.
 
 </details>
 

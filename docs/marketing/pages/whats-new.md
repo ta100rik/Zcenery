@@ -12,6 +12,14 @@ Every week, the new things in Zcenery in plain words, newest week first. Everyth
 
 - **Start with a Behringer X-Touch (0.2.5).** The cheap way to start: the X-Touch or X-Touch Compact's 8 motor faders play the song's scenes and its main fader is the master. SELECT, SOLO and MUTE are Go, Flash and Back, ◀◀ ▶▶ change the song and BANK the page. The Compact needs Mackie Control mode (hold the first SELECT key at power-on). The Zcenery wing is the upgrade, and wins when both are plugged in. Tested on a simulated X-Touch so far.
 
+### Studio 0.2.7
+
+- **Delete it your way.** Press Delete, right-click, or click the red bin: every delete in Studio is the same bin now. Ctrl+Z brings it back.
+- **In this show:** a list of every light in your show, at the top of the library column. Click one to select it on the stage, Ctrl+click to add more.
+- **DMX modes:** a real fixture's card has a DMX mode list. Change one light, or several at once, and your scenes stay.
+- **Aim lights without motors:** tilt and turn pars and other fixed lights in Scenery, one or several at once. The 3D beam follows.
+- **Double-click to rename** lights, set pieces, artists, songs, scenes and groups.
+
 ### Studio 0.2.6
 
 - **2,301 fixtures online, no account needed.** Find fixtures online now searches the Open Fixture Library and the QLC+ fixture library: 2,301 fixtures from 217 brands. Browse every brand, or every type of light (moving heads, LED pars, lasers, strobes and more). Sign in to GDTF Share for the makers' own files on top.

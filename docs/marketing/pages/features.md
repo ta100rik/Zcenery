@@ -24,10 +24,10 @@ First the room, then the trusses, then the lights. Sizes in metres, and the stag
 
 - **The room:** Type its width, depth and height, or pick Small, Hall or Big. Or start from a ready-made stage: a club, a school hall, a theatre or a festival main stage.
 - **Trusses and scenery:** Decks, trusses, stairs and LED walls, and the venue around them: curtains, rows of chairs, the bar, the FOH desk. Drag them in 3D, top, front and side views; nothing jumps away from your finger.
-- **Fixtures:** Every fixture of the Open Fixture Library, A to Z, and online 2,301 fixtures from 217 brands (Open Fixture Library and QLC+, no account needed), by brand or by type of light. Hang them on a truss, spread them evenly, mirror them to the other side, and patch with the next free address.
+- **Fixtures:** Every fixture of the Open Fixture Library, A to Z, and online 2,301 fixtures from 217 brands (Open Fixture Library and QLC+, no account needed), by brand or by type of light. Hang them on a truss, spread them evenly, mirror them to the other side, and patch with the next free address. Pick a real fixture's DMX mode, tilt and turn lights without motors, and find every light in the **In this show** list.
 
 
-Measure between two points, look from the audience at eye height, get a warning when scenery sticks out of the room or a fixture has lost its truss, and undo any change.
+Measure between two points, look from the audience at eye height, get a warning when scenery sticks out of the room or a fixture has lost its truss, and undo any change. Double-click anything to rename it; Delete, right-click or the red bin removes it.
 
 
 ## Your whole night, as building blocks.
