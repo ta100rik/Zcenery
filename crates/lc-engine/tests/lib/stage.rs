@@ -126,7 +126,10 @@ fn the_room_has_a_size_and_pieces_copy_and_line_up() {
     );
     engine.set_room(18.0, 10.0, 8.0);
 
-    // A copy stands beside the original, with its size.
+    // A copy stands beside the original, with its size (on an empty stage: the shrunk
+    // pieces from above would be lines to snap to).
+    engine.show.scenery.clear();
+    engine.show.fixtures.clear();
     let deck = engine.add_piece(lc_model::PieceKind::Deck, 0.0, 0.0);
     engine.set_piece_size(&deck, 0, 2.0);
     let copy = engine.duplicate_piece(&deck).unwrap();
@@ -398,4 +401,49 @@ fn a_quarter_metre_step_on_the_truss_height_adds_exactly_a_quarter_metre() {
         (height - 5.7).abs() < 1e-9,
         "5.20 m + 2 × 0.25 m is {height} m"
     );
+}
+
+#[test]
+fn a_smaller_room_shrinks_the_stage_with_it_and_one_undo_brings_both_back() {
+    let mut engine = Engine::example();
+    let before = engine.show.clone();
+    let room = before.room;
+    // Half as wide, as deep as before.
+    engine.set_room(room.width / 2.0, room.depth, room.height);
+    for (old, new) in before.scenery.iter().zip(&engine.show.scenery) {
+        let [old_width, _] = old.footprint();
+        let [new_width, _] = new.footprint();
+        assert!(
+            (new_width - old_width / 2.0).abs() < 0.02,
+            "{:?}: {old_width} m wide became {new_width} m",
+            old.kind
+        );
+        assert!(
+            (new.x - old.x / 2.0).abs() < 0.02,
+            "{:?} keeps its place",
+            old.kind
+        );
+    }
+    assert!(
+        engine.stage_warnings().is_empty(),
+        "{:?}",
+        engine.stage_warnings()
+    );
+    // Every fixture still hangs on its truss, now at half the distance from its middle.
+    for (old, new) in before.fixtures.iter().zip(&engine.show.fixtures) {
+        if old.truss.is_some() && old.side.is_under() {
+            assert!((new.along_truss.abs() - old.along_truss.abs() / 2.0).abs() < 0.02);
+        }
+    }
+    engine.undo();
+    assert_eq!(engine.show.room, before.room);
+    assert_eq!(
+        engine.show.scenery, before.scenery,
+        "one undo brings the stage back"
+    );
+
+    // A bigger room leaves the stage as it was.
+    engine.now += 10.0;
+    engine.set_room(30.0, 20.0, 12.0);
+    assert_eq!(engine.show.scenery, before.scenery);
 }
