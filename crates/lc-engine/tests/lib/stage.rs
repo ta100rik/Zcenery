@@ -385,3 +385,17 @@ fn a_piece_dragged_to_a_wall_stands_flush_against_it_and_never_sticks_out() {
         engine.delete_piece(&id);
     }
 }
+
+#[test]
+fn a_quarter_metre_step_on_the_truss_height_adds_exactly_a_quarter_metre() {
+    let mut engine = Engine::example();
+    let truss = engine.add_piece(lc_model::PieceKind::Truss, 0.0, 0.0);
+    engine.set_piece_size(&truss, 2, 5.2);
+    engine.size_piece(&truss, 2, 0.25);
+    engine.size_piece(&truss, 2, 0.25);
+    let height = engine.show.piece(&truss).unwrap().height;
+    assert!(
+        (height - 5.7).abs() < 1e-9,
+        "5.20 m + 2 × 0.25 m is {height} m"
+    );
+}

@@ -235,7 +235,8 @@ impl Engine {
                 1 => &mut piece.depth,
                 _ => &mut piece.height,
             };
-            *value = ((*value + amount) * 10.0).round().clamp(1.0, 300.0) / 10.0;
+            // To the centimetre: rounding to 10 cm made a 25 cm step jump 30 cm.
+            *value = ((*value + amount) * 100.0).round().clamp(10.0, 3000.0) / 100.0;
             self.changed();
         }
     }
