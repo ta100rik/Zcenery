@@ -67,7 +67,7 @@ Nog nooit een rig gebouwd? Volg deze stappen met precies deze maten, en je hebt 
 
 ## 3. Bouw het podium
 
-In **1 Decor** bouw je de zaal: eerst de ruimte in meters, dan de truss en het decor, dan de armaturen uit de Open Fixture Library. Elke armatuur krijgt het volgende vrije DMX-adres en een eigen 3D-model; selecteer er een om hem met zijn grepen te draaien of langs zijn truss te schuiven. Staat een armatuur er niet tussen? **Bibliotheek › Armaturen online zoeken** zoekt in de Open Fixture Library en in de eigen GDTF-bestanden van de makers op GDTF Share, of importeer zelf een **.gdtf**-bestand.
+In **1 Decor** bouw je de zaal: eerst de ruimte in meters, dan de truss en het decor, dan de armaturen uit de Open Fixture Library. Elke armatuur krijgt het volgende vrije DMX-adres en een eigen 3D-model; selecteer er een om hem met zijn grepen te draaien of langs zijn truss te schuiven. Staat een armatuur er niet tussen? **Bibliotheek › Armaturen online zoeken** zoekt in 2.301 armaturen van 217 merken uit de Open Fixture Library en de QLC+-armatuurbibliotheek, zonder account: typ een naam, of blader per merk of per soort lamp. Log in bij GDTF Share voor ook de eigen GDTF-bestanden van de makers, of importeer zelf een **.gdtf**-bestand.
 
 Werk je vaker in dezelfde zaal? **Bestand › Bewaren als zaalsjabloon…** bewaart de rig, en de volgende show daar begin je met één klik op de startpagina. Geen tijd om te bouwen? Open een voorbeeldshow of haal een zaal uit het menu Bibliotheek.
 

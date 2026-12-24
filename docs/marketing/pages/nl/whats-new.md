@@ -12,6 +12,12 @@ Elke week het nieuwe in Zcenery in gewone woorden, de nieuwste week bovenaan. Al
 
 - **Begin met een Behringer X-Touch (0.2.5).** De goedkope manier om te beginnen: de 8 motorfaders van de X-Touch of X-Touch Compact spelen de scènes van het nummer en de hoofdfader is de master. SELECT, SOLO en MUTE zijn Go, Flash en Terug, ◀◀ ▶▶ wisselen van nummer en BANK van pagina. De Compact moet in Mackie Control-modus (houd de eerste SELECT-toets ingedrukt bij het aanzetten). De Zcenery-wing is de upgrade, en wint als ze allebei zijn aangesloten. Tot nu toe getest met een gesimuleerde X-Touch.
 
+### Studio 0.2.6
+
+- **2.301 armaturen online, zonder account.** Armaturen online zoeken zoekt nu in de Open Fixture Library en de QLC+-armatuurbibliotheek: 2.301 armaturen van 217 merken. Blader per merk of per soort lamp (moving heads, LED-pars, lasers, strobes en meer). Log in bij GDTF Share voor ook de eigen bestanden van de makers.
+- **Geen rolvraag meer.** Studio opent meteen op zijn startpagina, met dezelfde zes stappen voor iedereen.
+- **Verbeteringen uit onze eigen klanttest:** een kleinere zaal maakt het podium kleiner, onderdelen sluiten strak aan tegen een muur, een truss toont zijn hoogtepunt, en het werklicht verlicht de vloer.
+
 ### Simpeler
 
 - **Minder om te leren:** wat je kunt missen is eruit. Studio importeert geen dj-playlists, patchlijsten of audiobestanden meer, neemt het 3D-podium niet meer op als video en voegt het werk van twee mensen niet meer samen. De geschiedenis van elke keer opslaan blijft.

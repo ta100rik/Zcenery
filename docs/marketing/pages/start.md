@@ -67,7 +67,7 @@ Never built a rig before? Follow these steps with the exact sizes below, and you
 
 ## 3. Build the stage
 
-In **1 Scenery** you build the venue: first the room in metres, then the trusses and scenery, then the fixtures from the Open Fixture Library. Each fixture gets the next free DMX address and its own 3D model; select one to turn it or slide it along its truss with its handles. A fixture that isn't in the list? **Library › Find fixtures online** searches the Open Fixture Library and the makers' own GDTF files on GDTF Share, or import a **.gdtf** file yourself.
+In **1 Scenery** you build the venue: first the room in metres, then the trusses and scenery, then the fixtures from the Open Fixture Library. Each fixture gets the next free DMX address and its own 3D model; select one to turn it or slide it along its truss with its handles. A fixture that isn't in the list? **Library › Find fixtures online** searches 2,301 fixtures from 217 brands in the Open Fixture Library and the QLC+ fixture library, without an account: type a name, or browse by brand or by type of light. Sign in to GDTF Share for the makers' own GDTF files too, or import a **.gdtf** file yourself.
 
 Working in the same venue again? **File › Save as venue template…** keeps its rig, and the next show there starts from the start page with one click. No time to build it? Open an example show or take a venue from the Library menu.
 
