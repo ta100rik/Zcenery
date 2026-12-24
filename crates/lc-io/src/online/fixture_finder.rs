@@ -26,6 +26,22 @@ const TIMEOUT: Duration = Duration::from_secs(60);
 /// The most hits one search shows.
 pub const MOST: usize = 60;
 
+/// What a search found: the first hits, how many matched in all, and what could not be
+/// searched (the hits from the other source still come).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Found {
+    pub hits: Vec<Hit>,
+    pub total: usize,
+    pub errors: Vec<String>,
+}
+
+/// A maker and how many of its fixtures the libraries have.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Brand {
+    pub name: String,
+    pub fixtures: usize,
+}
+
 /// Where a fixture was found.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Source {
@@ -374,27 +390,64 @@ impl Online {
 
     /// Fixtures whose maker and name hold every word of `query`: GDTF Share files from the
     /// makers first, then the Open Fixture Library, then GDTF Share files from users. GDTF Share
-    /// is searched only when an account is kept. The errors are what could not be searched;
-    /// the hits from the other source still come.
+    /// is searched only when an account is kept. Gives the first [`MOST`] and how many in all.
     #[must_use]
-    pub fn search(&self, query: &str) -> (Vec<Hit>, Vec<String>) {
+    pub fn search(&self, query: &str) -> Found {
         let words: Vec<String> = query.split_whitespace().map(str::to_lowercase).collect();
-        let mut errors = Vec::new();
         if words.is_empty() {
-            return (Vec::new(), errors);
+            return Found::default();
         }
-        // Every word typed starts a word of the maker, the name or the file name, so "robe"
-        // finds Robe and not strobes.
-        let matches = |item: &Item| {
-            let text = format!("{} {} {}", item.maker, item.model, item.id).to_lowercase();
-            let parts: Vec<&str> = text
-                .split(|c: char| !c.is_alphanumeric())
-                .filter(|part| !part.is_empty())
-                .collect();
-            words
-                .iter()
-                .all(|word| parts.iter().any(|part| part.starts_with(word.as_str())))
-        };
+        let (share, ofl, mut errors) = self.lists();
+        let all = in_order(&share, &ofl, |item| holds_every_word(item, &words));
+        // Nothing with every word ("beamz led bar"): what the first word finds, often the
+        // maker's other fixtures, rather than nothing (Zyad, 21 Dec).
+        if all.is_empty() && words.len() > 1 {
+            let fewer = self.search(&words[0]);
+            if !fewer.hits.is_empty() {
+                errors.extend(fewer.errors);
+                let note = format!(
+                    "Nothing called \"{}\": these match \"{}\"",
+                    query.trim(),
+                    words[0]
+                );
+                errors.insert(0, note);
+                return Found { errors, ..fewer };
+            }
+        }
+        found(all, MOST, errors)
+    }
+
+    /// Every maker in the libraries with how many fixtures it has, A to Z (Zyad, 24 Dec:
+    /// find your own fixture by brand).
+    #[must_use]
+    pub fn brands(&self) -> (Vec<Brand>, Vec<String>) {
+        let (share, ofl, errors) = self.lists();
+        let mut counts: std::collections::BTreeMap<String, Brand> = Default::default();
+        for item in share.iter().chain(&ofl) {
+            counts
+                .entry(item.maker.to_lowercase())
+                .or_insert_with(|| Brand {
+                    name: item.maker.clone(),
+                    fixtures: 0,
+                })
+                .fixtures += 1;
+        }
+        (counts.into_values().collect(), errors)
+    }
+
+    /// Every fixture of one maker, in the same order as a search, with no limit (Zyad,
+    /// 24 Dec: "just all the fixtures of every brand").
+    #[must_use]
+    pub fn brand(&self, maker: &str) -> Found {
+        let (share, ofl, errors) = self.lists();
+        let all = in_order(&share, &ofl, |item| item.maker.eq_ignore_ascii_case(maker));
+        found(all, usize::MAX, errors)
+    }
+
+    /// GDTF Share's list (only with an account) and the Open Fixture Library's, and what
+    /// could not be reached.
+    fn lists(&self) -> (Vec<Item>, Vec<Item>, Vec<String>) {
+        let mut errors = Vec::new();
         let mut share = Vec::new();
         if account(&self.data).is_some() {
             match self.share_list() {
@@ -406,51 +459,7 @@ impl Online {
             errors.push(err);
             Vec::new()
         });
-        let hit = |source: Source| {
-            move |item: &Item| Hit {
-                source,
-                maker: item.maker.clone(),
-                model: item.model.clone(),
-                about: item.about.clone(),
-                by_maker: item.by_maker,
-                id: item.id.clone(),
-            }
-        };
-        let hits = share
-            .iter()
-            .filter(|item| item.by_maker && matches(item))
-            .map(hit(Source::GdtfShare))
-            .chain(
-                ofl.iter()
-                    .filter(|item| matches(item))
-                    .map(hit(Source::Ofl)),
-            )
-            .chain(
-                share
-                    .iter()
-                    .filter(|item| !item.by_maker && matches(item))
-                    .map(hit(Source::GdtfShare)),
-            )
-            .take(MOST)
-            .collect::<Vec<_>>();
-        // Nothing with every word ("beamz led bar"): what the first word finds, often the
-        // maker's other fixtures, rather than nothing (Zyad, 21 Dec).
-        if hits.is_empty() && words.len() > 1 {
-            let (fewer, more_errors) = self.search(&words[0]);
-            if !fewer.is_empty() {
-                errors.extend(more_errors);
-                errors.insert(
-                    0,
-                    format!(
-                        "Nothing called \"{}\": these match \"{}\"",
-                        query.trim(),
-                        words[0]
-                    ),
-                );
-                return (fewer, errors);
-            }
-        }
-        (hits, errors)
+        (share, ofl, errors)
     }
 
     /// Downloads a fixture file.
@@ -480,6 +489,60 @@ impl Online {
             }
         }
     }
+}
+
+/// The items that pass `keep`: GDTF Share files from the makers first, then the Open
+/// Fixture Library, then GDTF Share files from users.
+fn in_order(share: &[Item], ofl: &[Item], keep: impl Fn(&Item) -> bool) -> Vec<Hit> {
+    let makers_files = share
+        .iter()
+        .filter(|item| item.by_maker)
+        .map(|item| (Source::GdtfShare, item));
+    let library = ofl.iter().map(|item| (Source::Ofl, item));
+    let users_files = share
+        .iter()
+        .filter(|item| !item.by_maker)
+        .map(|item| (Source::GdtfShare, item));
+    makers_files
+        .chain(library)
+        .chain(users_files)
+        .filter(|(_, item)| keep(item))
+        .map(|(source, item)| Hit {
+            source,
+            maker: item.maker.clone(),
+            model: item.model.clone(),
+            about: item.about.clone(),
+            by_maker: item.by_maker,
+            id: item.id.clone(),
+        })
+        .collect()
+}
+
+/// The first `most` of `all`, with how many there were.
+fn found(mut all: Vec<Hit>, most: usize, errors: Vec<String>) -> Found {
+    let total = all.len();
+    all.truncate(most);
+    Found {
+        hits: all,
+        total,
+        errors,
+    }
+}
+
+/// Whether every word typed is in the maker, the name or the file name. A word starts a
+/// word there, so "robe" finds Robe and not strobes. A word with a digit may also sit inside
+/// one, so "144" finds the LCB144.
+fn holds_every_word(item: &Item, words: &[String]) -> bool {
+    let text = format!("{} {} {}", item.maker, item.model, item.id).to_lowercase();
+    let parts: Vec<&str> = text
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|part| !part.is_empty())
+        .collect();
+    let joined: String = parts.concat();
+    words.iter().all(|word| {
+        parts.iter().any(|part| part.starts_with(word.as_str()))
+            || (word.chars().any(|c| c.is_ascii_digit()) && joined.contains(word.as_str()))
+    })
 }
 
 /// `"flat-pro-18"` → `"Flat Pro 18"`.
