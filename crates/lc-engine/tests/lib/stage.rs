@@ -472,3 +472,30 @@ fn a_type_still_in_use_stays_in_my_fixtures() {
     engine.undo();
     assert!(engine.show.types.contains_key(&key), "undo brings it back");
 }
+
+/// A real fixture's DMX mode can be changed for several at once: they get that mode's
+/// channels, a fixture that would overlap moves to a free address, and scenes keep it.
+#[test]
+fn fixtures_change_to_another_dmx_mode_together() {
+    let mut engine = Engine::new(Show::example());
+    let real = lc_model::open_fixture_library::catalogue()
+        .iter()
+        .find(|real| real.key == "robe/robin-600e-spot")
+        .expect("in the catalogue");
+    let key = engine.add_real(real, 0);
+    let ids: Vec<u32> = engine.order()[..2].to_vec();
+    engine.swap_type(&ids, &key);
+    let wider = &real.modes[1];
+    engine.now += 2.0;
+    engine.set_mode(&ids, &wider.0);
+    for id in &ids {
+        let fixture = engine.show.fixture(*id).expect("still there");
+        assert_eq!(engine.show.footprint(fixture), wider.1);
+        assert!(fixture.kind != key, "a type for the new mode");
+    }
+    let [first, second] = [ids[0], ids[1]].map(|id| engine.show.fixture(id).cloned().unwrap());
+    let overlap = first.universe == second.universe
+        && first.addr < second.addr + wider.1
+        && second.addr < first.addr + wider.1;
+    assert!(!overlap, "moved to a free address");
+}

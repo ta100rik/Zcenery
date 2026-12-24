@@ -1,6 +1,6 @@
 //! Screen 2 in Scenery mode: the room, the pieces, the fixture library and the patch.
 
-use super::patch_card::tag_row;
+use super::patch_card::{mode_row, tag_row};
 use super::*;
 
 impl App {
@@ -49,6 +49,7 @@ impl App {
                     let ids = engine.programmer.selection.clone();
                     let tag = engine.show.fixture(ids[0]).and_then(|fixture| fixture.tag);
                     tag_row(ui, engine, &ids, tag);
+                    mode_row(ui, engine, &ids);
                     ui.horizontal_wrapped(|ui| {
                         let ids = engine.programmer.selection.clone();
                         if btn(ui, tr("Spread evenly"), false, GRP).clicked() {

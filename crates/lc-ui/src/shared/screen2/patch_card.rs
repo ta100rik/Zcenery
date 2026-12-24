@@ -11,6 +11,7 @@ impl App {
         };
         card(ui, |ui| {
             heading(ui, engine, &fixture);
+            mode_row(ui, engine, &with_the_selection(engine, id));
             self.personality(ui, engine, &fixture);
             turn_stepper(ui, engine, &fixture);
             if fixture.truss.is_some() {
@@ -51,6 +52,58 @@ fn heading(ui: &mut Ui, engine: &Engine, fixture: &Fixture) {
             lc_widgets::stage::on_what(engine, fixture)
         )));
     });
+}
+
+/// The DMX mode of a real fixture with more than one (Zyad, 24 Dec), for every fixture in
+/// `ids` of the same type as the first. Shown only when there is a choice.
+pub(super) fn mode_row(ui: &mut Ui, engine: &mut Engine, ids: &[u32]) {
+    let Some(kind) = ids
+        .first()
+        .and_then(|id| engine.show.fixture(*id))
+        .map(|fixture| fixture.kind.clone())
+    else {
+        return;
+    };
+    let Some(kind_type) = engine.show.fixture_type(&kind) else {
+        return;
+    };
+    if kind_type.modes.len() < 2 {
+        return;
+    }
+    let same: Vec<u32> = ids
+        .iter()
+        .copied()
+        .filter(|id| engine.show.fixture(*id).is_some_and(|f| f.kind == kind))
+        .collect();
+    let now = kind_type.mode.clone().unwrap_or_default();
+    let mut picked = None;
+    ui.horizontal(|ui| {
+        ui.label(dim(tr("DMX mode")));
+        egui::ComboBox::from_id_salt(("dmx-mode", &kind))
+            .selected_text(mode_text(&now, kind_type.footprint()))
+            .show_ui(ui, |ui| {
+                for mode in &kind_type.modes {
+                    let text = mode_text(&mode.0, mode.1);
+                    if ui.selectable_label(mode.0 == now, text).clicked() && mode.0 != now {
+                        picked = Some(mode.0.clone());
+                    }
+                }
+            });
+    });
+    if let Some(mode) = picked {
+        engine.set_mode(&same, &mode);
+    }
+}
+
+/// "14ch (14 ch)" reads double: a mode's name, and its channels only when the name
+/// doesn't say them.
+fn mode_text(name: &str, channels: u16) -> String {
+    let count = channels.to_string();
+    if name.contains(&count) {
+        name.to_owned()
+    } else {
+        format!("{name} ({channels} ch)")
+    }
 }
 
 /// Which way it is turned (Zyad, 20 Dec): 15° a tap, every selected fixture with it.

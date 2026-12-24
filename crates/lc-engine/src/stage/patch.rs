@@ -227,6 +227,29 @@ impl Engine {
         key
     }
 
+    /// Puts fixtures of one real type in another of its DMX modes (Zyad, 24 Dec). They
+    /// become that mode's type, which is made once; scenes keep what the fixtures do,
+    /// and a fixture whose new footprint overlaps another moves to the next free address,
+    /// as with a swap. One undo puts them back.
+    pub fn set_mode(&mut self, ids: &[u32], mode: &str) {
+        let Some(kind) = ids
+            .first()
+            .and_then(|id| self.show.fixture(*id))
+            .map(|fixture| fixture.kind.clone())
+        else {
+            return self.warn(tr("Select fixtures first"));
+        };
+        let Some(in_mode) = self
+            .show
+            .fixture_type(&kind)
+            .and_then(|kind_type| kind_type.in_mode(mode))
+        else {
+            return self.warn(&trf("No DMX mode called {}", &[&mode]));
+        };
+        let key = self.show.add_type(in_mode);
+        self.swap_type(ids, &key);
+    }
+
     /// How many fixtures in the show are of this type.
     #[must_use]
     pub fn fixtures_of_type(&self, key: &str) -> usize {
