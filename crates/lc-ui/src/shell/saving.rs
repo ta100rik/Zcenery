@@ -53,6 +53,15 @@ impl App {
         self.remember_show(&name);
     }
 
+    /// Opens an example show as a new show of your own. When you already have a show with
+    /// the example's name, the example gets a free name ("Koningsdag-2027 (2)"), so opening
+    /// it never replaces your show.
+    pub(crate) fn open_example(&mut self, engine: &mut Engine, example: &Show) {
+        let mut show = example.clone();
+        show.name = free_name(&example.name, &self.store.shows(Place::Internal));
+        self.open(engine, show, true);
+    }
+
     pub(crate) fn open_file(&mut self, engine: &mut Engine, place: Place, name: &str) {
         match self
             .store
@@ -201,3 +210,18 @@ impl App {
         Ok(())
     }
 }
+
+/// `name`, or with " (2)", " (3)" … after it: the first that isn't in `taken`.
+fn free_name(name: &str, taken: &[String]) -> String {
+    (1..)
+        .map(|number| match number {
+            1 => name.to_owned(),
+            _ => format!("{name} ({number})"),
+        })
+        .find(|candidate| !taken.contains(candidate))
+        .unwrap_or_else(|| name.to_owned())
+}
+
+#[cfg(test)]
+#[path = "../../tests/shell/saving.rs"]
+mod tests;
