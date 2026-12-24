@@ -80,7 +80,7 @@ function connectControls() {
     });
   }
   sceneButtons.forEach((button) => button.addEventListener('click', () => play(button.dataset.look)));
-  show.querySelectorAll('.go-key').forEach((key) => key.addEventListener('click', () => play(nextLook(look))));
+  show.querySelector('.go-key').addEventListener('click', () => play(nextLook(look)));
 }
 
 // Measured once per window size: asking for a height on every scroll makes slow phones stutter.

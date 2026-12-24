@@ -38,7 +38,7 @@ test('both home pages have a fader per group and a chapter per camera', () => {
 
 test('the camera flies around the stage to get backstage, never through it', () => {
   const stage = { side: 7.5, back: -4, front: 4 };
-  for (let progress = 3; progress <= 4; progress += 0.02) {
+  for (let progress = CAMERAS.length - 2; progress <= CAMERAS.length - 1; progress += 0.02) {
     const [x, , z] = cameraAt(progress).from;
     assert.ok(Math.abs(x) > stage.side || z > stage.front || z < stage.back, `at ${progress.toFixed(2)}: ${x}, ${z}`);
   }
