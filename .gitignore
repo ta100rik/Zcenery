@@ -1,0 +1,17 @@
+target/
+os/build/
+vm/
+apps/server/library/
+# Demo on Kubernetes (infra/): secrets and state stay on this computer
+infra/terraform/.terraform/
+infra/terraform/.terraform.lock.hcl.bak
+infra/terraform/terraform.tfstate*
+infra/terraform/terraform.tfvars
+infra/kubeconfig
+infra/.known_hosts
+infra/backups/
+# Company infra (infra/company): same
+infra/company/.terraform/
+infra/company/terraform.tfstate*
+infra/company/terraform.tfvars
+__pycache__/

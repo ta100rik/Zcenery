@@ -1,0 +1,1267 @@
+{
+  "festival": {
+    "name": "Podium-Kelder",
+    "trans": [
+      {
+        "id": 1,
+        "mini": true,
+        "name": "Blackout, then walk-in",
+        "zcenes": [
+          {
+            "at": 0.0,
+            "f": {},
+            "fade": 1.0,
+            "fx": [],
+            "g": {
+              "All": {
+                "dim": 0.0
+              }
+            },
+            "hold": 2.0,
+            "name": "Blackout",
+            "trig": "go"
+          },
+          {
+            "at": 0.0,
+            "f": {},
+            "fade": 2.0,
+            "fx": [],
+            "g": {
+              "All": {
+                "dim": 30.0,
+                "hue": 30.0,
+                "sat": 40.0
+              }
+            },
+            "name": "Walk-in",
+            "trig": "go"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "mini": true,
+        "name": "Straight on",
+        "zcenes": []
+      },
+      {
+        "id": 3,
+        "mini": true,
+        "name": "Short blackout",
+        "zcenes": [
+          {
+            "at": 0.0,
+            "f": {},
+            "fade": 0.5,
+            "fx": [],
+            "g": {
+              "All": {
+                "dim": 0.0
+              }
+            },
+            "hold": 1.5,
+            "name": "Blackout",
+            "trig": "go"
+          }
+        ]
+      }
+    ],
+    "zingers": [
+      {
+        "auto": false,
+        "fixtures": [],
+        "groups": [],
+        "name": "De Kelderkat",
+        "slot": "20:30",
+        "trans": 2,
+        "zongs": [
+          {
+            "bpm": 90.0,
+            "len": 120.0,
+            "live": false,
+            "name": "Intro",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0.0,
+                "f": {},
+                "fade": 5.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 0.25,
+                      "shape": "Sine",
+                      "size": 100.0,
+                      "spread": 0.0
+                    },
+                    "grp": "Led tegen",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Led tegen": {
+                    "dim": 60.0,
+                    "hue": 235.0,
+                    "sat": 100.0
+                  },
+                  "Led top": {
+                    "dim": 40.0,
+                    "hue": 215.0,
+                    "sat": 100.0
+                  }
+                },
+                "name": "Blauwe nevel",
+                "trig": "go"
+              },
+              {
+                "at": 45.0,
+                "f": {},
+                "fade": 3.0,
+                "fx": [],
+                "g": {
+                  "Front": {
+                    "dim": 80.0
+                  },
+                  "Led tegen": {
+                    "dim": 60.0,
+                    "hue": 235.0,
+                    "sat": 100.0
+                  },
+                  "Profielen": {
+                    "dim": 60.0
+                  }
+                },
+                "name": "Licht aan",
+                "trig": "time"
+              }
+            ]
+          },
+          {
+            "bpm": 138.0,
+            "len": 210.0,
+            "live": false,
+            "name": "Snelweg",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0.0,
+                "f": {},
+                "fade": 0.5,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 1.15,
+                      "shape": "Square",
+                      "size": 100.0,
+                      "spread": 360.0
+                    },
+                    "grp": "Led tegen",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 70.0
+                  },
+                  "Led all": {
+                    "dim": 80.0,
+                    "hue": 30.0,
+                    "sat": 100.0
+                  }
+                },
+                "name": "Couplet",
+                "trig": "go"
+              },
+              {
+                "at": 17.0,
+                "f": {},
+                "fade": 0.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 2.3,
+                      "shape": "Saw",
+                      "size": 100.0,
+                      "spread": 0.0
+                    },
+                    "grp": "Led all",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 1.15,
+                      "shape": "Pulse",
+                      "size": 100.0,
+                      "spread": 0.0
+                    },
+                    "grp": "Top",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 90.0
+                  },
+                  "Led all": {
+                    "dim": 100.0,
+                    "hue": 0.0,
+                    "sat": 100.0
+                  },
+                  "Top": {
+                    "dim": 100.0
+                  }
+                },
+                "name": "Refrein",
+                "trig": "bar"
+              },
+              {
+                "at": 49.0,
+                "f": {},
+                "fade": 1.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 0.8,
+                      "shape": "Pulse",
+                      "size": 100.0,
+                      "spread": 300.0
+                    },
+                    "grp": "Led top",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Led zij links": {
+                    "dim": 100.0,
+                    "hue": 300.0,
+                    "sat": 100.0
+                  },
+                  "Led zij rechts": {
+                    "dim": 100.0,
+                    "hue": 185.0,
+                    "sat": 100.0
+                  },
+                  "Profielen": {
+                    "dim": 50.0
+                  }
+                },
+                "name": "Brug",
+                "trig": "bar"
+              }
+            ]
+          },
+          {
+            "bpm": 72.0,
+            "len": 240.0,
+            "live": false,
+            "name": "Slaapliedje",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0.0,
+                "f": {},
+                "fade": 4.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "base": {
+                        "hue": 22.0,
+                        "sat": 100.0
+                      },
+                      "rate": 7.0,
+                      "shape": "Random",
+                      "size": 100.0,
+                      "spread": 260.0
+                    },
+                    "grp": "Led top",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Led tegen": {
+                    "dim": 50.0,
+                    "hue": 22.0,
+                    "sat": 100.0
+                  },
+                  "Profielen": {
+                    "dim": 40.0
+                  }
+                },
+                "name": "Kaarslicht",
+                "trig": "go"
+              },
+              {
+                "at": 120.0,
+                "f": {},
+                "fade": 6.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 3.0,
+                      "shape": "Random",
+                      "size": 100.0,
+                      "spread": 360.0
+                    },
+                    "grp": "Led top",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Led tegen": {
+                    "dim": 40.0,
+                    "hue": 235.0,
+                    "sat": 100.0
+                  },
+                  "Led top": {
+                    "dim": 70.0,
+                    "hue": 185.0,
+                    "sat": 30.0
+                  }
+                },
+                "name": "Sterren",
+                "trig": "time"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "auto": false,
+        "fixtures": [],
+        "groups": [],
+        "name": "Neon Noodweer",
+        "slot": "21:45",
+        "trans": 2,
+        "zongs": [
+          {
+            "bpm": 128.0,
+            "len": 200.0,
+            "live": false,
+            "name": "Onweer",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0.0,
+                "f": {},
+                "fade": 2.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "base": {
+                        "hue": 220.0,
+                        "sat": 20.0
+                      },
+                      "rate": 0.4,
+                      "shape": "Pulse",
+                      "size": 100.0,
+                      "spread": 170.0
+                    },
+                    "grp": "Led all",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Led all": {
+                    "dim": 30.0,
+                    "hue": 235.0,
+                    "sat": 100.0
+                  }
+                },
+                "name": "Stilte voor de storm",
+                "trig": "go"
+              },
+              {
+                "at": 9.0,
+                "f": {},
+                "fade": 0.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 8.0,
+                      "shape": "Square",
+                      "size": 100.0,
+                      "spread": 0.0
+                    },
+                    "grp": "Led all",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 1.5,
+                      "shape": "Pulse",
+                      "size": 100.0,
+                      "spread": 260.0
+                    },
+                    "grp": "Top",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 100.0
+                  },
+                  "Led all": {
+                    "dim": 100.0,
+                    "hue": 215.0,
+                    "sat": 100.0
+                  }
+                },
+                "name": "Bliksem",
+                "trig": "bar"
+              }
+            ]
+          },
+          {
+            "bpm": 120.0,
+            "len": 220.0,
+            "live": false,
+            "name": "Regenboog",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0.0,
+                "f": {},
+                "fade": 1.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "hue",
+                      "base": {
+                        "sat": 100.0
+                      },
+                      "rate": 0.15,
+                      "shape": "Sine",
+                      "size": 180.0,
+                      "spread": 360.0
+                    },
+                    "grp": "Led all",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Led all": {
+                    "dim": 100.0,
+                    "hue": 0.0,
+                    "sat": 100.0
+                  }
+                },
+                "name": "Regenboog",
+                "trig": "go"
+              },
+              {
+                "at": 33.0,
+                "f": {},
+                "fade": 0.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "hue",
+                      "base": {
+                        "sat": 100.0
+                      },
+                      "rate": 2.0,
+                      "shape": "Random",
+                      "size": 180.0,
+                      "spread": 360.0
+                    },
+                    "grp": "Led all",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 2.0,
+                      "shape": "Square",
+                      "size": 100.0,
+                      "spread": 360.0
+                    },
+                    "grp": "Top",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 60.0
+                  },
+                  "Led all": {
+                    "dim": 100.0,
+                    "hue": 0.0,
+                    "sat": 100.0
+                  }
+                },
+                "name": "Kleurenpop",
+                "trig": "bar"
+              }
+            ]
+          },
+          {
+            "bpm": 132.0,
+            "len": 180.0,
+            "live": false,
+            "name": "Toegift",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0.0,
+                "f": {},
+                "fade": 0.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 2.2,
+                      "shape": "Pulse",
+                      "size": 100.0,
+                      "spread": 0.0
+                    },
+                    "grp": "Led all",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 100.0
+                  },
+                  "Led all": {
+                    "dim": 100.0,
+                    "hue": 30.0,
+                    "sat": 0.0
+                  },
+                  "Profielen": {
+                    "dim": 100.0
+                  },
+                  "Top": {
+                    "dim": 100.0
+                  }
+                },
+                "name": "Alles aan",
+                "trig": "go"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "addr": 121,
+      "id": 121,
+      "name": "Led tegen 1",
+      "t": -2.5,
+      "truss": "p2",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 128,
+      "id": 128,
+      "name": "Led tegen 2",
+      "t": -1.5,
+      "truss": "p2",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 135,
+      "id": 135,
+      "name": "Led tegen 3",
+      "t": -0.5,
+      "truss": "p2",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 142,
+      "id": 142,
+      "name": "Led tegen 4",
+      "t": 0.5,
+      "truss": "p2",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 149,
+      "id": 149,
+      "name": "Led tegen 5",
+      "t": 1.5,
+      "truss": "p2",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 156,
+      "id": 156,
+      "name": "Led tegen 6",
+      "t": 2.5,
+      "truss": "p2",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 184,
+      "id": 184,
+      "name": "Led top 1",
+      "t": -1.4,
+      "truss": "p3",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 191,
+      "id": 191,
+      "name": "Led top 2",
+      "t": -0.55,
+      "truss": "p3",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 198,
+      "id": 198,
+      "name": "Led top 3",
+      "t": 0.45,
+      "truss": "p3",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 205,
+      "id": 205,
+      "name": "Led top 4",
+      "t": 1.35,
+      "truss": "p3",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 114,
+      "id": 114,
+      "name": "Led zij links achter",
+      "t": -1.2,
+      "truss": "p4",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 107,
+      "id": 107,
+      "name": "Led zij links midden",
+      "t": 0.05,
+      "truss": "p4",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 100,
+      "id": 100,
+      "name": "Led zij links voor",
+      "t": 1.1,
+      "truss": "p4",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 163,
+      "id": 163,
+      "name": "Led zij rechts achter",
+      "t": -1.2,
+      "truss": "p5",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 170,
+      "id": 170,
+      "name": "Led zij rechts midden",
+      "t": 0.05,
+      "truss": "p5",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 177,
+      "id": 177,
+      "name": "Led zij rechts voor",
+      "t": 1.1,
+      "truss": "p5",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 23,
+      "id": 23,
+      "name": "Top 23",
+      "t": -1.4,
+      "truss": "p3",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 21,
+      "id": 21,
+      "name": "Top 21",
+      "t": -0.6,
+      "truss": "p3",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 20,
+      "id": 20,
+      "name": "Top 20",
+      "t": 0.75,
+      "truss": "p3",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 19,
+      "id": 19,
+      "name": "Top 19",
+      "t": 1.8,
+      "truss": "p3",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 17,
+      "id": 17,
+      "name": "Profiel 17",
+      "t": -2.6,
+      "truss": "p6",
+      "type": "ofl2",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 13,
+      "id": 13,
+      "name": "Profiel 13",
+      "t": 2.35,
+      "truss": "p6",
+      "type": "ofl2",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 12,
+      "id": 12,
+      "name": "Profiel 12",
+      "t": -3.25,
+      "truss": "p7",
+      "type": "ofl2",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 11,
+      "id": 11,
+      "name": "Profiel 11",
+      "t": -2.3,
+      "truss": "p7",
+      "type": "ofl2",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 10,
+      "id": 10,
+      "name": "Front 10",
+      "t": -1.25,
+      "truss": "p7",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 9,
+      "id": 9,
+      "name": "Front 9",
+      "t": 1.0,
+      "truss": "p7",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 8,
+      "id": 8,
+      "name": "PC 8",
+      "t": 1.95,
+      "truss": "p7",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 7,
+      "id": 7,
+      "name": "Profiel 7",
+      "t": 2.8,
+      "truss": "p7",
+      "type": "ofl2",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 6,
+      "id": 6,
+      "name": "Front 6",
+      "t": -2.8,
+      "truss": "p8",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 4,
+      "id": 4,
+      "name": "Front 4",
+      "t": -1.65,
+      "truss": "p8",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 3,
+      "id": 3,
+      "name": "Profiel 3",
+      "t": -0.55,
+      "truss": "p8",
+      "type": "ofl2",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 5,
+      "id": 5,
+      "name": "Profiel 5",
+      "t": 0.45,
+      "truss": "p8",
+      "type": "ofl2",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 2,
+      "id": 2,
+      "name": "Front 2",
+      "t": 1.65,
+      "truss": "p8",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 1,
+      "id": 1,
+      "name": "Front 1",
+      "t": 2.8,
+      "truss": "p8",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 500,
+      "id": 500,
+      "name": "Zaallicht",
+      "t": 0.0,
+      "truss": null,
+      "type": "ofl4",
+      "u": 1,
+      "x": 2.6,
+      "z": 5.2
+    }
+  ],
+  "format": "zcenery-show",
+  "groups": [
+    {
+      "ids": [
+        121,
+        128,
+        135,
+        142,
+        149,
+        156
+      ],
+      "name": "Led tegen"
+    },
+    {
+      "ids": [
+        184,
+        191,
+        198,
+        205
+      ],
+      "name": "Led top"
+    },
+    {
+      "ids": [
+        100,
+        107,
+        114
+      ],
+      "name": "Led zij links"
+    },
+    {
+      "ids": [
+        163,
+        170,
+        177
+      ],
+      "name": "Led zij rechts"
+    },
+    {
+      "ids": [
+        100,
+        107,
+        114,
+        121,
+        128,
+        135,
+        142,
+        149,
+        156,
+        163,
+        170,
+        177,
+        184,
+        191,
+        198,
+        205
+      ],
+      "name": "Led all"
+    },
+    {
+      "ids": [
+        1,
+        2,
+        4,
+        6,
+        9,
+        10
+      ],
+      "name": "Front"
+    },
+    {
+      "ids": [
+        3,
+        5,
+        7,
+        11,
+        12,
+        13,
+        17
+      ],
+      "name": "Profielen"
+    },
+    {
+      "ids": [
+        19,
+        20,
+        21,
+        23
+      ],
+      "name": "Top"
+    },
+    {
+      "ids": [
+        500
+      ],
+      "name": "Zaallicht"
+    }
+  ],
+  "name": "Podium-Kelder",
+  "power": {
+    "c": {
+      "1": "Front truss C",
+      "2": "Front truss B",
+      "3": "Front truss B",
+      "4": "Front truss A",
+      "5": "Front truss B",
+      "6": "Front truss A",
+      "7": "Mid truss 1 C",
+      "8": "Mid truss 1 B",
+      "9": "Mid truss 1 B",
+      "10": "Mid truss 1 A",
+      "11": "Mid truss 1 A",
+      "12": "Mid truss 1 A",
+      "19": "Mid truss 3 B",
+      "20": "Mid truss 3 B",
+      "21": "Mid truss 3 A",
+      "23": "Mid truss 3 A",
+      "184": "Mid truss 3 A",
+      "191": "Mid truss 3 A",
+      "198": "Mid truss 3 A",
+      "205": "Mid truss 3 A"
+    },
+    "v": 230.0
+  },
+  "room": {
+    "d": 12.5,
+    "h": 8.0,
+    "w": 18.0
+  },
+  "saved": "",
+  "scenery": [
+    {
+      "d": 3.0,
+      "h": 0.4,
+      "id": "p1",
+      "legs": 0,
+      "rot": 0.0,
+      "type": "deck",
+      "w": 5.5,
+      "x": 0.0,
+      "z": -1.5
+    },
+    {
+      "d": 0.3,
+      "h": 4.4,
+      "id": "p2",
+      "legs": 0,
+      "rot": 0.0,
+      "type": "truss",
+      "w": 5.5,
+      "x": 0.0,
+      "z": -2.6
+    },
+    {
+      "d": 0.3,
+      "h": 4.4,
+      "id": "p3",
+      "legs": 0,
+      "rot": 0.0,
+      "type": "truss",
+      "w": 4.5,
+      "x": 0.0,
+      "z": -1.35
+    },
+    {
+      "d": 0.3,
+      "h": 4.4,
+      "id": "p4",
+      "legs": 0,
+      "rot": 90.0,
+      "type": "truss",
+      "w": 2.8,
+      "x": -2.6,
+      "z": -1.4
+    },
+    {
+      "d": 0.3,
+      "h": 4.4,
+      "id": "p5",
+      "legs": 0,
+      "rot": 90.0,
+      "type": "truss",
+      "w": 2.8,
+      "x": 2.6,
+      "z": -1.4
+    },
+    {
+      "d": 0.3,
+      "h": 4.6,
+      "id": "p6",
+      "legs": 0,
+      "rot": 0.0,
+      "type": "truss",
+      "w": 6.5,
+      "x": 0.0,
+      "z": 1.4
+    },
+    {
+      "d": 0.3,
+      "h": 4.6,
+      "id": "p7",
+      "legs": 0,
+      "rot": 0.0,
+      "type": "truss",
+      "w": 7.0,
+      "x": 0.0,
+      "z": 2.3
+    },
+    {
+      "d": 0.3,
+      "h": 4.6,
+      "id": "p8",
+      "legs": 0,
+      "rot": 0.0,
+      "type": "truss",
+      "w": 7.0,
+      "x": 0.0,
+      "z": 3.5
+    }
+  ],
+  "types": {
+    "ofl1": {
+      "aim": 30.0,
+      "base": 1301,
+      "c": "Static",
+      "ch": 7,
+      "col": 1,
+      "deg": 25.0,
+      "flash": 0,
+      "floor": 0,
+      "haze": 0,
+      "look": "par",
+      "maker": "LEDJ",
+      "map": "DSRGB--",
+      "mode": "7ch",
+      "n": "Slimline 7Q5 RGBA",
+      "ofl": 1,
+      "pt": 0,
+      "zoom": 0
+    },
+    "ofl2": {
+      "aim": 35.0,
+      "base": 1401,
+      "c": "Static",
+      "ch": 1,
+      "col": 0,
+      "deg": 26.0,
+      "flash": 0,
+      "floor": 0,
+      "haze": 0,
+      "look": "profile",
+      "map": "D",
+      "mode": "1ch dimmer",
+      "n": "Profile (dimmer)",
+      "ofl": 1,
+      "pt": 0,
+      "white": [
+        32.0,
+        40.0
+      ],
+      "zoom": 0
+    },
+    "ofl3": {
+      "aim": 35.0,
+      "base": 1501,
+      "c": "Static",
+      "ch": 1,
+      "col": 0,
+      "deg": 40.0,
+      "flash": 0,
+      "floor": 0,
+      "haze": 0,
+      "look": "fresnel",
+      "map": "D",
+      "mode": "1ch dimmer",
+      "n": "PC (dimmer)",
+      "ofl": 1,
+      "pt": 0,
+      "white": [
+        32.0,
+        45.0
+      ],
+      "zoom": 0
+    },
+    "ofl4": {
+      "aim": 35.0,
+      "base": 1601,
+      "c": "Static",
+      "ch": 1,
+      "col": 0,
+      "deg": 90.0,
+      "flash": 0,
+      "floor": 0,
+      "haze": 0,
+      "look": "blinder",
+      "map": "D",
+      "mode": "1ch dimmer",
+      "n": "House light",
+      "ofl": 1,
+      "pt": 0,
+      "white": [
+        30.0,
+        50.0
+      ],
+      "zoom": 0
+    }
+  },
+  "version": 1,
+  "walk": {
+    "ids": [
+      500,
+      121,
+      128,
+      135,
+      142,
+      149,
+      156
+    ],
+    "look": {
+      "dim": 45.0,
+      "hue": 30.0,
+      "sat": 45.0
+    }
+  }
+}

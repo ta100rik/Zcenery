@@ -1,0 +1,13 @@
+# The shared library (accounts, shows, artists, scenes). local-path keeps it on one node's disk:
+# fine for a demo; back it up with infra/backup.sh before you rebuild the servers.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: library
+  namespace: zcenery
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 2Gi

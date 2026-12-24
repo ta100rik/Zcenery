@@ -1,0 +1,6 @@
+# zcenery.nl: every public page may be found (sitemap below). Pages that should not show in search carry noindex.
+User-agent: *
+Disallow: /stats.html
+Disallow: /api/
+
+Sitemap: https://zcenery.nl/sitemap.xml

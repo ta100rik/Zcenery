@@ -1,0 +1,24 @@
+# Packages the Pi image adds to Raspberry Pi OS Lite (D182): the laptop image's list
+# (os/config/package-lists/zcenery.list.chroot) without live-boot, the x86 kernel and the start
+# screen. Raspberry Pi OS brings the kernel, firmware and Mesa for the Pi 5's graphics.
+
+# Kiosk: greetd starts sway, sway starts the app.
+greetd
+sway
+jq
+
+# SD card storage (D63): the Zcenery partition.
+fdisk
+dosfstools
+
+# Restart and Shut down from Settings.
+polkitd
+
+# Graphics for egui/wgpu on the Pi 5 (V3D), with software as a fallback.
+libgl1-mesa-dri
+libegl1
+libvulkan1
+mesa-vulkan-drivers
+libwayland-client0
+libwayland-egl1
+libxkbcommon0

@@ -1,0 +1,8 @@
+# Only what apps/server/Dockerfile copies (BuildKit reads this file for that Dockerfile).
+*
+!apps/server/package.json
+!apps/server/package-lock.json
+!apps/server/src
+!apps/web/site
+!docs/marketing/legal/library-rules.md
+!data/examples

@@ -1,0 +1,65 @@
+#!/bin/bash
+# First-start self check on a Raspberry Pi console (D221): are both HDMI outputs, a USB DMX
+# interface and a touch panel there? Runs in the sway session before the app, only on a Pi
+# and only on the first start of a card (until logs/selfcheck.txt is on its Zcenery
+# partition). The result goes to that file, readable on a Mac or PC, and to
+# $XDG_RUNTIME_DIR/zcenery-selfcheck.json, which the app shows as pass or fail.
+#   zcenery-selfcheck          on the first start of a Pi
+#   zcenery-selfcheck --again  check again (also on a laptop)
+data=${XDG_DATA_HOME:-$HOME/.local/share}/zcenery
+out=${XDG_RUNTIME_DIR:-/tmp}/zcenery-selfcheck.json
+done_file=$data/logs/selfcheck.txt
+
+if [ "${1:-}" != --again ]; then
+  grep -qa "Raspberry Pi" /proc/device-tree/model 2>/dev/null || exit 0
+  mountpoint -q "$data" || exit 0
+  [ ! -f "$done_file" ] || exit 0
+fi
+
+outs=$(swaymsg -t get_outputs -r 2>/dev/null || echo '[]')
+ins=$(swaymsg -t get_inputs -r 2>/dev/null || echo '[]')
+results=()
+# One check: its name, passed (true/false), and what was found (the app says what to do when
+# a check fails, in the console's language; the file on the stick says it in English).
+check() { results+=("$(jq -nc --arg name "$1" --argjson ok "$2" --arg what "$3" '{name: $name, ok: $ok, what: $what}')"); }
+
+for n in 1 2; do
+  out_name=$(echo "$outs" | jq -r --arg n "HDMI-A-$n" '.[]|select(.name == $n)|"\(.make) \(.model)"')
+  if [ -n "$out_name" ]; then
+    check "HDMI $n" true "$out_name"
+  else
+    check "HDMI $n" false ""
+  fi
+done
+
+# USB DMX: an FTDI interface (Enttec Open DMX or Pro) or a Pico, as the app finds them.
+dmx=
+for dev in /sys/bus/usb/devices/*; do
+  [ -f "$dev/idVendor" ] || continue
+  case $(cat "$dev/idVendor") in
+    0403 | 2e8a) dmx="$(cat "$dev/manufacturer" 2>/dev/null) $(cat "$dev/product" 2>/dev/null)"; break ;;
+  esac
+done
+if [ -n "$dmx" ]; then
+  check "USB DMX" true "$dmx"
+else
+  check "USB DMX" false ""
+fi
+
+touch_name=$(echo "$ins" | jq -r '[.[]|select(.type == "touch" or .type == "tablet_tool")][0].name // empty')
+if [ -n "$touch_name" ]; then
+  check "Touch" true "$touch_name"
+else
+  check "Touch" false ""
+fi
+
+printf '%s\n' "${results[@]}" | jq -s -c '{checks: .}' > "$out.new" && mv -f "$out.new" "$out"
+if mountpoint -q "$data"; then
+  mkdir -p "$data/logs"
+  {
+    echo "Zcenery self check, $(date '+%Y-%m-%d %H:%M')"
+    printf '%s\n' "${results[@]}" | jq -r '"\(if .ok then "OK  " else "FAIL" end)  \(.name): \(if .ok then .what else "not found" end)"'
+  } | sed 's/$/\r/' > "$done_file"
+  sync "$done_file" 2>/dev/null
+fi
+printf '%s\n' "${results[@]}" | jq -r '"self check: \(.name) \(if .ok then "ok: \(.what)" else "not found" end)"'

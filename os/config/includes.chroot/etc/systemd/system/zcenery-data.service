@@ -1,0 +1,14 @@
+# Shows and logs on the USB stick (D63): mounted before the screens start.
+[Unit]
+Description=Zcenery storage on the USB stick
+After=local-fs.target systemd-udev-settle.service
+Before=greetd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/zcenery-data
+ExecStop=/usr/bin/zcenery-data stop
+
+[Install]
+WantedBy=multi-user.target

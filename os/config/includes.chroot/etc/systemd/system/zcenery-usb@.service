@@ -1,0 +1,12 @@
+# A USB stick for Show files → USB (D84), started by 90-zcenery-usb.rules; stops (and
+# unmounts) when the stick is pulled out.
+[Unit]
+Description=Zcenery USB stick %I
+BindsTo=dev-%i.device
+After=dev-%i.device
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/zcenery-usb add %I
+ExecStop=/usr/bin/zcenery-usb remove %I

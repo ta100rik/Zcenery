@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · Zcenery</title>
+<meta name="description" content="From installing Zcenery Studio to your show running on the console, in eight steps. About an hour for a first small show.">
+<link rel="canonical" href="https://zcenery.nl/start.html">
+<link rel="alternate" hreflang="en" href="https://zcenery.nl/start.html">
+<link rel="alternate" hreflang="nl" href="https://zcenery.nl/nl/start.html">
+<link rel="alternate" hreflang="x-default" href="https://zcenery.nl/start.html">
+<meta property="og:title" content="Getting started · Zcenery">
+<meta property="og:description" content="From installing Zcenery Studio to your show running on the console, in eight steps. About an hour for a first small show.">
+<meta property="og:url" content="https://zcenery.nl/start.html">
+<meta property="og:image" content="https://zcenery.nl/assets/og-image.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zcenery">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0D14">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Zcenery home"><img src="assets/logo-horizontal-dark.svg" alt="Zcenery" width="190" height="34"></a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="index.html#products">Studio &amp; Live</a>
+    <a href="features.html">Features</a>
+    <a href="library.html">Library</a>
+    <a href="help.html">Help</a>
+    <a href="index.html#download">Download</a>
+    <a class="lang" href="nl/start.html" hreflang="nl" lang="nl">NL</a>
+    <a class="btn btn-primary dl-studio" href="https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe" data-more="index.html#download">Download Studio</a>
+  </nav>
+</div></header>
+<main class="legal"><div class="wrap">
+<a class="back" href="index.html">← Back to zcenery.nl</a>
+<h1>Getting started</h1>
+<p>From installing Zcenery Studio to your show running on the console, in eight steps. Plan about an hour for a first small show.</p>
+<p><strong>What you need</strong></p>
+<ul>
+<li>A computer for Studio: a Mac, a Windows or Linux PC, or a Raspberry Pi 4 or 5.</li>
+<li>A 64-bit Intel or AMD laptop for the console. Nothing is installed on it.</li>
+<li>A USB stick of 8 GB or more. Everything on it is erased.</li>
+<li>Your lights, and a way to send DMX: an Enttec DMX USB Pro, an Art-Net or sACN node, or the console's own DMX port.</li>
+</ul>
+<h2>1. Install Zcenery Studio</h2>
+<p>Studio runs on Intel and Apple Silicon Macs (.dmg), Windows (setup .exe), Linux (.deb or AppImage) and the Raspberry Pi 4 or 5 (arm64 .deb). On Windows, <a href="https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe">download Studio for Windows</a>. For the other systems, beta testers get the installers from us during the beta: <a href="help.html#mail">mail us</a> to join.</p>
+<p>The beta installers aren't signed yet, so the first start shows a warning. <strong>Mac:</strong> open Studio once, then go to System Settings › Privacy &amp; Security and click <strong>Open Anyway</strong>. <strong>Windows:</strong> on "Windows protected your PC" click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+<h2>2. Tell Studio who you are</h2>
+<p>At the first start Studio asks whether you are a DJ or artist, an event or festival maker, a venue technician or a lighting designer. The toolbar then shows the steps to a finished show for your role, and each step turns green when it is done. You can change your role later in View › Role.</p>
+<p><img alt="Studio asks: Who are you? DJ or artist, Event or festival maker, Venue technician, or Lighting designer." src="assets/showcase/s01-role.jpg?v=20261224" /></p>
+<p>Then Studio opens on its start page: start a new show, open one, or pick a recent show, one of your venue templates or an example show. File › New show or example… brings you back to it.</p>
+<p><img alt="The Studio start page: New show, Open a show, recent shows and example shows." src="assets/showcase/s02-start.jpg?v=20261224" /></p>
+<h2>3. Build the stage</h2>
+<p>In <strong>1 Scenery</strong> you build the venue: first the room in metres, then the trusses and scenery, then the fixtures from the Open Fixture Library. Each fixture gets the next free DMX address and its own 3D model; select one to turn it or slide it along its truss with its handles. A fixture that isn't in the list? <strong>Library › Find fixtures online</strong> searches the Open Fixture Library and the makers' own GDTF files on GDTF Share, or import a <strong>.gdtf</strong> file yourself.</p>
+<p>Working in the same venue again? <strong>File › Save as venue template…</strong> keeps its rig, and the next show there starts from the start page with one click. No time to build it? Open an example show or take a venue from the Library menu.</p>
+<p><img alt="Studio in 1 Scenery: the room, trusses and fixtures on the 3D stage, the library of set pieces and fixtures on the left, and the Room card with its width, depth and height below." src="assets/showcase/s03-scenery.jpg?v=20261224" /></p>
+<h2>4. Add the line-up</h2>
+<p>Add the artists with their times, and the songs for each artist.</p>
+<h2>5. Make the scenes</h2>
+<p>In <strong>2 Build</strong> you pick a song, select fixtures by group, give them a colour, a position or an effect, and save the scene. Scenes are stored per group, so they work in any venue. Not sure where to start? Under a song's notes, pick an energy (Calm, Medium or High) and press + for a suggested first scene, or use <strong>Show › Suggest scenes for songs without scenes</strong> for every empty song. Lasers, hazers, strobes and blinders are left alone. The notes box is for the operator: "blinders on the drop". The 3D stage shows each scene as it will look.</p>
+<p><img alt="Studio in Build: the 3D stage on top, and the line-up under it with the artists, songs and scenes on a timeline." src="assets/showcase/s07-build.jpg?v=20261224" /></p>
+<p><img alt="Editing a scene in Studio: page 2 Colour with the round colour picker and colour swatches, and the 3D stage in pink." src="assets/showcase/s09-colour.jpg?v=20261224" /></p>
+<p>Have a look at <strong>Power &amp; DMX</strong> too: it shows the watts and amps per circuit, and turns red where a breaker would trip.</p>
+<h2>6. Check for problems</h2>
+<p>The <strong>Problems</strong> badge in the status bar at the bottom (<em>No problems</em> when all is well) opens the list that points out overlapping DMX channels, fixtures past channel 512 and songs without scenes, and warns when a circuit would trip or run over 80 % of its breaker with every fixture at full. Click a problem to go there. When it says <em>No problems: this show is ready for a USB stick</em>, you are ready.</p>
+<h2>7. Write the USB stick</h2>
+<p>Plug in the USB stick and click <strong>Set up Zcenery Live…</strong> in Studio's toolbar and keep <strong>Computer: USB stick</strong>. At step 2, <em>Zcenery Live, the console software</em>, click <strong>Download Zcenery Live</strong>: Studio gets the newest version, checks it, and keeps it for your next stick. Studio only lists USB sticks, never the disk your computer runs from, and asks you to type the stick's name and your computer's password.</p>
+<p>The first step shows what changed since the show on the stick, or since the last stick Studio wrote: fixtures, the patch, the stage and the line-up down to each scene. Studio then keeps a copy of the shows already on the stick, writes the image, reads every byte back, and puts your show in the stick's <strong>shows</strong> folder.</p>
+<p><img alt="The Set up Zcenery Live window: Computer: USB stick or Raspberry Pi 5: SD card, then 1 the show, 2 Zcenery Live, the console software, with Download Zcenery Live, 3 the USB stick, and Write the stick." src="assets/showcase/s15-setup-live.jpg?v=20261224" /></p>
+<h2>8. Start the console and play</h2>
+<ol>
+<li>Plug the stick into the console laptop and start it from the stick: pick the stick in its boot menu (often F12, F9 or Esc). If it refuses, turn Secure Boot off.</li>
+<li>Zcenery starts straight into the console. Tap <strong>Open a show</strong> and pick your show from the stick.</li>
+<li>Connect your lights: open <strong>Settings › DMX outputs</strong> to find your USB interface, or turn on Art-Net or sACN.</li>
+<li>Go to <strong>3 Live</strong> and pick the first song: its scenes are on the faders. Press <strong>Go</strong> (or space) for the next scene, and the next-song key when the song is over.</li>
+</ol>
+<p><img alt="Zcenery Live, screen 2: the scenes of the song on the faders, the big Tap, and the clock with the time, song left, set left and the next song." src="assets/showcase/l05-faders.jpg?v=20261224" /></p>
+<p>Changed something on the console during the show? The changes travel back on the stick, and Studio shows who changed what.</p>
+<p>Stuck somewhere? Read the <a href="index.html#faq">FAQ</a>, look in <a href="help.html">Help</a> or <a href="help.html#mail">tell us what doesn't work</a>: that's how Zcenery gets better.</p>
+</div></main>
+<footer><div class="wrap"><div class="led-line"></div>
+<p><a href="legal/privacy.html">Privacy Policy</a> · <a href="legal/licences.html">Licences</a> · <a href="legal/legal-notice.html">Legal Notice</a> · <a href="legal/library-rules.html">Library rules</a></p>
+<p>© 2026 Bites &amp; Bytes. Community-built. No cookies, no trackers.</p>
+</div></footer>
+<script src="main.js" defer></script>
+</body>
+</html>

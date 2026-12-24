@@ -1,0 +1,9 @@
+# Wired network (D152): an address from the network (DHCP) for Art-Net and sACN; without a DHCP
+# server a link-local address (169.254.x.x), so a node on a plain cable still answers. Local
+# network only: the console has no online functions and no name lookup.
+[Match]
+Name=en* eth*
+
+[Network]
+DHCP=yes
+LinkLocalAddressing=ipv4

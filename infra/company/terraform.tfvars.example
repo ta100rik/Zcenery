@@ -1,0 +1,16 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+cloudflare_api_token  = "paste-your-cloudflare-api-token"
+cloudflare_account_id = "paste-your-account-id"
+
+# domain      = "zcenery.nl"
+# create_zone = false              # true if the domain is not on Cloudflare yet
+
+# Website and tools: the server_ip output of infra/terraform
+# site_ip    = "203.0.113.10"
+# site_hosts = ["demo", "tools"]  # website and tools; announcement day: add "@", "www"
+
+# Email
+mail_provider   = "migadu"        # or "zoho", "none"
+mail_verify_txt = ""              # e.g. "hosted-email-verify=abc123", from the provider
+# zoho_dkim_value = "v=DKIM1; k=rsa; p=..."
+# dmarc_policy    = "quarantine"  # "reject" once the DMARC reports are clean

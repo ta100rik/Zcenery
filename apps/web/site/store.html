@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parts store · Zcenery</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0D14">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Zcenery home"><img src="assets/logo-horizontal-dark.svg" alt="Zcenery" width="190" height="34"></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html#products">Studio &amp; Live</a>
+      <a href="features.html">Features</a>
+      <a href="library.html">Library</a>
+      <a href="help.html">Help</a>
+      <a href="index.html#download">Download</a>
+      <a class="lang" href="nl/index.html" hreflang="nl" lang="nl" title="Nederlands">NL</a>
+      <a class="btn btn-primary dl-studio" href="https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe" data-more="index.html#download">Download Studio</a>
+    </nav>
+  </div>
+</header>
+<main class="shop" id="main"><div class="wrap">
+<h1>Parts store</h1>
+<p>Single parts for your build or a repair: the parts we use and have tried ourselves, at what we pay for them. On top come packing, the box, the payment fee and our margin of 40 % of the parts.</p>
+<p class="notyet" id="notyet" role="note"><b>Not orderable yet: we are still testing.</b> <span lang="nl">Nog niet te bestellen: we testen nog.</span></p>
+<table class="sum"><tbody id="items"></tbody></table>
+<h2>Per order</h2>
+<table class="sum"><tbody id="fee"></tbody></table>
+<div class="pay"><a class="btn btn-primary" id="go" href="order.html" hidden>Order these parts →</a><span class="fine">Shipping (NL € 6.95, BE about € 15) or free pickup: you pick it on the next page.</span></div>
+<p class="fine" style="margin-top:14px">A whole console's parts in one box? Configure it in the <a href="configurator.html">configurator</a> and pick the DIY parts kit.</p>
+</div></main>
+
+<footer><div class="wrap"><div class="led-line"></div>
+<p><a href="index.html">Home</a> · <a href="features.html">All features</a> · <a href="start.html">Getting started</a> · <a href="legal/privacy.html">Privacy Policy</a> · <a href="legal/licences.html">Licences</a> · <a href="legal/legal-notice.html">Legal Notice</a> · <a href="legal/terms.html">Terms of sale</a></p>
+<p>© 2026 Bites &amp; Bytes. Community-built. No cookies, no trackers.</p>
+</div></footer>
+<script src="main.js" defer></script>
+<script src="console.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),fmt=v=>'€ '+v.toFixed(2),esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const q={};ZC.parseLines(new URLSearchParams(location.search).get('lines')).forEach(l=>q[l.id]=l.q);
+let open=false;
+function render(){const L=ZC.STORE.filter(p=>q[p.id]).map(p=>({id:p.id,q:q[p.id]})),P=ZC.storePrice(L);
+  $('#items').innerHTML=ZC.STORE.map(p=>`<tr><td>${esc(p.name)}<small>${fmt(p.eur)} each, incl. VAT</small></td><td class="n"><span class="qty"><button data-id="${p.id}" data-d="-1" aria-label="One less">−</button><b>${q[p.id]||0}</b><button data-id="${p.id}" data-d="1" aria-label="One more">+</button></span></td><td class="n">${q[p.id]?fmt(p.eur*q[p.id]):''}</td></tr>`).join('');
+  const F=ZC.STORE_FEE;
+  $('#fee').innerHTML=`<tr><td>Packing<small>${F.hours} h × €${ZC.RATE}</small></td><td class="n">${fmt(F.hours*ZC.RATE*(1+ZC.VAT))}</td></tr><tr><td>Box and payment fee</td><td class="n">${fmt((F.box+0.32)*(1+ZC.VAT))}</td></tr><tr><td>Margin<small>${F.pct} % of the parts, for warranty and support</small></td><td class="n">${P?fmt(P.margin*(1+ZC.VAT)):''}</td></tr>`+
+    (P?`<tr class="t"><td>Total incl. VAT, before shipping</td><td class="n">${fmt(P.total)}</td></tr>`:`<tr><td colspan="2">Pick a part above.</td></tr>`);
+  $('#go').hidden=!open||!P;if(P)$('#go').href='order.html?kind=parts&lines='+ZC.lineString(L);
+  history.replaceState(null,'',P?'store.html?lines='+ZC.lineString(L):'store.html')}
+$('#items').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const id=b.dataset.id;q[id]=Math.max(0,Math.min(ZC.STORE_MAX,(q[id]||0)+Number(b.dataset.d)));if(!q[id])delete q[id];render()});
+render();
+fetch('/api/order/open').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;open=true;$('#notyet').innerHTML=j.test?'<b>Test shop:</b> '+(j.payments?'Mollie test payments, no real money moves.':'no payments yet: orders are only saved.'):'';$('#notyet').hidden=!j.test;render()}).catch(()=>{});
+}
+</script>
+</body>
+</html>

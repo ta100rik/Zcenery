@@ -1,0 +1,4 @@
+# Another USB stick plugged into the console (FAT32, exFAT or NTFS, as a Mac or PC makes it):
+# mounted for Show files → USB, and unmounted when it is pulled out (D84). zcenery-usb skips
+# the stick Zcenery started from.
+ACTION=="add", SUBSYSTEM=="block", ENV{ID_BUS}=="usb", ENV{ID_FS_TYPE}=="vfat|exfat|ntfs", TAG+="systemd", ENV{SYSTEMD_WANTS}+="zcenery-usb@%k.service"

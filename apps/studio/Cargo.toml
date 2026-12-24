@@ -1,0 +1,60 @@
+[package]
+name = "lc-studio"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lc-ui.workspace = true
+lc-io.workspace = true
+
+[build-dependencies]
+# The logo inside the Windows .exe (build.rs).
+winresource = "0.1"
+
+[[bin]]
+name = "zcenery-studio"
+path = "src/main.rs"
+
+# Zcenery Studio (D175): the desktop program for preparing shows, packed per system with
+# `make studio` (cargo-packager). Mac and Windows builds are not code signed for the beta.
+[package.metadata.packager]
+product-name = "Zcenery Studio"
+identifier = "com.zcenery.studio"
+description = "Plan and program light shows: the line-up, scenes and the 3D stage"
+publisher = "Bites & Bytes"
+authors = ["Bites & Bytes"]
+category = "Music"
+# The .ico is for the Windows installer and its shortcuts; the .png for Linux and macOS.
+icons = ["../../crates/lc-ui/assets/png/icon-256.png", "icon.ico"]
+before-packaging-command = "cargo build --release --locked -p lc-studio"
+out-dir = "../../target/studio"
+binaries = [{ path = "zcenery-studio", main = true }]
+
+[package.metadata.packager.deb]
+# What the window and the 3D stage need on a desktop (the OS image has them, D22).
+depends = [
+    "libc6",
+    "libxkbcommon0",
+    "libxkbcommon-x11-0",
+    "libwayland-client0",
+    "libwayland-egl1",
+    "libegl1",
+    "libx11-6",
+    "libxcursor1",
+    "libxrandr2",
+    "libxi6",
+    "libvulkan1 | libgl1",
+    "mesa-vulkan-drivers | libgl1-mesa-dri",
+    # The password prompt when Studio writes a USB stick (D186).
+    "pkexec | policykit-1",
+]
+
+[package.metadata.packager.nsis]
+# The setup .exe's own icon (without this it shows NSIS's standard disc icon). Relative to this folder.
+installer-icon = "icon.ico"

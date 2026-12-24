@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library · Zcenery</title>
+<link rel="canonical" href="https://zcenery.nl/library.html">
+<meta property="og:title" content="Library · Zcenery">
+<meta property="og:description" content="Shows, artists and scenes for the Zcenery lighting console, shared by the people who made them.">
+<meta property="og:url" content="https://zcenery.nl/library.html">
+<meta property="og:image" content="https://zcenery.nl/assets/og-image.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zcenery">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Shows, artists and scenes for the Zcenery lighting console, shared by the people who made them. Find one, download it, or take it into your show in Zcenery Studio.">
+<meta name="theme-color" content="#0A0D14">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* The library (D145, D148), read-only since D187: find and download .zhow, .zinger and .zcene files; accounts. Sharing is in Studio. */
+.lib { padding: 40px 0 80px; }
+.mini { display: flex; gap: 22px; font-size: .95rem; }
+.mini a { color: var(--haze); text-decoration: none; }
+.mini a:hover { color: var(--amber); }
+.lib h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+.lead { color: var(--mute); max-width: 70ch; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 22px 0 14px; }
+.find { flex: 1 1 280px; display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; min-height: 46px; }
+.find:focus-within { border-color: var(--amber); }
+.find svg { width: 18px; height: 18px; color: var(--mute); flex: none; }
+.find input { flex: 1; min-width: 0; font: inherit; color: var(--haze); background: none; border: 0; outline: 0; min-height: 44px; }
+select { font: inherit; font-size: .95rem; color: var(--haze); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; min-height: 46px; padding: 0 10px; flex: none; width: auto; }
+.kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+.kinds button { display: inline-flex; align-items: center; gap: 8px; font: 500 .95rem/1 var(--head); color: var(--haze); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 0 14px; min-height: 42px; cursor: pointer; }
+.kinds button[aria-pressed=true] { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+.kinds svg { width: 18px; height: 18px; }
+.kinds small { opacity: .7; font-family: var(--mono); }
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+.card { display: flex; flex-direction: column; gap: 6px; background: var(--night); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; min-width: 0; }
+.card:hover { border-color: #3a4660; }
+.top { display: flex; gap: 12px; align-items: center; min-width: 0; }
+.ico { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--panel); }
+.ico svg { width: 24px; height: 24px; }
+.k-zhow { color: var(--amber); } .k-zinger { color: var(--magenta); } .k-zcene { color: var(--cyan); }
+.card h3 { margin: 0; font-size: 1.1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.by { color: var(--mute); font-size: .85rem; }
+.by b { color: var(--haze); font-weight: 500; }
+.what { font-family: var(--mono); font-size: .8rem; color: var(--mute); }
+.note { color: var(--mute); font-size: .92rem; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card .note.bad { -webkit-line-clamp: none; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.tags button { font: .78rem/1 var(--mono); color: var(--cyan); background: rgba(56, 212, 242, .08); border: 0; border-radius: 999px; padding: 5px 9px; cursor: pointer; }
+.foot { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 8px; }
+.pulls, .forks { display: inline-flex; align-items: center; gap: 4px; color: var(--mute); font-size: .85rem; }
+.gap { margin-right: auto; }
+.pulls svg { width: 15px; height: 15px; }
+.act { display: inline-grid; place-items: center; width: 44px; height: 40px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); color: var(--haze); text-decoration: none; cursor: pointer; }
+.act:hover { border-color: var(--amber); color: var(--amber); }
+.act svg { width: 20px; height: 20px; }
+.empty, .off { color: var(--mute); }
+.off { background: var(--night); border: 1px dashed var(--line); border-radius: var(--radius); padding: 18px; }
+.share { background: var(--night); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-top: 40px; }
+.share h2 { font-size: 1.6rem; }
+.row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; margin: 12px 0; }
+.row label:not(.chk) { display: flex; flex-direction: column; gap: 4px; color: var(--mute); font-size: .85rem; flex: 1 1 200px; }
+.row input[type=text] { font: inherit; font-size: .95rem; color: var(--haze); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; min-height: 42px; padding: 0 10px; }
+.chk { display: inline-flex; gap: 8px; align-items: center; color: var(--haze); font-size: .95rem; min-height: 40px; }
+.chk input { width: 20px; height: 20px; accent-color: var(--amber); }
+.pick { position: relative; display: inline-flex; align-items: center; gap: 8px; }
+.pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.row label[hidden], dialog label[hidden], #sign [hidden] { display: none; }
+.btn-ghost { background: none; }
+.msg { min-height: 1.5em; color: var(--cyan); font-size: .92rem; overflow-wrap: anywhere; }
+.msg.bad { color: var(--magenta); }
+.key { font-family: var(--mono); background: var(--panel); padding: 2px 6px; border-radius: 6px; user-select: all; }
+details summary { cursor: pointer; color: var(--mute); margin-top: 10px; min-height: 32px; }
+.site-header .wrap { display: flex; align-items: center; gap: 16px; }
+.mini { margin-left: auto; }
+.who { display: flex; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--haze); font: 500 .9rem/1 var(--head); text-decoration: none; cursor: pointer; max-width: 200px; }
+.chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip:hover { border-color: var(--amber); color: var(--amber); }
+.chip svg { width: 18px; height: 18px; flex: none; }
+.handle { font-family: var(--mono); color: var(--mute); margin: -6px 0 8px; }
+.by a { color: inherit; text-decoration: none; }
+.by a:hover b { color: var(--amber); }
+.card.hid { border-style: dashed; opacity: .8; }
+.note.bad, .btn.bad { color: var(--magenta); }
+.done { color: var(--cyan); font-size: .85rem; }
+.star { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 0 10px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); color: var(--haze); font: 500 .9rem/1 var(--mono); cursor: pointer; }
+.star svg { width: 18px; height: 18px; }
+.star:hover { border-color: var(--amber); color: var(--amber); }
+.star[aria-pressed=true] { color: var(--amber); border-color: var(--amber); }
+.star[aria-pressed=true] svg { fill: currentColor; }
+.tabs { margin: 4px 0 18px; }
+.by svg, .forks svg { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 2px; }
+a.forks { text-decoration: none; }
+a.forks:hover { color: var(--amber); }
+.scope { color: var(--mute); margin: 4px 0 10px; }
+.row input[type=password] { font: inherit; font-size: .95rem; color: var(--haze); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; min-height: 42px; padding: 0 10px; }
+dialog { background: var(--night); color: var(--haze); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; width: min(420px, calc(100vw - 32px)); }
+dialog::backdrop { background: rgba(0, 0, 0, .6); }
+dialog h2 { margin: 0 0 12px; font-size: 1.5rem; }
+dialog label:not(.chk) { display: flex; flex-direction: column; gap: 4px; color: var(--mute); font-size: .85rem; margin: 10px 0; }
+dialog input[type=text], dialog input[type=password] { font: inherit; font-size: 1rem; color: var(--haze); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; min-height: 44px; padding: 0 10px; }
+dialog .act { position: absolute; top: 14px; right: 14px; font-size: 1rem; }
+.guide { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 16px 0 4px; counter-reset: g; }
+.guide li { display: flex; align-items: center; gap: 10px; background: var(--night); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; color: var(--mute); counter-increment: g; }
+.guide li::before { content: counter(g); font: 600 .85rem/1 var(--mono); color: var(--amber); }
+.guide svg { width: 22px; height: 22px; color: var(--cyan); flex: none; }
+.guide b { color: var(--haze); font-weight: 500; }
+.small { font-size: .9rem; margin: 6px 0; }
+.mute { color: var(--mute); }
+.scope .btn { margin-left: 10px; display: inline-flex; gap: 6px; align-items: center; }
+.scope .btn svg { width: 18px; height: 18px; }
+.news { margin: 0 0 18px; }
+.news h2 { font-size: 1.2rem; margin: 0 0 8px; }
+.news ul, .team { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.news li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; color: var(--mute); font-size: .92rem; }
+.news li svg { width: 16px; height: 16px; display: block; }
+.news a { color: var(--haze); text-decoration: none; }
+.news a:hover { color: var(--amber); }
+.news small, .team small { font-family: var(--mono); font-size: .78rem; }
+.team li { display: flex; align-items: center; gap: 10px; background: var(--panel); border-radius: 10px; padding: 4px 4px 4px 12px; }
+.team li > svg { width: 18px; height: 18px; color: var(--mute); flex: none; }
+.team a { color: var(--haze); text-decoration: none; }
+.team small { color: var(--mute); margin-right: auto; }
+.team .act { position: static; }
+#t-form { align-items: flex-end; margin-top: 14px; }
+#t-form label { flex: 1 1 160px; margin: 0; }
+dialog.wide { width: min(760px, calc(100vw - 32px)); }
+dialog textarea { font: .82rem/1.45 var(--mono); color: var(--haze); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; resize: vertical; min-height: 240px; }
+@media (max-width: 640px) { .mini { display: none; } .who { margin-left: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Zcenery home"><img src="assets/logo-horizontal-dark.svg" alt="Zcenery" width="190" height="34"></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html#products">Studio &amp; Live</a>
+      <a href="features.html">Features</a>
+      <a href="library.html" aria-current="page">Library</a>
+      <a href="help.html">Help</a>
+      <a href="index.html#download">Download</a>
+      <a class="lang" href="nl/index.html" hreflang="nl" lang="nl" title="Nederlands">NL</a>
+      <div class="who" id="who"></div>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="lib">
+  <div class="wrap">
+    <div id="intro">
+    <span class="eyebrow">Library</span>
+    <h1>Shared <span class="grad">venues, artists and scenes.</span></h1>
+    <p class="lead">Venues with their rig (<code>.zhow</code>), artists with their songs (<code>.zinger</code>) and single scenes (<code>.zcene</code>), shared by the people who made them. A venue's own people keep its <code>.zhow</code>: their fixtures and the whole stage. An artist's lighting technician keeps the <code>.zinger</code> with their scenes and own fixtures, and adds it to the venue's show in <a href="index.html#download">Zcenery Studio</a>.</p>
+    <ol class="guide" aria-label="From the library to your console">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span><b>Download</b> the file</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6H8z"/><path d="M6 9h12v8a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4z"/><path d="M10 5.5h.01M14 5.5h.01"/></svg><span><b>Copy</b> it onto the USB stick</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg><span><b>Open</b> it in Show files</span></li>
+    </ol>
+    <p class="mute small">The console stays offline: the USB stick is the way in.</p>
+    </div>
+    <div id="designer" hidden>
+      <a class="eyebrow" href="library.html">Library</a>
+      <h1 id="d-name"></h1>
+      <p class="handle" id="d-user"></p>
+      <p class="lead" id="d-bio"></p>
+      <div class="kinds tabs" id="tabs" role="group" aria-label="Show">
+        <button data-tab="files" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Files <small id="t-files"></small></button>
+        <button data-tab="stars" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>Starred <small id="t-stars"></small></button>
+      </div>
+      <div class="news" id="news" hidden role="region" aria-labelledby="news-h"><h2 id="news-h">What's new</h2><ul id="news-l"></ul></div>
+      <details id="own" hidden>
+        <summary>Edit my page</summary>
+        <div class="row">
+          <label>Name on my files<input type="text" id="p-display" maxlength="40" autocomplete="name"></label>
+          <label>About me<input type="text" id="p-bio" maxlength="200" autocomplete="off"></label>
+          <button class="btn btn-ghost" id="p-go">Save</button>
+        </div>
+        <p id="p-move" class="msg" hidden><button type="button" class="btn btn-ghost" id="p-google">Use Google instead of my password</button></p>
+        <div class="row">
+          <label id="p-passl">Password, to close my account<input type="password" id="p-pass" maxlength="200" autocomplete="current-password"></label>
+          <button class="btn btn-ghost bad" id="p-close">Close account and take my files out</button>
+        </div>
+        <p class="msg" id="p-msg" role="status" aria-live="polite"></p>
+      </details>
+    </div>
+
+    <div class="bar">
+      <label class="find"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.3"/><path d="M10 10l4 4"/></svg><input id="q" type="search" placeholder="Find" aria-label="Find by name, maker or tag" autocomplete="off"></label>
+      <select id="sort" aria-label="Order"><option value="new">Newest</option><option value="trending">Trending</option><option value="stars">Most stars</option><option value="pulls">Most used</option><option value="name">A–Z</option></select>
+    </div>
+    <div class="kinds" id="kinds" role="group" aria-label="Kind"></div>
+    <p class="scope" id="scope" hidden><b id="scope-t"></b> · <a href="library.html">All files</a> <button class="btn btn-ghost" id="all-get" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download all</button></p>
+    <p class="msg" id="count" role="status" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+
+    <section class="share" id="share" aria-labelledby="sh-h" hidden>
+      <h2 id="sh-h">Share yours, or use one in your show</h2>
+      <p class="lead">Sharing and taking files into your show happen in <a href="index.html#download">Zcenery Studio</a>: open <b>Library</b> in its menu bar to find venues, artists and scenes and take them into the show, to share this show or one of its artists (share it again under the same name for a new version), and to see your own files. Studio checks the show for problems before you share it. <strong>What you share is public:</strong> anyone can download it.</p>
+      <p class="mute small">This page shows the library: find, download and star files, report one, and keep your page and your file's team.</p>
+    </section>
+    <dialog id="tm" aria-labelledby="t-title">
+      <h2 id="t-title"></h2>
+      <p class="mute small">The team looks after this file: each of them can share a new version of it from Zcenery Studio.</p>
+      <ul class="team" id="t-list"></ul>
+      <form id="t-form" class="row"><label>Add by account name<input type="text" id="t-add" maxlength="24" autocomplete="off"></label><button class="btn btn-primary">Add</button></form>
+      <p class="msg" id="t-msg" role="status" aria-live="polite"></p>
+      <button type="button" class="act" id="t-close" title="Close" aria-label="Close">✕</button>
+    </dialog>
+    <dialog id="sign" aria-labelledby="g-title">
+      <form id="g-form">
+        <h2 id="g-title">Sign in</h2>
+        <p class="mute small" id="g-lead" hidden></p>
+        <button type="button" class="google" id="g-google" hidden></button>
+        <div id="g-fields">
+        <label>Name<input type="text" id="g-name" maxlength="24" autocomplete="username" required></label>
+        <label class="join">Name on your files (optional)<input type="text" id="g-display" maxlength="40" autocomplete="name"></label>
+        <label id="g-passl">Password<input type="password" id="g-pass" maxlength="200" autocomplete="current-password" required></label>
+        <label class="chk join"><input type="checkbox" id="g-ok"> I agree to the <a href="legal/library-rules.html" target="_blank">library rules</a> and read <a href="legal/privacy.html#library" target="_blank">how the library keeps my account</a></label>
+        </div>
+        <p class="msg" id="g-msg" role="status" aria-live="polite"></p>
+        <div class="row"><button class="btn btn-primary" id="g-go">Sign in</button><button type="button" class="btn btn-ghost" id="g-swap"></button></div>
+        <button type="button" class="act" id="g-close" title="Close" aria-label="Close">✕</button>
+      </form>
+    </dialog>
+    <dialog id="st" aria-labelledby="s-title">
+      <h2 id="s-title">Sign in to Studio</h2>
+      <p>Zcenery Studio on this computer asks to use your account <b id="s-name"></b>: to share files under your name and see your own.</p>
+      <p class="mute small">Only say yes if you just clicked <b>Sign in</b> in Studio.</p>
+      <p class="msg" id="s-msg" role="status" aria-live="polite"></p>
+      <div class="row"><button type="button" class="btn btn-primary" id="s-yes">Yes, sign in</button><button type="button" class="btn btn-ghost" id="s-no">No</button></div>
+    </dialog>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap"><div class="led-line"></div>
+    <p><a href="index.html">Home</a> · <a href="features.html">All features</a> · <a href="start.html">Getting started</a> · <a href="legal/privacy.html">Privacy Policy</a> · <a href="legal/licences.html">Licences</a> · <a href="legal/library-rules.html">Library rules</a> · <a href="legal/legal-notice.html">Legal Notice</a></p>
+    <p>© <span id="year">2026</span> Bites &amp; Bytes. Community-built, developed with Claude. No cookies, no trackers.</p>
+  </div>
+</footer>
+<script src="main.js" defer></script>
+<script type="module" src="library.mjs"></script>
+</body>
+</html>

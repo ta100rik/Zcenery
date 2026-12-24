@@ -1,0 +1,32 @@
+# The site is public (20 Dec, Zyad's ask): no login, and search engines may index it.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: headers
+  namespace: zcenery
+spec:
+  headers:
+    stsSeconds: 31536000
+    contentTypeNosniff: true
+    frameDeny: true
+    referrerPolicy: strict-origin-when-cross-origin
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: https-redirect
+  namespace: zcenery
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
+---
+# gzip/brotli for text (HTML, CSS, JS, JSON, SVG); images and PDFs are already compressed.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: compress
+  namespace: zcenery
+spec:
+  compress:
+    minResponseBodyBytes: 1024

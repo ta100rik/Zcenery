@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help · Zcenery</title>
+<meta name="description" content="Answers about Zcenery Studio, the USB stick, DMX, updates and the fader wing. Can&#x27;t find yours? Mail us.">
+<link rel="canonical" href="https://zcenery.nl/help.html">
+<link rel="alternate" hreflang="en" href="https://zcenery.nl/help.html">
+<link rel="alternate" hreflang="nl" href="https://zcenery.nl/nl/help.html">
+<link rel="alternate" hreflang="x-default" href="https://zcenery.nl/help.html">
+<meta property="og:title" content="Help · Zcenery">
+<meta property="og:description" content="Answers about Zcenery Studio, the USB stick, DMX, updates and the fader wing. Can&#x27;t find yours? Mail us.">
+<meta property="og:url" content="https://zcenery.nl/help.html">
+<meta property="og:image" content="https://zcenery.nl/assets/og-image.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zcenery">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0D14">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Zcenery home"><img src="assets/logo-horizontal-dark.svg" alt="Zcenery" width="190" height="34"></a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="index.html#products">Studio &amp; Live</a>
+    <a href="features.html">Features</a>
+    <a href="library.html">Library</a>
+    <a href="help.html">Help</a>
+    <a href="index.html#download">Download</a>
+    <a class="lang" href="nl/help.html" hreflang="nl" lang="nl">NL</a>
+    <a class="btn btn-primary dl-studio" href="https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe" data-more="index.html#download">Download Studio</a>
+  </nav>
+</div></header>
+<main class="legal"><div class="wrap">
+<a class="back" href="index.html">← Back to zcenery.nl</a>
+<h1>Help</h1>
+<p>Quick answers, right here. Can't find yours? <a href="#mail">Mail us</a>.</p>
+<div class="help-find"><input id="help-find" type="search" placeholder="Search help, e.g. USB, DMX, update" aria-label="Search help" autocomplete="off"></div>
+
+<div class="help-list">
+<details class="help-item">
+<summary>How do I install Zcenery Studio?</summary>
+<p>Zcenery Studio is the free app where you prepare your show and make the USB stick for the console.</p>
+<p><strong>Windows</strong></p>
+<ol>
+<li>Download <strong><a href="https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe">Studio for Windows</a></strong>.</li>
+<li>Run the setup file. The beta isn't signed yet, so Windows shows <em>"Windows protected your PC"</em>. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+<li>Start Studio and pick who you are (DJ or artist, event or festival maker, venue technician, lighting designer).</li>
+</ol>
+<p><strong>Mac, Linux and Raspberry Pi:</strong> during the beta, testers get these installers from us. <a href="#mail">Mail us</a> to join the beta. On a Mac, the first start shows a warning: open Studio once, then go to <strong>System Settings › Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>.</p>
+<p><strong>What you need:</strong> a Mac, a Windows or Linux PC, or a Raspberry Pi 4 or 5 for Studio, and a USB stick of 8 GB or more for the console (everything on it is erased). More in <a href="start.html">Getting started</a>.</p>
+</details>
+<details class="help-item">
+<summary>How do I make the USB stick for the console?</summary>
+<p>The console software, <strong>Zcenery Live</strong>, runs from a USB stick. Studio makes that stick for you.</p>
+<ol>
+<li>Plug in a USB stick of <strong>8 GB or more</strong>. Everything on it is erased.</li>
+<li>In Studio, click <strong>Write USB stick…</strong> in the toolbar.</li>
+<li>At step 2, <em>Zcenery Live, the console software</em>, click <strong>Download Zcenery Live</strong>. Studio gets the newest version and checks it.</li>
+<li>Pick the stick, type its name and your computer's password when asked, and click <strong>Write the stick</strong>.</li>
+</ol>
+<p>Studio only lists USB sticks, never the disk your computer runs from. It reads every byte back to check the stick and puts your show in the stick's <strong>shows</strong> folder.</p>
+<p><strong>It fails or the stick isn't listed?</strong> Try another USB port or stick, and make sure no other program has the stick open.</p>
+</details>
+<details class="help-item">
+<summary>The console laptop won't start from the USB stick</summary>
+<ol>
+<li>Plug the stick into the laptop <strong>before</strong> you turn it on.</li>
+<li>Open the boot menu while it starts: often <strong>F12</strong>, <strong>F9</strong> or <strong>Esc</strong> (on some laptops F2 or F10). Pick the USB stick.</li>
+<li>If the laptop refuses the stick, turn <strong>Secure Boot</strong> off in its BIOS/UEFI settings.</li>
+<li>The laptop must be a 64-bit Intel or AMD machine. Apple Silicon Macs can't start the console (they can run Studio).</li>
+</ol>
+<p>Zcenery starts straight into the console. Nothing is installed on the laptop: remove the stick and restart to get your normal system back.</p>
+<p>Still not starting? <a href="#mail">Mail us</a> the laptop's brand and model.</p>
+</details>
+<details class="help-item">
+<summary>My lights don't respond</summary>
+<p>Check these in order:</p>
+<ol>
+<li><strong>Is DMX on?</strong> On the console, open <strong>Settings › DMX</strong>. Pick your USB interface (for example an Enttec DMX USB Pro), or turn on <strong>Art-Net</strong> or <strong>sACN</strong> for a network node.</li>
+<li><strong>Cables and power:</strong> the fixtures have power, and the DMX cable runs from the interface to the first fixture and on from fixture to fixture. A terminator on the last fixture helps on long lines.</li>
+<li><strong>Addresses:</strong> each fixture's DMX address on its own display must match the address in Studio. Studio's <strong>Problems</strong> list warns about overlapping channels and fixtures past channel 512.</li>
+<li><strong>Mode:</strong> the fixture's channel mode (for example 8-channel or 16-channel) must match the one in Studio.</li>
+<li><strong>Art-Net/sACN:</strong> the console laptop and the node must be on the same wired network and universe.</li>
+<li><strong>Blackout:</strong> make sure blackout isn't on and the grand master is up.</li>
+</ol>
+<p>Still dark? <a href="#mail">Mail us</a> the fixture model, the interface and a photo of the fixture's display.</p>
+</details>
+<details class="help-item">
+<summary>How do updates work?</summary>
+<p><strong>Studio</strong> checks for a new version by itself, shows what's new, and installs only after you say yes. Every update is signed by Zcenery; Studio refuses a file that isn't.</p>
+<p><strong>The console</strong> never goes online. To update it, write a new USB stick with Studio (it downloads the newest Zcenery Live), or use a signed update file on a stick. If an update goes wrong, the console goes back to the previous version.</p>
+<p>All versions are listed on <a href="https://github.com/ta100rik/zcenery-releases/releases">GitHub releases</a>.</p>
+</details>
+<details class="help-item">
+<summary>Frequently asked questions</summary>
+<p><strong>Is everything really free?</strong> Yes. No feature is ever locked behind a licence, a dongle or a brand of hardware.</p>
+<p><strong>Do I need the wing (fader panel)?</strong> No. A laptop, a DMX interface or Art-Net node and a few fixtures are enough; the faders and keys appear on screen.</p>
+<p><strong>Which laptop do I need?</strong> Any 64-bit Intel or AMD laptop or PC that can start from USB. A touchscreen helps; for touch on screen 2, connect its USB cable too. A Raspberry Pi 5 image is in testing.</p>
+<p><strong>Will it erase my laptop?</strong> No. Zcenery runs from the USB stick; restart without it to get your normal system back.</p>
+<p><strong>Does it need the internet?</strong> No. No account, no cloud, no telemetry. The console never goes online; it uses the network only for Art-Net and sACN.</p>
+<p><strong>How is Zcenery built?</strong> With Claude, an AI assistant by Anthropic. Zyad decides what gets built and checks the results; a change is merged only once its tests pass.</p>
+</details>
+</div>
+<p class="help-none" id="help-none" hidden>Nothing found. Mail us below.</p>
+
+<h2 id="mail">Mail us</h2>
+<p>Write to <strong>info@zcenery.nl</strong>, in English or Dutch. Pick a topic:</p>
+<div class="help-mail">
+<a class="btn btn-primary" href="mailto:info@zcenery.nl?subject=Question">Question</a>
+<a class="btn btn-ghost" href="mailto:info@zcenery.nl?subject=Problem">Problem</a>
+<a class="btn btn-ghost" href="mailto:info@zcenery.nl?subject=Hardware%20or%20order">Hardware or order</a>
+<a class="btn btn-ghost" href="mailto:privacy@zcenery.nl?subject=Privacy">Privacy</a>
+</div>
+</div></main>
+<footer><div class="wrap"><div class="led-line"></div>
+<p><a href="legal/privacy.html">Privacy Policy</a> · <a href="legal/licences.html">Licences</a> · <a href="legal/legal-notice.html">Legal Notice</a> · <a href="legal/library-rules.html">Library rules</a></p>
+<p>© 2026 Bites &amp; Bytes. Community-built. No cookies, no trackers.</p>
+</div></footer>
+<script src="main.js" defer></script>
+</body>
+</html>

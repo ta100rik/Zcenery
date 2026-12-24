@@ -1,0 +1,4 @@
+# Windows: put Microsoft's C++ runtime inside the program. Without this Zcenery Studio needs
+# VCRUNTIME140.dll, which many PCs don't have, and then it doesn't start.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

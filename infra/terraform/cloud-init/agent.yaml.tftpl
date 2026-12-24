@@ -1,0 +1,15 @@
+#cloud-config
+# k3s worker. It keeps retrying until the server is up.
+package_update: true
+packages: [curl]
+runcmd:
+  - |
+    set -eu
+    IFACE=$(ip -o -4 addr show | awk '$4 ~ /^${private_ip}\// {print $2}')
+    until [ -n "$IFACE" ]; do sleep 2; IFACE=$(ip -o -4 addr show | awk '$4 ~ /^${private_ip}\// {print $2}'); done
+    PUBLIC_IP=$(curl -sf http://169.254.169.254/hetzner/v1/metadata/public-ipv4)
+    until curl -sk --max-time 3 https://${server_ip}:6443/ping >/dev/null; do sleep 5; done
+    curl -sfL https://get.k3s.io | INSTALL_K3S_CHANNEL='${channel}' K3S_TOKEN='${token}' K3S_URL='https://${server_ip}:6443' sh -s - agent \
+      --node-ip ${private_ip} \
+      --node-external-ip "$PUBLIC_IP" \
+      --flannel-iface "$IFACE"

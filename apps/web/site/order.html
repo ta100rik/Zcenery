@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price and parts · Zcenery</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0D14">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Zcenery home"><img src="assets/logo-horizontal-dark.svg" alt="Zcenery" width="190" height="34"></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html#products">Studio &amp; Live</a>
+      <a href="features.html">Features</a>
+      <a href="library.html">Library</a>
+      <a href="help.html">Help</a>
+      <a href="index.html#download">Download</a>
+      <a class="lang" href="nl/index.html" hreflang="nl" lang="nl" title="Nederlands">NL</a>
+      <a class="btn btn-primary dl-studio" href="https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe" data-more="index.html#download">Download Studio</a>
+    </nav>
+  </div>
+</header>
+<main class="shop" id="main"><div class="wrap">
+<span class="eyebrow" id="eyebrow">Your console</span>
+<h1 id="title">Price and parts</h1>
+<p id="osum"></p>
+<p class="cfgback"><a id="back" href="configurator.html">← Change the configuration</a> · <a href="store.html">Single parts: the parts store</a></p>
+<p class="notyet" id="notyet" role="note"><b>Not orderable yet: we are still testing.</b> <span lang="nl">Nog niet te bestellen: we testen nog.</span></p>
+
+<section class="state" id="state" hidden aria-live="polite"></section>
+
+<form id="f" novalidate>
+  <section class="card2" id="what">
+    <h2><span class="no">01</span>How you want it</h2>
+    <div class="pick" id="routes" role="radiogroup" aria-label="DIY parts kit or delivered">
+      <label><input type="radio" name="kind" value="diy"><span><b>DIY parts kit</b><small>Every part of this configuration in one box. You solder and build it. 3 to 4 weeks.</small></span></label>
+      <label><input type="radio" name="kind" value="built"><span><b>Delivered, ready to play</b><small>Built and tested by us. Plug in your laptop and play. 4 to 6 weeks.</small></span></label>
+    </div>
+    <label class="chk" id="printsRow"><input type="checkbox" name="prints"> Add the printed parts (we print them for you)</label>
+    <p class="fine">Rather buy everything yourself? The parts list below has the shops, and the design and software are free.</p>
+  </section>
+
+  <section class="card2">
+    <h2><span class="no">02</span>Price<span class="tot" id="ptot"></span></h2>
+    <table class="sum plines"><tbody id="rows"></tbody></table>
+    <p class="fine" id="pnote"></p>
+  </section>
+
+  <section class="card2" id="buy">
+    <h2><span class="no">03</span>Parts list<span class="tot" id="otot"></span></h2>
+    <div class="row"><button type="button" class="btn btn-ghost" id="bCsv">⬇ CSV</button><button type="button" class="btn btn-ghost" id="bPdf">⎙ PDF</button><button type="button" class="btn btn-ghost" id="bLink">🔗 Copy link</button></div>
+    <p class="msg" id="linkMsg" role="status" aria-live="polite"></p>
+    <div class="order" id="order"></div>
+    <div class="warn" id="owarn"></div>
+    <p class="fine">Prices are estimates (December 2026). Check before paying.</p>
+  </section>
+
+  <div id="shop" hidden>
+  <section class="card2">
+    <h2><span class="no" id="n4">04</span>Delivery and payment</h2>
+    <div class="pick" role="radiogroup" aria-label="Delivery">
+      <label><input type="radio" name="ship" value="NL" checked><span><b>Netherlands</b><small>PostNL, tracked</small></span></label>
+      <label><input type="radio" name="ship" value="BE"><span><b>Belgium</b><small>PostNL, tracked</small></span></label>
+      <label><input type="radio" name="ship" value="pickup"><span><b>Pick it up</b><small>In Bussum, free; we mail you the address</small></span></label>
+    </div>
+    <div class="pick" role="radiogroup" aria-label="Payment" style="margin-top:10px">
+      <label><input type="radio" name="pay" value="deposit" checked><span><b>Half now, the rest before we ship</b><small>We mail you a link for the rest when it is ready</small></span></label>
+      <label><input type="radio" name="pay" value="all"><span><b>Everything now</b><small>One payment</small></span></label>
+    </div>
+  </section>
+
+  <section class="card2">
+    <h2><span class="no" id="n5">05</span>Your details</h2>
+    <div class="form">
+      <label class="wide">Name<input name="name" autocomplete="name" required maxlength="80"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+      <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="24"></label>
+      <label class="wide">Street and house number<input name="street" autocomplete="street-address" required maxlength="120"></label>
+      <label>Postcode<input name="postcode" autocomplete="postal-code" required maxlength="10"></label>
+      <label>Town<input name="city" autocomplete="address-level2" required maxlength="60"></label>
+      <label>Country<select name="country" autocomplete="country"><option value="NL">Netherlands</option><option value="BE">Belgium</option></select></label>
+      <label class="wide">Note (optional)<textarea name="note" rows="2" maxlength="500"></textarea></label>
+      <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <p class="fine" style="margin-top:10px">We use your details only for this order: see the <a href="legal/privacy.html">privacy policy</a>. You may withdraw within 14 days of receiving it, without a reason<span id="kitnote">. A kit you have already soldered can lose value: we may take that off the refund</span>.</p>
+    <label class="chk"><input type="checkbox" name="terms" required> I agree to the <a href="legal/terms.html" target="_blank">terms of sale</a> and know my right to withdraw.</label>
+    <div class="pay"><button class="btn btn-primary" id="go" type="submit">Pay</button><span id="msg" role="status" aria-live="polite"></span></div>
+  </section>
+  </div>
+</form>
+</div></main>
+
+<footer><div class="wrap"><div class="led-line"></div>
+<p><a href="index.html">Home</a> · <a href="features.html">All features</a> · <a href="start.html">Getting started</a> · <a href="legal/privacy.html">Privacy Policy</a> · <a href="legal/licences.html">Licences</a> · <a href="legal/legal-notice.html">Legal Notice</a> · <a href="legal/terms.html">Terms of sale</a></p>
+<p>© 2026 Bites &amp; Bytes. Community-built. No cookies, no trackers.</p>
+</div></footer>
+<script src="main.js" defer></script>
+<script src="console.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),f=$('#f');
+const fmt=v=>'€ '+v.toFixed(2),esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const COL={tax:'#8A94A8',zc:'#FFB224',zyad:'#FF3D81'};
+/* this page: the price, the parts list and (where ordering is open) the order, for the console in the address (console.js) or the store's parts */
+const parts=Q.get('kind')==='parts',lines=ZC.parseLines(Q.get('lines')),cfg=parts?null:(ZC.fromQuery(location.search)||ZC.fix(ZC.PRESETS.minimal));
+f.kind.value=Q.get('route')==='diy'?'diy':'built';f.prints.checked=Q.get('prints')==='1';
+let open=false;
+const val=n=>(f.querySelector(`[name=${n}]:checked`)||{}).value;
+function quote(){return parts?ZC.storePrice(lines,{ship:open?val('ship'):''}):ZC.price(cfg,{route:val('kind')==='diy'?'diy':'built',prints:f.prints.checked,ship:open?val('ship'):''})}
+function renderPrice(){const P=quote(),diy=!parts&&val('kind')==='diy';
+  $('#printsRow').hidden=!diy;$('#kitnote').hidden=!diy&&!parts;
+  if(!P){$('#rows').innerHTML=`<tr><td>${parts?'No parts picked yet.':'No console: there is nothing to build or buy from us. Buy the parts below yourself, or add a fader module.'}</td><td></td></tr>`;$('#ptot').textContent='';$('#pnote').textContent='';$('#go').disabled=true;return}
+  const p=(q,w)=>q+' '+w+(q===1?'':'s'),what=parts?'these parts':['the programmer',p(cfg.n,'fader module')].concat(cfg.kb?[p(cfg.kb,'key module')]:[]).join(', ');
+  const L=[...(parts?P.items.map(x=>[x.q+' × '+x.name,x.eur/(1+ZC.VAT),fmt(x.unit)+' each incl. VAT, what we pay']):[['Parts',P.parts,'Everything in the parts list below except the screens, at the lowest prices we found (excl. VAT)']]),
+    ...(P.prints?[['Printed parts',P.prints,'PLA and printer wear for '+what]]:[]),
+    ['Work',P.work,(Math.round(P.hours*100)/100)+' h × €'+ZC.RATE+' per hour: '+(diy||parts?'picking, checking and packing the parts':'building and testing, paid to the builder')],['Box and fees',P.box,'Box, filling and the payment fee'],
+    ...(P.ship?[['Shipping',P.ship,'PostNL, what it costs us']]:[])];
+  const now=val('pay')==='all'?P.total:P.deposit;
+  $('#rows').innerHTML=L.map(([n,v,w])=>`<tr><td>${esc(n)}<small>${esc(w)}</small></td><td class="n">${fmt(v)}</td></tr>`).join('')+
+    `<tr class="m"><td>Margin<small>${parts?ZC.STORE_FEE.pct+' % of the parts, for warranty and support.':'€'+ZC.MARGIN.base+' per order plus '+ZC.MARGIN.pct+' % of the parts ('+fmt(ZC.MARGIN.base)+' + '+fmt(P.margin-ZC.MARGIN.base)+'), so a bigger console also pays for its warranty and support.'} This is where it goes:</small><div class="mbar" role="img" aria-label="${esc(P.split.map(x=>x.name+' '+fmt(x.eur)).join(', '))}">${P.split.map(x=>`<span style="width:${x.pct}%;background:${COL[x.k]}"></span>`).join('')}</div><ul class="slegend">${P.split.map(x=>`<li><i style="background:${COL[x.k]}"></i><b>${esc(x.name)} ${x.pct} %: ${fmt(x.eur)}</b> · ${esc(x.what)}</li>`).join('')}</ul></td><td class="n">${fmt(P.margin)}</td></tr>`+
+    `<tr><td>Price excl. VAT</td><td class="n">${fmt(P.excl)}</td></tr><tr><td>VAT 21 %<small>Goes to the tax office</small></td><td class="n">${fmt(P.vat)}</td></tr>`+
+    `<tr class="t"><td>Price incl. VAT<small>${parts?'':diy?'Every part for '+esc(what)+(f.prints.checked?', with the printed parts':'; you print the parts yourself')+'. You solder and build it.':'Built and tested: '+esc(what)+'. Plug in your laptop and play.'}${open?'':' Shipping comes on top.'}</small></td><td class="n">${fmt(P.total)}</td></tr>`+
+    (open?`<tr class="now"><td>Pay now${val('pay')==='all'?'':'<small>The rest, '+fmt(P.total-now)+', before we ship</small>'}</td><td class="n">${fmt(now)}</td></tr>`:'');
+  $('#ptot').textContent=fmt(P.total);$('#go').textContent='Pay '+fmt(now);$('#go').disabled=false;
+  $('#pnote').textContent='Prices checked on '+ZC.PRICED+'. Part prices move, so the price follows them.'}
+/* the parts list (was the configurator's Buy list): only parts that have been ordered and tried show a price and a shop link */
+function renderParts(){if(parts)return;const{R,W}=ZC.order(cfg);
+  const sum=L=>{const o=L.filter(r=>r.ordered);return o.length?[o.reduce((a,r)=>a+r.lo,0),o.reduce((a,r)=>a+r.hi,0)]:null};
+  const row=r=>`<tr><td>${esc(r.part)}</td><td class="n">${r.q}</td><td class="n">${r.ordered?ZC.range(r.lo,r.hi):''}</td><td>${r.ordered?`<a href="${r.buy}" target="_blank" rel="noopener">${ZC.shop(r.buy)}</a>`:''}</td></tr>`;
+  $('#order').innerHTML=ZC.groups(R).map(G=>{const t=sum(G.R);return`<details><summary><span>${esc(G.g)}</span><b>${t?'€ '+ZC.range(t[0],t[1]):''}</b></summary><div class="scroll"><table class="sum"><tbody>${G.R.map(row).join('')}</tbody></table></div></details>`}).join('');
+  const t=sum(R);$('#otot').textContent=t?'≈ €'+ZC.range(t[0],t[1])+' for the parts with a price':'';
+  $('#owarn').innerHTML=['Prices and shop links are shown only for parts we have ordered and are testing. The other parts get theirs once they are chosen.'].concat(W).map(w=>`<p>${esc(w)}</p>`).join('')}
+function head(){$('#what').hidden=parts||!ZC.price(cfg);$('#buy').hidden=parts;$('#n4').textContent=parts?'03':'04';$('#n5').textContent=parts?'04':'05';
+  $('#eyebrow').textContent=parts?'Parts store':'Your console';$('#title').textContent=parts?'Your parts':'Price and parts';
+  $('#osum').textContent=parts?lines.map(l=>l.q+' × '+ZC.STORE.find(x=>x.id===l.id).name).join(' · '):ZC.summary(cfg);
+  $('#back').href=parts?'store.html?lines='+ZC.lineString(lines):'configurator.html?'+ZC.toQuery(cfg);$('#back').textContent=parts?'← Change the parts':'← Change the configuration'}
+const keep=()=>{if(parts)return;try{history.replaceState(null,'','order.html?'+ZC.toQuery(cfg)+'&route='+val('kind')+(f.prints.checked&&val('kind')==='diy'?'&prints=1':''))}catch(e){}};
+f.addEventListener('change',e=>{if(e.target.name==='country'&&val('ship')!=='pickup')f.ship.value=f.country.value;if(e.target.name==='ship'&&e.target.value!=='pickup')f.country.value=e.target.value;renderPrice();keep()});
+$('#bLink').onclick=async()=>{const u=location.href;let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch(e){}$('#linkMsg').textContent=ok?'Link copied: whoever opens it sees this console, price and parts list.':'Copy this link: '+u};
+$('#bCsv').onclick=()=>{const{R}=ZC.order(cfg),q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const csv=['Zcenery order list: '+ZC.summary(cfg),'',['Part','Qty','Est. min EUR','Est. max EUR','Link'].map(q).join(',')].concat(R.map(r=>[r.part,r.q,r.ordered?ZC.eur(r.lo):'',r.ordered?ZC.eur(r.hi):'',r.ordered?r.buy:''].map(q).join(','))).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='zcenery-order-list.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('#bPdf').onclick=()=>{const d=[...document.querySelectorAll('#order details:not([open])')];d.forEach(x=>x.open=true);print();d.forEach(x=>x.open=false)};
+f.addEventListener('submit',async e=>{e.preventDefault();if(!open)return;const m=$('#msg');m.className='';
+  const c=Object.fromEntries(['name','email','phone','street','postcode','city','country'].map(k=>[k,f[k].value]));
+  const body={kind:parts?'parts':val('kind'),config:cfg?ZC.toQuery(cfg):'',lines:ZC.lineString(lines),prints:f.prints.checked,ship:val('ship'),pay:val('pay'),customer:c,note:f.note.value,terms:f.terms.checked,website:f.website.value,lang:'en'};
+  $('#go').disabled=true;m.textContent='One moment…';
+  try{const r=await fetch('/api/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),j=await r.json();
+    if(j.checkout){location.href=j.checkout;return}
+    if(j.id){history.replaceState(null,'','order.html?id='+j.id+'&t='+j.t);return show(j.id,j.t)}
+    m.className='err';m.textContent=j.error||'That did not work.'}catch{m.className='err';m.textContent='No connection: try again.'}
+  $('#go').disabled=false});
+/* back from Mollie (or an order link from the mail): the order's own state */
+const STATE={waiting:'Waiting for your payment',"deposit-paid":'Deposit paid: thank you!',paid:'Paid in full: thank you!'};
+async function show(id,t,tries=0){const s=$('#state');s.hidden=false;f.hidden=true;$('.cfgback').hidden=true;$('#osum').hidden=true;$('#title').textContent='Your order';$('#eyebrow').textContent='Order';
+  const r=await fetch('/api/order/'+encodeURIComponent(id)+'?t='+encodeURIComponent(t)).catch(()=>null),j=r&&r.ok?await r.json():null;
+  if(!j){s.innerHTML='<h2>Order not found</h2><p>Check the link in your mail, or mail us: info@zcenery.nl.</p>';return}
+  s.innerHTML=`<h2>${STATE[j.status]||j.status}</h2><p>Order <b>${esc(j.id)}</b> · ${esc(j.summary)}</p><table class="sum"><tbody>${j.rows.map(([n,v])=>`<tr><td>${esc(n)}</td><td class="n">${fmt(v)}</td></tr>`).join('')}<tr><td>VAT 21 %</td><td class="n">${fmt(j.vat)}</td></tr><tr class="t"><td>Total incl. VAT</td><td class="n">${fmt(j.total)}</td></tr><tr><td>Paid</td><td class="n">${fmt(j.paid)}</td></tr><tr class="now"><td>Still to pay</td><td class="n">${fmt(j.due)}</td></tr></tbody></table>`+
+    (j.status==='waiting'?(j.mollie?'<p>Not paid yet. If you just paid, this page updates in a moment.</p><div class="pay"><button class="btn btn-primary" id="again">Pay now</button></div>':'<p class="okmsg">Order saved (test without payments). We mailed info@.</p>'):
+    j.due>0?'<p class="okmsg">We have mailed you a confirmation. You pay the rest before we ship.</p><div class="pay"><button class="btn btn-ghost" id="again">Pay the rest now ('+fmt(j.due)+')</button></div>':'<p class="okmsg">We have mailed you a confirmation.</p>');
+  const a=$('#again');if(a)a.onclick=async()=>{a.disabled=true;const x=await (await fetch('/api/order/'+id+'/pay?t='+t,{method:'POST'})).json().catch(()=>({}));if(x.checkout)location.href=x.checkout;else a.disabled=false};
+  if(j.status==='waiting'&&j.mollie&&tries<5)setTimeout(()=>show(id,t,tries+1),3000)}
+if(Q.get('id')){f.hidden=true}else{head();renderPrice();renderParts()}
+/* ordering exists only where the server says so (the test site while we test) */
+fetch('/api/order/open').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;open=true;
+  $('#notyet').innerHTML=j.test?'<b>Test shop:</b> '+(j.payments?'Mollie test payments, no real money moves.':'no payments yet: orders are only saved.'):'';$('#notyet').hidden=!j.test;
+  if(Q.get('id'))show(Q.get('id'),Q.get('t')||'');else{$('#shop').hidden=false;renderPrice()}}).catch(()=>{});
+}
+</script>
+</body>
+</html>

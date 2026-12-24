@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Zcenery
+Description=Zcenery start screen: the logo and a thin bar while the console starts (D87)
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/zcenery
+ScriptFile=/usr/share/plymouth/themes/zcenery/zcenery.script

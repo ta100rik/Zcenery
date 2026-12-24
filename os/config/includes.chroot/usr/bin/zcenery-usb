@@ -1,0 +1,38 @@
+#!/bin/sh
+# Mounts a USB stick someone plugs into the console at /media/<partition>, so the shows on it
+# are in Show files → USB (D84). Never the stick Zcenery started from (its shows are already
+# in This console, D63). Usage: zcenery-usb add|remove sdb1
+set -u
+dev=/dev/$2
+dir=/media/$2
+
+if [ "$1" = remove ]; then
+  umount -l "$dir" 2>/dev/null
+  rmdir "$dir" 2>/dev/null
+  exit 0
+fi
+
+# The disk a partition (or whole disk) belongs to, from the kernel itself: lsblk needs udev's
+# notes, which may not be there yet this early in the start.
+disk() {
+  b=$(basename "$(readlink -f "$1")")
+  if [ -e "/sys/class/block/$b/partition" ]; then
+    basename "$(readlink -f "/sys/class/block/$b/..")"
+  else
+    echo "$b"
+  fi
+}
+# The stick Zcenery started from: its ISO is mounted at /run/live/medium; on a Raspberry Pi
+# (D182) the system itself is on it.
+for src in $(findmnt -no SOURCE /run/live/medium 2>/dev/null) $(findmnt -no SOURCE / 2>/dev/null); do
+  [ -b "$src" ] && [ "$(disk "$src")" = "$(disk "$dev")" ] && exit 0
+done
+case $(blkid -o value -s TYPE "$dev") in
+  vfat | exfat) type=auto ;;
+  ntfs) type=ntfs3 ;;
+  *) exit 0 ;;
+esac
+mkdir -p "$dir"
+# sync: a show saved here is on the stick at once, also when it is pulled out right after.
+mount -t "$type" -o uid=zcenery,gid=zcenery,umask=022,sync,nosuid,nodev,noexec "$dev" "$dir" \
+  || { rmdir "$dir"; exit 1; }

@@ -1,0 +1,14 @@
+[package]
+name = "lc-wing"
+description = "The fader wing's messages (M9, D24): the module bus inside the wing and USB MIDI to the console. no_std, shared by the Pico firmware and the console."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+# Tests sit in tests/ beside src/, as unit tests of the files they test (see ARCHITECTURE.md),
+# not as separate test programs.
+autotests = false
+
+[lints]
+workspace = true

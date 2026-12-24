@@ -1,0 +1,10 @@
+// Restart and Shut down from Settings (D80). The kiosk user may always power
+// off or restart the console: greetd's session is not always seen as an
+// "active local" one, and other sessions or inhibitors must not block it.
+polkit.addRule(function (action, subject) {
+  if (subject.user == "zcenery" &&
+      (action.id.indexOf("org.freedesktop.login1.power-off") == 0 ||
+       action.id.indexOf("org.freedesktop.login1.reboot") == 0)) {
+    return polkit.Result.YES;
+  }
+});

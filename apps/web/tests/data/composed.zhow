@@ -1,0 +1,2065 @@
+{
+  "festival": {
+    "name": "Schoolzaal-Oost",
+    "trans": [
+      {
+        "id": 1,
+        "mini": true,
+        "name": "Blackout, then walk-in",
+        "zcenes": [
+          {
+            "at": 0,
+            "f": {},
+            "fade": 1,
+            "fx": [],
+            "g": {
+              "All": {
+                "dim": 0
+              }
+            },
+            "hold": 2,
+            "name": "Blackout",
+            "trig": "go"
+          },
+          {
+            "at": 0,
+            "f": {},
+            "fade": 2,
+            "fx": [],
+            "g": {
+              "All": {
+                "dim": 30,
+                "hue": 30,
+                "sat": 40
+              }
+            },
+            "name": "Walk-in",
+            "trig": "go"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "mini": true,
+        "name": "Straight on",
+        "zcenes": []
+      },
+      {
+        "id": 3,
+        "mini": true,
+        "name": "Short blackout",
+        "zcenes": [
+          {
+            "at": 0,
+            "f": {},
+            "fade": 0.5,
+            "fx": [],
+            "g": {
+              "All": {
+                "dim": 0
+              }
+            },
+            "hold": 1.5,
+            "name": "Blackout",
+            "trig": "go"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "mini": true,
+        "name": "Straight on",
+        "zcenes": []
+      },
+      {
+        "id": 5,
+        "mini": true,
+        "name": "Straight on",
+        "zcenes": []
+      },
+      {
+        "id": 6,
+        "mini": true,
+        "name": "Straight on",
+        "zcenes": []
+      }
+    ],
+    "zingers": [
+      {
+        "auto": false,
+        "fixtures": [],
+        "groups": [],
+        "name": "Klas 4B",
+        "slot": "19:30",
+        "trans": 2,
+        "zongs": [
+          {
+            "bpm": 96,
+            "len": 150,
+            "live": false,
+            "name": "Welkom",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0,
+                "f": {},
+                "fade": 3,
+                "fx": [],
+                "g": {
+                  "Eurospots": {
+                    "dim": 60
+                  },
+                  "Fresnels": {
+                    "dim": 70,
+                    "hue": 30,
+                    "sat": 40
+                  }
+                },
+                "name": "Podium warm",
+                "trig": "go"
+              },
+              {
+                "at": 60,
+                "f": {},
+                "fade": 4,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 3,
+                      "shape": "Random",
+                      "size": 100,
+                      "spread": 360
+                    },
+                    "grp": "Pixel bars",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Ledpars": {
+                    "dim": 50,
+                    "hue": 235,
+                    "sat": 100
+                  },
+                  "Pixel bars": {
+                    "dim": 60,
+                    "hue": 185,
+                    "sat": 40
+                  }
+                },
+                "name": "Sterrenhemel",
+                "trig": "time"
+              }
+            ]
+          },
+          {
+            "bpm": 132,
+            "len": 200,
+            "live": false,
+            "name": "Schoolband rockt",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0,
+                "f": {},
+                "fade": 0.5,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35
+                      },
+                      "rate": 0.5,
+                      "shape": "Sine",
+                      "size": 90,
+                      "spread": 90
+                    },
+                    "grp": "Moving spots",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 2.2,
+                      "shape": "Square",
+                      "size": 100,
+                      "spread": 360
+                    },
+                    "grp": "Pixel bars",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Fresnels": {
+                    "dim": 60,
+                    "hue": 30,
+                    "sat": 20
+                  },
+                  "Ledpars": {
+                    "dim": 100,
+                    "hue": 0,
+                    "sat": 100
+                  },
+                  "Moving spots": {
+                    "dim": 100,
+                    "hue": 30,
+                    "sat": 0,
+                    "tilt": 25,
+                    "zoom": 10
+                  }
+                },
+                "name": "Gitaar",
+                "trig": "go"
+              },
+              {
+                "at": 33,
+                "f": {},
+                "fade": 0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 2.2,
+                      "shape": "Saw",
+                      "size": 100,
+                      "spread": 0
+                    },
+                    "grp": "Pixel bars",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 8,
+                      "shape": "Square",
+                      "size": 100,
+                      "spread": 0
+                    },
+                    "grp": "Ledpars",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Ledpars": {
+                    "dim": 100,
+                    "hue": 0,
+                    "sat": 100
+                  },
+                  "Pixel bars": {
+                    "dim": 100,
+                    "hue": 0,
+                    "sat": 100
+                  }
+                },
+                "name": "Drumsolo",
+                "trig": "bar"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "auto": false,
+        "fixtures": [],
+        "groups": [],
+        "name": "De Docenten",
+        "slot": "20:15",
+        "trans": 2,
+        "zongs": [
+          {
+            "bpm": 110,
+            "len": 180,
+            "live": false,
+            "name": "Verrassing",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0,
+                "f": {},
+                "fade": 1,
+                "fx": [],
+                "g": {
+                  "Eurospots": {
+                    "dim": 70
+                  },
+                  "Moving spots": {
+                    "dim": 100,
+                    "hue": 30,
+                    "sat": 0,
+                    "tilt": -10,
+                    "zoom": 6
+                  }
+                },
+                "name": "Spotlight",
+                "trig": "go"
+              },
+              {
+                "at": 17,
+                "f": {},
+                "fade": 1,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "hue",
+                      "base": {
+                        "sat": 100
+                      },
+                      "rate": 0.15,
+                      "shape": "Sine",
+                      "size": 180,
+                      "spread": 360
+                    },
+                    "grp": "Pixel bars",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "hue",
+                      "base": {
+                        "sat": 100
+                      },
+                      "rate": 0.5,
+                      "shape": "Square",
+                      "size": 180,
+                      "spread": 360
+                    },
+                    "grp": "Ledpars",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35
+                      },
+                      "rate": 0.3,
+                      "shape": "Sine",
+                      "size": 25,
+                      "spread": 0,
+                      "with": "tilt"
+                    },
+                    "grp": "Moving spots",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Fresnels": {
+                    "dim": 70,
+                    "hue": 330,
+                    "sat": 60
+                  },
+                  "Ledpars": {
+                    "dim": 100,
+                    "hue": 0,
+                    "sat": 100
+                  },
+                  "Pixel bars": {
+                    "dim": 100,
+                    "hue": 0,
+                    "sat": 100
+                  }
+                },
+                "name": "Regenboog",
+                "trig": "bar"
+              }
+            ]
+          },
+          {
+            "bpm": 124,
+            "len": 220,
+            "live": false,
+            "name": "Slotlied",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0,
+                "f": {},
+                "fade": 2,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 1,
+                      "shape": "Sine",
+                      "size": 100,
+                      "spread": 360
+                    },
+                    "grp": "Pixel bars",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35
+                      },
+                      "rate": 0.15,
+                      "shape": "Sine",
+                      "size": 50,
+                      "spread": 90,
+                      "with": "tilt"
+                    },
+                    "grp": "Moving spots",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Fresnels": {
+                    "dim": 100,
+                    "hue": 30,
+                    "sat": 0
+                  },
+                  "Ledpars": {
+                    "dim": 100,
+                    "hue": 55,
+                    "sat": 100
+                  },
+                  "Pixel bars": {
+                    "dim": 100,
+                    "hue": 30,
+                    "sat": 100
+                  }
+                },
+                "name": "Iedereen",
+                "trig": "go"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "auto": false,
+        "fixtures": [],
+        "groups": [],
+        "name": "Froukje",
+        "slot": "21:15",
+        "trans": 4,
+        "zongs": [
+          {
+            "bpm": 90,
+            "len": 75,
+            "live": false,
+            "name": "Intro",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0,
+                "f": {},
+                "fade": 4,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 0.25,
+                      "shape": "Sine",
+                      "size": 100,
+                      "spread": 0
+                    },
+                    "grp": "Ledbars",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 85,
+                    "zoom": 20
+                  },
+                  "Haze": {
+                    "dim": 40
+                  },
+                  "Ledbars": {
+                    "dim": 50,
+                    "hue": 330,
+                    "sat": 100
+                  },
+                  "Washes midden": {
+                    "dim": 60,
+                    "hue": 330,
+                    "sat": 100,
+                    "zoom": 40
+                  }
+                },
+                "name": "Opkomst",
+                "trig": "go"
+              },
+              {
+                "at": 0,
+                "f": {
+                  "201": {
+                    "dim": 80,
+                    "hue": 30,
+                    "sat": 60
+                  },
+                  "202": {
+                    "dim": 80,
+                    "hue": 30,
+                    "sat": 60
+                  },
+                  "203": {
+                    "dim": 80,
+                    "hue": 30,
+                    "sat": 60
+                  },
+                  "204": {
+                    "dim": 80,
+                    "hue": 30,
+                    "sat": 60
+                  },
+                  "205": {
+                    "dim": 80,
+                    "hue": 30,
+                    "sat": 60
+                  },
+                  "206": {
+                    "dim": 80,
+                    "hue": 30,
+                    "sat": 60
+                  },
+                  "1101": {
+                    "dim": 45
+                  }
+                },
+                "fade": 3,
+                "fx": [],
+                "g": {},
+                "name": "Amber wash",
+                "trig": "go"
+              }
+            ]
+          },
+          {
+            "bpm": 116,
+            "len": 215,
+            "live": false,
+            "name": "Groter dan ik",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0,
+                "f": {},
+                "fade": 2,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "tilt",
+                      "rate": 0.3,
+                      "shape": "Sine",
+                      "size": 30,
+                      "spread": 360
+                    },
+                    "grp": "Spots achter",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 85,
+                    "zoom": 20
+                  },
+                  "Haze": {
+                    "dim": 40
+                  },
+                  "Spots achter": {
+                    "dim": 70,
+                    "hue": 330,
+                    "sat": 30,
+                    "tilt": -20,
+                    "zoom": 12
+                  },
+                  "Washes midden": {
+                    "dim": 80,
+                    "hue": 330,
+                    "sat": 70,
+                    "zoom": 35
+                  }
+                },
+                "name": "Couplet",
+                "trig": "go"
+              },
+              {
+                "at": 17,
+                "f": {},
+                "fade": 0.5,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35
+                      },
+                      "rate": 0.5,
+                      "shape": "Sine",
+                      "size": 90,
+                      "spread": 90
+                    },
+                    "grp": "Spots achter",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 1.93,
+                      "shape": "Square",
+                      "size": 100,
+                      "spread": 360
+                    },
+                    "grp": "Ledbars",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 85,
+                    "zoom": 20
+                  },
+                  "Haze": {
+                    "dim": 40
+                  },
+                  "Ledbars": {
+                    "dim": 100,
+                    "hue": 300,
+                    "sat": 100
+                  },
+                  "Spots achter": {
+                    "dim": 100,
+                    "hue": 30,
+                    "sat": 0,
+                    "tilt": 25,
+                    "zoom": 10
+                  },
+                  "Washes midden": {
+                    "dim": 100,
+                    "hue": 300,
+                    "sat": 100
+                  }
+                },
+                "name": "Refrein",
+                "trig": "bar"
+              },
+              {
+                "at": 65,
+                "f": {},
+                "fade": 4,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 0.25,
+                      "shape": "Sine",
+                      "size": 100,
+                      "spread": 0
+                    },
+                    "grp": "Washes midden",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 85,
+                    "zoom": 20
+                  },
+                  "Haze": {
+                    "dim": 40
+                  },
+                  "Washes midden": {
+                    "dim": 60,
+                    "hue": 330,
+                    "sat": 40
+                  }
+                },
+                "name": "Slot",
+                "trig": "bar"
+              }
+            ]
+          },
+          {
+            "bpm": 72,
+            "len": 230,
+            "live": false,
+            "name": "Ballade",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0,
+                "f": {},
+                "fade": 5,
+                "fx": [],
+                "g": {
+                  "Front": {
+                    "dim": 85,
+                    "zoom": 20
+                  },
+                  "Haze": {
+                    "dim": 40
+                  },
+                  "Spots achter": {
+                    "dim": 70,
+                    "hue": 30,
+                    "sat": 0,
+                    "tilt": -30,
+                    "zoom": 6
+                  }
+                },
+                "name": "Alleen",
+                "trig": "go"
+              },
+              {
+                "at": 110,
+                "f": {},
+                "fade": 6,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35
+                      },
+                      "rate": 0.15,
+                      "shape": "Sine",
+                      "size": 50,
+                      "spread": 90,
+                      "with": "tilt"
+                    },
+                    "grp": "Spots achter",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 3,
+                      "shape": "Random",
+                      "size": 100,
+                      "spread": 360
+                    },
+                    "grp": "Ledbars",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 85,
+                    "zoom": 20
+                  },
+                  "Haze": {
+                    "dim": 40
+                  },
+                  "Spots achter": {
+                    "dim": 60,
+                    "hue": 185,
+                    "sat": 30,
+                    "tilt": 40,
+                    "zoom": 5
+                  },
+                  "Washes midden": {
+                    "dim": 40,
+                    "hue": 235,
+                    "sat": 100
+                  }
+                },
+                "name": "Sterren",
+                "trig": "time"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "auto": false,
+        "fixtures": [
+          {
+            "type": "ofl7",
+            "name": "Racoon spot"
+          }
+        ],
+        "groups": [],
+        "name": "Racoon",
+        "slot": "22:15",
+        "trans": 5,
+        "zongs": [
+          {
+            "bpm": 108,
+            "len": 200,
+            "live": false,
+            "name": "Opener",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0,
+                "f": {},
+                "fade": 3,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 0.5,
+                      "shape": "Sine",
+                      "size": 100,
+                      "spread": 360
+                    },
+                    "grp": "Ledbars",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 85,
+                    "zoom": 20
+                  },
+                  "Haze": {
+                    "dim": 40
+                  },
+                  "Ledbars": {
+                    "dim": 100,
+                    "hue": 10,
+                    "sat": 100
+                  },
+                  "Washes midden": {
+                    "dim": 100,
+                    "hue": 22,
+                    "sat": 100
+                  }
+                },
+                "name": "Zonsondergang",
+                "trig": "go"
+              },
+              {
+                "at": 9,
+                "f": {},
+                "fade": 1,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35
+                      },
+                      "rate": 0.3,
+                      "shape": "Sine",
+                      "size": 60,
+                      "spread": 0
+                    },
+                    "grp": "Beams",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Beams": {
+                    "dim": 80,
+                    "hue": 30,
+                    "sat": 40,
+                    "tilt": 30
+                  },
+                  "Front": {
+                    "dim": 85,
+                    "zoom": 20
+                  },
+                  "Haze": {
+                    "dim": 40
+                  },
+                  "Spots achter": {
+                    "dim": 90,
+                    "hue": 30,
+                    "sat": 0,
+                    "tilt": 20,
+                    "zoom": 15
+                  },
+                  "Washes midden": {
+                    "dim": 100,
+                    "hue": 30,
+                    "sat": 100
+                  }
+                },
+                "name": "Volle band",
+                "trig": "bar"
+              }
+            ]
+          },
+          {
+            "bpm": 76,
+            "len": 280,
+            "live": false,
+            "name": "Oceaan",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0,
+                "f": {},
+                "fade": 5,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "hue",
+                      "base": {
+                        "hue": 205,
+                        "sat": 100
+                      },
+                      "rate": 0.2,
+                      "shape": "Sine",
+                      "size": 35,
+                      "spread": 360
+                    },
+                    "grp": "Washes midden",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 85,
+                    "zoom": 20
+                  },
+                  "Haze": {
+                    "dim": 40
+                  },
+                  "Ledbars": {
+                    "dim": 60,
+                    "hue": 235,
+                    "sat": 100
+                  },
+                  "Washes midden": {
+                    "dim": 60,
+                    "hue": 215,
+                    "sat": 100
+                  }
+                },
+                "name": "Diepte",
+                "trig": "go"
+              },
+              {
+                "at": 25,
+                "f": {},
+                "fade": 3,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35
+                      },
+                      "rate": 0.3,
+                      "shape": "Sine",
+                      "size": 60,
+                      "spread": 0
+                    },
+                    "grp": "Spots achter",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "hue",
+                      "base": {
+                        "hue": 205,
+                        "sat": 100
+                      },
+                      "rate": 0.2,
+                      "shape": "Sine",
+                      "size": 35,
+                      "spread": 360
+                    },
+                    "grp": "Ledbars",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "hue",
+                      "base": {
+                        "hue": 205,
+                        "sat": 100
+                      },
+                      "rate": 0.2,
+                      "shape": "Sine",
+                      "size": 35,
+                      "spread": 360
+                    },
+                    "grp": "Washes midden",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 85,
+                    "zoom": 20
+                  },
+                  "Haze": {
+                    "dim": 40
+                  },
+                  "Ledbars": {
+                    "dim": 100,
+                    "hue": 185,
+                    "sat": 100
+                  },
+                  "Spots achter": {
+                    "dim": 80,
+                    "hue": 185,
+                    "sat": 60,
+                    "tilt": 30,
+                    "zoom": 20
+                  },
+                  "Washes midden": {
+                    "dim": 100,
+                    "hue": 215,
+                    "sat": 100
+                  }
+                },
+                "name": "Golven",
+                "trig": "bar"
+              },
+              {
+                "at": 57,
+                "f": {},
+                "fade": 4,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35
+                      },
+                      "rate": 0.15,
+                      "shape": "Sine",
+                      "size": 50,
+                      "spread": 90,
+                      "with": "tilt"
+                    },
+                    "grp": "Spots achter",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 85,
+                    "zoom": 20
+                  },
+                  "Haze": {
+                    "dim": 40
+                  },
+                  "Publiekslicht": {
+                    "dim": 70
+                  },
+                  "Spots achter": {
+                    "dim": 80,
+                    "hue": 185,
+                    "sat": 40,
+                    "tilt": 50
+                  },
+                  "Washes midden": {
+                    "dim": 100,
+                    "hue": 215,
+                    "sat": 100
+                  }
+                },
+                "name": "Meezingen",
+                "trig": "bar"
+              }
+            ]
+          },
+          {
+            "bpm": 120,
+            "len": 210,
+            "live": false,
+            "name": "Meezinger",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0,
+                "f": {},
+                "fade": 1,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35
+                      },
+                      "rate": 0.3,
+                      "shape": "Sine",
+                      "size": 25,
+                      "spread": 360,
+                      "with": "tilt"
+                    },
+                    "grp": "Spots achter",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Blinders": {
+                    "dim": 0
+                  },
+                  "Front": {
+                    "dim": 85,
+                    "zoom": 20
+                  },
+                  "Haze": {
+                    "dim": 40
+                  },
+                  "Spots achter": {
+                    "dim": 100,
+                    "hue": 30,
+                    "sat": 0,
+                    "tilt": 30
+                  },
+                  "Washes midden": {
+                    "dim": 100,
+                    "hue": 55,
+                    "sat": 100
+                  }
+                },
+                "name": "Iedereen",
+                "trig": "go"
+              },
+              {
+                "at": 33,
+                "f": {},
+                "fade": 0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 2,
+                      "shape": "Saw",
+                      "size": 100,
+                      "spread": 0
+                    },
+                    "grp": "Blinders",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Blinders": {
+                    "dim": 100
+                  },
+                  "Front": {
+                    "dim": 85,
+                    "zoom": 20
+                  },
+                  "Haze": {
+                    "dim": 40
+                  },
+                  "Washes midden": {
+                    "dim": 100,
+                    "hue": 55,
+                    "sat": 100
+                  }
+                },
+                "name": "Blinders",
+                "trig": "bar"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "auto": false,
+        "fixtures": [
+          {
+            "type": "ofl7",
+            "name": "Racoon spot"
+          }
+        ],
+        "groups": [],
+        "name": "Racoon 2",
+        "slot": "23:15",
+        "trans": 6,
+        "zongs": [
+          {
+            "bpm": 108,
+            "len": 200,
+            "live": false,
+            "name": "Opener",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0,
+                "f": {},
+                "fade": 3,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 0.5,
+                      "shape": "Sine",
+                      "size": 100,
+                      "spread": 360
+                    },
+                    "grp": "Ledbars",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 85,
+                    "zoom": 20
+                  },
+                  "Haze": {
+                    "dim": 40
+                  },
+                  "Ledbars": {
+                    "dim": 100,
+                    "hue": 10,
+                    "sat": 100
+                  },
+                  "Washes midden": {
+                    "dim": 100,
+                    "hue": 22,
+                    "sat": 100
+                  }
+                },
+                "name": "Zonsondergang",
+                "trig": "go"
+              },
+              {
+                "at": 9,
+                "f": {},
+                "fade": 1,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35
+                      },
+                      "rate": 0.3,
+                      "shape": "Sine",
+                      "size": 60,
+                      "spread": 0
+                    },
+                    "grp": "Beams",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Beams": {
+                    "dim": 80,
+                    "hue": 30,
+                    "sat": 40,
+                    "tilt": 30
+                  },
+                  "Front": {
+                    "dim": 85,
+                    "zoom": 20
+                  },
+                  "Haze": {
+                    "dim": 40
+                  },
+                  "Spots achter": {
+                    "dim": 90,
+                    "hue": 30,
+                    "sat": 0,
+                    "tilt": 20,
+                    "zoom": 15
+                  },
+                  "Washes midden": {
+                    "dim": 100,
+                    "hue": 30,
+                    "sat": 100
+                  }
+                },
+                "name": "Volle band",
+                "trig": "bar"
+              }
+            ]
+          },
+          {
+            "bpm": 76,
+            "len": 280,
+            "live": false,
+            "name": "Oceaan",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0,
+                "f": {},
+                "fade": 5,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "hue",
+                      "base": {
+                        "hue": 205,
+                        "sat": 100
+                      },
+                      "rate": 0.2,
+                      "shape": "Sine",
+                      "size": 35,
+                      "spread": 360
+                    },
+                    "grp": "Washes midden",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 85,
+                    "zoom": 20
+                  },
+                  "Haze": {
+                    "dim": 40
+                  },
+                  "Ledbars": {
+                    "dim": 60,
+                    "hue": 235,
+                    "sat": 100
+                  },
+                  "Washes midden": {
+                    "dim": 60,
+                    "hue": 215,
+                    "sat": 100
+                  }
+                },
+                "name": "Diepte",
+                "trig": "go"
+              },
+              {
+                "at": 25,
+                "f": {},
+                "fade": 3,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35
+                      },
+                      "rate": 0.3,
+                      "shape": "Sine",
+                      "size": 60,
+                      "spread": 0
+                    },
+                    "grp": "Spots achter",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "hue",
+                      "base": {
+                        "hue": 205,
+                        "sat": 100
+                      },
+                      "rate": 0.2,
+                      "shape": "Sine",
+                      "size": 35,
+                      "spread": 360
+                    },
+                    "grp": "Ledbars",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "hue",
+                      "base": {
+                        "hue": 205,
+                        "sat": 100
+                      },
+                      "rate": 0.2,
+                      "shape": "Sine",
+                      "size": 35,
+                      "spread": 360
+                    },
+                    "grp": "Washes midden",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 85,
+                    "zoom": 20
+                  },
+                  "Haze": {
+                    "dim": 40
+                  },
+                  "Ledbars": {
+                    "dim": 100,
+                    "hue": 185,
+                    "sat": 100
+                  },
+                  "Spots achter": {
+                    "dim": 80,
+                    "hue": 185,
+                    "sat": 60,
+                    "tilt": 30,
+                    "zoom": 20
+                  },
+                  "Washes midden": {
+                    "dim": 100,
+                    "hue": 215,
+                    "sat": 100
+                  }
+                },
+                "name": "Golven",
+                "trig": "bar"
+              },
+              {
+                "at": 57,
+                "f": {},
+                "fade": 4,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35
+                      },
+                      "rate": 0.15,
+                      "shape": "Sine",
+                      "size": 50,
+                      "spread": 90,
+                      "with": "tilt"
+                    },
+                    "grp": "Spots achter",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 85,
+                    "zoom": 20
+                  },
+                  "Haze": {
+                    "dim": 40
+                  },
+                  "Publiekslicht": {
+                    "dim": 70
+                  },
+                  "Spots achter": {
+                    "dim": 80,
+                    "hue": 185,
+                    "sat": 40,
+                    "tilt": 50
+                  },
+                  "Washes midden": {
+                    "dim": 100,
+                    "hue": 215,
+                    "sat": 100
+                  }
+                },
+                "name": "Meezingen",
+                "trig": "bar"
+              }
+            ]
+          },
+          {
+            "bpm": 120,
+            "len": 210,
+            "live": false,
+            "name": "Meezinger",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0,
+                "f": {},
+                "fade": 1,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35
+                      },
+                      "rate": 0.3,
+                      "shape": "Sine",
+                      "size": 25,
+                      "spread": 360,
+                      "with": "tilt"
+                    },
+                    "grp": "Spots achter",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Blinders": {
+                    "dim": 0
+                  },
+                  "Front": {
+                    "dim": 85,
+                    "zoom": 20
+                  },
+                  "Haze": {
+                    "dim": 40
+                  },
+                  "Spots achter": {
+                    "dim": 100,
+                    "hue": 30,
+                    "sat": 0,
+                    "tilt": 30
+                  },
+                  "Washes midden": {
+                    "dim": 100,
+                    "hue": 55,
+                    "sat": 100
+                  }
+                },
+                "name": "Iedereen",
+                "trig": "go"
+              },
+              {
+                "at": 33,
+                "f": {},
+                "fade": 0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 2,
+                      "shape": "Saw",
+                      "size": 100,
+                      "spread": 0
+                    },
+                    "grp": "Blinders",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Blinders": {
+                    "dim": 100
+                  },
+                  "Front": {
+                    "dim": 85,
+                    "zoom": 20
+                  },
+                  "Haze": {
+                    "dim": 40
+                  },
+                  "Washes midden": {
+                    "dim": 100,
+                    "hue": 55,
+                    "sat": 100
+                  }
+                },
+                "name": "Blinders",
+                "trig": "bar"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "addr": 201,
+      "id": 31,
+      "name": "Pixel bar 1",
+      "t": 0,
+      "truss": null,
+      "type": "ofl1",
+      "u": 1,
+      "x": -2.4,
+      "z": -1.5
+    },
+    {
+      "addr": 213,
+      "id": 32,
+      "name": "Pixel bar 2",
+      "t": 0,
+      "truss": null,
+      "type": "ofl1",
+      "u": 1,
+      "x": -0.7,
+      "z": -1.5
+    },
+    {
+      "addr": 225,
+      "id": 33,
+      "name": "Pixel bar 3",
+      "t": 0,
+      "truss": null,
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.8,
+      "z": -1.5
+    },
+    {
+      "addr": 237,
+      "id": 34,
+      "name": "Pixel bar 4",
+      "t": 0,
+      "truss": null,
+      "type": "ofl1",
+      "u": 1,
+      "x": 2.3,
+      "z": -1.5
+    },
+    {
+      "addr": 501,
+      "id": 11,
+      "name": "Eurospot 1",
+      "t": -1.5,
+      "truss": "p2",
+      "type": "ofl2",
+      "u": 1,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "addr": 501,
+      "id": 12,
+      "name": "Eurospot 2",
+      "t": 0,
+      "truss": "p2",
+      "type": "ofl2",
+      "u": 1,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "addr": 501,
+      "id": 13,
+      "name": "Eurospot 3",
+      "t": 1.6,
+      "truss": "p2",
+      "type": "ofl2",
+      "u": 1,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "addr": 301,
+      "id": 21,
+      "name": "Ledpar 1",
+      "t": -2.3,
+      "truss": "p2",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "addr": 312,
+      "id": 22,
+      "name": "Ledpar 2",
+      "t": -1.9,
+      "truss": "p2",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "addr": 323,
+      "id": 23,
+      "name": "Ledpar 3",
+      "t": -0.6,
+      "truss": "p2",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "addr": 334,
+      "id": 24,
+      "name": "Ledpar 4",
+      "t": 0.6,
+      "truss": "p2",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "addr": 345,
+      "id": 25,
+      "name": "Ledpar 5",
+      "t": 2.3,
+      "truss": "p2",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "addr": 356,
+      "id": 26,
+      "name": "Ledpar 6",
+      "t": 1.9,
+      "truss": "p2",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "addr": 73,
+      "id": 41,
+      "name": "Spot back left",
+      "t": -2.7,
+      "truss": "p2",
+      "type": "ofl4",
+      "u": 1,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "addr": 109,
+      "id": 42,
+      "name": "Spot back right",
+      "t": 2.7,
+      "truss": "p2",
+      "type": "ofl4",
+      "u": 1,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "addr": 1,
+      "id": 43,
+      "name": "Spot mid left",
+      "t": -0.5,
+      "truss": "p3",
+      "type": "ofl4",
+      "u": 1,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "addr": 37,
+      "id": 44,
+      "name": "Spot mid right",
+      "t": 0.5,
+      "truss": "p3",
+      "type": "ofl4",
+      "u": 1,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "addr": 401,
+      "id": 51,
+      "name": "Fresnel 1",
+      "t": -2,
+      "truss": "p4",
+      "type": "ofl5",
+      "u": 1,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "addr": 409,
+      "id": 52,
+      "name": "Fresnel 2",
+      "t": -0.7,
+      "truss": "p4",
+      "type": "ofl5",
+      "u": 1,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "addr": 417,
+      "id": 53,
+      "name": "Fresnel 3",
+      "t": 0.7,
+      "truss": "p4",
+      "type": "ofl5",
+      "u": 1,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "addr": 425,
+      "id": 54,
+      "name": "Fresnel 4",
+      "t": 2.2,
+      "truss": "p4",
+      "type": "ofl5",
+      "u": 1,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "addr": 145,
+      "id": 61,
+      "name": "Front spot",
+      "t": 0,
+      "truss": "p5",
+      "type": "ofl6",
+      "u": 1,
+      "x": 0,
+      "z": 0
+    }
+  ],
+  "format": "zcenery-show",
+  "groups": [
+    {
+      "ids": [
+        31,
+        32,
+        33,
+        34
+      ],
+      "name": "Pixel bars"
+    },
+    {
+      "ids": [
+        11,
+        12,
+        13
+      ],
+      "name": "Eurospots"
+    },
+    {
+      "ids": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "name": "Ledpars"
+    },
+    {
+      "ids": [
+        41,
+        42,
+        43,
+        44
+      ],
+      "name": "Moving spots"
+    },
+    {
+      "ids": [
+        51,
+        52,
+        53,
+        54
+      ],
+      "name": "Fresnels"
+    }
+  ],
+  "name": "Schoolzaal-Oost",
+  "power": {
+    "c": {
+      "11": "Back truss A",
+      "12": "Back truss A",
+      "13": "Back truss A",
+      "21": "Back truss A",
+      "22": "Back truss A",
+      "23": "Back truss B",
+      "24": "Back truss B",
+      "25": "Back truss B",
+      "26": "Back truss B",
+      "41": "Back truss B",
+      "42": "Back truss B",
+      "51": "Mid truss 1 A",
+      "52": "Mid truss 1 A",
+      "53": "Mid truss 1 B",
+      "54": "Mid truss 1 B"
+    },
+    "v": 230
+  },
+  "room": {
+    "d": 13.5,
+    "h": 8,
+    "w": 18
+  },
+  "saved": "",
+  "scenery": [
+    {
+      "d": 3.5,
+      "h": 0.4,
+      "id": "p1",
+      "legs": 0,
+      "rot": 0,
+      "type": "deck",
+      "w": 6,
+      "x": 0,
+      "z": 0
+    },
+    {
+      "d": 0.3,
+      "h": 5,
+      "id": "p2",
+      "legs": 0,
+      "rot": 0,
+      "type": "truss",
+      "w": 6,
+      "x": 0,
+      "z": -1.7
+    },
+    {
+      "d": 0.3,
+      "h": 5,
+      "id": "p3",
+      "legs": 0,
+      "rot": 0,
+      "type": "truss",
+      "w": 6,
+      "x": 0,
+      "z": -0.35
+    },
+    {
+      "d": 0.3,
+      "h": 5,
+      "id": "p4",
+      "legs": 0,
+      "rot": 0,
+      "type": "truss",
+      "w": 6,
+      "x": 0,
+      "z": 2
+    },
+    {
+      "d": 0.3,
+      "h": 5,
+      "id": "p5",
+      "legs": 0,
+      "rot": 0,
+      "type": "truss",
+      "w": 6,
+      "x": 0,
+      "z": 5.4
+    }
+  ],
+  "types": {
+    "ofl1": {
+      "aim": 30,
+      "base": 1301,
+      "c": "Static",
+      "ch": 12,
+      "col": 1,
+      "deg": 40,
+      "flash": 0,
+      "floor": 0,
+      "haze": 0,
+      "look": "bar",
+      "maker": "Showtec",
+      "map": "RGBW--DS----",
+      "mode": "12 Channel",
+      "n": "Pixel Bar 16 Q6",
+      "ofl": 1,
+      "pt": 0,
+      "zoom": 0
+    },
+    "ofl2": {
+      "aim": 35,
+      "base": 1401,
+      "c": "Static",
+      "ch": 1,
+      "col": 0,
+      "deg": 25,
+      "flash": 0,
+      "floor": 0,
+      "haze": 0,
+      "look": "profile",
+      "maker": "ADB",
+      "map": "D",
+      "mode": "Control",
+      "n": "Eurospot F 51",
+      "ofl": 1,
+      "pt": 0,
+      "white": [
+        32,
+        40
+      ],
+      "zoom": 0
+    },
+    "ofl3": {
+      "aim": 30,
+      "base": 1501,
+      "c": "Static",
+      "ch": 11,
+      "col": 1,
+      "deg": 25,
+      "flash": 0,
+      "floor": 0,
+      "haze": 0,
+      "look": "par",
+      "maker": "QueLed",
+      "map": "DRGBW----S-",
+      "mode": "TOUR",
+      "n": "QR 5 Series",
+      "ofl": 1,
+      "pt": 0,
+      "zoom": 0
+    },
+    "ofl4": {
+      "ang": 1,
+      "base": 1601,
+      "c": "Moving heads",
+      "ch": 36,
+      "col": 1,
+      "flash": 0,
+      "floor": 0,
+      "haze": 0,
+      "look": "spot",
+      "maker": "Robe",
+      "map": "PpTt--CMY--------------------Zz--SDd",
+      "mode": "Mode 2",
+      "n": "Robin Painte Spot",
+      "ofl": 1,
+      "pt": 1,
+      "range": [
+        540,
+        270
+      ],
+      "u": 1,
+      "zoom": 1
+    },
+    "ofl5": {
+      "aim": 30,
+      "base": 1701,
+      "c": "Static",
+      "ch": 8,
+      "col": 1,
+      "deg": 45,
+      "flash": 0,
+      "floor": 0,
+      "haze": 0,
+      "look": "fresnel",
+      "maker": "ETC",
+      "map": "DRGB----",
+      "mode": "Standard",
+      "n": "ColorSource Fresnel V MAX",
+      "ofl": 1,
+      "pt": 0,
+      "zoom": 0
+    },
+    "ofl6": {
+      "aim": 35,
+      "base": 1801,
+      "c": "Static",
+      "ch": 7,
+      "col": 1,
+      "deg": 25,
+      "flash": 0,
+      "floor": 0,
+      "haze": 0,
+      "look": "profile",
+      "maker": "ETC",
+      "map": "DRGB---",
+      "mode": "Standard",
+      "n": "ColorSource Spot V 14°",
+      "ofl": 1,
+      "pt": 0,
+      "zoom": 0
+    },
+    "ofl7": {
+      "n": "Robin 600E Spot",
+      "c": "Moving heads",
+      "maker": "Robe",
+      "mode": "Mode 1",
+      "look": "spot",
+      "ch": 25,
+      "pt": 1,
+      "col": 1,
+      "zoom": 1,
+      "ofl": 1,
+      "base": 1901
+    }
+  },
+  "version": 1,
+  "walk": {
+    "ids": [
+      51,
+      52,
+      53,
+      54
+    ],
+    "look": {
+      "dim": 55,
+      "hue": 30,
+      "sat": 35
+    }
+  }
+}

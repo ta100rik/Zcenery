@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zcenery poster A2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+  /* A2 portrait = 420 × 594 mm = 1587 × 2245 CSS px at 96 dpi */
+  @page { size: 420mm 594mm; margin: 0; }
+  :root { --ink:#0A0D14; --night:#121826; --line:#2A3448; --haze:#E8ECF4; --mute:#8A94A8; --amber:#FFB224; --magenta:#FF3D81; --cyan:#38D4F2; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1587px; height: 2245px; background: var(--ink); }
+  body { position: relative; overflow: hidden; color: var(--haze); font-family: Inter, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .beams { position: absolute; inset: 0; pointer-events: none; }
+  .beam { position: absolute; top: -40px; width: 900px; height: 1900px; transform-origin: 50% 0; filter: blur(18px); mix-blend-mode: screen; }
+  .beam::before { content:""; position:absolute; inset:0; clip-path: polygon(48% 0, 52% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, var(--c) 0%, transparent 85%); opacity: .38; }
+  .b1 { left: -120px; --c: var(--amber); transform: rotate(14deg); }
+  .b2 { left: 300px; --c: var(--magenta); transform: rotate(4deg); }
+  .b3 { left: 560px; --c: var(--cyan); transform: rotate(-6deg); opacity: .8; }
+  .b4 { left: 860px; --c: var(--amber); transform: rotate(-16deg); }
+  .lamp { position: absolute; top: 0; width: 70px; height: 34px; background: #2A3448; border-radius: 0 0 10px 10px; }
+  .haze { position: absolute; inset: auto 0 0 0; height: 1300px; background: linear-gradient(180deg, transparent, var(--ink) 55%); }
+  .content { position: absolute; inset: 0; padding: 110px 120px; display: flex; flex-direction: column; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .top img { height: 74px; }
+  .url { font: 500 34px "JetBrains Mono", monospace; color: var(--haze); letter-spacing: .02em; }
+  h1 { font: 700 228px/0.92 "Space Grotesk", sans-serif; letter-spacing: -0.045em; margin-top: 70px; }
+  h1 span { background: linear-gradient(90deg, var(--amber), var(--magenta)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { font: 500 50px/1.25 "Space Grotesk", sans-serif; color: #C9D0DD; margin-top: 40px; max-width: 1347px; letter-spacing: -0.01em; }
+  .product { margin: 44px auto 0; width: 76%; filter: drop-shadow(0 60px 90px rgba(255,61,129,.18)); }
+  .feats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 50px; margin-bottom: 50px; }
+  .feat { border-top: 4px solid; border-image: linear-gradient(90deg, var(--amber), var(--magenta) 55%, var(--cyan)) 1; padding-top: 24px; font: 600 38px/1.2 "Space Grotesk", sans-serif; }
+  .feat small { display: block; font: 400 26px/1.35 Inter, sans-serif; color: var(--mute); margin-top: 10px; }
+  .bottom { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 48px; background: var(--night); border: 2px solid var(--line); border-radius: 40px; padding: 34px 48px; }
+  .cta b { display: inline-block; background: var(--amber); color: var(--ink); font: 700 52px "Space Grotesk", sans-serif; padding: 22px 44px; border-radius: 999px; }
+  .cta p { font: 500 32px/1.4 Inter, sans-serif; color: var(--mute); margin-top: 22px; }
+  .cta p strong { color: var(--haze); }
+  .qr { background: #fff; border-radius: 24px; padding: 18px; width: 210px; height: 210px; flex: none; }
+  .qr img { width: 100%; height: 100%; }
+  .fine { position: absolute; bottom: 44px; left: 120px; right: 120px; font: 400 20px Inter, sans-serif; color: #5C6680; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+  <div class="beams" aria-hidden="true">
+    <div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="beam b4"></div>
+    <div class="haze"></div>
+  </div>
+  <div class="content">
+    <div class="top">
+      <img src="../../apps/web/site/assets/logo-horizontal-dark.svg" alt="Zcenery">
+      <span class="url">zcenery.nl</span>
+    </div>
+    <h1>Build your<br><span>scene.</span></h1>
+    <p class="sub">Light design for everyone. Pictures instead of paragraphs, buttons you can press, and the gear you already own.</p>
+    <img class="product" src="../../apps/web/site/assets/product-illustration.svg" alt="">
+    <div class="feats">
+      <div class="feat">Pictures, not text<small>Fixtures as icons, colours as swatches.</small></div>
+      <div class="feat">Works with your gear<small>Enttec, Art-Net, sACN, DMX.</small></div>
+      <div class="feat">Every feature free<small>No tiers. No account needed. Works offline.</small></div>
+      <div class="feat">Build your own<small>Open hardware fader modules.</small></div>
+    </div>
+    <div class="bottom">
+      <div class="cta">
+        <b>Follow the build →</b>
+        <p><strong>Free · Open hardware · Every feature included.</strong><br>In development. Follow the build at zcenery.nl</p>
+      </div>
+      <div class="qr"><img src="qr-waitlist.svg" alt="QR code to zcenery.nl"></div>
+    </div>
+  </div>
+  <div class="fine"><span>Zcenery by Bites &amp; Bytes. Product shown is an illustration.</span><span>Zcenery · Build your scene.</span></div>
+</body>
+</html>

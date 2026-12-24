@@ -1,0 +1,14 @@
+# The one log on the USB stick (D63): the system journal of this start, as it happens.
+# Stops before zcenery-data unmounts the stick.
+[Unit]
+Description=Zcenery log on the USB stick
+After=zcenery-data.service
+Requires=zcenery-data.service
+ConditionPathIsMountPoint=/home/zcenery/.local/share/zcenery
+
+[Service]
+ExecStart=/usr/bin/zcenery-data log
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

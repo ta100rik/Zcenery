@@ -1,0 +1,54 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "ZQ02622 Moving Laser Light",
+  "shortName": "ZQ02622",
+  "manufacturer": {"name": "UKing"},
+  "categories": ["Laser", "Moving Head"],
+  "meta": {"authors": ["Zcenery"], "createDate": "2026-12-21", "lastModifyDate": "2026-12-21"},
+  "comment": "UKing ZQ02622 (Shenzhen Zhuoqiong), 2 W RGB laser moving head, 28 channels, from the UKing manual. Colour channel 12 is held at analog mixing so Red/Green/Blue work; pattern size held at half. Never aim a laser at people.",
+  "physical": {"power": 120, "DMXconnector": "3-pin"},
+  "availableChannels": {
+    "Pan": {"fineChannelAliases": ["Pan fine"], "capability": {"type": "Pan", "angleStart": "0deg", "angleEnd": "540deg"}},
+    "Tilt": {"fineChannelAliases": ["Tilt fine"], "capability": {"type": "Tilt", "angleStart": "0deg", "angleEnd": "180deg"}},
+    "Pan/Tilt speed": {"defaultValue": 0, "capability": {"type": "PanTiltSpeed", "speedStart": "fast", "speedEnd": "slow"}},
+    "Reset": {"defaultValue": 0, "capabilities": [
+      {"dmxRange": [0, 250], "type": "NoFunction"},
+      {"dmxRange": [251, 255], "type": "Maintenance", "comment": "Reset after 5 s"}]},
+    "Dimmer": {"capabilities": [
+      {"dmxRange": [0, 9], "type": "Intensity", "brightness": "off"},
+      {"dmxRange": [10, 255], "type": "Intensity", "brightness": "bright"}]},
+    "Red": {"capability": {"type": "ColorIntensity", "color": "Red"}},
+    "Green": {"capability": {"type": "ColorIntensity", "color": "Green"}},
+    "Blue": {"capability": {"type": "ColorIntensity", "color": "Blue"}},
+    "Strobe": {"capabilities": [
+      {"dmxRange": [0, 9], "type": "ShutterStrobe", "shutterEffect": "Open"},
+      {"dmxRange": [10, 255], "type": "ShutterStrobe", "shutterEffect": "Strobe", "speedStart": "slow", "speedEnd": "fast"}]},
+    "Colour mode": {"defaultValue": 230, "capabilities": [
+      {"dmxRange": [0, 214], "type": "ColorPreset", "comment": "Fixed colours and colour chases"},
+      {"dmxRange": [215, 247], "type": "Generic", "comment": "Analog colour mixing (Red/Green/Blue)"},
+      {"dmxRange": [248, 255], "type": "Generic", "comment": "Colour gradient"}]},
+    "Colour flow": {"defaultValue": 0, "capability": {"type": "Generic"}},
+    "Pattern group": {"defaultValue": 0, "capability": {"type": "Generic"}},
+    "Pattern": {"defaultValue": 0, "capability": {"type": "Generic"}},
+    "Pattern size": {"defaultValue": 128, "capability": {"type": "Generic"}},
+    "Size / speed": {"defaultValue": 0, "capability": {"type": "Generic"}},
+    "Rotation": {"defaultValue": 0, "capability": {"type": "Generic"}},
+    "Horizontal flip": {"defaultValue": 0, "capability": {"type": "Generic"}},
+    "Vertical flip": {"defaultValue": 0, "capability": {"type": "Generic"}},
+    "Horizontal position": {"defaultValue": 0, "capability": {"type": "Generic"}},
+    "Vertical position": {"defaultValue": 0, "capability": {"type": "Generic"}},
+    "Wave": {"defaultValue": 0, "capability": {"type": "Generic"}},
+    "Gradient": {"defaultValue": 0, "capability": {"type": "Generic"}},
+    "Effect": {"defaultValue": 0, "capability": {"type": "Generic"}},
+    "Effect speed": {"defaultValue": 0, "capability": {"type": "Generic"}},
+    "Aux light": {"defaultValue": 0, "capability": {"type": "Generic"}},
+    "Aux light speed": {"defaultValue": 0, "capability": {"type": "Generic"}}
+  },
+  "modes": [
+    {"name": "28-channel", "shortName": "28ch", "channels": [
+      "Pan", "Pan fine", "Tilt", "Tilt fine", "Pan/Tilt speed", "Reset", "Dimmer", "Red", "Green", "Blue", "Strobe",
+      "Colour mode", "Colour flow", "Pattern group", "Pattern", "Pattern size", "Size / speed", "Rotation",
+      "Horizontal flip", "Vertical flip", "Horizontal position", "Vertical position", "Wave", "Gradient",
+      "Effect", "Effect speed", "Aux light", "Aux light speed"]}
+  ]
+}

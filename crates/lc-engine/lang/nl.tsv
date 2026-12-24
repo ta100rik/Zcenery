@@ -1,0 +1,1074 @@
+# Dutch (D134): the English text, a tab, the Dutch. Missing lines stay English.
+# Keep it short: the screens have little room.
+ · live	 · live
+"{}" is over: tap Next song	"{}" is afgelopen: tik Volgend nummer
++ Add fixture	+ Armatuur toevoegen
++ Group of the selection	+ Groep van de selectie
++ Store colour	+ Kleur opslaan
++ Store position	+ Positie opslaan
+. {} got a new DMX address	. {} kregen een nieuw DMX-adres
+/media/…/fixture.gdtf	/media/…/fixture.gdtf
+1 Groups	1 Groepen
+1 Scenery	1 Decor
+1 Scenery: build the stage and hang the fixtures	1 Decor: bouw het podium en hang de armaturen
+1 fixture	1 armatuur
+1 fixture selected · double-press to add	1 armatuur geselecteerd · dubbeltik om toe te voegen
+2 Build	2 Bouwen
+2 Build: make the scenes of each song in the line-up	2 Bouwen: maak de scènes van elk nummer in de line-up
+2 Colour	2 Kleur
+3 Live	3 Live
+3 Live: pick a song; its scenes are on the faders	3 Live: kies een nummer; zijn scènes staan op de faders
+3 Position	3 Positie
+3D stage	3D-podium
+4 Effects	4 Effecten
+90 own colours and positions is the most	90 eigen kleuren en posities is het maximum
+A show holds at most {} fixtures	Een show heeft hooguit {} armaturen
+A {} stands on the floor, not on a truss	Een {} staat op de vloer, niet aan een truss
+Add (Shift+A)	Toevoegen (Shift+A)
+Add a scene from the programmer	Een scène uit de programmer toevoegen
+Add a song	Een nummer toevoegen
+Add a transition	Een overgang toevoegen
+Add an artist	Een artiest toevoegen
+Address from the network (DHCP)	Adres van het netwerk (DHCP)
+All	Alle
+All effects off	Alle effecten uit
+All effects off ({} stopped)	Alle effecten uit ({} gestopt)
+Along the truss	Langs de truss
+Art-Net	Art-Net
+Artist default	Standaard van de artiest
+Auto	Auto
+BLACKOUT	BLACK-OUT
+BPM	BPM
+Back	Terug
+Basics	Basis
+Between songs by default	Standaard tussen nummers
+Blind	Blind
+Blind off	Blind uit
+Blind off: the programmer is on stage	Blind uit: de programmer staat op het podium
+Blind: what you change stays off stage until Blind is off	Blind: wat je verandert blijft van het podium tot Blind uit is
+Brand or model: robe spot, mac aura, chauvet par …	Merk of model: robe spot, mac aura, chauvet par …
+Build your scene.	Bouw je scène.
+Cancel: the scene stays as it was	Annuleren: de scène blijft zoals hij was
+Check the rig	De rig controleren
+Clear	Wissen
+Close	Sluiten
+Cmd	Cmd
+Colour	Kleur
+Command cleared	Opdracht gewist
+Connection	Verbinding
+Copy: paste it into any song	Kopiëren: plak hem in elk nummer
+DMX address	DMX-adres
+DMX values	DMX-waarden
+DMX: USB interfaces	DMX: USB-interfaces
+Delete	Verwijderen
+Delete (X)	Verwijderen (X)
+Delete a scene in the line-up	Een scène in de line-up verwijderen
+Delete song	Nummer verwijderen
+Delete: type the scene's number and Enter	Verwijderen: typ het nummer van de scène en Enter
+Depth	Diepte
+Don't understand "{}". Try 101 thru 106 @ 50	"{}" snap ik niet. Probeer 101 thru 106 @ 50
+Done	Klaar
+Double-tap: play this song · + stores a scene in it	Dubbeltik: speel dit nummer · + slaat er een scène in op
+Drag to move it in the song	Sleep om hem in het nummer te verplaatsen
+Drag to move the start time (5 minutes)	Sleep om de starttijd te verplaatsen (5 minuten)
+Drag: move · drag empty floor: box select · scroll: zoom	Slepen: verplaatsen · lege vloer slepen: kader selecteren · scrollen: zoomen
+Drag: move · drag empty floor: orbit · scroll: zoom	Slepen: verplaatsen · lege vloer slepen: draaien · scrollen: zoomen
+Drag: select	Slepen: selecteren
+Drag: turn	Slepen: draaien
+Editing stopped: the scene stays as it was	Bewerken gestopt: de scène blijft zoals hij was
+Editing {} of {}: build it with 1 Groups, 2 Colour, 3 Position, 4 Effects, then save	Bewerkt {} van {}: bouw hem met 1 Groepen, 2 Kleur, 3 Positie, 4 Effecten, en bewaar
+Effects	Effecten
+Effects on the selection	Effecten op de selectie
+Effects: tap to turn them on or off on the selection	Effecten: tik om ze aan of uit te zetten op de selectie
+Empty floor: add a truss and fixtures with + on the stage, or the blocks on screen 2	Lege vloer: voeg een truss en armaturen toe met + op het podium, of de blokken op scherm 2
+Enter	Enter
+Event	Evenement
+Example show	Voorbeeldshow
+Example shows	Voorbeeldshows
+Faders	Faders
+Find	Zoeken
+Find USB interfaces	USB-interfaces zoeken
+Fixture file (.gdtf, or .json from open-fixture-library.org):	Armatuurbestand (.gdtf, of .json van open-fixture-library.org):
+Fixture type	Armatuurtype
+Fixtures	Armaturen
+Flash: full while held	Flash: vol zolang je vasthoudt
+Full	Vol
+Gives every fixture back to the scenes	Geeft elke armatuur terug aan de scènes
+Go (space): the next scene of the song, or play the picked song	Go (spatie): de volgende scène van het nummer, of speel het gekozen nummer
+Go: play this scene	Go: speel deze scène
+Group	Groep
+Group {} made: {}	Groep {} gemaakt: {}
+Group {} updated: {}	Groep {} bijgewerkt: {}
+Groups 1 to {} fill themselves; use {} or higher	Groepen 1 tot {} vullen zichzelf; gebruik {} of hoger
+Groups are numbered 1 to {}	Groepen zijn genummerd van 1 tot {}
+Hangs	Hangt
+Haze	Haze
+Haze off	Haze uit
+Haze on	Haze aan
+Height	Hoogte
+Height on the leg	Hoogte aan de poot
+Hide the faders	De faders verbergen
+High	High
+Highlight	Highlight
+Hold: how long it stays before the next scene	Vasthouden: hoe lang hij blijft voor de volgende scène
+Import	Importeren
+In the scene being made: Store keeps it	In de scène die je maakt: Store bewaart hem
+Intensity	Intensiteit
+Keeps the colour or position of the selection as your own block	Bewaart de kleur of positie van de selectie als je eigen blok
+Language	Taal
+Last scene of this song: tap Next song	Laatste scène van dit nummer: tik Volgend nummer
+Legs	Poten
+Length	Lengte
+Let go: the line-up's lights go; the rest of the stage stays	Loslaten: het licht van de line-up gaat weg; de rest van het podium blijft
+Lights one fixture at a time; you say if it works (D94)	Zet één armatuur tegelijk aan; jij zegt of hij werkt (D94)
+Line-up	Line-up
+Live tempo: bars follow the tempo you tap	Live tempo: de maten volgen het tempo dat jij tikt
+Load a file	Een bestand laden
+Load a file: an artist, a song or a scene someone sent you	Een bestand laden: een artiest, nummer of scène die iemand je stuurde
+Load a scene file into this song	Een scènebestand in dit nummer laden
+Load a transition file	Een overgangsbestand laden
+Magic sheet	Magic sheet
+Make a group of the selection	Een groep van de selectie maken
+Make an own copy for this song	Een eigen kopie voor dit nummer maken
+Master	Master
+Merge their groups with the venue's	Hun groepen samenvoegen met die van de zaal
+Move (G)	Verplaatsen (G)
+My colours	Mijn kleuren
+My positions	Mijn posities
+My presets	Mijn presets
+Name	Naam
+Network	Netwerk
+New show	Nieuwe show
+Next free address	Volgend vrij adres
+Next song	Volgend nummer
+Next song (N)	Volgend nummer (N)
+Next song automatically	Volgend nummer vanzelf
+Next song on a tap	Volgend nummer op een tik
+No USB DMX interface found	Geen USB-DMX-interface gevonden
+No USB stick found	Geen USB-stick gevonden
+No USB stick found.	Geen USB-stick gevonden.
+No artists yet: tap + Artist, or Load a file to add an artist someone sent you.	Nog geen artiesten: tik + Artiest, of Een bestand laden om een artiest toe te voegen die iemand je stuurde.
+No fixture with that number: {}	Geen armatuur met dat nummer: {}
+No fixtures to check	Geen armaturen om te controleren
+No outputs: open Settings › DMX to find a USB interface, or turn on Art-Net or sACN.	Geen uitgangen: open Instellingen › DMX om een USB-interface te zoeken, of zet Art-Net of sACN aan.
+No own fixtures: they play on the venue's rig.	Geen eigen armaturen: ze spelen op de rig van de zaal.
+No presets of your own yet.	Nog geen eigen presets.
+No room left in universes 1 to {} for this fixture	Geen plek meer in universes 1 tot {} voor deze armatuur
+No shows saved here yet.	Hier zijn nog geen shows bewaard.
+No song picked: tap one in the line-up	Geen nummer gekozen: tik er een in de line-up
+No wing found: it is on screen 2	Geen wing gevonden: hij staat op scherm 2
+None	Geen
+None of these fixtures can do {}: it needs {}	Geen van deze armaturen kan {}: daarvoor is {} nodig
+Nothing	Niets
+Nothing found. Try the brand alone, or fewer words	Niets gevonden. Probeer alleen het merk, of minder woorden
+Nothing plays · pick a song and tap Go, or tap Next song to start the night	Er speelt niets · kies een nummer en tik Go, of tik Volgend nummer om de avond te starten
+Nothing plays. Pick a song in the line-up.	Er speelt niets. Kies een nummer in de line-up.
+Nothing runs. Select fixtures, then tap an effect above.	Er loopt niets. Selecteer armaturen en tik dan een effect hierboven.
+Nothing to rename there	Daar valt niets te hernoemen
+Nothing to undo	Niets om ongedaan te maken
+Now	Nu
+Off	Uit
+On	Aan
+One	Eén
+One screen: switch between screen 1 and screen 2 (Tab)	Eén scherm: wissel tussen scherm 1 en scherm 2 (Tab)
+One: a switch flips between screen 1 and 2. Applies at the next start	Eén: een schakelaar wisselt tussen scherm 1 en 2. Geldt bij de volgende start
+Only fixtures on a truss can go on its legs	Alleen armaturen aan een truss kunnen aan de poten
+Open	Openen
+Open a show	Een show openen
+Opened {}. Pick a song in the line-up to play it	{} geopend. Kies een nummer in de line-up om het te spelen
+Outputs	Uitgangen
+Own	Eigen
+Own fixtures still to place	Eigen armaturen nog te plaatsen
+Page	Pagina
+Page {}	Pagina {}
+Patch	Patch
+Pick a fixture type first	Kies eerst een armatuurtype
+Pick a song first, then load the scene file into it	Kies eerst een nummer en laad het scènebestand daarin
+Pick a song in the chart first, then store the scene into it	Kies eerst een nummer in de grafiek en sla de scène daarin op
+Pick a song in the line-up first	Kies eerst een nummer in de line-up
+Pick a song in the line-up first, then Store	Kies eerst een nummer in de line-up, dan Store
+Pick an artist first	Kies eerst een artiest
+Place on the stage	Op het podium plaatsen
+Play this song	Speel dit nummer
+Power	Stroom
+Preset {} deleted	Preset {} verwijderd
+Programmer cleared (Undo brings it back)	Programmer gewist (Undo haalt hem terug)
+Back to the stored scene (Undo brings your changes back)	Terug naar de opgeslagen scène (Undo haalt je wijzigingen terug)
+Programmer is empty: change values first, then Update	Programmer is leeg: verander eerst waarden, dan Update
+Real fixtures	Echte armaturen
+Release all	Alles loslaten
+Remove	Verwijderen
+Rename	Hernoemen
+Renamed to {}	Hernoemd naar {}
+Restart	Herstarten
+Restore	Terugzetten
+Rig check done: all {} fixtures work	Rig-controle klaar: alle {} armaturen werken
+Rig check {} of {}: is {} ({}) on, changing colour and moving?	Rig-controle {} van {}: is {} ({}) aan, wisselt hij van kleur en beweegt hij?
+Rotate 90°	90° draaien
+Rotate (R): a piece 90°, a fixture 45°	Draaien (R): een stuk 90°, een armatuur 45°
+Running now	Loopt nu
+Same numbers and places, so every scene still works (D93)	Zelfde nummers en plaatsen, dus elke scène werkt nog (D93)
+Save	Bewaren
+Save on this console	Op deze console bewaren
+Save the artist as a file	De artiest als bestand bewaren
+Save the scene	De scène bewaren
+Save the scene as a file	De scène als bestand bewaren
+Save the song as a file	Het nummer als bestand bewaren
+Save the transition as a file	De overgang als bestand bewaren
+Save to USB	Op USB bewaren
+Saving…	Bewaren…
+Scene {}: {}	Scène {}: {}
+Scenery	Decor
+Scenes	Scènes
+Screens	Schermen
+Select & colour	Selecteren & kleur
+Select (Q)	Selecteren (Q)
+Select fixtures	Armaturen selecteren
+Select fixtures first	Selecteer eerst armaturen
+Select fixtures first, or drop the block on a fixture	Selecteer eerst armaturen, of zet het blok op een armatuur
+Select fixtures first, then make the group	Selecteer eerst armaturen en maak dan de groep
+Select fixtures first, then tap an effect	Selecteer eerst armaturen en tik dan een effect
+Select fixtures first: a group on page 1, the stage, or the keypad	Selecteer eerst armaturen: een groep op pagina 1, het podium of het toetsenbord
+Select fixtures first: tap Selection	Selecteer eerst armaturen: tik Selectie
+Select fixtures that are not {} yet	Selecteer armaturen die nog geen {} zijn
+Selection	Selectie
+Selection cleared	Selectie gewist
+Sending	Verzendt
+Sends to	Verzendt naar
+Set a {} on the selection first	Zet eerst een {} op de selectie
+Settings	Instellingen
+Show files	Showbestanden
+Show the faders	De faders tonen
+Shows	Shows
+Shut down	Uitzetten
+Song before	Vorig nummer
+Start from scratch	Leeg beginnen
+Start screen	Startscherm
+Status	Status
+Stop	Stop
+Stop effect	Effect stoppen
+Stop it	Stoppen
+Stop the check	De controle stoppen
+Stop: the line-up stops; the lights stay as they are	Stop: de line-up stopt; het licht blijft zoals het is
+Store	Store
+Store scene: the programmer becomes a scene in the picked song, stored per group	Scène opslaan: de programmer wordt een scène in het gekozen nummer, per groep
+Store the programmer as a scene here	De programmer hier als scène opslaan
+Store: press a scene's Go key, or type its number and Enter (Enter alone: a new scene)	Store: druk de Go-toets van een scène, of typ het nummer en Enter (alleen Enter: een nieuwe scène)
+Stored {}. Tap and hold it to rename	{} opgeslagen. Tik en houd vast om te hernoemen
+Straight into the next song.	Meteen door naar het volgende nummer.
+Sure? Tap again	Zeker? Tik nog eens
+Sure? Tap again to delete the song	Zeker? Tik nog eens om het nummer te verwijderen
+Sure? Tap again to take the artist off	Zeker? Tik nog eens om de artiest eraf te halen
+Swap screen 1 and 2	Scherm 1 en 2 wisselen
+Swap the selected for this type	De geselecteerde vervangen door dit type
+Take off the line-up	Van de line-up halen
+Take out	Eruit halen
+Take the scene out	De scène eruit halen
+Take this scene out	Deze scène eruit halen
+Take this transition out	Deze overgang eruit halen
+Tap and hold to rename or delete	Tik en houd vast om te hernoemen of verwijderen
+Tap fixtures to select · drag: orbit · scroll: zoom	Tik armaturen om te selecteren · slepen: draaien · scrollen: zoomen
+Tap or draw a box to select · right-drag: orbit · scroll: zoom	Tik of trek een kader om te selecteren · rechts slepen: draaien · scrollen: zoomen
+Tap the stage to place it · Esc cancels	Tik op het podium om hem te plaatsen · Esc annuleert
+Tap to select fixtures	Tik om armaturen te selecteren
+That was the last song of the night	Dat was het laatste nummer van de avond
+The console port and USB DMX interfaces in the laptop. Each sends one universe.	De poort van de console en USB-DMX-interfaces in de laptop. Elk verzendt één universe.
+The event: the stage of Scenery, the artists below, and the transitions to copy from	Het evenement: het podium uit Decor, de artiesten hieronder, en de overgangen om van te kopiëren
+The line-up let go of the stage	De line-up heeft het podium losgelaten
+The line-up stopped: the lights stay as they are	De line-up is gestopt: het licht blijft zoals het is
+The programmer is empty: set colours, positions or effects first	De programmer is leeg: zet eerst kleuren, posities of effecten
+The programmer is empty: set the look first	De programmer is leeg: maak eerst de look
+The show is saved first	De show wordt eerst bewaard
+Their own fixtures: on top of the venue's, you place them	Hun eigen armaturen: bovenop die van de zaal, jij plaatst ze
+This console	Deze console
+This is not an Open Fixture Library fixture file	Dit is geen armatuurbestand van de Open Fixture Library
+This is the first song of the night	Dit is het eerste nummer van de avond
+This scene:	Deze scène:
+This song has no scene {}	Dit nummer heeft geen scène {}
+This song is full	Dit nummer is vol
+This truss holds {} fixtures. Move or delete them first	Aan deze truss hangen {} armaturen. Verplaats of verwijder ze eerst
+Thru	Thru
+Top view · audience side	Bovenaanzicht · kant van het publiek
+Transitions: short runs of scenes between songs	Overgangen: korte reeksen scènes tussen nummers
+Trusses	Trussen
+Two	Twee
+Type a name first	Typ eerst een naam
+USB stick	USB-stick
+Undo	Undo
+Undone ({} more steps)	Ongedaan gemaakt (nog {} stappen)
+Universe	Universe
+Universe 1 to {}, address 1 to {}	Universe 1 tot {}, adres 1 tot {}
+Universe {} is full	Universe {} is vol
+Untitled	Naamloos
+Update	Update
+Update from file: keeps placement and merges	Bijwerken uit bestand: houdt de plaatsing en voegt samen
+Update the artist from a file	De artiest bijwerken uit een bestand
+Update: play a scene first, then Update stores into it	Update: speel eerst een scène, dan slaat Update erin op
+Use it	Gebruiken
+Use the artist default	De standaard van de artiest gebruiken
+Use this DMX mode	Deze DMX-modus gebruiken
+What a drag on empty space does: draw a box to select, or turn the view	Wat slepen op lege ruimte doet: een kader trekken om te selecteren, of het beeld draaien
+Width	Breedte
+Wing	Wing
+With two screens: shows screen 1 on the other monitor	Met twee schermen: toont scherm 1 op de andere monitor
+Work light	Werklicht
+Zcenery	Zcenery
+Zoom in	Inzoomen
+Zoom out	Uitzoomen
+all	alle
+at	om
+bar	maat
+fade	fade
+hh:mm	uu:mm
+its own fixtures only	alleen eigen armaturen
+length	lengte
+no artist, song or scene files	geen artiest-, nummer- of scènebestanden
+no reason given	geen reden gegeven
+on Go	op Go
+plays with	speelt met
+red = in the programmer	rood = in de programmer
+sACN	sACN
+starting	start
+starts	start
+straight into the next song	meteen door naar het volgende nummer
+straight on	meteen door
+the floor	de vloer
+then	dan
+waits for Go	wacht op Go
+{} added	{} toegevoegd
+{} added to the fixture library	{} toegevoegd aan de armatuurbibliotheek
+{} copied: paste it into any song	{} gekopieerd: plak hem in elk nummer
+{} deleted	{} verwijderd
+{} fixtures	{} armaturen
+{} fixtures at {} %	{} armaturen op {} %
+{} fixtures selected	{} armaturen geselecteerd
+{} has its own transition now	{} heeft nu een eigen overgang
+{} is in the programmer: change it, then Update scene	{} staat in de programmer: verander hem en doe Update scène
+{} is ready: + Add fixture, or Swap the selected	{} is klaar: + Armatuur toevoegen, of Wissel de geselecteerde
+{} now {}; scenes kept (Undo swaps back)	{} nu {}; scènes behouden (Undo wisselt terug)
+{} on the left leg	{} aan de linkerpoot
+{} on the right leg	{} aan de rechterpoot
+{} on {} fixtures (programmer)	{} op {} armaturen (programmer)
+{} placed and patched at {}: move it where it hangs in Scenery	{} geplaatst en gepatcht op {}: verplaats hem in Decor naar waar hij hangt
+{} selected	{} geselecteerd
+{} stopped	{} gestopt
+{} under the truss	{} onder de truss
+{} updated from the programmer	{} bijgewerkt vanuit de programmer
+{}: this console has no fixture type {}	{}: deze console heeft geen armatuurtype {}
+● 40 frames/s	● 40 beelden/s
+✓  It works	✓  Werkt
+✗  Doesn't work	✗  Werkt niet
+Reset: back to the scene	Reset: terug naar de scène
+Walk-in lamps on	Inlooplampen aan
+Walk-in lamps off	Inlooplampen uit
+Walk-in lamps: on from start-up	Inlooplampen: aan vanaf het opstarten
+Walk-in lamps: {}	Inlooplampen: {}
+Walk-in lamps: the selection	Inlooplampen: de selectie
+Made by	Gemaakt door
+Add	Toevoegen
+Clear · Delete	Wissen · Verwijderen
+Dimmer of the selection (Shift: faster)	Dimmer van de selectie (Shift: sneller)
+Enter · one back	Enter · één terug
+Fader page	Faderpagina
+Fixture before · next fixture	Vorige · volgende armatuur
+Go: play the picked song	Go: speel het gekozen nummer
+Keyboard and mouse	Toetsenbord en muis
+Keyboard and mouse (F1)	Toetsenbord en muis (F1)
+Next song · song before	Volgend nummer · vorig nummer
+Numbers	Cijfers
+Pages	Pagina's
+Pan · tilt	Pan · tilt
+Playing	Spelen
+Programmer	Programmer
+Right-click	Rechtsklik
+Save now	Nu opslaan
+Saved	Opgeslagen
+Scenery · Build · Live	Decor · Bouwen · Live
+Screen 1 or 2, with one screen	Scherm 1 of 2, met één scherm
+Screen 1: 3D stage, line-up, fixtures, outputs	Scherm 1: 3D-podium, line-up, armaturen, uitgangen
+Screen 2: its pages, left to right	Scherm 2: de pagina's, van links naar rechts
+Select · move	Selecteren · verplaatsen
+Show	Show
+Store · Update · Highlight	Store · Update · Highlight
+The same as holding	Hetzelfde als vasthouden
+These keys	Deze toetsen
+Thru · Full · Group	Thru · Vol · Groep
+Turn · delete	Draaien · verwijderen
+Turning	Draaien
+Turns the knob or fader under the mouse; ↑ ↓ too	Draait de knop of fader onder de muis; ↑ ↓ ook
+Wheel	Scrollwiel
+Wheel · right-drag	Scrollwiel · rechts slepen
+Zoom · turn the view	Zoomen · beeld draaien
+Beats	Tellen
+Blackout	Blackout
+Blackout except {}	Blackout behalve {}
+Blackout special: everything dark, except the fixtures selected (the door)	Blackout-special: alles donker, behalve de geselecteerde fixtures (de deur)
+Blinder	Blinder
+Burst	Uitbarsting
+Chase	Loop
+Strobe	Stroboscoop
+Sweep	Zwaai
+Tap	Tik
+Tap again on the beat	Tik nog eens op de tel
+Tap on the beat: the tempo for effects and specials (/)	Tik op de tel: het tempo voor effecten en specials (/)
+Tap the beat	Tik de tel
+Tempo {} BPM	Tempo {} BPM
+colour wheel	kleurenwiel
+Also on the scene's Go	Ook bij de Go van de scène
+Colour: round for the colour, out for the saturation	Kleur: rond voor de kleur, naar buiten voor de verzadiging
+Every lamp	Elke lamp
+Go: play it once	Go: één keer spelen
+On Go	Bij Go
+On its fader	Op zijn fader
+Select its fixtures	Kies zijn fixtures
+Specials	Specials
+tap: once, hold: on	tik: één keer, vasthouden: aan
+Tap to type the size in metres	Tik om de maat in meters te typen
+1 Room	1 Ruimte
+2 Trusses & scenery	2 Truss & decor
+3 Fixtures	3 Armaturen
+Big	Groot
+Copy beside it	Kopie ernaast
+Four views: 3D, top, front and side	Vier beelden: 3D, boven, voor en zij
+Front	Voor
+Hall	Zaal
+Next →	Verder →
+Nudge the piece 25 cm (Shift: 5 cm)	Schuif het stuk 25 cm (Shift: 5 cm)
+Room	Ruimte
+Side	Zij
+Small	Klein
+Top	Boven
+Audience	Publiek
+This view alone, or all four	Alleen dit beeld, of alle vier
+A copy on the other side of the stage	Een kopie aan de andere kant van het podium
+Club	Club
+Festival main stage	Festival-hoofdpodium
+It stands in the middle: the mirror is itself	Het staat in het midden: het spiegelbeeld is zichzelf
+Measure (M)	Meten (M)
+Measure: tap two points	Meten: tik twee punten
+Mirror	Spiegelen
+Ready-made stage: {}	Kant-en-klaar podium: {}
+Ready-made stages	Kant-en-klare podia
+School hall	Schoolzaal
+See the stage from the audience	Bekijk het podium vanuit het publiek
+Select fixtures that hang under a truss	Selecteer armaturen die onder een truss hangen
+Spread evenly	Gelijk verdelen
+Theatre	Theater
+Undo (Ctrl Z)	Ongedaan maken (Ctrl Z)
+{} goes through the roof	{} steekt door het dak
+{} hangs above its truss	{} hangt boven de truss
+{} hangs in mid-air: its truss is gone	{} hangt in de lucht: de truss is weg
+{} mirrored	{} gespiegeld
+{} sticks out of the room	{} steekt buiten de ruimte
+Hide the keyboard	Toetsenbord verbergen
+One hand: left, right or full width	Eén hand: links, rechts of volle breedte
+Smaller or bigger keys	Kleinere of grotere toetsen
+Go: on / off	Go: aan / uit
+Select the fixtures for the special and set them first (e.g. the front spots on the performer)	Selecteer de lampen voor de special en zet ze eerst (bijv. de frontspots op de artiest)
+Special scene	Specialscène
+Special scene: what the programmer holds for the selection, over the playing scene	Specialscène: wat de programmer voor de selectie heeft, over de spelende scène
+Special {}	Special {}
+tap: on / off, hold: on	tik: aan / uit, vasthouden: aan
+{} off	{} uit
+{} on	{} aan
+Ch	Kan
+DMX	DMX
+Floor	Vloer
+Go	Go
+ID	ID
+Lighting plot	Lichtplot
+No artists in the line-up yet.	Nog geen artiesten in de line-up.
+No fixtures in this show yet.	Nog geen armaturen in deze show.
+Nothing on the stage yet.	Nog niets op het podium.
+Page {} of {}	Pagina {} van {}
+Patch sheet	Patchlijst
+Running order	Draaiboek
+To	Tot
+Type	Type
+bar {}	maat {}
+live tempo	live tempo
+saved	opgeslagen
+{} fixtures on {} universes, {} DMX channels	{} armaturen op {} universes, {} DMX-kanalen
+{}, left leg	{}, linkerpoot
+{}, right leg	{}, rechterpoot
+Paperwork (PDF): patch sheet, plot, running order	Papierwerk (PDF): patchlijst, plot, draaiboek
+PDF on this console	PDF op deze console
+PDF to USB	PDF naar USB
+Paperwork saved: {}	Papierwerk opgeslagen: {}
+Add the first artist	Voeg de eerste artiest toe
+Bigger text (touch screen)	Grotere tekst (aanraakscherm)
+Click to go there	Klik om erheen te gaan
+Console preview: what the stick shows	Consolevoorbeeld: wat de stick laat zien
+Edit	Bewerken
+File	Bestand
+Full screen	Volledig scherm
+Groups	Groepen
+Help	Help
+Leave full screen	Volledig scherm uit
+New show or example…	Nieuwe show of voorbeeld…
+No DMX interface: 3D stage only	Geen DMX-interface: alleen het 3D-podium
+No fixtures yet: hang them in Scenery	Nog geen armaturen: hang ze op in Decor
+None yet	Nog geen
+Only the 3D stage	Alleen het 3D-podium
+Open…	Openen…
+Problems	Problemen
+Project	Project
+Project tree	Projectboom
+Quit	Afsluiten
+Reset layout	Indeling terugzetten
+Save this layout	Deze indeling bewaren
+Saved layouts	Bewaarde indelingen
+Settings…	Instellingen…
+Show files (Ctrl+O)	Showbestanden (Ctrl+O)
+Side by side: stage | tools	Naast elkaar: podium | gereedschap
+Stage: {} pieces	Podium: {} delen
+The line-up has no artists yet	De line-up heeft nog geen artiesten
+Tools	Gereedschap
+Two windows, like the console	Twee vensters, zoals de console
+Undo (Ctrl+Z)	Ongedaan maken (Ctrl+Z)
+View	Beeld
+Workspace: project, stage, tools	Werkruimte: project, podium, gereedschap
+{} and {} share DMX channels (universe {}, address {})	{} en {} delen DMX-kanalen (universe {}, adres {})
+{} errors, {} warnings	{} fouten, {} waarschuwingen
+{} has no songs yet	{} heeft nog geen nummers
+{} runs past channel 512 of universe {}	{} loopt voorbij kanaal 512 van universe {}
+{}: song "{}" has no scenes yet	{}: nummer "{}" heeft nog geen scènes
+✓ No problems: this show is ready for a USB stick	✓ Geen problemen: deze show is klaar voor een USB-stick
+Empty floor: add a truss and fixtures with + on the stage, or the tools on the right	Lege vloer: voeg een truss en armaturen toe met + op het podium, of met het gereedschap rechts
+Amps	Ampère
+Amps at a power factor of 0.9, so the plan stays on the safe side. Keep every circuit under {} % of its breaker.	Ampère bij een arbeidsfactor van 0,9, zodat het plan aan de veilige kant blijft. Houd elke groep onder {} % van de zekering.
+Breaker	Zekering
+Channels	Kanalen
+Check	Controle
+Circuit	Groep
+Circuit {}	Groep {}
+Everything at full: {} W, {} A	Alles vol aan: {} W, {} A
+Last address	Laatste adres
+Load	Belasting
+Mains	Netspanning
+More than 125 A three-phase: split the rig over more supplies	Meer dan 125 A driefase: verdeel de rig over meer aansluitingen
+OK	OK
+One DMX line carries 32 fixtures; past that, put a splitter in the line.	Eén DMX-lijn draagt 32 armaturen; daarboven zet je een splitter in de lijn.
+Phase	Fase
+Power & DMX	Stroom & DMX
+Put the {} selected fixtures on:	Zet de {} gekozen armaturen op:
+Select fixtures (on the stage or with a group) to move them to another circuit.	Kies armaturen (op het podium of met een groep) om ze naar een andere groep te verplaatsen.
+Single phase {} A, {} V	Enkelfase {} A, {} V
+Supply needed:	Aansluiting nodig:
+Three-phase {} A (CEE {} A)	Driefase {} A (CEE {} A)
+Typical watts, not the fixture's own data: {}. Type in the real figure below.	Gangbare watts, niet uit de gegevens van het armatuur: {}. Vul hieronder het echte getal in.
+Watts	Watt
+Watts per fixture type	Watt per armatuurtype
+from its data	uit de gegevens
+past channel 512: {}	voorbij kanaal 512: {}
+typed in	ingevuld
+typical	gangbaar
+{} and {} share channels	{} en {} delen kanalen
+{} fixtures: more than 32 on one line needs a DMX splitter	{} armaturen: meer dan 32 op één lijn vraagt een DMX-splitter
+{} is on circuit {}	{} zit op groep {}
+DJ or artist	DJ of artiest
+DMX patch	DMX-patch
+Event or festival maker	Evenement- of festivalmaker
+Everything, from the rig to every scene	Alles, van de rig tot elke scène
+Go to this step	Ga naar deze stap
+Lighting designer	Lichtontwerper
+Role	Rol
+Stage	Podium
+Studio shows the steps that fit your work. You can change this in View › Role.	Studio laat de stappen zien die bij je werk passen. Je kunt dit wijzigen in Beeld › Rol.
+The night: the venue, the line-up with times, and a look per act	De avond: de zaal, de line-up met tijden, en een look per act
+The rig: room, trusses, fixtures and the DMX patch, ready for every act	De rig: zaal, trussen, armaturen en de DMX-patch, klaar voor elke act
+Venue technician	Zaaltechnicus
+Who are you?	Wie ben je?
+Your songs and your looks: start from a venue, then the scenes per song	Jouw nummers en looks: begin met een zaal, dan de scènes per nummer
+Action	Actie
+Artist	Artiest
+Find a fixture, song, scene or action…	Zoek een armatuur, nummer, scène of actie…
+Find anything	Alles zoeken
+Fixture	Armatuur
+Nothing found	Niets gevonden
+Scene	Scène
+Song	Nummer
+1  The show	1  De show
+3  The USB stick	3  De USB-stick
+4  Erase it	4  Wissen
+A stick that starts any 64-bit laptop as a Zcenery console, with this show on it.	Een stick die elke 64-bit laptop start als Zcenery-console, met deze show erop.
+Checking every byte…	Elke byte controleren…
+Could not get the show ready	Kon de show niet klaarzetten
+Could not start writing	Kon het schrijven niet starten
+Everything on {} will be erased. The shows on it are copied to this computer first.	Alles op {} wordt gewist. De shows erop worden eerst naar deze computer gekopieerd.
+Fix these first: the console would play them wrong	Los deze eerst op: de console zou ze verkeerd spelen
+Make a USB stick…	Maak een USB-stick…
+Not written: the password was not given, or writing was stopped	Niet geschreven: het wachtwoord is niet gegeven, of het schrijven is gestopt
+Plug in a USB stick (8 GB or more)	Steek een USB-stick in (8 GB of meer)
+Studio asks for your computer's password: writing a whole stick needs it	Studio vraagt het wachtwoord van je computer: een hele stick schrijven heeft dat nodig
+This takes a few minutes.	Dit duurt een paar minuten.
+Type {} to go on:	Typ {} om door te gaan:
+Write the stick	Schrijf de stick
+Writing stopped without saying why	Het schrijven stopte zonder reden
+Writing the stick… keep it in	De stick wordt geschreven… laat hem erin
+{} warnings: see Problems	{} waarschuwingen: zie Problemen
+✓ Done: take the stick out and start the laptop from it.	✓ Klaar: haal de stick eruit en start de laptop ervan.
+✓ {} is ready	✓ {} is klaar
+Asking the library…	Even de bibliotheek vragen…
+Password	Wachtwoord
+Cancel	Annuleren
+Go on in your browser…	Ga verder in je browser…
+One profile for the library and for updates. Your browser opens to sign in; a new account is made there too.	Eén profiel voor de bibliotheek en voor updates. Je browser gaat open om aan te melden; een nieuw account maak je daar ook.
+Sign in	Aanmelden
+Sign in with Google	Aanmelden met Google
+Sign out	Afmelden
+Signed in as {} at {}	Aangemeld als {} bij {}
+Something went wrong: try again.	Er ging iets mis: probeer het opnieuw.
+Used for the library and for updates.	Voor de bibliotheek en voor updates.
+Zcenery profile	Zcenery-profiel
+"{}" is in the library (version {})	"{}" staat in de bibliotheek (versie {})
+About it	Over dit bestand
+Add to show	In de show zetten
+Added to the show	In de show gezet
+Artist: {}	Artiest: {}
+Artists	Artiesten
+Find in the library…	Zoeken in de bibliotheek…
+Library	Bibliotheek
+My files	Mijn bestanden
+My shared files…	Mijn gedeelde bestanden…
+Nothing shared yet: share this show or an artist on Share.	Nog niets gedeeld: deel deze show of een artiest bij Delen.
+Only for a new version	Alleen voor een nieuwe versie
+Opened from the library	Geopend uit de bibliotheek
+Pick a song in the line-up first: the scene goes into it	Kies eerst een nummer in de line-up: de scène gaat daarin
+Search: name, tag or maker	Zoeken: naam, tag of maker
+Share	Delen
+Share in the library	Delen in de bibliotheek
+Share this show or an artist…	Deze show of een artiest delen…
+Shared again with the same name, it becomes a new version of your file. Anyone can find and use it (CC BY 4.0).	Opnieuw gedeeld met dezelfde naam wordt het een nieuwe versie van je bestand. Iedereen kan het vinden en gebruiken (CC BY 4.0).
+Sign in with your Zcenery profile to share files and see your own.	Meld je aan met je Zcenery-profiel om bestanden te delen en je eigen te zien.
+Star	Ster geven
+Tags	Tags
+This file could not be read	Dit bestand kon niet gelezen worden
+This show (the venue)	Deze show (de zaal)
+Venue	Zaal
+Venues	Zalen
+What changed	Wat is er veranderd
+What it is for, what is special	Waar het voor is, wat bijzonder is
+What to share	Wat je deelt
+festival, club, techno	festival, club, techno
+version {}	versie {}
+{} errors in this show: see Problems before sharing	{} fouten in deze show: zie Problemen voor je deelt
+Art-Net, sACN and USB DMX	Art-Net, sACN en USB-DMX
+DMX outputs	DMX-uitgangen
+Every text on screen	Alle tekst op het scherm
+General	Algemeen
+Library and updates	Bibliotheek en updates
+One or two screens, the fader wing	Eén of twee schermen, de faderwing
+Screens & wing	Schermen & wing
+System	Systeem
+The fader modules	De fadermodules
+Version	Versie
+Version, update, restart, shut down	Versie, update, herstarten, uitzetten
+Back up the key to the USB stick	Sleutel back-uppen op de USB-stick
+Bring in from the USB stick	Ophalen van de USB-stick
+Bring my key from the USB stick	Mijn sleutel van de USB-stick halen
+Could not keep the history	Kon de geschiedenis niet bewaren
+Every Save keeps a version of the show, signed with your author key, so everyone can see who changed what. The history travels with the show on the USB stick.	Elke keer Opslaan bewaart een versie van de show, ondertekend met je auteurssleutel, zodat iedereen ziet wie wat veranderde. De geschiedenis gaat mee met de show op de USB-stick.
+History and author key	Geschiedenis en auteurssleutel
+History and author key…	Geschiedenis en auteurssleutel…
+It stays on this computer. A backup on the USB stick, sealed with a PIN, brings it to the console or another computer.	Hij blijft op deze computer. Een back-up op de USB-stick, beveiligd met een pincode, brengt hem naar de console of een andere computer.
+Key made for {}	Sleutel gemaakt voor {}
+Key of {} is on this computer	Sleutel van {} staat op deze computer
+Make my key	Maak mijn sleutel
+No key on this computer yet. Make one, or bring yours from a USB stick.	Nog geen sleutel op deze computer. Maak er een, of haal de jouwe van een USB-stick.
+No versions yet: the first Save makes one.	Nog geen versies: de eerste keer Opslaan maakt er een.
+Nobody (no key)	Niemand (geen sleutel)
+Not signed	Niet ondertekend
+Nothing new on the stick	Niets nieuws op de stick
+Open this version	Deze versie openen
+PIN (6 digits or more)	Pincode (6 cijfers of meer)
+Put in the show's USB stick first	Steek eerst de USB-stick van de show erin
+Saved and signed by {}	Opgeslagen en ondertekend door {}
+Saved. Make an author key (File › History) to sign what you save	Opgeslagen. Maak een auteurssleutel (Bestand › Geschiedenis) om te ondertekenen wat je opslaat
+Signed with this author's key	Ondertekend met de sleutel van deze auteur
+The key's backup is on the stick	De back-up van de sleutel staat op de stick
+The signature does not match: changed after saving	De handtekening klopt niet: veranderd na het opslaan
+Version opened: Save keeps it as the newest	Versie geopend: Opslaan bewaart hem als nieuwste
+Versions	Versies
+Working on the key…	Bezig met de sleutel…
+Your author key	Jouw auteurssleutel
+Your name	Je naam
+again	nog eens
+{} versions came in from the stick	{} versies kwamen binnen van de stick
+Check again	Opnieuw kijken
+Check for updates…	Naar updates kijken…
+Download and install	Downloaden en installeren
+Download {}, checked against Zcenery's signature. Your shows stay as they are.	Download {}, gecontroleerd met de handtekening van Zcenery. Je shows blijven zoals ze zijn.
+Downloading {} of {}	{} van {} gedownload
+Later	Later
+Looking for a newer version…	Zoeken naar een nieuwere versie…
+Save your show first: Studio closes when the installer replaces it.	Sla eerst je show op: Studio sluit als het installatieprogramma hem vervangt.
+The installer is open: follow it, then start Studio again.	Het installatieprogramma is open: volg het en start Studio daarna opnieuw.
+This is Zcenery Studio {}.	Dit is Zcenery Studio {}.
+Update {} ready	Update {} klaar
+Updates	Updates
+Updates aren't switched on yet: the first release signed with Zcenery's release key turns them on.	Updates staan nog niet aan: de eerste release die met de releasesleutel van Zcenery is ondertekend, zet ze aan.
+What's new	Wat is er nieuw
+Zcenery Studio {} is ready ({})	Zcenery Studio {} is klaar ({})
+✓ This is the newest version	✓ Dit is de nieuwste versie
+Wing: press Go on the leftmost fader module	Wing: druk op Go op de meest linkse fadermodule
+Wing: now press Go on module {} from the left	Wing: druk nu op Go op module {} van links
+Wing ready: every module is in its place	Wing klaar: elke module staat op zijn plek
+Press Go on module {} of {}, from the left	Druk op Go op module {} van {}, van links af
+Any Go key on that module will do	Elke Go-toets op die module is goed
+{} fader modules, each in its place	{} fadermodules, elk op zijn plek
+Learn the order again	Volgorde opnieuw leren
+After moving modules around: press Go on each, from the left	Na het verplaatsen van modules: druk op Go op elke module, van links af
+Tap again: the wing stops for about a minute	Tik nog eens: de wing stopt ongeveer een minuut
+Update wing firmware	Wing-firmware bijwerken
+Fader module {}	Fadermodule {}
+{}: {}. It keeps the firmware it had.	{}: {}. Die houdt de firmware die hij had.
+Wing firmware updated	Wing-firmware bijgewerkt
+Updating the wing's firmware	De firmware van de wing wordt bijgewerkt
+Keep the wing plugged in. If it stops halfway, it keeps its old firmware.	Laat de wing aangesloten. Stopt het halverwege, dan houdt hij zijn oude firmware.
+No wing found	Geen wing gevonden
+The wing stopped answering	De wing antwoordt niet meer
+The firmware is too big	De firmware is te groot
+The update got out of step	De update liep uit de pas
+Writing the flash failed	Het flashgeheugen schrijven mislukte
+The firmware arrived damaged	De firmware kwam beschadigd aan
+That module is not on the wing	Die module zit niet op de wing
+The module stopped answering	De module antwoordt niet meer
+{} of {}: {}	{} van {}: {}
+Click to go back to before this step	Klik om terug te gaan naar voor deze stap
+Fixtures swapped	Armaturen gewisseld
+Light settings changed	Lichtinstellingen veranderd
+Line-up edited	Line-up bewerkt
+Line-up: artist {}	Line-up: artiest {}
+Line-up: scene {}	Line-up: scène {}
+Line-up: song {}	Line-up: nummer {}
+Nothing to undo yet: your changes show up here, newest first.	Nog niets ongedaan te maken: je wijzigingen komen hier, nieuwste eerst.
+Stage: moved or changed	Podium: verplaatst of veranderd
+Stage: scenery piece {}	Podium: decorstuk {}
+Stage: {} fixtures {}	Podium: {} armaturen {}
+Stage: fixture {}	Podium: armatuur {}
+Undo history	Geschiedenis van ongedaan maken
+Undo history ({})	Ongedaan maken ({})
+added	toegevoegd
+removed	verwijderd
+{} h ago	{} u geleden
+{} min ago	{} min geleden
+{} s ago	{} s geleden
+Wing fader {}: the motor didn't move. Bring the fader to the level to take over	Wing-fader {}: de motor bewoog niet. Breng de fader naar het niveau om over te nemen
+Every key to the next colour	Elke toets naar de volgende kleur
+Flash	Flash
+Key lights	Toetslampjes
+Motors	Motoren
+Move each fader, touch it and press each key. The show doesn't play while this is open.	Beweeg elke fader, raak hem aan en druk op elke toets. De show speelt niet zolang dit open is.
+Moves every motor, lights every key and shows each fader	Beweegt elke motor, laat elke toets oplichten en toont elke fader
+Test the wing	Wing testen
+dim	gedimd
+green	groen
+off	uit
+purple	paars
+red	rood
+touch	aanraking
+{} of {} keys pressed	{} van {} toetsen ingedrukt
+{} of {} motors got there	{} van {} motoren kwamen aan
+Back where the show was	Terug waar de show was
+Back where the show was: {}, scene {}	Terug waar de show was: {}, scène {}
+A template keeps this show's rig: the room, stage, trusses, fixtures, patch, groups and DMX outputs, without the line-up. Start a new show in the venue from the start screen.	Een sjabloon bewaart de rig van deze show: de zaal, het podium, de trussen, armaturen, patch, groepen en DMX-uitgangen, zonder de line-up. Begin een nieuwe show in de zaal vanaf het startscherm.
+Could not save it	Kon het niet bewaren
+Deleted the venue template {}	Zaalsjabloon {} verwijderd
+Give the venue a name	Geef de zaal een naam
+New show here	Nieuwe show hier
+New show in a venue	Nieuwe show in een zaal
+New show in {}: the rig is ready, add the line-up in 2 Build	Nieuwe show in {}: de rig staat klaar, voeg de line-up toe in 2 Bouwen
+No venue templates yet	Nog geen zaalsjablonen
+Replace the template	Sjabloon vervangen
+Save as template	Bewaren als sjabloon
+Save as venue template…	Bewaren als zaalsjabloon…
+Saved the venue template {}	Zaalsjabloon {} bewaard
+Saved venues	Bewaarde zalen
+Venue name	Naam van de zaal
+Venue templates	Zaalsjablonen
+{} fixtures, {} stage pieces	{} armaturen, {} podiumdelen
+Turned	Gedraaid
+An empty floor: add trusses and fixtures	Een lege vloer: voeg trussen en armaturen toe
+Back to {} ›	Terug naar {} ›
+Change	Wijzigen
+Example show: {}. Step 1 Scenery shows the rig, 2 Build the scenes; the console plays them	Voorbeeldshow: {}. Stap 1 Decor toont de rig, 2 Bouwen de scènes; de console speelt ze
+From this computer or a USB stick	Van deze computer of een USB-stick
+No shows yet: start one above, or open an example	Nog geen shows: begin er een hierboven, of open een voorbeeld
+Prepare the stage, the fixtures and the scenes here; the console plays them.	Bereid hier het podium, de armaturen en de scènes voor; de console speelt ze.
+Recent shows	Recente shows
+Start	Beginnen
+The rig is ready, the line-up is empty	De rig staat klaar, de line-up is leeg
+You work as: {}	Je werkt als: {}
+{} fixtures · {} acts on the line-up	{} armaturen · {} acts in de line-up
+Added a {}	{} toegevoegd
+Added {}	{} toegevoegd
+Added {} with {} songs	{} toegevoegd met {} nummers
+DMX outputs changed	DMX-uitgangen gewijzigd
+First stick with this show: all of it is new	Eerste stick met deze show: alles is nieuw
+Group {} changed	Groep {} veranderd
+Group {} removed	Groep {} verwijderd
+New group {}	Nieuwe groep {}
+Removed a {}	{} verwijderd
+Removed {}	{} verwijderd
+Room is now {}×{}×{} m	Zaal is nu {}×{}×{} m
+Same as {}	Hetzelfde als {}
+the last stick Studio wrote	de laatste stick die Studio schreef
+the show on the USB stick	de show op de USB-stick
+{} changes since {}	{} wijzigingen sinds {}
+{} is now called {}	{} heet nu {}
+{} moved or resized	{} verplaatst of van maat veranderd
+{} now starts at {}	{} begint nu om {}
+{} › added {}	{} › {} toegevoegd
+{} › new scene {}	{} › nieuwe scène {}
+{} › removed {}	{} › {} verwijderd
+{} › scene {} changed	{} › scène {} veranderd
+{} › scene {} removed	{} › scène {} verwijderd
+{}: moved	{}: verplaatst
+{}: now a {}	{}: nu een {}
+{}: patch {}.{} → {}.{}	{}: patch {}.{} → {}.{}
+{}: tempo or length	{}: tempo of lengte
+{}: turned to {}°	{}: gedraaid naar {}°
+Added	Toegevoegd
+Downloading {}…	{} downloaden…
+Find fixtures online	Armaturen online zoeken
+Find fixtures online…	Armaturen online zoeken…
+GDTF Share account	GDTF Share-account
+GDTF Share has the makers' own fixture files. Sign in with your own free account from gdtf-share.com; Studio keeps it on this computer only.	GDTF Share heeft de armatuurbestanden van de fabrikanten zelf. Log in met je eigen gratis account van gdtf-share.com; Studio bewaart het alleen op deze computer.
+GDTF Share, by a user	GDTF Share, door een gebruiker
+GDTF Share, by the maker	GDTF Share, door de fabrikant
+Maker and model, like: robe spiider	Merk en model, bijvoorbeeld: robe spiider
+Nothing found online	Niets online gevonden
+Open Fixture Library	Open Fixture Library
+Powered by GDTF	Powered by GDTF
+Search online	Online zoeken
+Searches the Open Fixture Library and, when you're signed in, GDTF Share. A fixture you add comes with its real channels and shows first under Real fixtures.	Zoekt in de Open Fixture Library en, als je bent ingelogd, in GDTF Share. Een armatuur die je toevoegt komt met zijn echte kanalen en staat bovenaan bij Echte armaturen.
+Searching…	Zoeken…
+Signed in as {}	Ingelogd als {}
+Signing in…	Inloggen…
+The first {}: type more to find fewer	De eerste {}: typ meer om minder te vinden
+User name	Gebruikersnaam
+Monitors	Monitoren
+Found by the console now	Nu door de console gevonden
+Monitor {}	Monitor {}
+None found	Geen gevonden
+Touch	Aanraken
+The monitor each touch panel works on. Auto: a built-in panel on monitor 1, a plugged-in one on monitor 2	Op welke monitor elk aanraakscherm werkt. Auto: een ingebouwd scherm op monitor 1, een aangesloten scherm op monitor 2
+No touch panel found: mouse and keyboard only	Geen aanraakscherm gevonden: alleen muis en toetsenbord
+Works on monitor {} ({}) now	Werkt nu op monitor {} ({})
+Works on no monitor now	Werkt nu op geen enkele monitor
+Monitor {}: {}	Monitor {}: {}
+Circuit {}: {} A at full on a {} A breaker, it trips: move fixtures or use a bigger breaker	Groep {}: {} A bij vol op een automaat van {} A, die springt eruit: verplaats armaturen of neem een grotere automaat
+Circuit {}: {} A at full on a {} A breaker, over 80 %: close to tripping	Groep {}: {} A bij vol op een automaat van {} A, boven 80 %: bijna eruit
+A new app and wing firmware from a USB stick	Een nieuwe app en wing-firmware van een USB-stick
+it stays	die blijft
+on trial: it stays once it has run a minute	op proef: die blijft zodra hij een minuut gedraaid heeft
+Runs update {} from a USB stick, {}	Draait update {} van een USB-stick, {}
+Installing the update…	De update wordt geïnstalleerd…
+Look for an update	Zoek een update
+No update found. Put the zcenery-update folder at the top of a USB stick and plug it in	Geen update gevonden. Zet de map zcenery-update bovenaan op een USB-stick en steek die in
+Update {} of {}, signed by Zcenery	Update {} van {}, ondertekend door Zcenery
+Install and start again	Installeren en opnieuw starten
+Add the suggested scene: keep it, change it with the pencil, or take it out	Voorgestelde scène toevoegen: houd hem, pas hem aan met het potlood, of haal hem weg
+Calm	Rustig
+Like: blinders on the drop, strobe only in the last chorus	Bijvoorbeeld: blinders op de drop, stroboscoop alleen in het laatste refrein
+Medium	Midden
+Notes for the operator, shown on the console when the song starts	Notities voor de operator, op de console te zien als het nummer begint
+Nothing to suggest: no group has fixtures with colour or movement	Niets voor te stellen: geen groep heeft armaturen met kleur of beweging
+Start: {}	Start: {}
+Suggest a starting scene, energy	Begin-scène voorstellen, energie
+Suggest scenes for songs without scenes	Scènes voorstellen voor nummers zonder scènes
+Suggested a starting scene for {} songs without scenes	Begin-scène voorgesteld voor {} nummers zonder scènes
+Suggested a starting scene for {}: keep it, change it, or take it out	Begin-scène voorgesteld voor {}: houd hem, pas hem aan, of haal hem weg
+{} (from {} BPM)	{} (uit {} BPM)
+Adds them to the show at their own addresses	Zet ze in de show op hun eigen adressen
+Asking fixture {} of {}	Fixture {} van {} wordt gevraagd
+Asks the fixtures on this DMX line who they are (RDM)	Vraagt de fixtures op deze DMX-lijn wie ze zijn (RDM)
+Colours	Kleuren
+End of the night	Einde van de avond
+Find fixtures on universe {}	Fixtures zoeken op universe {}
+Fixtures on the DMX line	Fixtures op de DMX-lijn
+Gives this fixture the first free address, over RDM	Geeft deze fixture het eerste vrije adres, via RDM
+In the show as {}	In de show als {}
+Look again	Opnieuw zoeken
+Looking for fixtures (RDM)	Fixtures zoeken (RDM)
+Looking for fixtures…	Fixtures zoeken…
+Move it	Verplaatsen
+New	Nieuw
+Next	Hierna
+No DMX address	Geen DMX-adres
+No fixture answered. Not every fixture speaks RDM, and some splitters block it.	Geen fixture antwoordde. Niet elke fixture spreekt RDM, en sommige splitters houden het tegen.
+Notes	Notities
+Nothing selected: a tap changes every fixture. Pick a group above for fewer.	Niets geselecteerd: een tik verandert elke fixture. Kies hierboven een groep voor minder.
+Palettes	Paletten
+Patch {} new fixtures	{} nieuwe fixtures patchen
+Positions	Posities
+Same channels as {}	Zelfde kanalen als {}
+Set left	Set over
+Song left	Nummer over
+The fixture didn't take the new address	De fixture nam het nieuwe adres niet aan
+The lights keep their last look meanwhile.	De lampen houden intussen hun laatste look.
+Time	Tijd
+Try again	Opnieuw proberen
+{} ch	{} kan
+{} fixtures patched from the DMX line	{} fixtures gepatcht vanaf de DMX-lijn
+{} now listens at {}	{} luistert nu op {}
+{} on universe {}, asked with RDM	{} op universe {}, gevraagd met RDM
+ · {} share channels with another fixture: move them to a free address first	 · {} delen kanalen met een andere fixture: zet ze eerst op een vrij adres
+Same channels as {} in the show	Zelfde kanalen als {} in de show
+No USB DMX interface found: plug one in, or use Art-Net or sACN	Geen USB-DMX-interface gevonden: steek er een in, of gebruik Art-Net of sACN
+No touch panel found: plug in the screen's USB cable, or use a mouse	Geen aanraakscherm gevonden: steek de USB-kabel van het scherm in, of gebruik een muis
+No screen found on {}: check the cable and that the screen is on	Geen scherm gevonden op {}: controleer de kabel en of het scherm aan staat
+Self check	Zelftest
+Everything works	Alles werkt
+Something is missing: the console works, but check this	Er ontbreekt iets: de console werkt, maar controleer dit
+Also on the card: logs/selfcheck.txt	Ook op de kaart: logs/selfcheck.txt
+Show broken or gone?	Show kapot of weg?
+Restore… ({})	Herstellen… ({})
+Restore a show	Een show herstellen
+The restored show opens now; the show it replaces stays in its versions	De herstelde show gaat nu open; de show die hij vervangt blijft bij zijn versies
+Backups made at a start	Back-ups gemaakt bij een start
+No backups yet: the console makes one at every start when the shows changed	Nog geen back-ups: de console maakt er een bij elke start als de shows veranderd zijn
+Earlier versions of {}	Eerdere versies van {}
+No earlier versions	Geen eerdere versies
+{} restored from {}	{} hersteld van {}
+This one can't be opened: {}	Deze kan niet worden geopend: {}
+Sine wave	Sinusgolf
+Fan	Waaier
+Random	Willekeurig
+Brightness	Helderheid
+Movement	Beweging
+1 beat	1 tel
+{} beats	{} tellen
+at {} BPM	op {} BPM
+Run	Start
+Stop all effects	Alle effecten stoppen
+Store keeps them in the scene	Store bewaart ze in de scène
+Shape	Vorm
+Moves	Beweegt
+Size	Grootte
+Add to scene	Toevoegen aan scène
+Shape on a group	Vorm op een groep
+Presets	Voorinstellingen
+Pick a group	Kies een groep
+A breaker tripped	Een stroomonderbreker is gesprongen
+Asked with RDM during the show, one short question at a time. Nothing here changes the show.	Tijdens de show met RDM gevraagd, steeds één korte vraag. Niets hier verandert de show.
+Calibration failed	Kalibratie mislukt
+Clear the reported messages	Gemelde berichten wissen
+Dimmer or load failure	Dimmer- of lastfout
+Draws too much current	Trekt te veel stroom
+Fine	Goed
+Fixture health	Gezondheid armaturen
+Heat and lost fixtures stay until they are fine again	Hitte en verdwenen armaturen blijven staan tot ze weer goed zijn
+How it is	Hoe het gaat
+Lamp hours	Lampuren
+Mains voltage out of range	Netspanning buiten bereik
+No fixture is watched yet: Settings › DMX outputs › Find fixtures gives the show's fixtures their RDM id.	Nog geen armatuur bewaakt: Instellingen › DMX-uitgangen › Armaturen zoeken geeft de armaturen van de show hun RDM-id.
+Not answering: unplugged or off?	Antwoordt niet: losgekoppeld of uit?
+Not asked yet	Nog niet gevraagd
+Running hot: {} °C	Wordt heet: {} °C
+Sensor {} out of range	Sensor {} buiten bereik
+Status message {}	Statusbericht {}
+Temperature	Temperatuur
+The lamp cover is open	De lampklep staat open
+The lamp didn't strike	De lamp sloeg niet aan
+The lamp went out	De lamp is uitgegaan
+Too cold: {} °C	Te koud: {} °C
+Too hot: {} °C	Te heet: {} °C
+Blackout: fog and haze stopped	Blackout: rook en haze gestopt
+Fog and haze stopped: {} minutes made in the last hour (limit {})	Rook en haze gestopt: {} minuten gemaakt in het laatste uur (grens {})
+Haze off: the show is over	Haze uit: de show is voorbij
+● Fog/haze on	● Rook/haze aan
+○ Fog/haze	○ Rook/haze
+Timer: {} s on, {} s off, at {} %	Timer: {} s aan, {} s uit, op {} %
+{} of {} min this hour	{} van {} min dit uur
+Stopped: the hour's limit is reached	Gestopt: de grens van dit uur is bereikt
+Stopped: blackout	Gestopt: blackout
+Stopped: the show is over	Gestopt: de show is voorbij
+Stopped: the console is quitting	Gestopt: de console sluit af
+Fog and haze timer	Rook- en hazetimer
+off: the hazers do what the scenes say	uit: de hazers doen wat de scènes zeggen
+Seconds on	Seconden aan
+on,	aan,
+Seconds off	Seconden uit
+off, at	uit, op
+of full output in any hour; the console stops the hazers above it	vol vermogen per uur; daarboven zet de console de hazers uit
+{} min this hour, no limit	{} min dit uur, geen grens
+Fog and haze limit	Grens voor rook en haze
+at most	hoogstens
+off: no limit on fog and haze	uit: geen grens voor rook en haze
+About {} minutes of full output an hour	Ongeveer {} minuten vol vermogen per uur
+{}: over the show's limit of {} minutes, so the console stops the hazers there	{}: boven de grens van {} minuten van de show, dus daar zet de console de hazers uit
+{}; the show allows {}	{}; de show staat {} toe
+2  Zcenery Live, the console software	2  Zcenery Live, de consolesoftware
+Downloading Zcenery Live: {} of {}	Zcenery Live downloaden: {} van {}
+Looking for the newest Zcenery Live…	Nieuwste Zcenery Live zoeken…
+It is checked against Zcenery's list of downloads before it is used, and kept for the next stick.	Het wordt gecontroleerd met de downloadlijst van Zcenery en bewaard voor de volgende stick.
+Get the newest Zcenery Live	Nieuwste Zcenery Live ophalen
+Download Zcenery Live	Zcenery Live downloaden
+From Zcenery's downloads; Studio checks it and keeps it for the next stick	Uit de downloads van Zcenery; Studio controleert het en bewaart het voor de volgende stick
+Studio downloads it for you (about 800 MB, once)	Studio downloadt het voor je (ongeveer 800 MB, eenmalig)
+Use an image file instead	Een imagebestand gebruiken
+Find anything…	Alles zoeken…
+{} scenes	{} scènes
+Calm: line-up and tools under the stage	Rustig: line-up en gereedschap onder het podium
+Show or hide the problems	Problemen tonen of verbergen
+⚠ {} warnings	⚠ {} waarschuwingen
+✓ No problems	✓ Geen problemen
+✖ {} errors · {} warnings	✖ {} fouten · {} waarschuwingen
+3  The SD card	3  De SD-kaart
+An SD card that starts a Raspberry Pi 5 as a Zcenery console, with this show on it. Put the card in the Pi, plug in the screens and the DMX interface, and switch it on.	Een SD-kaart die een Raspberry Pi 5 als Zcenery-console start, met deze show erop. Steek de kaart in de Pi, sluit de schermen en de DMX-interface aan en zet hem aan.
+Computer: USB stick	Computer: USB-stick
+Put an SD card (16 GB or more) in the card slot or a USB card reader	Steek een SD-kaart (16 GB of meer) in de kaartsleuf of een USB-kaartlezer
+Raspberry Pi 5: SD card	Raspberry Pi 5: SD-kaart
+Set up Zcenery Live	Zcenery Live klaarmaken
+Set up Zcenery Live…	Zcenery Live klaarmaken…
+Set up a Raspberry Pi…	Een Raspberry Pi klaarmaken…
+Studio downloads it for you (about 1 GB, once)	Studio downloadt het voor je (ongeveer 1 GB, één keer)
+Write the SD card	De SD-kaart schrijven
+Zcenery Live	Zcenery Live
+Turn	Draaien
+Add to the stage	Op het podium zetten
+Click on the stage to place: {}	Klik op het podium om neer te zetten: {}
+Find more fixtures online…	Meer fixtures online zoeken…
+Fixtures you import or find online show up here.	Fixtures die je importeert of online vindt, staan hier.
+Import a file…	Een bestand importeren…
+My fixtures	Mijn fixtures
+Nothing called “{}” in your library yet.	Nog niets met de naam “{}” in je bibliotheek.
+Open Fixture Library and GDTF Share: real channels, added to My fixtures	Open Fixture Library en GDTF Share: echte kanalen, toegevoegd aan Mijn fixtures
+Search fixtures and pieces…	Zoek fixtures en onderdelen…
+Search online above: the real fixture, with its channels, lands in My fixtures.	Zoek hierboven online: de echte fixture, met zijn kanalen, komt in Mijn fixtures.
+Search online for “{}”	Online zoeken naar “{}”
+Set pieces	Decorstukken
+GDTF Share	GDTF Share
+Generic	Algemeen
+Online	Online
+Sign in to GDTF Share…	Inloggen bij GDTF Share…
+Tap and hold (or right-click) to rename, refill or delete	Ingedrukt houden (of rechtsklikken) om te hernoemen, opnieuw te vullen of te verwijderen
+This group gets the fixtures selected now	Deze groep krijgt de fixtures die nu geselecteerd zijn
+Type a maker and model above, like: beamz led bar. Open Fixture Library, and GDTF Share once you're signed in.	Typ hierboven een merk en model, zoals: beamz led bar. Open Fixture Library, en GDTF Share zodra je bent ingelogd.
+Use the selection	De selectie gebruiken
+{} now has {}	{} heeft nu {}
+Group the selection	Selectie groeperen
+Right-click to rename, refill or delete	Rechtsklikken om te hernoemen, opnieuw te vullen of te verwijderen
+At once	Tegelijk
+Make them a group	Maak er een groep van
+{} added, patched {} to {}	{} toegevoegd, gepatcht {} tot {}
+Or drop a .gdtf or Open Fixture Library .json file anywhere on Studio.	Of sleep een .gdtf- of Open Fixture Library .json-bestand ergens op Studio.
+What to watch for, who owns it, where the spare lamp is…	Waar je op moet letten, van wie hij is, waar de reservelamp ligt…
+Spots	Spots
+Washes	Washes
+Front pars	Frontpars
+Odd	Oneven
+Even	Even
+Pick a group first, then set its colour or position and store it	Kies eerst een groep, geef die een kleur of positie en bewaar die dan
+Behringer X-Touch: {} faders and the master	Behringer X-Touch: {} faders en de master
+SELECT is Go, SOLO is Flash, MUTE is Back. ◀◀ ▶▶ change the song, BANK the page	SELECT is Go, SOLO is Flash, MUTE is Back. ◀◀ ▶▶ wisselen het nummer, BANK de pagina
+Test the X-Touch	Test de X-Touch
+Made with Zcenery {}, this is {}. Update to use everything; nothing is lost when you save	Gemaakt met Zcenery {}, dit is {}. Werk bij om alles te gebruiken; bij opslaan gaat niets verloren
+{} copied	{} gekopieerd
+{} copied with {}	{} gekopieerd met {}
+Copy	Kopiëren
+Paste	Plakken
+{} copied: Ctrl+V puts a copy beside it	{} gekopieerd: Ctrl+V zet er een kopie naast
+The copied piece is gone: copy another one	Het gekopieerde stuk is weg: kopieer een ander

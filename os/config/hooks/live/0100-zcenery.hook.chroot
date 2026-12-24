@@ -1,0 +1,15 @@
+#!/bin/sh
+# Kiosk user and login (D54). Runs inside the image while it is built.
+set -e
+# dialout: the DMX USB sticks (Enttec Pro, Open DMX) are serial ports, /dev/ttyUSB* (D117).
+useradd --create-home --shell /bin/sh --groups video,render,input,audio,dialout zcenery
+systemctl enable greetd.service zcenery-data.service zcenery-log.service systemd-networkd.service
+systemctl mask getty@tty1.service
+# A fast start (D192): systemd-networkd is the console's one network service (D152), so
+# ifupdown's second DHCP client goes; nothing runs maintenance timers on a live console.
+systemctl mask networking.service ifup@.service ifupdown-pre.service \
+  apt-daily.timer apt-daily-upgrade.timer dpkg-db-backup.timer e2scrub_all.timer \
+  fstrim.timer logrotate.timer man-db.timer
+# Start screen (D87): our Plymouth theme, also in the initramfs so it shows from the first second.
+printf '[Daemon]\nTheme=zcenery\n' > /etc/plymouth/plymouthd.conf
+update-initramfs -u -k all

@@ -1,0 +1,66 @@
+# Nightly copy of the library (accounts, shared files) to the R2 bucket zcenery-backups (D206).
+# Runs next to the site pod (the volume is local-path on one node) and only reads the volume.
+# Needs the secret r2-backup (keys from R2 › Manage API tokens), made by infra/r2-secret.sh;
+# without it the job says so and stops. R2 deletes copies older than 90 days (infra/company).
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: library-backup
+  namespace: zcenery
+spec:
+  schedule: "30 2 * * *" # 02:30 UTC, before the 04:00 update reboots
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      ttlSecondsAfterFinished: 604800
+      template:
+        spec:
+          restartPolicy: Never
+          affinity:
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - labelSelector: { matchLabels: { app: zcenery-site } }
+                  topologyKey: kubernetes.io/hostname
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            runAsNonRoot: true
+            seccompProfile: { type: RuntimeDefault }
+          containers:
+            - name: backup
+              image: curlimages/curl:8.11.1
+              env:
+                - name: R2_ENDPOINT
+                  valueFrom: { secretKeyRef: { name: r2-backup, key: endpoint, optional: true } }
+                - name: R2_ACCESS_KEY_ID
+                  valueFrom: { secretKeyRef: { name: r2-backup, key: access-key-id, optional: true } }
+                - name: R2_SECRET_ACCESS_KEY
+                  valueFrom: { secretKeyRef: { name: r2-backup, key: secret-access-key, optional: true } }
+              command: ["/bin/sh", "-c"]
+              args:
+                - |
+                  set -eu
+                  if [ -z "${R2_ENDPOINT:-}" ]; then echo "no r2-backup secret: nothing uploaded"; exit 0; fi
+                  NAME="library-$(date -u +%Y%m%d-%H%M%S).tgz"
+                  tar -czf "/tmp/$NAME" -C /data/library .
+                  curl -fsS --aws-sigv4 "aws:amz:auto:s3" --user "$R2_ACCESS_KEY_ID:$R2_SECRET_ACCESS_KEY" \
+                    -T "/tmp/$NAME" "${R2_ENDPOINT%/}/zcenery-backups/$NAME"
+                  echo "uploaded zcenery-backups/$NAME ($(wc -c < "/tmp/$NAME") bytes)"
+              volumeMounts:
+                - { name: library, mountPath: /data/library, readOnly: true }
+                - { name: tmp, mountPath: /tmp }
+              resources:
+                requests: { cpu: 10m, memory: 32Mi }
+                limits: { memory: 256Mi }
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: { drop: [ALL] }
+          volumes:
+            - name: library
+              persistentVolumeClaim: { claimName: library, readOnly: true }
+            - name: tmp
+              emptyDir: { sizeLimit: 1Gi }

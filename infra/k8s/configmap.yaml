@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: site
+  namespace: zcenery
+data:
+  # comma-separated library account names that may restore and remove files.
+  # Add a name only AFTER that account exists: whoever signs up with a listed name becomes admin.
+  ADMINS: "zyad" # signs in with Google; locked out? apps/server/src/unlock.ts

@@ -1,0 +1,501 @@
+//! Finding fixtures online (Zyad picked it, 20 Dec): the Open Fixture Library and GDTF Share.
+//! Studio only: the console stays offline and never calls this module.
+//!
+//! - Open Fixture Library: no account. The list of fixture files comes from the library's own
+//!   GitHub repository (kept a week), a fixture file from its raw copy there.
+//! - GDTF Share: each user signs in with their own free gdtf-share.com account, as the GDTF
+//!   Share rules ask. Name and password are kept in `gdtf-share.json` in Studio's data folder
+//!   (readable by this user only), because a GDTF Share session ends after two hours. The list
+//!   is kept two hours, as GDTF Share recommends; fixture files are not kept.
+
+use std::path::{Path, PathBuf};
+use std::sync::Mutex;
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
+
+use serde::{Deserialize, Serialize};
+use serde_json::{Value, json};
+
+const OFL_TREE: &str = "https://api.github.com/repos/OpenLightingProject/open-fixture-library/git/trees/master?recursive=1";
+const OFL_RAW: &str =
+    "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/fixtures/";
+const SHARE: &str = "https://gdtf-share.com/apis/public/";
+const ACCOUNT: &str = "gdtf-share.json";
+const OFL_KEEP: u64 = 7 * 24 * 3600;
+const SHARE_KEEP: u64 = 2 * 3600;
+const TIMEOUT: Duration = Duration::from_secs(60);
+/// The most hits one search shows.
+pub const MOST: usize = 60;
+
+/// Where a fixture was found.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Source {
+    Ofl,
+    GdtfShare,
+}
+
+/// One fixture found online.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Hit {
+    pub source: Source,
+    pub maker: String,
+    pub model: String,
+    /// What else to know: GDTF Share's uploader and the DMX modes.
+    pub about: String,
+    /// GDTF Share: uploaded by the maker itself.
+    pub by_maker: bool,
+    /// OFL: `maker/key`; GDTF Share: the revision id.
+    id: String,
+}
+
+/// A downloaded fixture file.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Fetched {
+    /// An Open Fixture Library `.json`.
+    Ofl(String),
+    /// A `.gdtf` file.
+    Gdtf(Vec<u8>),
+}
+
+/// The GDTF Share account kept in Studio's data folder.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+struct Account {
+    user: String,
+    password: String,
+}
+
+/// The name of the GDTF Share account Studio signs in with, if one is kept.
+#[must_use]
+pub fn share_user(data: &Path) -> Option<String> {
+    account(data).map(|account| account.user)
+}
+
+fn account(data: &Path) -> Option<Account> {
+    let text = std::fs::read_to_string(data.join(ACCOUNT)).ok()?;
+    serde_json::from_str(&text).ok()
+}
+
+/// Forgets the GDTF Share account and its list.
+pub fn share_sign_out(data: &Path) {
+    let _ = std::fs::remove_file(data.join(ACCOUNT));
+    let _ = std::fs::remove_file(cache_dir(data).join("gdtf-share.json"));
+}
+
+fn cache_dir(data: &Path) -> PathBuf {
+    data.join("online")
+}
+
+fn now() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_or(0, |since| since.as_secs())
+}
+
+/// An answer from the web.
+struct Reply {
+    status: u16,
+    body: Vec<u8>,
+    /// `name=value` of every Set-Cookie.
+    cookies: Vec<String>,
+}
+
+/// One HTTP call. A trait so the tests need no server.
+trait Web: Send + Sync {
+    fn get(&self, url: &str, cookie: Option<&str>) -> Result<Reply, String>;
+    fn post_json(&self, url: &str, body: &Value) -> Result<Reply, String>;
+}
+
+struct Https;
+
+impl Https {
+    fn run(&self, request: ureq::http::Request<String>) -> Result<Reply, String> {
+        let agent = crate::online::profile::agent(Some(TIMEOUT));
+        let mut response = agent.run(request).map_err(|err| err.to_string())?;
+        let cookies = response
+            .headers()
+            .get_all("set-cookie")
+            .iter()
+            .filter_map(|value| value.to_str().ok())
+            .filter_map(|value| value.split(';').next())
+            .map(|value| value.trim().to_owned())
+            .collect();
+        let status = response.status().as_u16();
+        let body = response
+            .body_mut()
+            .with_config()
+            .limit(64 * 1024 * 1024)
+            .read_to_vec()
+            .map_err(|err| err.to_string())?;
+        Ok(Reply {
+            status,
+            body,
+            cookies,
+        })
+    }
+}
+
+impl Web for Https {
+    fn get(&self, url: &str, cookie: Option<&str>) -> Result<Reply, String> {
+        let request = ureq::http::Request::builder()
+            .method("GET")
+            .uri(url)
+            .header("User-Agent", "Zcenery-Studio");
+        let request = match cookie {
+            Some(cookie) => request.header("Cookie", cookie),
+            None => request,
+        };
+        self.run(request.body(String::new()).map_err(|err| err.to_string())?)
+    }
+
+    fn post_json(&self, url: &str, body: &Value) -> Result<Reply, String> {
+        let request = ureq::http::Request::builder()
+            .method("POST")
+            .uri(url)
+            .header("User-Agent", "Zcenery-Studio")
+            .header("Content-Type", "application/json")
+            .body(body.to_string())
+            .map_err(|err| err.to_string())?;
+        self.run(request)
+    }
+}
+
+/// A list kept on disk: when it was fetched, and the hits.
+#[derive(Default, Serialize, Deserialize)]
+struct Kept {
+    at: u64,
+    items: Vec<Item>,
+}
+
+#[derive(Clone, Serialize, Deserialize)]
+struct Item {
+    maker: String,
+    model: String,
+    about: String,
+    #[serde(default)]
+    by_maker: bool,
+    id: String,
+}
+
+/// Finds fixtures online and downloads them. Make one per Studio and keep it: it holds the
+/// GDTF Share session.
+pub struct Online {
+    data: PathBuf,
+    web: Box<dyn Web>,
+    cookie: Mutex<Option<String>>,
+}
+
+impl Online {
+    #[must_use]
+    pub fn new(data: &Path) -> Self {
+        Self::with(data, Box::new(Https))
+    }
+
+    fn with(data: &Path, web: Box<dyn Web>) -> Self {
+        Self {
+            data: data.to_owned(),
+            web,
+            cookie: Mutex::new(None),
+        }
+    }
+
+    /// Signs in to GDTF Share and keeps the account for later starts.
+    ///
+    /// # Errors
+    /// Wrong name or password, or GDTF Share could not be reached.
+    pub fn share_sign_in(&self, user: &str, password: &str) -> Result<(), String> {
+        let account = Account {
+            user: user.trim().to_owned(),
+            password: password.to_owned(),
+        };
+        self.login(&account)?;
+        let text = serde_json::to_string(&account).map_err(|err| err.to_string())?;
+        crate::online::profile::write_private(&self.data, ACCOUNT, &text)?;
+        let _ = std::fs::remove_file(cache_dir(&self.data).join("gdtf-share.json"));
+        Ok(())
+    }
+
+    fn login(&self, account: &Account) -> Result<String, String> {
+        let reply = self
+            .web
+            .post_json(
+                &format!("{SHARE}login.php"),
+                &json!({ "user": account.user, "password": account.password }),
+            )
+            .map_err(|err| format!("could not reach GDTF Share: {err}"))?;
+        let answer: Value = serde_json::from_slice(&reply.body).unwrap_or(Value::Null);
+        if reply.status != 200 || answer["result"] != json!(true) {
+            return Err(answer["error"].as_str().map_or_else(
+                || format!("GDTF Share answered {}", reply.status),
+                str::to_owned,
+            ));
+        }
+        let cookie = reply.cookies.join("; ");
+        if let Ok(mut kept) = self.cookie.lock() {
+            *kept = Some(cookie.clone());
+        }
+        Ok(cookie)
+    }
+
+    /// A GET on GDTF Share with the session, signing in again once when it ended.
+    fn share_get(&self, what: &str) -> Result<Reply, String> {
+        let account = account(&self.data).ok_or("sign in to GDTF Share first")?;
+        let kept = self.cookie.lock().ok().and_then(|kept| kept.clone());
+        let cookie = match kept {
+            Some(cookie) => cookie,
+            None => self.login(&account)?,
+        };
+        let url = format!("{SHARE}{what}");
+        let reach = |err: String| format!("could not reach GDTF Share: {err}");
+        let mut reply = self.web.get(&url, Some(&cookie)).map_err(reach)?;
+        if reply.status == 401 {
+            let cookie = self.login(&account)?;
+            reply = self.web.get(&url, Some(&cookie)).map_err(reach)?;
+        }
+        if reply.status == 200 {
+            Ok(reply)
+        } else {
+            let answer: Value = serde_json::from_slice(&reply.body).unwrap_or(Value::Null);
+            Err(answer["error"].as_str().map_or_else(
+                || format!("GDTF Share answered {}", reply.status),
+                str::to_owned,
+            ))
+        }
+    }
+
+    fn kept(&self, name: &str, keep: u64) -> Option<Kept> {
+        let text = std::fs::read_to_string(cache_dir(&self.data).join(name)).ok()?;
+        let kept: Kept = serde_json::from_str(&text).ok()?;
+        (now().saturating_sub(kept.at) < keep).then_some(kept)
+    }
+
+    fn keep(&self, name: &str, items: &[Item]) {
+        let dir = cache_dir(&self.data);
+        let _ = std::fs::create_dir_all(&dir);
+        let kept = json!({ "at": now(), "items": items });
+        let _ = std::fs::write(dir.join(name), kept.to_string());
+    }
+
+    fn ofl_list(&self) -> Result<Vec<Item>, String> {
+        if let Some(kept) = self.kept("ofl.json", OFL_KEEP) {
+            return Ok(kept.items);
+        }
+        let reach = |err: String| format!("could not reach the Open Fixture Library: {err}");
+        let reply = self.web.get(OFL_TREE, None).map_err(reach)?;
+        if reply.status != 200 {
+            return Err(format!(
+                "the Open Fixture Library list answered {}",
+                reply.status
+            ));
+        }
+        let tree: Value = serde_json::from_slice(&reply.body).map_err(|err| err.to_string())?;
+        let makers: Value = self
+            .web
+            .get(&format!("{OFL_RAW}manufacturers.json"), None)
+            .ok()
+            .filter(|reply| reply.status == 200)
+            .and_then(|reply| serde_json::from_slice(&reply.body).ok())
+            .unwrap_or_default();
+        let items: Vec<Item> = tree["tree"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|entry| entry["path"].as_str())
+            .filter_map(|path| path.strip_prefix("fixtures/")?.strip_suffix(".json"))
+            .filter_map(|id| {
+                let (maker, key) = id.split_once('/')?;
+                (!key.contains('/')).then_some((id, maker, key))
+            })
+            .map(|(id, maker, key)| Item {
+                maker: makers[maker]["name"].as_str().unwrap_or(maker).to_owned(),
+                model: words(key),
+                about: String::new(),
+                by_maker: false,
+                id: id.to_owned(),
+            })
+            .collect();
+        if items.is_empty() {
+            return Err("the Open Fixture Library list was empty".into());
+        }
+        self.keep("ofl.json", &items);
+        Ok(items)
+    }
+
+    fn share_list(&self) -> Result<Vec<Item>, String> {
+        if let Some(kept) = self.kept("gdtf-share.json", SHARE_KEEP) {
+            return Ok(kept.items);
+        }
+        let reply = self.share_get("getList.php")?;
+        let answer: Value = serde_json::from_slice(&reply.body).map_err(|err| err.to_string())?;
+        let items: Vec<Item> = answer["list"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|entry| {
+                let rid = match &entry["rid"] {
+                    Value::Number(number) => number.to_string(),
+                    Value::String(text) => text.clone(),
+                    _ => return None,
+                };
+                let modes: Vec<String> = entry["modes"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|mode| {
+                        let channels = &mode["dmxfootprint"];
+                        format!(
+                            "{} ch",
+                            channels.as_u64().map_or_else(
+                                || channels.as_str().unwrap_or("?").to_owned(),
+                                |count| count.to_string(),
+                            )
+                        )
+                    })
+                    .collect();
+                let by_maker = entry["uploader"].as_str() == Some("Manuf.");
+                let revision = entry["revision"].as_str().unwrap_or("").trim();
+                let mut about = Vec::new();
+                if !revision.is_empty() {
+                    about.push(revision.to_owned());
+                }
+                if !modes.is_empty() {
+                    about.push(modes.join(", "));
+                }
+                Some(Item {
+                    maker: entry["manufacturer"].as_str()?.trim().to_owned(),
+                    model: entry["fixture"].as_str()?.trim().to_owned(),
+                    about: about.join(" · "),
+                    by_maker,
+                    id: rid,
+                })
+            })
+            .collect();
+        self.keep("gdtf-share.json", &items);
+        Ok(items)
+    }
+
+    /// Fixtures whose maker and name hold every word of `query`: GDTF Share files from the
+    /// makers first, then the Open Fixture Library, then GDTF Share files from users. GDTF Share
+    /// is searched only when an account is kept. The errors are what could not be searched;
+    /// the hits from the other source still come.
+    #[must_use]
+    pub fn search(&self, query: &str) -> (Vec<Hit>, Vec<String>) {
+        let words: Vec<String> = query.split_whitespace().map(str::to_lowercase).collect();
+        let mut errors = Vec::new();
+        if words.is_empty() {
+            return (Vec::new(), errors);
+        }
+        // Every word typed starts a word of the maker, the name or the file name, so "robe"
+        // finds Robe and not strobes.
+        let matches = |item: &Item| {
+            let text = format!("{} {} {}", item.maker, item.model, item.id).to_lowercase();
+            let parts: Vec<&str> = text
+                .split(|c: char| !c.is_alphanumeric())
+                .filter(|part| !part.is_empty())
+                .collect();
+            words
+                .iter()
+                .all(|word| parts.iter().any(|part| part.starts_with(word.as_str())))
+        };
+        let mut share = Vec::new();
+        if account(&self.data).is_some() {
+            match self.share_list() {
+                Ok(items) => share = items,
+                Err(err) => errors.push(format!("GDTF Share: {err}")),
+            }
+        }
+        let ofl = self.ofl_list().unwrap_or_else(|err| {
+            errors.push(err);
+            Vec::new()
+        });
+        let hit = |source: Source| {
+            move |item: &Item| Hit {
+                source,
+                maker: item.maker.clone(),
+                model: item.model.clone(),
+                about: item.about.clone(),
+                by_maker: item.by_maker,
+                id: item.id.clone(),
+            }
+        };
+        let hits = share
+            .iter()
+            .filter(|item| item.by_maker && matches(item))
+            .map(hit(Source::GdtfShare))
+            .chain(
+                ofl.iter()
+                    .filter(|item| matches(item))
+                    .map(hit(Source::Ofl)),
+            )
+            .chain(
+                share
+                    .iter()
+                    .filter(|item| !item.by_maker && matches(item))
+                    .map(hit(Source::GdtfShare)),
+            )
+            .take(MOST)
+            .collect::<Vec<_>>();
+        // Nothing with every word ("beamz led bar"): what the first word finds, often the
+        // maker's other fixtures, rather than nothing (Zyad, 21 Dec).
+        if hits.is_empty() && words.len() > 1 {
+            let (fewer, more_errors) = self.search(&words[0]);
+            if !fewer.is_empty() {
+                errors.extend(more_errors);
+                errors.insert(
+                    0,
+                    format!(
+                        "Nothing called \"{}\": these match \"{}\"",
+                        query.trim(),
+                        words[0]
+                    ),
+                );
+                return (fewer, errors);
+            }
+        }
+        (hits, errors)
+    }
+
+    /// Downloads a fixture file.
+    ///
+    /// # Errors
+    /// It could not be reached or downloaded.
+    pub fn fetch(&self, hit: &Hit) -> Result<Fetched, String> {
+        match hit.source {
+            Source::Ofl => {
+                let reply = self
+                    .web
+                    .get(&format!("{OFL_RAW}{}.json", hit.id), None)
+                    .map_err(|err| format!("could not reach the Open Fixture Library: {err}"))?;
+                if reply.status != 200 {
+                    return Err(format!(
+                        "the Open Fixture Library answered {}",
+                        reply.status
+                    ));
+                }
+                String::from_utf8(reply.body)
+                    .map(Fetched::Ofl)
+                    .map_err(|err| err.to_string())
+            }
+            Source::GdtfShare => {
+                let reply = self.share_get(&format!("downloadFile.php?rid={}", hit.id))?;
+                Ok(Fetched::Gdtf(reply.body))
+            }
+        }
+    }
+}
+
+/// `"flat-pro-18"` → `"Flat Pro 18"`.
+fn words(key: &str) -> String {
+    key.split('-')
+        .filter(|word| !word.is_empty())
+        .map(|word| {
+            let mut chars = word.chars();
+            chars.next().map_or_else(String::new, |first| {
+                first.to_uppercase().chain(chars).collect()
+            })
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+#[cfg(test)]
+#[path = "../../tests/online/fixture_finder.rs"]
+mod tests;

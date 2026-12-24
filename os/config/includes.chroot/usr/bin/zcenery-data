@@ -1,0 +1,70 @@
+#!/bin/sh
+# Keeps shows and logs on the USB stick Zcenery started from (D63, D79).
+# The image brings its own FAT32 partition "Zcenery" (ZCENERY on sticks made before D100) with a "shows" folder (os/data-part.sh);
+# a stick written from an older image gets one on the first start, in the free space after the
+# image. Either way the files can also be read on a Mac or PC. Runs as root before the screens start.
+# "zcenery-data log" keeps the one log: the whole system journal of this start (kernel,
+# greetd, sway, the app) written to logs/log.txt as it happens; the one before is log-before.txt.
+# "zcenery-data stop" unmounts at shutdown.
+# On every start the shows are also copied to backups/, keeping the last 10.
+dir=/home/zcenery/.local/share/zcenery
+log="$dir/logs"
+
+if [ "${1:-}" = log ]; then
+  mountpoint -q "$dir" || exit 0
+  mkdir -p "$log"
+  [ -f "$log/log.txt" ] && mv "$log/log.txt" "$log/log-before.txt"
+  # FAT only writes a growing file's length when it is flushed: without this the last
+  # half minute (often the lines that say why something went wrong) is gone after a power cut.
+  (while sleep 2; do sync "$log/log.txt"; done) &
+  exec journalctl -b -f --no-tail -o short-iso > "$log/log.txt" 2>&1
+fi
+
+if [ "${1:-}" = stop ]; then
+  mountpoint -q "$dir" || exit 0
+  # A file still open must not hold up the shutdown (D117): then let go of it lazily.
+  sync; umount "$dir" 2>/dev/null || umount -l "$dir"
+  exit 0
+fi
+
+install -d -o zcenery -g zcenery /home/zcenery/.local /home/zcenery/.local/share "$dir"
+# The FAT partition named Zcenery. Not "blkid -L": the ISO itself is also named Zcenery, and
+# blkid -L sometimes gave the ISO, so shows and the log weren't saved on that start (D192).
+dev=$(blkid -o device -t TYPE=vfat | while read -r d; do
+  case $(blkid -o value -s LABEL "$d") in Zcenery | ZCENERY) echo "$d"; break ;; esac
+done)
+if [ -z "$dev" ]; then
+  src=$(findmnt -no SOURCE /run/live/medium) || exit 0
+  # The ISO is on the stick's first partition, or on the whole stick.
+  d=$(lsblk -no PKNAME "$src" | head -1)
+  disk=/dev/${d:-${src#/dev/}}
+  # Only a USB stick, never a disk inside the computer.
+  [ "$(lsblk -dno TRAN "$disk")" = usb ] || exit 0
+  echo ',,c' | sfdisk --append --no-reread --no-tell-kernel --force "$disk" || exit 0
+  partx -u "$disk"; udevadm settle
+  dev=$(lsblk -lnpo NAME "$disk" | tail -1)
+  [ "$dev" != "$src" ] && [ "$dev" != "$disk" ] || exit 0
+  mkfs.vfat -F 32 -n Zcenery "$dev" || exit 0
+fi
+mount -o uid=zcenery,gid=zcenery,umask=022,flush "$dev" "$dir" || exit 0
+mkdir -p "$dir/shows" "$dir/logs"
+
+# Show backup on every start: a copy of the shows folder in backups/<date and time>, the
+# last 10 kept. Skipped when the shows are the same as in the newest backup, so starts
+# without changes don't push out older versions.
+backups="$dir/backups"
+if [ -n "$(ls -A "$dir/shows")" ]; then
+  newest=$(ls -1 "$backups" 2>/dev/null | sort | tail -1)
+  if [ -z "$newest" ] || ! diff -rq "$dir/shows" "$backups/$newest" >/dev/null 2>&1; then
+    name=$(date +%Y-%m-%d\ %H.%M.%S)
+    mkdir -p "$backups"; rm -rf "$backups/.new"
+    if cp -r "$dir/shows" "$backups/.new" && mv "$backups/.new" "$backups/$name"; then
+      echo "shows backed up to backups/$name"
+    else
+      rm -rf "$backups/.new"; echo "show backup failed"
+    fi
+    ls -1 "$backups" | sort | head -n -10 | while read -r old; do rm -rf "$backups/$old"; done
+  fi
+fi
+sync
+exit 0

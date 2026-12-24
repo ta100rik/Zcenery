@@ -1,0 +1,33 @@
+# Zcenery start screen (D87): the app's background, the logo in the middle, a thin bar under it.
+Window.SetBackgroundTopColor(0.039, 0.051, 0.078);
+Window.SetBackgroundBottomColor(0.039, 0.051, 0.078);
+
+logo = Image("logo.png");
+w = Window.GetWidth();
+h = Window.GetHeight();
+logo_sprite = Sprite(logo);
+logo_sprite.SetPosition(w / 2 - logo.GetWidth() / 2, h / 2 - logo.GetHeight() / 2 - 20, 1);
+
+bar_w = logo.GetWidth();
+bar_x = w / 2 - bar_w / 2;
+bar_y = h / 2 + logo.GetHeight() / 2 + 20;
+track = Sprite(Image("dot.png").Scale(bar_w, 3));
+track.SetPosition(bar_x, bar_y, 1);
+track.SetOpacity(0.15);
+fill = Sprite();
+fill.SetPosition(bar_x, bar_y, 2);
+
+fun progress_callback(duration, progress) {
+  n = Math.Int(bar_w * progress);
+  if (n < 2) n = 2;
+  fill.SetImage(Image("bar.png").Scale(n, 3));
+}
+Plymouth.SetBootProgressFunction(progress_callback);
+
+# No questions are asked on this console; show nothing for passwords or messages.
+fun quit_callback() {
+  logo_sprite.SetOpacity(0);
+  track.SetOpacity(0);
+  fill.SetOpacity(0);
+}
+Plymouth.SetQuitFunction(quit_callback);

@@ -1,0 +1,5 @@
+/* Fonts served from our own site (no Google Fonts: no third party sees visitors, and no extra connections on load).
+   Latin subsets of the variable fonts, SIL Open Font License 1.1: Inter, JetBrains Mono, Space Grotesk. */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(assets/fonts/inter.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(assets/fonts/jetbrainsmono.woff2) format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 500 700; font-display: swap; src: url(assets/fonts/spacegrotesk.woff2) format('woff2'); }

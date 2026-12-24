@@ -1,0 +1,19 @@
+[package]
+name = "lc-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+lc-io.workspace = true
+lc-ui.workspace = true
+
+# The console app (D178): booted from the USB stick, Live included. Zcenery Studio is apps/studio.
+[[bin]]
+name = "zcenery"
+path = "src/main.rs"

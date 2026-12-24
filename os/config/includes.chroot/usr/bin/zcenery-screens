@@ -1,0 +1,131 @@
+#!/bin/bash
+# Puts Zcenery on the right screens (D62) and keeps it there when a screen or a touch cable is
+# plugged in again (D170).
+# Screen 1: the laptop panel (eDP/LVDS), else the first screen. Screen 2: the first other screen.
+# Touch goes to the screen it is part of: a USB touchscreen to screen 2, a built-in one to screen 1.
+#   zcenery-screens          once, before the app starts
+#   zcenery-screens --watch  again after every screen or input that sway adds or removes
+# Settings › Screens & wing can put a touch panel on another screen when this guess is wrong:
+# the app keeps the choice in its settings.json ("touch": panel -> screen) and runs this again.
+# What is found is written to $XDG_RUNTIME_DIR/zcenery-screens.json for that page.
+
+settings=${XDG_DATA_HOME:-$HOME/.local/share}/zcenery/settings.json
+state=${XDG_RUNTIME_DIR:-/tmp}/zcenery-screens.json
+
+# The input event name (event5) of the device with this USB/I2C vendor and product id.
+event_of() {
+  awk -v want="Vendor=$1 Product=$2" '
+    /^I:/ { hit = (tolower($0) ~ tolower(want)) }
+    hit && /^H:/ { if (match($0, /event[0-9]+/)) { print substr($0, RSTART, RLENGTH); exit } }
+  ' /proc/bus/input/devices
+}
+
+# "external" for a device on a USB port the computer calls removable, "built-in" for one on a
+# fixed (inside) port or not on USB (I2C), "unknown" when the computer doesn't say.
+usb_where() {
+  [ -n "$1" ] || { echo built-in; return; }
+  d=$(readlink -f "/sys/class/input/$1/device")
+  while [ -n "$d" ] && [ "$d" != / ]; do
+    # The nearest USB device is the panel itself: its port says if it is inside the computer.
+    if [ -f "$d/removable" ] && [ -f "$d/idVendor" ]; then
+      case $(cat "$d/removable") in
+        fixed) echo built-in ;;
+        removable) echo external ;;
+        *) echo unknown ;;
+      esac
+      return
+    fi
+    d=${d%/*}
+  done
+  echo built-in
+}
+
+place() {
+  outs=$(swaymsg -t get_outputs -r)
+  ins=$(swaymsg -t get_inputs -r)
+  echo "$outs" | jq -c '.[]|{name,make,model,serial,active,scale,rect,current_mode}'
+  echo "$ins" | jq -c '.[]|{identifier,type,name,vendor,product}'
+  # Everything the kernel sees, also what sway does not use: shows in the log if a touch panel is
+  # not seen at all (no USB data from the screen) or seen as something else.
+  grep -E '^(I|N|H):' /proc/bus/input/devices | paste -d' ' - - - | sed 's/^/kernel input: /'
+  one=$(echo "$outs" | jq -r '[.[]|select(.active)] | (map(select(.name|test("^(eDP|LVDS)")))[0] // .[0]) | .name // empty')
+  two=$(echo "$outs" | jq -r --arg one "$one" '[.[]|select(.active and .name != $one)][0].name // empty')
+  [ -n "$one" ] && swaymsg workspace 1 output "$one" >/dev/null
+  [ -n "$two" ] && swaymsg workspace 2 output "$two" >/dev/null
+  echo "screen 1: $one, screen 2: $two"
+
+  # After a screen comes back, sway does not always move the windows back: put each window on
+  # its workspace and each workspace on its screen, then show both.
+  if [ -n "$watching" ]; then
+    swaymsg '[title="^Zcenery$"] move container to workspace number 1' >/dev/null 2>&1
+    swaymsg '[title="^Zcenery screen 2$"] move container to workspace number 2' >/dev/null 2>&1
+    [ -n "$one" ] && swaymsg "workspace number 1, move workspace to output $one" >/dev/null 2>&1
+    [ -n "$two" ] && swaymsg "workspace number 2, move workspace to output $two" >/dev/null 2>&1
+    swaymsg workspace number 1 >/dev/null 2>&1
+  fi
+
+  # Touch panels come in three kinds: touch, a pen tablet (tablet_tool), or a mouse that jumps
+  # to where you tap (pointer, with udev's ID_INPUT_TOUCHSCREEN or ID_INPUT_TABLET). Map all three.
+  panels=$(echo "$ins" | jq -r '.[]|select(.type=="touch" or .type=="tablet_tool" or .type=="pointer")|"\(.type) \(.vendor) \(.product) \(.identifier)"' |
+  while read -r type vendor product id; do
+    vid=$(printf %04x "$vendor"); pid=$(printf %04x "$product")
+    ev=$(event_of "$vid" "$pid")
+    props=$( [ -n "$ev" ] && udevadm info -q property -n "/dev/input/$ev" 2>/dev/null)
+    if [ "$type" = pointer ] && ! echo "$props" | grep -qE '^ID_INPUT_(TOUCHSCREEN|TABLET)=1'; then
+      continue
+    fi
+    echo "touch found: $id type=$type event=${ev:-?} $(echo "$props" | grep -E '^(ID_BUS|ID_PATH|ID_INPUT_TOUCHSCREEN|ID_INPUT_TABLET|ID_INPUT_MOUSE)=' | tr '\n' ' ')" >&2
+    echo "$(usb_where "$ev") $id"
+  done)
+  # A panel the computer doesn't place (some laptops don't say if a USB port is inside) is the
+  # laptop's own when it is the only panel or no other is built in, else the external screen's.
+  # So a laptop with a second screen without touch (D174) keeps its touch on screen 1.
+  built=$(echo "$panels" | grep -c '^built-in ')
+  count=$(echo "$panels" | grep -c .)
+  # The screens chosen in Settings, by the screen's make, model and serial.
+  chosen=$(jq -c '.touch // {}' "$settings" 2>/dev/null || echo '{}')
+  placed=$(echo "$panels" | while read -r where id; do
+    [ -n "$id" ] || continue
+    if [ "$where" = unknown ]; then
+      if [ "$count" -gt 1 ] && [ "$built" -gt 0 ]; then where=external; else where=built-in; fi
+    fi
+    if [ "$where" = external ]; then out=${two:-$one}; else out=$one; fi
+    want=$(echo "$chosen" | jq -r --arg id "$id" '.[$id] // empty')
+    by=auto
+    if [ -n "$want" ]; then
+      mine=$(echo "$outs" | jq -r --arg want "$want" '[.[]|select(.active and ("\(.make) \(.model) \(.serial)" == $want))][0].name // empty')
+      if [ -n "$mine" ]; then out=$mine; by=settings; else by="auto (chosen screen not connected)"; fi
+    fi
+    echo "touch $id ($where) -> $out, $by" >&2
+    [ -n "$out" ] && swaymsg input "$id" map_to_output "$out" >/dev/null
+    jq -nc --arg id "$id" --arg where "$where" --arg out "$out" --arg by "$by" \
+      --arg name "$(echo "$ins" | jq -r --arg id "$id" '[.[]|select(.identifier==$id)][0].name')" \
+      '{id: $id, name: $name, where: $where, screen: $out, chosen: ($by == "settings")}'
+  done)
+  [ "$count" -gt 0 ] || echo "no touch panel: mouse and keyboard only"
+
+  # For Settings: the screens in order (1, 2) and where each touch panel is now.
+  echo "$outs" | jq -c --arg one "$one" --arg two "$two" --argjson touch "$(echo "$placed" | jq -s -c .)" '{
+    screens: [($one, $two) as $n | .[] | select(.name == $n and $n != "")
+      | {name, id: "\(.make) \(.model) \(.serial)", label: "\(.make) \(.model)",
+         size: (if .current_mode then "\(.current_mode.width)x\(.current_mode.height)" else "" end),
+         number: (if .name == $one then 1 else 2 end)}] | sort_by(.number),
+    touch: $touch
+  }' > "$state.new" 2>/dev/null && mv "$state.new" "$state"
+}
+
+watching=
+place
+[ "$1" = "--watch" ] || exit 0
+
+watching=1
+# One line per event. Only screens and inputs that come or go count, not our own changes.
+swaymsg -t subscribe -m '["output","input"]' |
+jq --unbuffered -r 'if .input then (select(.change=="added" or .change=="removed") | "input \(.change) \(.input.identifier)") else "output \(.change // "changed")" end' |
+while read -r ev; do
+  echo "$ev"
+  # A screen sends several events while it starts: wait until it is ready, then place once.
+  sleep 2
+  while read -t 1 -r more 2>/dev/null; do echo "$more"; done
+  place
+done

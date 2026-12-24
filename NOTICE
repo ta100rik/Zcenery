@@ -1,0 +1,18 @@
+Zcenery
+Copyright 2026 Bites & Bytes
+
+This product includes software developed by Bites & Bytes,
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Fonts in crates/lc-widgets/assets/fonts are under the SIL Open Font License 1.1
+(licence texts next to them): Inter (The Inter Project Authors),
+Space Grotesk (The Space Grotesk Project Authors) and
+JetBrains Mono (The JetBrains Mono Project Authors).
+
+The website carries a list made from the Open Fixture Library (apps/web/site/assets/ofl.json),
+under the MIT License, Copyright (c) 2017 Florian & Felix Edelmann
+(licence text in apps/web/site/assets/OFL-LICENSE).
+
+The website carries three.js (apps/web/site/assets/vendor/three.min.js),
+under the MIT License, Copyright 2010-2021 Three.js Authors
+(licence text in apps/web/site/assets/vendor/THREE-LICENSE).

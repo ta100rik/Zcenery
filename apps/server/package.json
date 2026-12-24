@@ -1,0 +1,26 @@
+{
+  "name": "zcenery-server",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Serves the Zcenery website and its library. Reported library files are checked by plain code too.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types --no-warnings=ExperimentalWarning src/main.ts",
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --no-warnings=ExperimentalWarning --test test/*.test.ts"
+  },
+  "dependencies": {
+    "busboy": "1.6.0",
+    "nodemailer": "10.6.10"
+  },
+  "devDependencies": {
+    "@types/busboy": "1.5.4",
+    "@types/node": "22.20.8",
+    "@types/nodemailer": "8.0.2",
+    "typescript": "5.9.3"
+  }
+}

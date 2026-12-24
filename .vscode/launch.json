@@ -1,0 +1,45 @@
+// Run and Debug (F5) with CodeLLDB: stops on breakpoints (click left of a line number).
+// Pick the entry in the Run and Debug panel's list. See docs/vscode.md.
+// CodeLLDB builds the program first ("cargo" below), so there is no separate build step.
+// On Windows, Rust builds with the MSVC toolchain; CodeLLDB reads its debug info (PDB) too,
+// though some values show less neatly than on Linux.
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug console app",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": { "args": ["build", "-p", "lc-app", "--bin", "zcenery"] },
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Debug Zcenery Studio",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": { "args": ["build", "-p", "lc-studio", "--bin", "zcenery-studio"] },
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      // Step through one crate's tests. Tip: rust-analyzer also puts "Debug" above every
+      // #[test] in the code; that is quicker for a single test.
+      "name": "Debug the tests of one crate",
+      "type": "lldb",
+      "request": "launch",
+      "cargo": {
+        "args": ["test", "--no-run", "--lib", "-p", "${input:crate}"],
+        "filter": { "kind": "lib" }
+      },
+      "cwd": "${workspaceFolder}"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "crate",
+      "type": "pickString",
+      "description": "Which crate's tests?",
+      "options": ["lc-model", "lc-engine", "lc-core", "lc-store", "lc-io", "lc-wing", "lc-widgets", "lc-ui"],
+      "default": "lc-model"
+    }
+  ]
+}

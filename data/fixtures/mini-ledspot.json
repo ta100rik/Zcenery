@@ -1,0 +1,25 @@
+{
+  "name": "Mini LEDSPOT Moving Head",
+  "shortName": "Mini LEDSPOT",
+  "manufacturer": {"name": "Generic"},
+  "categories": ["Moving Head"],
+  "meta": {"authors": ["Zcenery"], "createDate": "2026-12-21", "lastModifyDate": "2026-12-21"},
+  "comment": "BEST GUESS (no maker or manual): the common 9-channel layout of small LED spot heads. Set the head's menu to 9CH (often shown as Ch9 or d-9). Check on the night: Pan, Tilt, colour wheel, gobo, strobe, dimmer.",
+  "physical": {"power": 30, "DMXconnector": "3-pin"},
+  "availableChannels": {
+    "Pan": {"capability": {"type": "Pan", "angleStart": "0deg", "angleEnd": "540deg"}},
+    "Tilt": {"capability": {"type": "Tilt", "angleStart": "0deg", "angleEnd": "180deg"}},
+    "Color Wheel": {"defaultValue": 0, "capability": {"type": "Generic", "comment": "Colour wheel, 0 = white"}},
+    "Gobo Wheel": {"defaultValue": 0, "capability": {"type": "Generic", "comment": "Gobo wheel, 0 = open"}},
+    "Strobe": {"capabilities": [
+      {"dmxRange": [0, 7], "type": "ShutterStrobe", "shutterEffect": "Open"},
+      {"dmxRange": [8, 255], "type": "ShutterStrobe", "shutterEffect": "Strobe", "speedStart": "slow", "speedEnd": "fast"}]},
+    "Dimmer": {"capability": {"type": "Intensity"}},
+    "Pan/Tilt Speed": {"defaultValue": 0, "capability": {"type": "PanTiltSpeed", "speedStart": "fast", "speedEnd": "slow"}},
+    "Auto": {"defaultValue": 0, "capability": {"type": "Generic", "comment": "0 = off"}},
+    "Reset": {"defaultValue": 0, "capability": {"type": "Generic", "comment": "0 = off"}}
+  },
+  "modes": [
+    {"name": "9-channel", "shortName": "9ch", "channels": ["Pan", "Tilt", "Color Wheel", "Gobo Wheel", "Strobe", "Dimmer", "Pan/Tilt Speed", "Auto", "Reset"]}
+  ]
+}

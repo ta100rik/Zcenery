@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'">
+<title>Admin · Zcenery</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="adm">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="library.html" aria-label="To the library"><img src="assets/logo-horizontal-dark.svg" alt="Zcenery" width="190" height="34"></a>
+    <form id="find" role="search" hidden><input id="q" type="search" placeholder="Find a file, account or order" aria-label="Find a file, account or order" autocomplete="off" maxlength="200"></form>
+    <button id="out" class="btn btn-ghost small" hidden>Sign out</button>
+  </div>
+</header>
+<nav id="tabs" aria-label="Admin" hidden></nav>
+<main id="main" tabindex="-1"><p class="mute">Loading…</p></main>
+<div id="tip" role="status" hidden></div>
+<noscript>This page needs JavaScript.</noscript>
+<script type="module" src="admin.mjs"></script>
+</body>
+</html>

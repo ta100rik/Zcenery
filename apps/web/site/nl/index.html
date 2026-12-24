@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zcenery: gratis lichttafel die je zelf bouwt</title>
+<meta name="description" content="Zcenery is een gratis lichttafel, gebouwd met een community. Plaatjes in plaats van tekst, echte knoppen en faders, en het werkt met de spullen die je al hebt. Gemaakt door Bites &amp; Bytes.">
+<meta name="theme-color" content="#0A0D14">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="Zcenery: Bouw je scène.">
+<meta property="og:description" content="Lichtontwerp voor iedereen. Een gratis lichttafel, gebouwd met een community, met plaatjes in plaats van tekst en knoppen die je echt indrukt.">
+<meta property="og:image" content="https://zcenery.nl/assets/og-image.png">
+<meta property="og:url" content="https://zcenery.nl/nl/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zcenery">
+<meta property="og:locale" content="nl_NL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://zcenery.nl/nl/">
+<link rel="alternate" hreflang="en" href="https://zcenery.nl/">
+<link rel="alternate" hreflang="nl" href="https://zcenery.nl/nl/">
+<link rel="alternate" hreflang="x-default" href="https://zcenery.nl/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zcenery.nl/#org","name":"Zcenery","legalName":"Bites & Bytes","url":"https://zcenery.nl/","logo":"https://zcenery.nl/assets/og-image.png","email":"info@zcenery.nl"},{"@type":"WebSite","name":"Zcenery","url":"https://zcenery.nl/","inLanguage":["en","nl"],"publisher":{"@id":"https://zcenery.nl/#org"}},{"@type":"SoftwareApplication","name":"Zcenery Studio","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, macOS, Linux, Raspberry Pi OS","url":"https://zcenery.nl/","downloadUrl":"https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe","description":"Free desktop app to prepare a light show: the stage, the fixtures, the line-up and the scenes. It writes Zcenery Live, the console software, to a USB stick.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":"https://zcenery.nl/#org"}}]}</script>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Naar de inhoud</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Zcenery, naar boven"><img src="../assets/logo-horizontal-dark.svg" alt="Zcenery" width="190" height="34"></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Hoofdmenu">
+      <a href="#products">Studio &amp; Live</a>
+      <a href="features.html">Functies</a>
+      <a href="../library.html">Bibliotheek</a>
+      <a href="help.html">Hulp</a>
+      <a href="#download">Download</a>
+      <a class="lang" href="../index.html" hreflang="en" lang="en" title="English">EN</a>
+      <a class="btn btn-primary dl-studio" href="https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe">Download Studio</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+<div class="rig" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="badge"><span class="dot"></span>Gratis · Gebouwd met een community · In ontwikkeling</span>
+      <h1><span class="sr-only">Bouw je Zcene, Zong, Zinger of Zhow.</span><span aria-hidden="true">Bouw je <span class="rot"><span class="grad">Zcene.</span><span class="grad">Zong.</span><span class="grad">Zinger.</span><span class="grad">Zhow.</span></span></span></h1>
+      <p class="lead">Een gratis lichttafel voor iedereen. <strong>Plaatjes in plaats van tekst, echte knoppen</strong>, en de lampen die je al hebt.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary dl-studio" href="https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe">Download Zcenery Studio</a>
+        <a class="btn btn-ghost" href="../configurator.html">Stel je wing samen in 3D</a>
+      </div>
+      <p class="fine">Alles gratis · Geen betaalde versies · Open hardware die je mag bouwen en verkopen</p>
+    </div>
+    <div class="hero-visual">
+      <img src="../assets/product-illustration.svg" alt="De Zcenery-wing: een laptop als scherm 1 met kleurige tegels, een tweede touchscreen met lichtbundels, drie modules met elk vier gemotoriseerde faders en knoppen, en een programmermodule met draaiknoppen en toetsen." width="800" height="470">
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-label="In het kort">
+  <ul>
+    <li>Plaatjes, geen lappen tekst</li>
+    <li>Werkt met Enttec, Art-Net, sACN</li>
+    <li>Bouw je eigen executors</li>
+    <li>Alles gratis</li>
+    <li>Open hardware</li>
+    <li>Repareer een module, niet de hele tafel</li>
+    <li>Geen account nodig, werkt offline</li>
+  </ul>
+</div>
+
+<section id="mission">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Onze missie</span>
+      <h2>Licht verbindt mensen. Iedereen hoort het te kunnen maken.</h2>
+    </div>
+    <div class="grid g3 short">
+      <div class="card">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFB224" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="3.5" fill="#FFB224"/></svg></div>
+        <h3>Druk op een knop, draai een show</h3>
+        <p>Grote toetsen en faders. Geen muis, geen kleine menu's.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FF3D81" stroke-width="2" stroke-linecap="round"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></div>
+        <h3>Maak het op jouw manier</h3>
+        <p>Zet muziek op en speel met licht, in je eigen tempo.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#38D4F2" stroke-width="2" stroke-linecap="round"><path d="M8 4h8l-2 7h-4z"/><path d="M10 11l-3 9M14 11l3 9"/></svg></div>
+        <h3>Een paar lampen is genoeg</h3>
+        <p>Twee moving heads en een paar pars? Begin meteen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="bgpic" style="padding-top:0">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="eyebrow">Plaatjes, geen lappen tekst</span>
+        <h2>Zie je lampen. Tik wat je wilt.</h2>
+        <p class="mute">Armaturen zijn iconen, kleuren zijn stalen, bewegingen zijn vormen.</p>
+        <ul class="ticks">
+          <li>Elke hoofdactie in 2 tikken of 1 toets</li>
+          <li>Touch, tafeltoetsen of een toetsenbord</li>
+        </ul>
+      </div>
+      <div class="ui-demo" role="img" aria-label="Voorbeeld van de bediening met plaatjes: iconen van armaturen, kleurstalen en bewegingsvormen op donkere tegels.">
+        <div class="ui-row">
+          <div class="tile on"><svg viewBox="0 0 40 40"><rect x="13" y="6" width="14" height="8" rx="2" fill="#E8ECF4"/><path d="M16 14h8l6 20H10z" fill="#FFB224" opacity=".7"/></svg><span>Spot 1</span></div>
+          <div class="tile on"><svg viewBox="0 0 40 40"><rect x="13" y="6" width="14" height="8" rx="2" fill="#E8ECF4"/><path d="M16 14h8l6 20H10z" fill="#FFB224" opacity=".7"/></svg><span>Spot 2</span></div>
+          <div class="tile"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="8" fill="none" stroke="#E8ECF4" stroke-width="3"/><path d="M14 22l-4 12h20l-4-12" fill="#FF3D81" opacity=".7"/></svg><span>Par 1</span></div>
+          <div class="tile"><svg viewBox="0 0 40 40"><rect x="8" y="12" width="24" height="12" rx="2" fill="none" stroke="#E8ECF4" stroke-width="3"/><path d="M12 28l3-3M20 30v-4M28 28l-3-3" stroke="#38D4F2" stroke-width="3" stroke-linecap="round"/></svg><span>Strobe</span></div>
+        </div>
+        <div class="ui-row swatches">
+          <span style="background:#FFB224"></span><span style="background:#FF3D81"></span><span style="background:#38D4F2"></span><span style="background:#7C5CFF"></span><span style="background:#3EE07A"></span><span style="background:#FFFFFF"></span>
+        </div>
+        <div class="ui-row">
+          <div class="tile shape"><svg viewBox="0 0 40 40"><path d="M4 20c4-10 8-10 12 0s8 10 12 0 6-8 8-6" fill="none" stroke="#FFB224" stroke-width="3" stroke-linecap="round"/></svg><span>Golf</span></div>
+          <div class="tile shape"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="11" fill="none" stroke="#FF3D81" stroke-width="3"/><circle cx="31" cy="20" r="3" fill="#FF3D81"/></svg><span>Cirkel</span></div>
+          <div class="tile shape"><svg viewBox="0 0 40 40"><path d="M6 30h7V20h7v-8h7V6h7" fill="none" stroke="#38D4F2" stroke-width="3" stroke-linejoin="round"/></svg><span>Chase</span></div>
+          <div class="tile go" aria-label="Go"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9v22l18-11z" fill="currentColor"/></svg><span>Go</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="more" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Waarom Zcenery</span>
+      <h2>Alles wat een show nodig heeft. Niets op slot.</h2>
+    </div>
+    <div class="grid g3 short">
+      <div class="card"><h3>Alles gratis</h3><p>Geen pakketten, geen dongles, geen premium.</p></div>
+      <div class="card"><h3>Werkt met wat je hebt</h3><p>DMX, Enttec, Art-Net, sACN. 657 armaturen klaar.</p></div>
+      <div class="card"><h3>Bouw je eigen executors</h3><p>Klik tot zes fadermodules aan.</p></div>
+      <div class="card"><h3>Licht voor elk nummer</h3><p>Elk nummer is een rij scènes op de faders.</p></div>
+      <div class="card"><h3>3D-beeld</h3><p>Bouw de hele show thuis.</p></div>
+      <div class="card"><h3>Van jou, en privé</h3><p>Geen account, geen tracking, geen internet.</p></div>
+    </div>
+    <p class="more-link"><a class="btn btn-ghost" href="features.html">Alle functies</a></p>
+  </div>
+</section>
+
+<section id="products" class="products" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Twee delen, één show</span>
+      <h2>Bereid voor in Studio. Speel met Zcenery Live.</h2>
+    </div>
+    <div class="duo">
+      <a class="card product" href="#download">
+        <img src="../assets/studio/build.jpg?v=20261224" width="1600" height="900" loading="lazy" alt="Zcenery Studio: het 3D-podium met de line-up en de scènes.">
+        <span class="tag">1 · Op je computer</span>
+        <h3>Zcenery Studio</h3>
+        <p>Bouw het podium, de line-up en de scènes thuis. Mac, Windows, Linux, Raspberry Pi.</p>
+        <span class="go">Download Studio</span>
+      </a>
+      <div class="arrow" aria-hidden="true">→</div>
+      <a class="card product" href="features.html">
+        <img src="../assets/product-illustration.svg" width="800" height="470" loading="lazy" alt="Zcenery Live op een laptop met de faderwing: plaatjestegels op scherm 1, lichtbundels op scherm 2.">
+        <span class="tag">2 · Op een USB-stick</span>
+        <h3>Zcenery Live</h3>
+        <p>De software van de lichttafel. Studio zet hem met je show op een USB-stick. Start een laptop ervan en speel.</p>
+        <span class="go">Wat hij doet</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="studio" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Zcenery Studio</span>
+      <h2>Echte schermen uit de app.</h2>
+      <p>Bereid de show thuis voor. <a href="start.html">Aan de slag</a> · <a href="showcase.html">Showcase</a></p>
+    </div>
+    <div class="shots">
+      <figure class="shot wide"><a href="../assets/studio/build.jpg?v=20261224"><img src="../assets/studio/build.jpg?v=20261224" width="1600" height="900" loading="lazy" alt="Zcenery Studio in Bouwen: links de projectboom met de line-up, in het midden het 3D-podium in roze en wit licht, rechts de line-up met nummers en scènes, en onderin de lijst Problemen die zegt dat de show klaar is voor een USB-stick."></a><figcaption><b>Bouwen.</b> Scènes per nummer, op het 3D-podium.</figcaption></figure>
+      <figure class="shot"><a href="../assets/studio/scenery.jpg?v=20261224"><img src="../assets/studio/scenery.jpg?v=20261224" width="1600" height="900" loading="lazy" alt="Zcenery Studio in Decor: één LED-par geselecteerd op het 3D-podium met grepen om hem te draaien en te verschuiven, en rechts zijn kaart met Gedraaid, Universe en DMX-adres."></a><figcaption><b>Decor.</b> Zaal, trussen, armaturen.</figcaption></figure>
+      <figure class="shot"><a href="../assets/studio/find.jpg?v=20261224"><img src="../assets/studio/find.jpg?v=20261224" width="1600" height="900" loading="lazy" alt="Zoeken met Ctrl+K in Zcenery Studio: het woord spot getypt, met een lijst armaturen die passen en hun DMX-adressen."></a><figcaption><b>Ctrl+K.</b> Vind alles.</figcaption></figure>
+      <figure class="shot"><a href="../assets/studio/power.jpg?v=20261224"><img src="../assets/studio/power.jpg?v=20261224" width="1600" height="900" loading="lazy" alt="Het tabblad Stroom en DMX: watts en ampères per groep met een groene balk voor de belasting, elk onder zijn zekering van 16 A, en de krachtstroom die de show nodig heeft."></a><figcaption><b>Stroom &amp; DMX.</b> Geen gesprongen zekeringen.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="lineup" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">De line-up</span>
+      <h2>Je hele avond, als bouwblokken.</h2>
+    </div>
+    <div class="grid g3 steps short">
+      <div class="card step"><h3>Zet het op een rij</h3><p>Artiesten, nummers en scènes, als plaatjes.</p></div>
+      <div class="card step"><h3>Maak elke scène</h3><p>Groepen, kleur, positie, effecten.</p></div>
+      <div class="card step"><h3>Speel het live</h3><p>Elke fader is een scène. Druk op Go.</p></div>
+    </div>
+    <div class="grid g3 short" style="margin-top:20px">
+      <div class="card"><h3>Specials erbovenop</h3><p>Een spot op de artiest, één tik.</p></div>
+      <div class="card"><h3>Eén grote Tik</h3><p>Tik mee, alles volgt de beat.</p></div>
+      <div class="card"><h3>Paletten</h3><p>Grote knoppen voor kleur en positie.</p></div>
+      <div class="card"><h3>Papierwerk in één tik</h3><p>Patchlijst, lichtplot en draaiboek.</p></div>
+      <div class="card"><h3>Stroom en DMX, gepland</h3><p>Watts en ampères per groep.</p></div>
+      <div class="card"><h3>Blind</h3><p>Maak de volgende scène terwijl de band speelt.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="library" style="padding-top:0">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="eyebrow">De bibliotheek</span>
+        <h2>Deel je shows. Bouw verder op die van een ander.</h2>
+        <p class="mute">Zalen, artiesten en scènes, gedeeld door mensen zoals jij.</p>
+        <p><a class="btn btn-ghost" href="../library.html">Open de bibliotheek</a> <a class="btn btn-ghost dl-studio" href="https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe">Download Zcenery Studio</a></p>
+      </div>
+      <div class="grid g2 short">
+        <div class="card"><h3>Zalen</h3><p>Een podium, zijn rig en patch.</p></div>
+        <div class="card"><h3>Artiesten</h3><p>Hun armaturen, nummers en scènes.</p></div>
+        <div class="card"><h3>Scènes</h3><p>Eén look voor je nummer.</p></div>
+        <div class="card"><h3>Voorbeelden</h3><p>Vijf shows om mee te beginnen.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="build" class="bgpic">
+  <div class="wrap">
+    <div class="split">
+      <div class="modules" aria-hidden="true">
+        <div class="module"><span class="fader"><i style="top:20%"></i></span><span class="fader"><i style="top:45%"></i></span><span class="fader"><i style="top:70%"></i></span><span class="fader"><i style="top:35%"></i></span></div>
+        <div class="module"><span class="fader"><i style="top:5%;background:var(--amber)"></i></span><span class="fader"><i style="top:30%"></i></span><span class="fader"><i style="top:55%"></i></span><span class="fader"><i style="top:80%"></i></span></div>
+        <div class="module"><span class="fader"><i style="top:65%"></i></span><span class="fader"><i style="top:40%"></i></span><span class="fader"><i style="top:15%"></i></span><span class="fader"><i style="top:50%"></i></span></div>
+        <div class="module add">+ jouw<br>module</div>
+      </div>
+      <div>
+        <span class="eyebrow">Zelf bouwen</span>
+        <h2>Open hardware. Bouw het, verander het, verkoop het zelfs.</h2>
+        <p class="mute">Print de behuizing, sluit de faders aan, deel wat je verbetert. Nog geen wing? Begin met een Behringer X-Touch, of gebruik de faders op het scherm.</p>
+        <p><a class="btn btn-primary" href="../configurator.html">Stel je tafel samen</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="last" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Gemaakt om lang mee te gaan</span>
+      <h2>Repareren en uitbreiden, in plaats van vervangen.</h2>
+    </div>
+    <div class="grid g3 short">
+      <div class="card"><h3>Wissel één module</h3><p>De rest blijft werken.</p></div>
+      <div class="card"><h3>Geen computer ingebouwd</h3><p>Je eigen laptop, zelfs een uit 2015.</p></div>
+      <div class="card"><h3>Print je eigen reserveonderdelen</h3><p>Een gebarsten paneel is een print.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="reliability bgpic" id="reliability">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="eyebrow">Gemaakt voor live</span>
+        <h2>Zo ontworpen dat een bevroren scherm nooit een blackout betekent.</h2>
+        <p class="mute">Het licht loopt op zijn eigen klok. Na een stroomstoring terug waar je was.</p>
+        <p><a class="btn btn-ghost" href="features.html">Alle functies</a> <a class="btn btn-ghost" href="whats-new.html">Wat is er nieuw</a></p>
+      </div>
+      <div>
+        <div class="stats">
+          <div class="stat"><b>44 Hz</b><span>stabiele DMX-uitvoer, op een eigen thread</span></div>
+          <div class="stat"><b>8 h</b><span>duurtestdoel zonder één gemist frame</span></div>
+          <div class="stat"><b>≤ 30 s</b><span>opstarten tot een bruikbare tafel</span></div>
+          <div class="stat"><b>0</b><span>trackers of betaalde versies, en geen account nodig</span></div>
+        </div>
+        <p class="note">Ontwerpdoelen uit ons kwaliteitsplan (ISO/IEC 25010).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="whatsnew">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Wat is er nieuw</span>
+      <h2>Nieuw in Zcenery.</h2>
+      <p>Gebouwd met Claude, een AI-assistent. Zyad beslist wat er gebouwd wordt en controleert de resultaten.</p>
+    </div>
+    <div class="grid g3 short">
+      <div class="card"><h3>Simpeler</h3><p>Wat je kunt missen, is eruit.</p></div>
+      <div class="card"><h3>Effecten in Live</h3><p>Kies een groep, een vorm en een snelheid.</p></div>
+      <div class="card"><h3>Een rustiger Studio</h3><p>Gereedschap alleen als je het nodig hebt.</p></div>
+      <div class="card"><h3>Raspberry Pi 5 vanuit Studio</h3><p>Komt in de volgende Studio-update.</p></div>
+      <div class="card"><h3>Vrije 3D-handvatten</h3><p>In Studio 0.2.3: draaien, vergroten, stapelen.</p></div>
+      <div class="card"><h3>Begin met een X-Touch</h3><p>Volgende update: een Behringer X-Touch als je faders.</p></div>
+    </div>
+    <p class="more-link"><a class="btn btn-ghost" href="whats-new.html">Alles wat nieuw is</a></p>
+  </div>
+</section>
+
+<section class="support" id="support">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Help mee</span>
+      <h2>Zcenery is gratis. Help het beter te maken.</h2>
+      <p>Geen investeerders, geen reclame, geen donaties.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Verhuurbedrijven en zalen</h3>
+        <ul class="ticks">
+          <li><b>Leen</b> armaturen of een podium uit om op te testen</li>
+          <li><b>Vraag</b> om een functie: die is gratis voor iedereen</li>
+        </ul>
+        <a class="btn btn-primary" href="mailto:info@zcenery.nl" style="margin-top:12px">Mail ons</a>
+      </div>
+      <div class="card">
+        <h3>Helpen zonder geld</h3>
+        <ul class="ticks">
+          <li><b>Test</b> de beta</li>
+          <li><b>Programmeer</b>, ontwerp of vertaal</li>
+        </ul>
+        <a class="btn btn-ghost" href="help.html#mail" style="margin-top:12px">Ik wil helpen</a>
+      </div>
+    </div>
+    <figure class="card promise">
+      <span class="eyebrow">Een belofte van de oprichter</span>
+      <blockquote>
+        <p>Zcenery vraagt je nooit om geld. Ik bouw het naast mijn gewone baan, en de community komt eerst.</p>
+      </blockquote>
+      <figcaption>Zyad, oprichter en eigenaar van Zcenery</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Download</span>
+      <h2>Download Zcenery Studio.</h2>
+      <p>Studio is de enige download. Hij maakt de USB-stick met Zcenery Live en je show.</p>
+    </div>
+    <div class="cta-row" style="margin-bottom:28px">
+      <a class="btn btn-primary" id="dl-studio-win" href="https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe">Download Studio voor Windows</a>
+      <a class="btn btn-ghost" href="start.html">Aan de slag</a>
+    </div>
+    <div class="grid g3 steps short">
+      <div class="card step"><h3>Installeer Studio</h3><p>Bouw je show thuis.</p></div>
+      <div class="card step"><h3>Schrijf de stick</h3><p>Studio zet Zcenery Live en je show erop.</p></div>
+      <div class="card step"><h3>Start van de stick</h3><p>Elke laptop, niets geïnstalleerd. Speel.</p></div>
+    </div>
+    <p class="fine" style="margin-top:18px">Mac, Linux en Raspberry Pi: bètatesters krijgen Studio van ons. De bèta-installer is nog niet ondertekend, dus Windows kan de eerste keer waarschuwen.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Vragen, beantwoord.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Kan ik er een krijgen?</summary><p>De software wel: <a href="#download">download Zcenery Studio</a>; die zet Zcenery Live op een USB-stick, en daarvan start je een laptop. Het is een vroege testversie en altijd de nieuwste. De hardware komt uit als open ontwerpen die je zelf kunt bouwen, en iedereen, ook lokale makers en winkels, mag hem bouwen en verkopen.</p></details>
+      <details><summary>Is echt alles gratis?</summary><p>Ja. Geen enkele functie gaat ooit op slot achter een licentie, een dongle of een bepaald merk hardware. Bites &amp; Bytes betaalt ervoor; later ook via betaald werk zoals eventdiensten en officiële hardware, nooit door functies op slot te zetten. Sponsors krijgen geen zeggenschap over de roadmap.</p></details>
+      <details><summary>Waarom plaatjes in plaats van tekst?</summary><p>Omdat licht beeld is, en omdat menu's vol tekst veel mensen buitensluiten: beginners, mensen met dyslexie, mensen die niet goed Engels lezen, mensen die in beelden denken. Houd een icoon vast om de naam te zien, en er zijn labels voor schermlezers.</p></details>
+      <details><summary>Ik heb een beperking. Kan ik Zcenery gebruiken?</summary><p>Daar ontwerpen we juist voor: alles met toetsen, touch of alleen een toetsenbord, grote knoppen, hoog contrast, geen muis nodig. We zijn er nog niet, en we zouden het geweldig vinden als je de beta test en ons vertelt wat voor jou niet werkt.</p></details>
+      <details><summary>Heb ik de wing nodig?</summary><p>Nee. Een laptop (een tweede scherm helpt, elke monitor is goed; touch is optioneel), een DMX-interface (bijvoorbeeld een Enttec DMX USB Pro) of een Art-Net-node, en een paar armaturen zijn genoeg: de faders en toetsen staan dan op het scherm. De wing voegt echte gemotoriseerde faders en knoppen toe.</p></details>
+      <details><summary>Welke laptop heb ik nodig?</summary><p>Elke x86_64-laptop of -pc die van USB kan starten; een touchscreen helpt. Gebruik je een touchscreen als scherm 2, sluit dan naast het beeld ook de USB aan: touch heeft een USB-datakabel nodig, stroom alleen is niet genoeg. Een image voor de Raspberry Pi 5 komt eraan: het is gebouwd en wordt nu getest, en heeft nog niet op een echte Pi gedraaid, dus gebruik voorlopig een laptop. Macs met Apple Silicon kunnen de tafel niet starten, maar wel Zcenery Studio draaien, net als een Raspberry Pi 4 of 5.</p></details>
+      <details><summary>Wist het mijn laptop?</summary><p>Alleen als je kiest om te installeren. Je kunt Zcenery live vanaf de USB-stick draaien en teruggaan naar je gewone systeem door zonder stick opnieuw op te starten.</p></details>
+      <details><summary>Heeft het internet nodig?</summary><p>Nee. Geen account, geen cloud, geen telemetrie. Updates komen als ondertekende bestanden op een USB-stick. De tafel gaat nooit online: hij gebruikt het netwerk alleen voor Art-Net en sACN. Shows uit de bibliotheek komen erop via een USB-stick.</p></details>
+      <details><summary>Hoe wordt Zcenery gebouwd?</summary><p>Met AI, en daar zijn we open over. Zcenery wordt ontwikkeld met <strong>Claude</strong>, een AI-assistent van Anthropic, die als agent werkt: hij schrijft code, ontwerpen en documentatie, stap voor stap, en dat blijft zo. Zyad beslist wat er gebouwd wordt en controleert de resultaten. Claude voegt een wijziging pas samen als de tests slagen, en elke mijlpaal moet door zijn tests voordat we hem klaar noemen. Voordat een nieuw image op een stick gaat, wordt het gestart op een virtuele laptop met twee schermen om te controleren dat het opstart en beide schermen tekent. Met AI kan een klein project een volledige lichttafel bouwen; de tests en een mens die de resultaten controleert houden het betrouwbaar.</p></details>
+      <details><summary>Wie zit achter Zcenery?</summary><p>Zyad, de oprichter en eigenaar. Zcenery loopt via Bites &amp; Bytes, het bedrijf van Zyad, samen met een community van lichtliefhebbers, makers en programmeurs. Wat we bouwen staat bij <a href="whats-new.html">Wat is er nieuw</a>.</p></details>
+      <details><summary>Nemen jullie donaties aan?</summary><p>Nee. Zcenery vraagt je nooit om geld. De oprichter houdt een gewone baan die zijn levensonderhoud betaalt. Als Zcenery hem ooit betaalt, dan via betaald werk van Bites &amp; Bytes, zoals eventdiensten of officiële hardware, nooit door functies op slot te zetten.</p></details>
+    </div>
+  </div>
+</section>
+
+
+<section id="press">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Perskit</span>
+      <h2>Schrijf je over Zcenery?</h2>
+      <p>Gebruik deze in artikelen, video's en lessen over Zcenery. Contact: <a href="mailto:info@zcenery.nl">info@zcenery.nl</a></p>
+    </div>
+    <div class="downloads">
+      <a class="dl" href="../assets/logo-horizontal-dark.svg" download><div class="thumb"><img src="../assets/logo-horizontal-dark.svg" alt="" loading="lazy"></div>Logo, donkere achtergrond<span>SVG</span></a>
+      <a class="dl" href="../assets/logo-horizontal-light.svg" download><div class="thumb light"><img src="../assets/logo-horizontal-light.svg" alt="" loading="lazy"></div>Logo, lichte achtergrond<span>SVG</span></a>
+      <a class="dl" href="../assets/logo-mark.svg" download><div class="thumb"><img src="../assets/logo-mark.svg" alt="" loading="lazy"></div>Icoon<span>SVG</span></a>
+      <a class="dl" href="../assets/product-illustration.svg" download><div class="thumb"><img src="../assets/product-illustration.svg" alt="" loading="lazy"></div>Illustratie van de wing<span>SVG</span></a>
+      <a class="dl" href="../assets/poster-a2.pdf" download><div class="thumb"><img src="../assets/poster-a2-thumb.jpg" alt="" width="99" height="140" loading="lazy"></div>Poster A2<span>PDF</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="led-line"></div>
+    <div class="foot">
+      <div>
+        <img src="../assets/logo-horizontal-dark.svg" alt="Zcenery" width="150" height="27" style="margin-bottom:16px">
+        <p>Bouw je scène. Lichtontwerp voor iedereen, gemaakt door Bites &amp; Bytes en een community.</p>
+        <p>info@zcenery.nl</p>
+      </div>
+      <div>
+        <h4>Zcenery</h4>
+        <ul>
+          <li><a href="#mission">Missie</a></li>
+          <li><a href="#features">Functies</a></li>
+          <li><a href="#lineup">Line-up</a></li>
+          <li><a href="#library">Bibliotheek</a></li>
+          <li><a href="#download">Download</a></li>
+          <li><a href="start.html">Aan de slag</a></li>
+          <li><a href="whats-new.html">Wat is er nieuw</a></li>
+          <li><a href="features.html">Alle functies</a></li>
+          <li><a href="#support">Help mee</a></li>
+          <li><a href="#press">Perskit</a></li>
+          <li><a href="../library.html">Bibliotheek</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Juridisch</h4>
+        <ul>
+          <li><a href="legal/licences.html">Licenties</a></li>
+          <li><a href="legal/privacy.html">Privacybeleid</a></li>
+          <li><a href="legal/legal-notice.html">Colofon</a></li>
+          <li><a href="legal/library-rules.html">Regels van de bibliotheek</a></li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:40px">© <span id="year">2026</span> Bites &amp; Bytes. Gebouwd met een community, ontwikkeld met Claude. Geen cookies, geen trackers.</p>
+  </div>
+</footer>
+
+<script src="../main.js" defer></script>
+</body>
+</html>

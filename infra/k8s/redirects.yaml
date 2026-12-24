@@ -1,0 +1,46 @@
+# Only with a real domain (infra/ingress.sh applies it): www.HOST and the old OLDHOST (<ip>.sslip.io)
+# send visitors on to https://HOST/ with the same path, so old links and bookmarks keep working.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: to-main-host
+  namespace: zcenery
+spec:
+  redirectRegex:
+    regex: "^https?://[^/]+/?(.*)"
+    replacement: "https://HOST/${1}"
+    permanent: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: site-redirects-http
+  namespace: zcenery
+spec:
+  entryPoints: [web]
+  routes:
+    - match: Host(`www.HOST`) || Host(`OLDHOST`)
+      kind: Rule
+      middlewares:
+        - name: to-main-host
+      services:
+        - name: site
+          port: 80
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: site-redirects
+  namespace: zcenery
+spec:
+  entryPoints: [websecure]
+  routes:
+    - match: Host(`www.HOST`) || Host(`OLDHOST`)
+      kind: Rule
+      middlewares:
+        - name: to-main-host
+      services:
+        - name: site
+          port: 80
+  tls:
+    certResolver: letsencrypt

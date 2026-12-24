@@ -1,0 +1,43 @@
+# The website's download is always the newest image (D110): every push to main that changes the
+# app or the OS builds the live image and publishes it as a GitHub Release, with the same
+# os/release.sh as `make release`. You can also start it by hand: Actions › Release image ›
+# Run workflow. Building on your own computer (make iso / make usb) stays as it is.
+name: Release image
+on:
+  push:
+    branches: [main]
+    paths:
+      - "crates/**"
+      - "os/**"
+      - "data/examples/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Only the newest commit matters: a newer push stops the build of an older one.
+concurrency:
+  group: release
+  cancel-in-progress: true
+
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      # The live build needs room: drop the runner's preinstalled toolchains we don't use.
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - run: bash os/release.sh
+      # Keep the five newest images; older ones go, with their tags.
+      - run: |
+          gh api "repos/${GITHUB_REPOSITORY}/releases?per_page=100" --jq '.[].tag_name' \
+            | grep '^build-' | sort -r | tail -n +6 \
+            | xargs -r -n1 gh release delete --yes --cleanup-tag

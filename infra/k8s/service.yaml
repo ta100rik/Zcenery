@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: site
+  namespace: zcenery
+spec:
+  selector: { app: zcenery-site }
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

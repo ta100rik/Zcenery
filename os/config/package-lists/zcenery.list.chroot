@@ -1,0 +1,36 @@
+# Zcenery live image (D54). Debian 13 trixie, main only.
+linux-image-amd64
+live-boot
+live-config
+live-config-systemd
+systemd-sysv
+libpam-systemd
+
+# Kiosk: greetd starts sway, sway starts the app.
+greetd
+sway
+jq
+
+# Start screen (D87): the Zcenery logo while it starts, instead of lines of text.
+plymouth
+# Its text plugin (label-pango.so): without it the initramfs build warns that the theme may not work.
+plymouth-label
+
+# USB stick storage (D63): partition and format the free space.
+fdisk
+dosfstools
+
+# Restart and Shut down from Settings: lets the kiosk user power off its own session.
+polkitd
+
+# Graphics for egui/wgpu: Intel in the laptop, VMSVGA in VirtualBox, software as a fallback.
+libgl1-mesa-dri
+libegl1
+libvulkan1
+mesa-vulkan-drivers
+libwayland-client0
+libwayland-egl1
+libxkbcommon0
+
+# Local network only (D152): DHCP on the wired port for Art-Net and sACN (systemd-networkd, part
+# of systemd). No internet tools: the console has no online functions; shows come by USB stick.

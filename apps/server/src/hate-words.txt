@@ -1,0 +1,37 @@
+# Words that src/moderate.ts treats as hateful when a file is reported. English and Dutch.
+# One word or phrase a line, lower case, letters and spaces only. Add the plural as its own line.
+# Leave out words that also mean something in lighting or are a normal name: "flikker" (flicker),
+# "chink" (a chink of light) and "dyke" (Van Dyke) are left out on purpose.
+
+nigger
+niggers
+faggot
+faggots
+wetback
+wetbacks
+raghead
+ragheads
+towelhead
+towelheads
+white power
+heil hitler
+sieg heil
+gas the jews
+kill all jews
+kill all muslims
+kill yourself
+
+nikker
+nikkers
+kutmarokkaan
+kutmarokkanen
+kankerjood
+kankerjoden
+kankerhomo
+kankerturk
+kankerneger
+kankernegers
+kutneger
+kutnegers
+joden aan het gas
+pleeg zelfmoord

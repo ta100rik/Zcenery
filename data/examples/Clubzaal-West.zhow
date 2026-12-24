@@ -1,0 +1,2218 @@
+{
+  "festival": {
+    "name": "Clubzaal-West",
+    "trans": [
+      {
+        "id": 1,
+        "mini": true,
+        "name": "Blackout, then walk-in",
+        "zcenes": [
+          {
+            "at": 0.0,
+            "f": {},
+            "fade": 1.0,
+            "fx": [],
+            "g": {
+              "All": {
+                "dim": 0.0
+              }
+            },
+            "hold": 2.0,
+            "name": "Blackout",
+            "trig": "go"
+          },
+          {
+            "at": 0.0,
+            "f": {},
+            "fade": 2.0,
+            "fx": [],
+            "g": {
+              "All": {
+                "dim": 30.0,
+                "hue": 30.0,
+                "sat": 40.0
+              }
+            },
+            "name": "Walk-in",
+            "trig": "go"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "mini": true,
+        "name": "Straight on",
+        "zcenes": []
+      },
+      {
+        "id": 3,
+        "mini": true,
+        "name": "Short blackout",
+        "zcenes": [
+          {
+            "at": 0.0,
+            "f": {},
+            "fade": 0.5,
+            "fx": [],
+            "g": {
+              "All": {
+                "dim": 0.0
+              }
+            },
+            "hold": 1.5,
+            "name": "Blackout",
+            "trig": "go"
+          }
+        ]
+      }
+    ],
+    "zingers": [
+      {
+        "auto": false,
+        "fixtures": [],
+        "groups": [],
+        "name": "Kraakhelder",
+        "slot": "21:00",
+        "trans": 2,
+        "zongs": [
+          {
+            "bpm": 100.0,
+            "len": 90.0,
+            "live": false,
+            "name": "Opkomst",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0.0,
+                "f": {},
+                "fade": 4.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 0.5,
+                      "shape": "Sine",
+                      "size": 100.0,
+                      "spread": 360.0
+                    },
+                    "grp": "Ledbar",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Hercules stage": {
+                    "dim": 70.0,
+                    "hue": 235.0,
+                    "sat": 100.0,
+                    "tilt": 10.0
+                  },
+                  "Ledbar": {
+                    "dim": 40.0,
+                    "hue": 235.0,
+                    "sat": 100.0
+                  },
+                  "Smoke and haze": {
+                    "dim": 60.0
+                  }
+                },
+                "name": "Rook en blauw",
+                "trig": "go"
+              },
+              {
+                "at": 40.0,
+                "f": {},
+                "fade": 2.0,
+                "fx": [],
+                "g": {
+                  "Front": {
+                    "dim": 70.0
+                  },
+                  "Hercules stage": {
+                    "dim": 70.0,
+                    "hue": 235.0,
+                    "sat": 100.0
+                  },
+                  "Spot stage": {
+                    "dim": 100.0,
+                    "hue": 30.0,
+                    "sat": 0.0,
+                    "tilt": -20.0,
+                    "zoom": 8.0
+                  }
+                },
+                "name": "Spots op de band",
+                "trig": "time"
+              }
+            ]
+          },
+          {
+            "bpm": 126.0,
+            "len": 230.0,
+            "live": false,
+            "name": "Stadslicht",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0.0,
+                "f": {},
+                "fade": 1.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35.0
+                      },
+                      "rate": 0.3,
+                      "shape": "Sine",
+                      "size": 25.0,
+                      "spread": 360.0,
+                      "with": "tilt"
+                    },
+                    "grp": "Spot stage",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 80.0
+                  },
+                  "Hercules stage": {
+                    "dim": 80.0,
+                    "hue": 30.0,
+                    "sat": 100.0,
+                    "zoom": 30.0
+                  },
+                  "Ledbar": {
+                    "dim": 100.0,
+                    "hue": 30.0,
+                    "sat": 100.0
+                  }
+                },
+                "name": "Couplet",
+                "trig": "go"
+              },
+              {
+                "at": 17.0,
+                "f": {},
+                "fade": 0.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35.0
+                      },
+                      "rate": 0.5,
+                      "shape": "Sine",
+                      "size": 90.0,
+                      "spread": 90.0
+                    },
+                    "grp": "Hercules hall",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 2.1,
+                      "shape": "Square",
+                      "size": 100.0,
+                      "spread": 360.0
+                    },
+                    "grp": "Ledbar",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 2.1,
+                      "shape": "Pulse",
+                      "size": 100.0,
+                      "spread": 0.0
+                    },
+                    "grp": "Strike",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 90.0
+                  },
+                  "Hercules hall": {
+                    "dim": 70.0,
+                    "hue": 185.0,
+                    "sat": 100.0,
+                    "tilt": 40.0
+                  },
+                  "Hercules stage": {
+                    "dim": 100.0,
+                    "hue": 300.0,
+                    "sat": 100.0
+                  },
+                  "Ledbar": {
+                    "dim": 100.0,
+                    "hue": 300.0,
+                    "sat": 100.0
+                  }
+                },
+                "name": "Refrein",
+                "trig": "bar"
+              },
+              {
+                "at": 49.0,
+                "f": {},
+                "fade": 0.5,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "tilt",
+                      "rate": 0.5,
+                      "shape": "Saw",
+                      "size": 30.0,
+                      "spread": 360.0
+                    },
+                    "grp": "Hercules floor",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35.0
+                      },
+                      "rate": 6.0,
+                      "shape": "Random",
+                      "size": 6.0,
+                      "spread": 360.0
+                    },
+                    "grp": "Spot stage",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Hercules floor": {
+                    "dim": 100.0,
+                    "hue": 0.0,
+                    "sat": 100.0,
+                    "tilt": -30.0
+                  },
+                  "Spot stage": {
+                    "dim": 100.0,
+                    "hue": 0.0,
+                    "sat": 20.0,
+                    "tilt": 30.0
+                  }
+                },
+                "name": "Breakdown",
+                "trig": "bar"
+              },
+              {
+                "at": 65.0,
+                "f": {},
+                "fade": 0.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35.0
+                      },
+                      "rate": 0.15,
+                      "shape": "Sine",
+                      "size": 50.0,
+                      "spread": 90.0,
+                      "with": "tilt"
+                    },
+                    "grp": "Hercules hall",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 8.0,
+                      "shape": "Square",
+                      "size": 100.0,
+                      "spread": 0.0
+                    },
+                    "grp": "Atomic",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 2.1,
+                      "shape": "Saw",
+                      "size": 100.0,
+                      "spread": 0.0
+                    },
+                    "grp": "Strike",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 100.0
+                  },
+                  "Hercules hall": {
+                    "dim": 100.0,
+                    "hue": 185.0,
+                    "sat": 100.0
+                  },
+                  "Hercules stage": {
+                    "dim": 100.0,
+                    "hue": 30.0,
+                    "sat": 0.0
+                  },
+                  "Ledbar": {
+                    "dim": 100.0,
+                    "hue": 30.0,
+                    "sat": 0.0
+                  }
+                },
+                "name": "Laatste refrein",
+                "trig": "bar"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "auto": false,
+        "fixtures": [],
+        "groups": [],
+        "name": "Lage Landen Collectief",
+        "slot": "22:15",
+        "trans": 2,
+        "zongs": [
+          {
+            "bpm": 84.0,
+            "len": 260.0,
+            "live": false,
+            "name": "Polderblues",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0.0,
+                "f": {},
+                "fade": 5.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "hue",
+                      "base": {
+                        "hue": 20.0,
+                        "sat": 100.0
+                      },
+                      "rate": 4.0,
+                      "shape": "Random",
+                      "size": 18.0,
+                      "spread": 360.0
+                    },
+                    "grp": "Ledbar",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Hercules stage": {
+                    "dim": 70.0,
+                    "hue": -5.0,
+                    "sat": 100.0,
+                    "zoom": 40.0
+                  },
+                  "Ledbar": {
+                    "dim": 50.0,
+                    "hue": 30.0,
+                    "sat": 100.0
+                  },
+                  "Parcan": {
+                    "dim": 30.0
+                  }
+                },
+                "name": "Avondrood",
+                "trig": "go"
+              },
+              {
+                "at": 0.0,
+                "f": {},
+                "fade": 2.0,
+                "fx": [],
+                "g": {
+                  "Hercules stage": {
+                    "dim": 40.0,
+                    "hue": 235.0,
+                    "sat": 100.0
+                  },
+                  "Spot stage": {
+                    "dim": 100.0,
+                    "hue": 30.0,
+                    "sat": 0.0,
+                    "tilt": -15.0,
+                    "zoom": 6.0
+                  }
+                },
+                "name": "Solo",
+                "trig": "go"
+              }
+            ]
+          },
+          {
+            "bpm": 118.0,
+            "len": 240.0,
+            "live": false,
+            "name": "Noordzee",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0.0,
+                "f": {},
+                "fade": 2.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35.0
+                      },
+                      "rate": 0.3,
+                      "shape": "Sine",
+                      "size": 60.0,
+                      "spread": 0.0
+                    },
+                    "grp": "Hercules hall",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "hue",
+                      "base": {
+                        "hue": 205.0,
+                        "sat": 100.0
+                      },
+                      "rate": 0.2,
+                      "shape": "Sine",
+                      "size": 35.0,
+                      "spread": 360.0
+                    },
+                    "grp": "Ledbar",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Hercules hall": {
+                    "dim": 60.0,
+                    "hue": 185.0,
+                    "sat": 100.0,
+                    "tilt": 30.0
+                  },
+                  "Hercules stage": {
+                    "dim": 100.0,
+                    "hue": 215.0,
+                    "sat": 100.0
+                  },
+                  "Ledbar": {
+                    "dim": 100.0,
+                    "hue": 215.0,
+                    "sat": 100.0
+                  }
+                },
+                "name": "Golven",
+                "trig": "go"
+              },
+              {
+                "at": 33.0,
+                "f": {},
+                "fade": 0.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "base": {
+                        "hue": 220.0,
+                        "sat": 20.0
+                      },
+                      "rate": 0.4,
+                      "shape": "Pulse",
+                      "size": 100.0,
+                      "spread": 170.0
+                    },
+                    "grp": "All",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "tilt",
+                      "rate": 0.25,
+                      "shape": "Bounce",
+                      "size": 40.0,
+                      "spread": 0.0
+                    },
+                    "grp": "Hercules hall",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 1.5,
+                      "shape": "Pulse",
+                      "size": 100.0,
+                      "spread": 260.0
+                    },
+                    "grp": "Strike",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Hercules stage": {
+                    "dim": 100.0,
+                    "hue": 235.0,
+                    "sat": 100.0
+                  },
+                  "Ledbar": {
+                    "dim": 100.0,
+                    "hue": 215.0,
+                    "sat": 100.0
+                  }
+                },
+                "name": "Storm",
+                "trig": "bar"
+              }
+            ]
+          },
+          {
+            "bpm": 130.0,
+            "len": 200.0,
+            "live": false,
+            "name": "Feest",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0.0,
+                "f": {},
+                "fade": 0.5,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "hue",
+                      "base": {
+                        "sat": 100.0
+                      },
+                      "rate": 2.17,
+                      "shape": "Square",
+                      "size": 180.0,
+                      "spread": 360.0
+                    },
+                    "grp": "Hercules hall",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35.0
+                      },
+                      "rate": 0.5,
+                      "shape": "Sine",
+                      "size": 25.0,
+                      "spread": 360.0,
+                      "with": "tilt"
+                    },
+                    "grp": "Spot hall",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 0.6,
+                      "shape": "Bounce",
+                      "size": 100.0,
+                      "spread": 360.0
+                    },
+                    "grp": "Ledbar",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Hercules hall": {
+                    "dim": 100.0,
+                    "hue": 0.0,
+                    "sat": 100.0,
+                    "tilt": 35.0
+                  },
+                  "Ledbar": {
+                    "dim": 100.0,
+                    "hue": 275.0,
+                    "sat": 100.0
+                  },
+                  "Spot hall": {
+                    "dim": 100.0,
+                    "hue": 30.0,
+                    "sat": 0.0,
+                    "tilt": 40.0,
+                    "zoom": 5.0
+                  }
+                },
+                "name": "Discobal",
+                "trig": "go"
+              },
+              {
+                "at": 41.0,
+                "f": {},
+                "fade": 0.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 8.0,
+                      "shape": "Square",
+                      "size": 100.0,
+                      "spread": 0.0
+                    },
+                    "grp": "Strike",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 2.17,
+                      "shape": "Saw",
+                      "size": 100.0,
+                      "spread": 0.0
+                    },
+                    "grp": "Parcan",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front": {
+                    "dim": 100.0
+                  },
+                  "Hercules hall": {
+                    "dim": 100.0,
+                    "hue": 55.0,
+                    "sat": 100.0
+                  },
+                  "Hercules stage": {
+                    "dim": 100.0,
+                    "hue": 30.0,
+                    "sat": 0.0
+                  },
+                  "Parcan": {
+                    "dim": 100.0
+                  }
+                },
+                "name": "Handen omhoog",
+                "trig": "bar"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "addr": 1,
+      "id": 139,
+      "name": "Spot stage 139",
+      "t": -4.4,
+      "truss": "p9",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 30,
+      "id": 102,
+      "name": "Spot stage 102",
+      "t": -3.0,
+      "truss": "p10",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 59,
+      "id": 103,
+      "name": "Spot stage 103",
+      "t": -1.5,
+      "truss": "p11",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 88,
+      "id": 104,
+      "name": "Spot stage 104",
+      "t": 1.6,
+      "truss": "p11",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 117,
+      "id": 105,
+      "name": "Spot stage 105",
+      "t": 3.0,
+      "truss": "p10",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 146,
+      "id": 106,
+      "name": "Spot stage 106",
+      "t": 4.4,
+      "truss": "p9",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 1,
+      "id": 101,
+      "name": "Spot hall 101",
+      "t": -4.4,
+      "truss": "p12",
+      "type": "ofl1",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 30,
+      "id": 142,
+      "name": "Spot hall 142",
+      "t": -4.0,
+      "truss": "p13",
+      "type": "ofl1",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 59,
+      "id": 140,
+      "name": "Spot hall 140",
+      "t": -0.8000000000000007,
+      "truss": "p12",
+      "type": "ofl1",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 88,
+      "id": 144,
+      "name": "Spot hall 144",
+      "t": -1.0,
+      "truss": "p13",
+      "type": "ofl1",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 117,
+      "id": 141,
+      "name": "Spot hall 141",
+      "t": 3.1999999999999993,
+      "truss": "p12",
+      "type": "ofl1",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 146,
+      "id": 143,
+      "name": "Spot hall 143",
+      "t": 3.4000000000000004,
+      "truss": "p13",
+      "type": "ofl1",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 175,
+      "id": 201,
+      "name": "Hercules stage 201",
+      "t": -0.8,
+      "truss": "p11",
+      "type": "ofl2",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 187,
+      "id": 107,
+      "name": "Hercules stage 107",
+      "t": 0.9,
+      "truss": "p11",
+      "type": "ofl2",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 199,
+      "id": 109,
+      "name": "Hercules stage 109",
+      "t": -2.4,
+      "truss": "p11",
+      "type": "ofl2",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 211,
+      "id": 108,
+      "name": "Hercules stage 108",
+      "t": 2.8,
+      "truss": "p11",
+      "type": "ofl2",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 223,
+      "id": 110,
+      "name": "Hercules stage 110",
+      "t": -3.9,
+      "truss": "p9",
+      "type": "ofl2",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 235,
+      "id": 111,
+      "name": "Hercules stage 111",
+      "t": 4.1,
+      "truss": "p9",
+      "type": "ofl2",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 247,
+      "id": 112,
+      "name": "Hercules stage 112",
+      "t": -4.1,
+      "truss": "p8",
+      "type": "ofl2",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 259,
+      "id": 113,
+      "name": "Hercules stage 113",
+      "t": -1.2,
+      "truss": "p8",
+      "type": "ofl2",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 271,
+      "id": 114,
+      "name": "Hercules stage 114",
+      "t": 1.1,
+      "truss": "p8",
+      "type": "ofl2",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 283,
+      "id": 115,
+      "name": "Hercules stage 115",
+      "t": 4.2,
+      "truss": "p8",
+      "type": "ofl2",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 175,
+      "id": 161,
+      "name": "Hercules hall 161",
+      "t": -1.7,
+      "truss": "p6",
+      "type": "ofl2",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 187,
+      "id": 155,
+      "name": "Hercules hall 155",
+      "t": 1.5,
+      "truss": "p6",
+      "type": "ofl2",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 199,
+      "id": 164,
+      "name": "Hercules hall 164",
+      "t": -4.3,
+      "truss": "p5",
+      "type": "ofl2",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 211,
+      "id": 160,
+      "name": "Hercules hall 160",
+      "t": -1.9,
+      "truss": "p5",
+      "type": "ofl2",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 223,
+      "id": 154,
+      "name": "Hercules hall 154",
+      "t": 1.8,
+      "truss": "p5",
+      "type": "ofl2",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 235,
+      "id": 166,
+      "name": "Hercules hall 166",
+      "t": 4.4,
+      "truss": "p5",
+      "type": "ofl2",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 247,
+      "id": 163,
+      "name": "Hercules hall 163",
+      "t": -4.2,
+      "truss": "p4",
+      "type": "ofl2",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 259,
+      "id": 159,
+      "name": "Hercules hall 159",
+      "t": -1.8,
+      "truss": "p4",
+      "type": "ofl2",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 271,
+      "id": 153,
+      "name": "Hercules hall 153",
+      "t": 1.7,
+      "truss": "p4",
+      "type": "ofl2",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 283,
+      "id": 165,
+      "name": "Hercules hall 165",
+      "t": 4.4,
+      "truss": "p4",
+      "type": "ofl2",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 295,
+      "id": 158,
+      "name": "Hercules hall 158",
+      "t": -4.2,
+      "truss": "p3",
+      "type": "ofl2",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 307,
+      "id": 152,
+      "name": "Hercules hall 152",
+      "t": -1.6,
+      "truss": "p3",
+      "type": "ofl2",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 319,
+      "id": 157,
+      "name": "Hercules hall 157",
+      "t": 1.4,
+      "truss": "p3",
+      "type": "ofl2",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 331,
+      "id": 151,
+      "name": "Hercules hall 151",
+      "t": 4.4,
+      "truss": "p3",
+      "type": "ofl2",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 343,
+      "id": 162,
+      "name": "Hercules hall 162",
+      "t": -1.6,
+      "truss": "p2",
+      "type": "ofl2",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 355,
+      "id": 168,
+      "name": "Hercules hall 168",
+      "t": 1.5,
+      "truss": "p2",
+      "type": "ofl2",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 295,
+      "id": 132,
+      "name": "Strike 132",
+      "t": -2.4,
+      "truss": "p10",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 301,
+      "id": 118,
+      "name": "Strike 118",
+      "t": -0.9,
+      "truss": "p10",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 307,
+      "id": 117,
+      "name": "Strike 117",
+      "t": 0.7,
+      "truss": "p10",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 313,
+      "id": 116,
+      "name": "Strike 116",
+      "t": 2.0,
+      "truss": "p10",
+      "type": "ofl3",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 323,
+      "id": 401,
+      "name": "Atomic stage",
+      "t": 0.0,
+      "truss": "p11",
+      "type": "ofl4",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 370,
+      "id": 167,
+      "name": "Atomic hall",
+      "t": -0.0,
+      "truss": "p4",
+      "type": "ofl4",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 1,
+      "id": 301,
+      "name": "Hercules floor 1",
+      "t": 0.0,
+      "truss": null,
+      "type": "ofl2",
+      "u": 3,
+      "x": -3.75,
+      "z": -4.4
+    },
+    {
+      "addr": 13,
+      "id": 302,
+      "name": "Hercules floor 2",
+      "t": 0.0,
+      "truss": null,
+      "type": "ofl2",
+      "u": 3,
+      "x": -2.25,
+      "z": -4.4
+    },
+    {
+      "addr": 25,
+      "id": 303,
+      "name": "Hercules floor 3",
+      "t": 0.0,
+      "truss": null,
+      "type": "ofl2",
+      "u": 3,
+      "x": -0.75,
+      "z": -4.4
+    },
+    {
+      "addr": 37,
+      "id": 304,
+      "name": "Hercules floor 4",
+      "t": 0.0,
+      "truss": null,
+      "type": "ofl2",
+      "u": 3,
+      "x": 0.75,
+      "z": -4.4
+    },
+    {
+      "addr": 49,
+      "id": 305,
+      "name": "Hercules floor 5",
+      "t": 0.0,
+      "truss": null,
+      "type": "ofl2",
+      "u": 3,
+      "x": 2.25,
+      "z": -4.4
+    },
+    {
+      "addr": 61,
+      "id": 306,
+      "name": "Hercules floor 6",
+      "t": 0.0,
+      "truss": null,
+      "type": "ofl2",
+      "u": 3,
+      "x": 3.75,
+      "z": -4.4
+    },
+    {
+      "addr": 1,
+      "id": 801,
+      "name": "JEM ZR44",
+      "t": 0.0,
+      "truss": null,
+      "type": "ofl8",
+      "u": 4,
+      "x": -4.5,
+      "z": -4.4
+    },
+    {
+      "addr": 500,
+      "id": 802,
+      "name": "Tour Hazer II",
+      "t": 0.0,
+      "truss": null,
+      "type": "ofl9",
+      "u": 4,
+      "x": 4.5,
+      "z": -4.4
+    },
+    {
+      "addr": 1,
+      "id": 501,
+      "name": "Parcan 1",
+      "t": -0.7,
+      "truss": "p11",
+      "type": "ofl6",
+      "u": 6,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 2,
+      "id": 502,
+      "name": "Parcan 2",
+      "t": 0.8,
+      "truss": "p11",
+      "type": "ofl6",
+      "u": 6,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 3,
+      "id": 503,
+      "name": "Parcan 3",
+      "t": -1.7,
+      "truss": "p10",
+      "type": "ofl6",
+      "u": 6,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 4,
+      "id": 504,
+      "name": "Parcan 4",
+      "t": 1.8,
+      "truss": "p10",
+      "type": "ofl6",
+      "u": 6,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 5,
+      "id": 505,
+      "name": "Parcan 5",
+      "t": -2.9,
+      "truss": "p9",
+      "type": "ofl6",
+      "u": 6,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 6,
+      "id": 506,
+      "name": "Parcan 6",
+      "t": -1.4,
+      "truss": "p9",
+      "type": "ofl6",
+      "u": 6,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 7,
+      "id": 507,
+      "name": "Parcan 7",
+      "t": 1.3,
+      "truss": "p9",
+      "type": "ofl6",
+      "u": 6,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 8,
+      "id": 508,
+      "name": "Parcan 8",
+      "t": 2.9,
+      "truss": "p9",
+      "type": "ofl6",
+      "u": 6,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 9,
+      "id": 509,
+      "name": "Parcan 9",
+      "t": -4.6,
+      "truss": "p7",
+      "type": "ofl6",
+      "u": 6,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 10,
+      "id": 510,
+      "name": "Parcan 10",
+      "t": -2.6,
+      "truss": "p7",
+      "type": "ofl6",
+      "u": 6,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 11,
+      "id": 511,
+      "name": "Parcan 11",
+      "t": -1.0,
+      "truss": "p7",
+      "type": "ofl6",
+      "u": 6,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 12,
+      "id": 512,
+      "name": "Parcan 12",
+      "t": 0.6,
+      "truss": "p7",
+      "type": "ofl6",
+      "u": 6,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 13,
+      "id": 513,
+      "name": "Parcan 13",
+      "t": 2.6,
+      "truss": "p7",
+      "type": "ofl6",
+      "u": 6,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 14,
+      "id": 514,
+      "name": "Parcan 14",
+      "t": 4.4,
+      "truss": "p7",
+      "type": "ofl6",
+      "u": 6,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 15,
+      "id": 515,
+      "name": "Front 1",
+      "t": -3.0,
+      "truss": "p6",
+      "type": "ofl7",
+      "u": 6,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 16,
+      "id": 516,
+      "name": "Front 2",
+      "t": -1.0,
+      "truss": "p6",
+      "type": "ofl7",
+      "u": 6,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 17,
+      "id": 517,
+      "name": "Front 3",
+      "t": 1.0,
+      "truss": "p6",
+      "type": "ofl7",
+      "u": 6,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 18,
+      "id": 518,
+      "name": "Front 4",
+      "t": 3.0,
+      "truss": "p6",
+      "type": "ofl7",
+      "u": 6,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 1,
+      "id": 130,
+      "name": "Ledbar 130",
+      "t": 0.0,
+      "truss": "p11",
+      "type": "ofl5",
+      "u": 10,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 124,
+      "id": 131,
+      "name": "Ledbar 131",
+      "t": -2.4,
+      "truss": "p10",
+      "type": "ofl5",
+      "u": 10,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 247,
+      "id": 133,
+      "name": "Ledbar 133",
+      "t": 2.3,
+      "truss": "p10",
+      "type": "ofl5",
+      "u": 10,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 370,
+      "id": 136,
+      "name": "Ledbar 136",
+      "t": -4.8,
+      "truss": "p8",
+      "type": "ofl5",
+      "u": 10,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 1,
+      "id": 134,
+      "name": "Ledbar 134",
+      "t": 0.0,
+      "truss": "p8",
+      "type": "ofl5",
+      "u": 11,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 124,
+      "id": 135,
+      "name": "Ledbar 135",
+      "t": 4.8,
+      "truss": "p8",
+      "type": "ofl5",
+      "u": 11,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 247,
+      "id": 147,
+      "name": "Ledbar 147",
+      "t": -7.1,
+      "truss": "p6",
+      "type": "ofl5",
+      "u": 11,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 370,
+      "id": 137,
+      "name": "Ledbar 137",
+      "t": -2.6,
+      "truss": "p6",
+      "type": "ofl5",
+      "u": 11,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 1,
+      "id": 138,
+      "name": "Ledbar 138",
+      "t": 2.6,
+      "truss": "p6",
+      "type": "ofl5",
+      "u": 12,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 124,
+      "id": 148,
+      "name": "Ledbar 148",
+      "t": 7.0,
+      "truss": "p6",
+      "type": "ofl5",
+      "u": 12,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 247,
+      "id": 150,
+      "name": "Ledbar 150",
+      "t": -4.7,
+      "truss": "p5",
+      "type": "ofl5",
+      "u": 12,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 370,
+      "id": 145,
+      "name": "Ledbar 145",
+      "t": -1.2,
+      "truss": "p5",
+      "type": "ofl5",
+      "u": 12,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 1,
+      "id": 146,
+      "name": "Ledbar 146",
+      "t": 1.2,
+      "truss": "p5",
+      "type": "ofl5",
+      "u": 13,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 124,
+      "id": 149,
+      "name": "Ledbar 149",
+      "t": 5.1,
+      "truss": "p5",
+      "type": "ofl5",
+      "u": 13,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 247,
+      "id": 171,
+      "name": "Ledbar 13.247 (not on plot)",
+      "t": 0.0,
+      "truss": null,
+      "type": "ofl5",
+      "u": 13,
+      "x": -2.0,
+      "z": 0.8
+    },
+    {
+      "addr": 370,
+      "id": 172,
+      "name": "Ledbar 13.370 (not on plot)",
+      "t": 0.0,
+      "truss": null,
+      "type": "ofl5",
+      "u": 13,
+      "x": 2.0,
+      "z": 0.8
+    }
+  ],
+  "format": "zcenery-show",
+  "groups": [
+    {
+      "ids": [
+        139,
+        102,
+        103,
+        104,
+        105,
+        106
+      ],
+      "name": "Spot stage"
+    },
+    {
+      "ids": [
+        101,
+        142,
+        140,
+        144,
+        141,
+        143
+      ],
+      "name": "Spot hall"
+    },
+    {
+      "ids": [
+        201,
+        107,
+        109,
+        108,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115
+      ],
+      "name": "Hercules stage"
+    },
+    {
+      "ids": [
+        161,
+        155,
+        164,
+        160,
+        154,
+        166,
+        163,
+        159,
+        153,
+        165,
+        158,
+        152,
+        157,
+        151,
+        162,
+        168
+      ],
+      "name": "Hercules hall"
+    },
+    {
+      "ids": [
+        301,
+        302,
+        303,
+        304,
+        305,
+        306
+      ],
+      "name": "Hercules floor"
+    },
+    {
+      "ids": [
+        132,
+        118,
+        117,
+        116
+      ],
+      "name": "Strike"
+    },
+    {
+      "ids": [
+        401,
+        167
+      ],
+      "name": "Atomic"
+    },
+    {
+      "ids": [
+        130,
+        131,
+        133,
+        136,
+        134,
+        135,
+        147,
+        137,
+        138,
+        148,
+        150,
+        145,
+        146,
+        149,
+        171,
+        172
+      ],
+      "name": "Ledbar"
+    },
+    {
+      "ids": [
+        501,
+        502,
+        503,
+        504,
+        505,
+        506,
+        507,
+        508,
+        509,
+        510,
+        511,
+        512,
+        513,
+        514
+      ],
+      "name": "Parcan"
+    },
+    {
+      "ids": [
+        515,
+        516,
+        517,
+        518
+      ],
+      "name": "Front"
+    },
+    {
+      "ids": [
+        801,
+        802
+      ],
+      "name": "Smoke and haze"
+    }
+  ],
+  "name": "Clubzaal-West",
+  "power": {
+    "c": {
+      "102": "Mid truss 8 A",
+      "103": "Back truss A",
+      "104": "Back truss A",
+      "105": "Mid truss 8 A",
+      "107": "Back truss A",
+      "108": "Back truss A",
+      "109": "Back truss A",
+      "116": "Mid truss 8 C",
+      "117": "Mid truss 8 B",
+      "118": "Mid truss 8 B",
+      "130": "Back truss B",
+      "131": "Mid truss 8 C",
+      "132": "Mid truss 8 A",
+      "133": "Mid truss 8 C",
+      "137": "Mid truss 4 C",
+      "138": "Mid truss 4 C",
+      "147": "Mid truss 4 C",
+      "148": "Mid truss 4 C",
+      "155": "Mid truss 4 A",
+      "161": "Mid truss 4 A",
+      "171": "Floor C",
+      "172": "Floor C",
+      "201": "Back truss A",
+      "301": "Floor A",
+      "302": "Floor A",
+      "303": "Floor A",
+      "304": "Floor A",
+      "305": "Floor A",
+      "306": "Floor A",
+      "401": "Back truss B",
+      "501": "Back truss B",
+      "502": "Back truss B",
+      "503": "Mid truss 8 C",
+      "504": "Mid truss 8 C",
+      "515": "Mid truss 4 A",
+      "516": "Mid truss 4 B",
+      "517": "Mid truss 4 B",
+      "518": "Mid truss 4 C",
+      "801": "Floor B",
+      "802": "Floor B"
+    },
+    "v": 230.0
+  },
+  "room": {
+    "d": 40.0,
+    "h": 8.0,
+    "w": 21.0
+  },
+  "saved": "",
+  "scenery": [
+    {
+      "d": 4.3,
+      "h": 1.0,
+      "id": "p1",
+      "legs": 0,
+      "rot": 0.0,
+      "type": "deck",
+      "w": 10.0,
+      "x": 0.0,
+      "z": -1.85
+    },
+    {
+      "d": 0.3,
+      "h": 6.0,
+      "id": "p2",
+      "legs": 0,
+      "rot": 0.0,
+      "type": "truss",
+      "w": 20.0,
+      "x": 0.0,
+      "z": 15.8
+    },
+    {
+      "d": 0.3,
+      "h": 6.0,
+      "id": "p3",
+      "legs": 0,
+      "rot": 0.0,
+      "type": "truss",
+      "w": 20.0,
+      "x": 0.0,
+      "z": 12.8
+    },
+    {
+      "d": 0.3,
+      "h": 6.0,
+      "id": "p4",
+      "legs": 0,
+      "rot": 0.0,
+      "type": "truss",
+      "w": 20.0,
+      "x": 0.0,
+      "z": 9.8
+    },
+    {
+      "d": 0.3,
+      "h": 6.0,
+      "id": "p5",
+      "legs": 0,
+      "rot": 0.0,
+      "type": "truss",
+      "w": 20.0,
+      "x": 0.0,
+      "z": 6.7
+    },
+    {
+      "d": 0.3,
+      "h": 6.0,
+      "id": "p6",
+      "legs": 0,
+      "rot": 0.0,
+      "type": "truss",
+      "w": 20.0,
+      "x": 0.0,
+      "z": 3.5
+    },
+    {
+      "d": 0.3,
+      "h": 5.5,
+      "id": "p7",
+      "legs": 0,
+      "rot": 0.0,
+      "type": "truss",
+      "w": 11.0,
+      "x": 0.0,
+      "z": 1.8
+    },
+    {
+      "d": 0.3,
+      "h": 5.5,
+      "id": "p8",
+      "legs": 0,
+      "rot": 0.0,
+      "type": "truss",
+      "w": 11.0,
+      "x": 0.0,
+      "z": 0.9
+    },
+    {
+      "d": 0.3,
+      "h": 5.5,
+      "id": "p9",
+      "legs": 0,
+      "rot": 0.0,
+      "type": "truss",
+      "w": 11.0,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "d": 0.3,
+      "h": 5.5,
+      "id": "p10",
+      "legs": 0,
+      "rot": 0.0,
+      "type": "truss",
+      "w": 10.0,
+      "x": 0.0,
+      "z": -1.7
+    },
+    {
+      "d": 0.3,
+      "h": 5.5,
+      "id": "p11",
+      "legs": 0,
+      "rot": 0.0,
+      "type": "truss",
+      "w": 8.0,
+      "x": 0.0,
+      "z": -3.2
+    },
+    {
+      "d": 0.3,
+      "h": 6.0,
+      "id": "p12",
+      "legs": 0,
+      "rot": 90.0,
+      "type": "truss",
+      "w": 16.0,
+      "x": -7.0,
+      "z": 11.5
+    },
+    {
+      "d": 0.3,
+      "h": 6.0,
+      "id": "p13",
+      "legs": 0,
+      "rot": 90.0,
+      "type": "truss",
+      "w": 16.0,
+      "x": 7.1,
+      "z": 11.5
+    }
+  ],
+  "types": {
+    "ofl1": {
+      "ang": 1.0,
+      "base": 1301,
+      "c": "Moving heads",
+      "ch": 29,
+      "col": 1,
+      "flash": 0,
+      "floor": 0,
+      "haze": 0,
+      "look": "spot",
+      "maker": "Chauvet Professional",
+      "map": "PpTt-DdSCMY------------------",
+      "mode": "29 DMX",
+      "n": "Maverick Force S Spot",
+      "ofl": 1,
+      "pt": 1,
+      "range": [
+        540.0,
+        270.0
+      ],
+      "u": 1,
+      "zoom": 1
+    },
+    "ofl2": {
+      "ang": 1.5,
+      "base": 1401,
+      "c": "Moving heads",
+      "ch": 12,
+      "col": 1,
+      "flash": 0,
+      "floor": 0,
+      "haze": 0,
+      "look": "wash",
+      "maker": "CLF",
+      "map": "PpTt-DSRGBW-",
+      "mode": "12 DMX",
+      "n": "Hercules",
+      "ofl": 1,
+      "pt": 1,
+      "range": [
+        540.0,
+        270.0
+      ],
+      "u": 2,
+      "zoom": 1
+    },
+    "ofl3": {
+      "aim": 75.0,
+      "base": 1501,
+      "c": "Effects",
+      "ch": 6,
+      "col": 0,
+      "deg": 60.0,
+      "flash": 0,
+      "floor": 0,
+      "haze": 0,
+      "look": "blinder",
+      "maker": "Chauvet Professional",
+      "map": "DdS---",
+      "mode": "6 DMX",
+      "n": "Strike P38",
+      "ofl": 1,
+      "pt": 0,
+      "white": [
+        28.0,
+        70.0
+      ],
+      "zoom": 0
+    },
+    "ofl4": {
+      "aim": 20.0,
+      "base": 1601,
+      "c": "Effects",
+      "ch": 4,
+      "col": 0,
+      "deg": 90.0,
+      "flash": 1,
+      "floor": 0,
+      "haze": 0,
+      "look": "strobe",
+      "maker": "Martin",
+      "map": "D--S",
+      "mode": "4ch",
+      "n": "Atomic 3000",
+      "ofl": 1,
+      "pt": 0,
+      "white": [
+        210.0,
+        8.0
+      ],
+      "zoom": 0
+    },
+    "ofl5": {
+      "aim": 30.0,
+      "base": 1701,
+      "c": "Static",
+      "ch": 123,
+      "col": 1,
+      "deg": 40.0,
+      "flash": 0,
+      "floor": 0,
+      "haze": 0,
+      "look": "bar",
+      "maker": "BTI",
+      "map": "DS-RGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGBRGB",
+      "mode": "123 DMX (v1.1)",
+      "n": "Lightstrike IP66",
+      "ofl": 1,
+      "pt": 0,
+      "zoom": 0
+    },
+    "ofl6": {
+      "aim": 30.0,
+      "base": 1801,
+      "c": "Static",
+      "ch": 1,
+      "col": 0,
+      "deg": 25.0,
+      "flash": 0,
+      "floor": 0,
+      "haze": 0,
+      "look": "par",
+      "map": "D",
+      "mode": "1ch dimmer",
+      "n": "PAR 56 (dimmer)",
+      "ofl": 1,
+      "pt": 0,
+      "white": [
+        32.0,
+        40.0
+      ],
+      "zoom": 0
+    },
+    "ofl7": {
+      "aim": 30.0,
+      "base": 1901,
+      "c": "Static",
+      "ch": 1,
+      "col": 0,
+      "deg": 45.0,
+      "flash": 0,
+      "floor": 0,
+      "haze": 0,
+      "look": "fresnel",
+      "map": "D",
+      "mode": "1ch dimmer",
+      "n": "Fresnel 500 W (dimmer)",
+      "ofl": 1,
+      "pt": 0,
+      "white": [
+        32.0,
+        45.0
+      ],
+      "zoom": 0
+    },
+    "ofl8": {
+      "base": 2001,
+      "c": "Atmosphere",
+      "ch": 1,
+      "col": 0,
+      "deg": 25.0,
+      "flash": 0,
+      "floor": 1,
+      "haze": 1,
+      "look": "fog",
+      "maker": "Martin",
+      "map": "D",
+      "mode": "Normal",
+      "n": "JEM ZR44",
+      "ofl": 1,
+      "pt": 0,
+      "zoom": 0
+    },
+    "ofl9": {
+      "base": 2101,
+      "c": "Atmosphere",
+      "ch": 2,
+      "col": 0,
+      "deg": 25.0,
+      "flash": 0,
+      "floor": 1,
+      "haze": 1,
+      "look": "hazer",
+      "maker": "Smoke Factory",
+      "map": "--",
+      "mode": "2ch",
+      "n": "Tour Hazer II",
+      "ofl": 1,
+      "pt": 0,
+      "zoom": 0
+    }
+  },
+  "version": 1,
+  "walk": {
+    "ids": [
+      501,
+      502,
+      503,
+      504,
+      505,
+      506,
+      507,
+      508,
+      509,
+      510,
+      511,
+      512,
+      513,
+      514
+    ],
+    "look": {
+      "dim": 40.0,
+      "hue": 30.0,
+      "sat": 40.0
+    }
+  }
+}

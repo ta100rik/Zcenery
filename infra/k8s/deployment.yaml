@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: site
+  namespace: zcenery
+  labels: { app: zcenery-site }
+spec:
+  replicas: 1 # the library is files on one volume: one writer
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: { app: zcenery-site }
+  template:
+    metadata:
+      labels: { app: zcenery-site }
+    spec:
+      imagePullSecrets:
+        - name: ghcr
+      securityContext:
+        runAsUser: 1000 # the image's "node" user
+        runAsGroup: 1000
+        fsGroup: 1000
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: site
+          image: ghcr.io/ta100rik/zcenery-site:main
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: TRUST_PROXY # behind Traefik: the visitor's address is in X-Forwarded-For
+              value: "1"
+            - name: ADMINS
+              valueFrom:
+                configMapKeyRef: { name: site, key: ADMINS, optional: true }
+            # Ordering (apps/server/src/orders.ts) stays off unless ORDERS=on (only the test copy, k8s-test).
+            # Its Mollie key comes from the secret "orders" (infra/orders-secret.sh); without it: no payments.
+            - name: MOLLIE_KEY
+              valueFrom:
+                secretKeyRef: { name: orders, key: mollie-key, optional: true }
+            # The site's sending mailbox (apps/server/src/mail.ts, infra/mail-secret.sh); without it: no mail.
+            - name: SMTP_USER
+              valueFrom:
+                secretKeyRef: { name: mail, key: smtp-user, optional: true }
+            - name: SMTP_PASS
+              valueFrom:
+                secretKeyRef: { name: mail, key: smtp-pass, optional: true }
+            # Sign in with Google (apps/server/src/sso.ts, infra/sso-secret.sh); without them: names and passwords.
+            - name: GOOGLE_CLIENT_ID
+              valueFrom:
+                secretKeyRef: { name: sso, key: google-client-id, optional: true }
+            - name: GOOGLE_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef: { name: sso, key: google-client-secret, optional: true }
+          volumeMounts:
+            - name: library
+              mountPath: /data/library
+            - name: tmp
+              mountPath: /tmp
+          resources:
+            requests: { cpu: 100m, memory: 256Mi }
+            limits: { memory: 1Gi }
+          readinessProbe:
+            httpGet: { path: /, port: http }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /, port: http }
+            initialDelaySeconds: 20
+            periodSeconds: 30
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+      volumes:
+        - name: library
+          persistentVolumeClaim: { claimName: library }
+        - name: tmp
+          emptyDir: {}

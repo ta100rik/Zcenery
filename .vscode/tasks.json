@@ -1,0 +1,241 @@
+// The build, test and run buttons for Zcenery. See docs/vscode.md.
+//   Ctrl+Shift+B          Build everything (the default build task)
+//   Terminal › Run Task…  every task below, by name
+//   Terminal › Run Test Task  All checks (the same as `make test`)
+// They call cargo, node, npm and python directly, so they work on Windows without make.
+// "type": "process" starts the program itself (no shell), so the arguments are the same on every OS.
+{
+  "version": "2.0.0",
+  "tasks": [
+    // ---------- Build ----------
+    {
+      "label": "Build everything",
+      "detail": "cargo build: every crate, the console app and Studio",
+      "type": "process",
+      "command": "cargo",
+      "args": ["build", "--workspace"],
+      "problemMatcher": ["$rustc"],
+      "group": { "kind": "build", "isDefault": true }
+    },
+
+    {
+      "label": "Studio: build Windows installer",
+      "detail": "cargo packager: the setup .exe in target/studio (Windows; needs the cargo-packager task once)",
+      "type": "process",
+      "command": "cargo",
+      "args": ["packager", "-p", "lc-studio", "--release", "-f", "nsis"],
+      "problemMatcher": ["$rustc"]
+    },
+
+    // ---------- Run ----------
+    {
+      "label": "Run: console app",
+      "detail": "cargo run -p lc-app (= make run). One window; Tab switches Screen 1/2",
+      "type": "process",
+      "command": "cargo",
+      "args": ["run", "-p", "lc-app"],
+      "problemMatcher": ["$rustc"]
+    },
+    {
+      "label": "Run: Zcenery Studio",
+      "detail": "cargo run -p lc-studio (= make run-studio)",
+      "type": "process",
+      "command": "cargo",
+      "args": ["run", "-p", "lc-studio"],
+      "problemMatcher": ["$rustc"]
+    },
+    {
+      "label": "Run: website with its server",
+      "detail": "npm start in apps/server: http://localhost:8080 (needs Node.js 22.6+ and the npm install task once)",
+      "type": "shell",
+      "command": "npm start",
+      "options": { "cwd": "${workspaceFolder}/apps/server", "env": { "PORT": "8080" } },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+
+    // ---------- Test ----------
+    {
+      "label": "All checks (make test)",
+      "detail": "format, clippy, Rust tests, website tests, server type check and tests, one after another",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Test: Rust format check",
+        "Test: clippy",
+        "Test: Rust tests",
+        "Test: website",
+        "Test: server"
+      ],
+      "problemMatcher": [],
+      "group": { "kind": "test", "isDefault": true }
+    },
+    {
+      "label": "Test: Rust format check",
+      "detail": "cargo fmt --check (run \"Format all Rust code\" to fix)",
+      "type": "process",
+      "command": "cargo",
+      "args": ["fmt", "--check"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Test: clippy",
+      "detail": "cargo clippy --locked --all-targets -- -D warnings",
+      "type": "process",
+      "command": "cargo",
+      "args": ["clippy", "--locked", "--all-targets", "--", "-D", "warnings"],
+      "problemMatcher": ["$rustc"]
+    },
+    {
+      "label": "Test: Rust tests",
+      "detail": "cargo test --locked: every crate",
+      "type": "process",
+      "command": "cargo",
+      "args": ["test", "--locked"],
+      "problemMatcher": ["$rustc"],
+      "group": "test"
+    },
+    {
+      "label": "Test: Rust tests of one crate",
+      "detail": "cargo test -p <crate>: pick the crate (handy in the code walkthrough)",
+      "type": "process",
+      "command": "cargo",
+      "args": ["test", "--locked", "-p", "${input:crate}"],
+      "problemMatcher": ["$rustc"],
+      "group": "test"
+    },
+    {
+      "label": "Test: website",
+      "detail": "node --test apps/web/tests (needs the Python packages task once)",
+      "type": "process",
+      "command": "node",
+      "args": ["--test", "apps/web/tests/*.test.mjs"],
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "Test: server",
+      "detail": "npm run check && npm test in apps/server (needs the npm install task once)",
+      "dependsOrder": "sequence",
+      "dependsOn": ["Test: server type check", "Test: server tests"],
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "Test: server type check",
+      "type": "shell",
+      "command": "npm run check",
+      "options": { "cwd": "${workspaceFolder}/apps/server" },
+      "problemMatcher": ["$tsc"],
+      "hide": true
+    },
+    {
+      "label": "Test: server tests",
+      "type": "shell",
+      "command": "npm test",
+      "options": { "cwd": "${workspaceFolder}/apps/server" },
+      "problemMatcher": [],
+      "hide": true
+    },
+    {
+      "label": "Format all Rust code",
+      "detail": "cargo fmt",
+      "type": "process",
+      "command": "cargo",
+      "args": ["fmt"],
+      "problemMatcher": []
+    },
+
+    // ---------- Website ----------
+    {
+      "label": "Website: build",
+      "detail": "python apps/web/build.py: poster, legal and other pages, Dutch home page, sitemap",
+      "type": "process",
+      "command": "python3",
+      "windows": { "command": "python" },
+      "args": ["apps/web/build.py"],
+      "problemMatcher": []
+    },
+
+    // ---------- Wing firmware (Raspberry Pi Pico) ----------
+    {
+      "label": "Wing firmware: build UF2",
+      "detail": "cargo build --release in firmware/, then .uf2, .elf and .bin files into target/wing/",
+      "dependsOrder": "sequence",
+      "dependsOn": ["Wing firmware: cargo build", "Wing firmware: make UF2 files"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Wing firmware: cargo build",
+      "type": "process",
+      "command": "cargo",
+      "args": ["build", "--release"],
+      "options": { "cwd": "${workspaceFolder}/firmware" },
+      "problemMatcher": ["$rustc"],
+      "hide": true
+    },
+    {
+      "label": "Wing firmware: make UF2 files",
+      "type": "process",
+      "command": "python3",
+      "windows": { "command": "python" },
+      "args": ["firmware/make-uf2.py"],
+      "problemMatcher": [],
+      "hide": true
+    },
+
+    // ---------- Once, on a new computer ----------
+    {
+      "label": "Setup: Pico target for Rust (once)",
+      "detail": "rustup target add thumbv6m-none-eabi: lets Rust build for the RP2040",
+      "type": "process",
+      "command": "rustup",
+      "args": ["target", "add", "thumbv6m-none-eabi"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Setup: cargo-packager (once)",
+      "detail": "cargo install cargo-packager 0.11.8: packs the Studio installer",
+      "type": "process",
+      "command": "cargo",
+      "args": ["install", "cargo-packager", "--locked", "--version", "0.11.8"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Setup: website Python packages (once)",
+      "detail": "pip install -r apps/web/requirements.txt (markdown, qrcode)",
+      "type": "process",
+      "command": "python3",
+      "windows": { "command": "python" },
+      "args": ["-m", "pip", "install", "-r", "apps/web/requirements.txt"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Setup: server npm packages (once)",
+      "detail": "npm ci in apps/server; again after package.json changes",
+      "type": "shell",
+      "command": "npm ci --no-audit --no-fund",
+      "options": { "cwd": "${workspaceFolder}/apps/server" },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "crate",
+      "type": "pickString",
+      "description": "Which crate's tests?",
+      "options": [
+        "lc-model",
+        "lc-engine",
+        "lc-core",
+        "lc-store",
+        "lc-io",
+        "lc-wing",
+        "lc-widgets",
+        "lc-ui",
+        "lc-app",
+        "lc-studio"
+      ],
+      "default": "lc-model"
+    }
+  ]
+}

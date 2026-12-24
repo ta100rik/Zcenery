@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zcenery: free lighting console you build yourself</title>
+<meta name="description" content="Zcenery is a free, community-built lighting console. An interface of pictures instead of text, real buttons and faders, works with the gear you already own. Made by Bites &amp; Bytes.">
+<meta name="theme-color" content="#0A0D14">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="Zcenery: Build your scene.">
+<meta property="og:description" content="Light design for everyone. A free, community-built lighting console with pictures instead of text and buttons you can press.">
+<meta property="og:image" content="https://zcenery.nl/assets/og-image.png">
+<meta property="og:url" content="https://zcenery.nl/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zcenery">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://zcenery.nl/">
+<link rel="alternate" hreflang="en" href="https://zcenery.nl/">
+<link rel="alternate" hreflang="nl" href="https://zcenery.nl/nl/">
+<link rel="alternate" hreflang="x-default" href="https://zcenery.nl/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zcenery.nl/#org","name":"Zcenery","legalName":"Bites & Bytes","url":"https://zcenery.nl/","logo":"https://zcenery.nl/assets/og-image.png","email":"info@zcenery.nl"},{"@type":"WebSite","name":"Zcenery","url":"https://zcenery.nl/","inLanguage":["en","nl"],"publisher":{"@id":"https://zcenery.nl/#org"}},{"@type":"SoftwareApplication","name":"Zcenery Studio","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, macOS, Linux, Raspberry Pi OS","url":"https://zcenery.nl/","downloadUrl":"https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe","description":"Free desktop app to prepare a light show: the stage, the fixtures, the line-up and the scenes. It writes Zcenery Live, the console software, to a USB stick.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@id":"https://zcenery.nl/#org"}}]}</script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Zcenery home"><img src="assets/logo-horizontal-dark.svg" alt="Zcenery" width="190" height="34"></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#products">Studio &amp; Live</a>
+      <a href="features.html">Features</a>
+      <a href="library.html">Library</a>
+      <a href="help.html">Help</a>
+      <a href="#download">Download</a>
+      <a class="lang" href="nl/index.html" hreflang="nl" lang="nl" title="Nederlands">NL</a>
+      <a class="btn btn-primary dl-studio" href="https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe">Download Studio</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+<div class="rig" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="badge"><span class="dot"></span>Free · Community-built · In development</span>
+      <h1><span class="sr-only">Build your Zcene, Zong, Zinger or Zhow.</span><span aria-hidden="true">Build your <span class="rot"><span class="grad">Zcene.</span><span class="grad">Zong.</span><span class="grad">Zinger.</span><span class="grad">Zhow.</span></span></span></h1>
+      <p class="lead">A free lighting console for everyone. <strong>Pictures instead of paragraphs, real buttons</strong>, and the lights you already own.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary dl-studio" href="https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe">Download Zcenery Studio</a>
+        <a class="btn btn-ghost" href="configurator.html">Configure your wing in 3D</a>
+      </div>
+      <p class="fine">Every feature free · No paid tiers · Open hardware you may build and sell</p>
+    </div>
+    <div class="hero-visual">
+      <img src="assets/product-illustration.svg" alt="The Zcenery wing: a laptop as screen 1 showing colourful picture tiles, a second touchscreen showing light beams, three modules of four motorized faders with keys, and a programmer module with encoders and keys." width="800" height="470">
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-label="Highlights">
+  <ul>
+    <li>Pictures, not paragraphs</li>
+    <li>Works with Enttec, Art-Net, sACN</li>
+    <li>Build your own executors</li>
+    <li>Every feature free</li>
+    <li>Open hardware</li>
+    <li>Repair a module, not the console</li>
+    <li>No account needed, works offline</li>
+  </ul>
+</div>
+
+<section id="mission">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Our mission</span>
+      <h2>Light connects people. Everyone should get to make it.</h2>
+    </div>
+    <div class="grid g3 short">
+      <div class="card">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FFB224" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="3.5" fill="#FFB224"/></svg></div>
+        <h3>Press a button, run a show</h3>
+        <p>Big keys and faders. No mouse, no tiny menus.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#FF3D81" stroke-width="2" stroke-linecap="round"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></div>
+        <h3>Create on your own terms</h3>
+        <p>Put on music and play with light, at your own pace.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#38D4F2" stroke-width="2" stroke-linecap="round"><path d="M8 4h8l-2 7h-4z"/><path d="M10 11l-3 9M14 11l3 9"/></svg></div>
+        <h3>A few lights is enough</h3>
+        <p>Two moving heads and a few pars? Start now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="bgpic" style="padding-top:0">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="eyebrow">Pictures, not paragraphs</span>
+        <h2>See your lights. Tap what you want.</h2>
+        <p class="mute">Fixtures are icons, colours are swatches, movements are shapes.</p>
+        <ul class="ticks">
+          <li>Every main action in 2 touches or 1 key</li>
+          <li>Touch, console keys or a keyboard</li>
+        </ul>
+      </div>
+      <div class="ui-demo" role="img" aria-label="Example of the picture-based interface: fixture icons, colour swatches and movement shapes on dark tiles.">
+        <div class="ui-row">
+          <div class="tile on"><svg viewBox="0 0 40 40"><rect x="13" y="6" width="14" height="8" rx="2" fill="#E8ECF4"/><path d="M16 14h8l6 20H10z" fill="#FFB224" opacity=".7"/></svg><span>Spot 1</span></div>
+          <div class="tile on"><svg viewBox="0 0 40 40"><rect x="13" y="6" width="14" height="8" rx="2" fill="#E8ECF4"/><path d="M16 14h8l6 20H10z" fill="#FFB224" opacity=".7"/></svg><span>Spot 2</span></div>
+          <div class="tile"><svg viewBox="0 0 40 40"><circle cx="20" cy="14" r="8" fill="none" stroke="#E8ECF4" stroke-width="3"/><path d="M14 22l-4 12h20l-4-12" fill="#FF3D81" opacity=".7"/></svg><span>Par 1</span></div>
+          <div class="tile"><svg viewBox="0 0 40 40"><rect x="8" y="12" width="24" height="12" rx="2" fill="none" stroke="#E8ECF4" stroke-width="3"/><path d="M12 28l3-3M20 30v-4M28 28l-3-3" stroke="#38D4F2" stroke-width="3" stroke-linecap="round"/></svg><span>Strobe</span></div>
+        </div>
+        <div class="ui-row swatches">
+          <span style="background:#FFB224"></span><span style="background:#FF3D81"></span><span style="background:#38D4F2"></span><span style="background:#7C5CFF"></span><span style="background:#3EE07A"></span><span style="background:#FFFFFF"></span>
+        </div>
+        <div class="ui-row">
+          <div class="tile shape"><svg viewBox="0 0 40 40"><path d="M4 20c4-10 8-10 12 0s8 10 12 0 6-8 8-6" fill="none" stroke="#FFB224" stroke-width="3" stroke-linecap="round"/></svg><span>Wave</span></div>
+          <div class="tile shape"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="11" fill="none" stroke="#FF3D81" stroke-width="3"/><circle cx="31" cy="20" r="3" fill="#FF3D81"/></svg><span>Circle</span></div>
+          <div class="tile shape"><svg viewBox="0 0 40 40"><path d="M6 30h7V20h7v-8h7V6h7" fill="none" stroke="#38D4F2" stroke-width="3" stroke-linejoin="round"/></svg><span>Chase</span></div>
+          <div class="tile go" aria-label="Go"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9v22l18-11z" fill="currentColor"/></svg><span>Go</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="more" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Why Zcenery</span>
+      <h2>Everything a show needs. Nothing locked away.</h2>
+    </div>
+    <div class="grid g3 short">
+      <div class="card"><h3>Every feature free</h3><p>No tiers, no dongles, no premium.</p></div>
+      <div class="card"><h3>Works with what you have</h3><p>DMX, Enttec, Art-Net, sACN. 657 fixtures ready.</p></div>
+      <div class="card"><h3>Build your own executors</h3><p>Clip on up to six fader modules.</p></div>
+      <div class="card"><h3>Light for every song</h3><p>Every song is a row of scenes on the faders.</p></div>
+      <div class="card"><h3>3D view</h3><p>Build the whole show at home.</p></div>
+      <div class="card"><h3>Yours, and private</h3><p>No account, no tracking, no internet.</p></div>
+    </div>
+    <p class="more-link"><a class="btn btn-ghost" href="features.html">All features</a></p>
+  </div>
+</section>
+
+<section id="products" class="products" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Two parts, one show</span>
+      <h2>Prepare in Studio. Play with Zcenery Live.</h2>
+    </div>
+    <div class="duo">
+      <a class="card product" href="#download">
+        <img src="assets/studio/build.jpg?v=20261224" width="1600" height="900" loading="lazy" alt="Zcenery Studio: the 3D stage with the line-up and its scenes.">
+        <span class="tag">1 · On your computer</span>
+        <h3>Zcenery Studio</h3>
+        <p>Build the stage, the line-up and the scenes at home. Mac, Windows, Linux, Raspberry Pi.</p>
+        <span class="go">Download Studio</span>
+      </a>
+      <div class="arrow" aria-hidden="true">→</div>
+      <a class="card product" href="features.html">
+        <img src="assets/product-illustration.svg" width="800" height="470" loading="lazy" alt="Zcenery Live on a laptop with the fader wing: picture tiles on screen 1, light beams on screen 2.">
+        <span class="tag">2 · On a USB stick</span>
+        <h3>Zcenery Live</h3>
+        <p>The console software. Studio writes it to a USB stick with your show. Start any laptop from it and play.</p>
+        <span class="go">What it does</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="studio" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Zcenery Studio</span>
+      <h2>Real screens from the app.</h2>
+      <p>Prepare the show at home. <a href="start.html">Getting started</a> · <a href="showcase.html">Showcase</a></p>
+    </div>
+    <div class="shots">
+      <figure class="shot wide"><a href="assets/studio/build.jpg?v=20261224"><img src="assets/studio/build.jpg?v=20261224" width="1600" height="900" loading="lazy" alt="Zcenery Studio in Build: the project tree with the line-up on the left, the 3D stage in the middle, the line-up with songs and scenes on a timeline under it, and No problems in the status bar."></a><figcaption><b>Build.</b> Scenes per song, on the 3D stage.</figcaption></figure>
+      <figure class="shot"><a href="assets/studio/scenery.jpg?v=20261224"><img src="assets/studio/scenery.jpg?v=20261224" width="1600" height="900" loading="lazy" alt="Zcenery Studio in Scenery: one fixture selected on the 3D stage with handles to turn and move it, and its card below with Turned and Along the truss."></a><figcaption><b>Scenery.</b> Room, trusses, fixtures.</figcaption></figure>
+      <figure class="shot"><a href="assets/studio/find.jpg?v=20261224"><img src="assets/studio/find.jpg?v=20261224" width="1600" height="900" loading="lazy" alt="The Ctrl+K search in Zcenery Studio: the word spot typed, with a list of matching fixtures and their DMX addresses."></a><figcaption><b>Ctrl+K.</b> Find anything.</figcaption></figure>
+      <figure class="shot"><a href="assets/studio/power.jpg?v=20261224"><img src="assets/studio/power.jpg?v=20261224" width="1600" height="900" loading="lazy" alt="The Power and DMX tab: watts and amps per circuit with a green load bar, each under its 16 A breaker, and the three-phase supply the show needs."></a><figcaption><b>Power &amp; DMX.</b> No tripped breakers.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="lineup" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The line-up</span>
+      <h2>Your whole night, as building blocks.</h2>
+    </div>
+    <div class="grid g3 steps short">
+      <div class="card step"><h3>Line it up</h3><p>Artists, songs and scenes, as pictures.</p></div>
+      <div class="card step"><h3>Make each scene</h3><p>Groups, colour, position, effects.</p></div>
+      <div class="card step"><h3>Play it live</h3><p>Every fader is a scene. Press Go.</p></div>
+    </div>
+    <div class="grid g3 short" style="margin-top:20px">
+      <div class="card"><h3>Specials on top</h3><p>A spot on the performer, one tap.</p></div>
+      <div class="card"><h3>One big Tap</h3><p>Tap along, everything follows the beat.</p></div>
+      <div class="card"><h3>Palettes</h3><p>Big buttons for colour and position.</p></div>
+      <div class="card"><h3>Paperwork in one tap</h3><p>Patch sheet, plot and running order.</p></div>
+      <div class="card"><h3>Power and DMX, planned</h3><p>Watts and amps per circuit.</p></div>
+      <div class="card"><h3>Blind</h3><p>Fix the next scene while the band plays.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="library" style="padding-top:0">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="eyebrow">The library</span>
+        <h2>Share your shows. Build on someone else's.</h2>
+        <p class="mute">Venues, artists and scenes, shared by people like you.</p>
+        <p><a class="btn btn-ghost" href="library.html">Open the library</a> <a class="btn btn-ghost dl-studio" href="https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe">Get Zcenery Studio</a></p>
+      </div>
+      <div class="grid g2 short">
+        <div class="card"><h3>Venues</h3><p>A stage, its rig and patch.</p></div>
+        <div class="card"><h3>Artists</h3><p>Their fixtures, songs and scenes.</p></div>
+        <div class="card"><h3>Scenes</h3><p>One look for your song.</p></div>
+        <div class="card"><h3>Examples</h3><p>Five shows to start from.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="build" class="bgpic">
+  <div class="wrap">
+    <div class="split">
+      <div class="modules" aria-hidden="true">
+        <div class="module"><span class="fader"><i style="top:20%"></i></span><span class="fader"><i style="top:45%"></i></span><span class="fader"><i style="top:70%"></i></span><span class="fader"><i style="top:35%"></i></span></div>
+        <div class="module"><span class="fader"><i style="top:5%;background:var(--amber)"></i></span><span class="fader"><i style="top:30%"></i></span><span class="fader"><i style="top:55%"></i></span><span class="fader"><i style="top:80%"></i></span></div>
+        <div class="module"><span class="fader"><i style="top:65%"></i></span><span class="fader"><i style="top:40%"></i></span><span class="fader"><i style="top:15%"></i></span><span class="fader"><i style="top:50%"></i></span></div>
+        <div class="module add">+ your<br>module</div>
+      </div>
+      <div>
+        <span class="eyebrow">Build your own</span>
+        <h2>Open hardware. Build it, change it, even sell it.</h2>
+        <p class="mute">Print the case, wire the faders, share what you improve. No wing yet? Start with a Behringer X-Touch, or use the faders on screen.</p>
+        <p><a class="btn btn-primary" href="configurator.html">Configure your console</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="last" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Built to last</span>
+      <h2>Repair and grow, instead of replacing.</h2>
+    </div>
+    <div class="grid g3 short">
+      <div class="card"><h3>Swap one module</h3><p>The rest keeps working.</p></div>
+      <div class="card"><h3>No computer built in</h3><p>Your own laptop, even a 2015 one.</p></div>
+      <div class="card"><h3>Print your own spare parts</h3><p>A cracked panel is a print.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="reliability bgpic" id="reliability">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="eyebrow">Built for live</span>
+        <h2>Designed so a frozen screen never means a blackout.</h2>
+        <p class="mute">The light runs on its own clock. Back where you were after a power cut.</p>
+        <p><a class="btn btn-ghost" href="features.html">All features</a> <a class="btn btn-ghost" href="whats-new.html">What's new</a></p>
+      </div>
+      <div>
+        <div class="stats">
+          <div class="stat"><b>44 Hz</b><span>steady DMX output, on its own thread</span></div>
+          <div class="stat"><b>8 h</b><span>soak test target without a dropped frame</span></div>
+          <div class="stat"><b>≤ 30 s</b><span>boot to a usable console</span></div>
+          <div class="stat"><b>0</b><span>trackers or paid tiers, and no account needed</span></div>
+        </div>
+        <p class="note">Design targets from our quality plan (ISO/IEC 25010).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="whatsnew">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What's new</span>
+      <h2>New in Zcenery.</h2>
+      <p>Built with Claude, an AI assistant. Zyad decides what gets built and checks the results.</p>
+    </div>
+    <div class="grid g3 short">
+      <div class="card"><h3>Simpler</h3><p>We took out what you can do without.</p></div>
+      <div class="card"><h3>Effects in Live</h3><p>Pick a group, a shape and a speed.</p></div>
+      <div class="card"><h3>A calmer Studio</h3><p>Tools only when you need them.</p></div>
+      <div class="card"><h3>Raspberry Pi 5 from Studio</h3><p>Coming in the next Studio update.</p></div>
+      <div class="card"><h3>Free 3D handles</h3><p>In Studio 0.2.3: turn, resize, stack.</p></div>
+      <div class="card"><h3>Start with an X-Touch</h3><p>Next update: a Behringer X-Touch as your faders.</p></div>
+    </div>
+    <p class="more-link"><a class="btn btn-ghost" href="whats-new.html">Everything that's new</a></p>
+  </div>
+</section>
+
+<section class="support" id="support">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Help build it</span>
+      <h2>Zcenery is free. Help make it better.</h2>
+      <p>No investors, no ads, no donations.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Lighting companies and venues</h3>
+        <ul class="ticks">
+          <li><b>Lend</b> fixtures or a stage to test on</li>
+          <li><b>Ask</b> for a feature: it's free for everyone</li>
+        </ul>
+        <a class="btn btn-primary" href="mailto:info@zcenery.nl" style="margin-top:12px">Email us</a>
+      </div>
+      <div class="card">
+        <h3>Help without money</h3>
+        <ul class="ticks">
+          <li><b>Test</b> the beta</li>
+          <li><b>Code</b>, design or translate</li>
+        </ul>
+        <a class="btn btn-ghost" href="help.html#mail" style="margin-top:12px">I want to help</a>
+      </div>
+    </div>
+    <figure class="card promise">
+      <span class="eyebrow">A promise from the founder</span>
+      <blockquote>
+        <p>Zcenery never asks you for money. I build it next to my day job, and the community comes first.</p>
+      </blockquote>
+      <figcaption>Zyad, founder and owner of Zcenery</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Download</span>
+      <h2>Download Zcenery Studio.</h2>
+      <p>Studio is the only download. It makes the USB stick with Zcenery Live and your show.</p>
+    </div>
+    <div class="cta-row" style="margin-bottom:28px">
+      <a class="btn btn-primary" id="dl-studio-win" href="https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe">Download Studio for Windows</a>
+      <a class="btn btn-ghost" href="start.html">Getting started</a>
+    </div>
+    <div class="grid g3 steps short">
+      <div class="card step"><h3>Install Studio</h3><p>Build your show at home.</p></div>
+      <div class="card step"><h3>Write the stick</h3><p>Studio puts Zcenery Live and your show on it.</p></div>
+      <div class="card step"><h3>Start from the stick</h3><p>Any laptop, nothing installed. Play.</p></div>
+    </div>
+    <p class="fine" style="margin-top:18px">Mac, Linux and Raspberry Pi: beta testers get Studio from us. The beta installer isn't signed yet, so Windows may warn you the first time.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions, answered.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Can I get one?</summary><p>The software, yes: <a href="#download">download Zcenery Studio</a>; it writes Zcenery Live to a USB stick, and you start a laptop from it. It is an early test version and always the newest one. The hardware will be published as open designs you can build yourself, and anyone, including local makers and shops, may build and sell it.</p></details>
+      <details><summary>Is everything really free?</summary><p>Yes. No feature will ever be locked behind a licence, a dongle or a specific brand of hardware. Bites &amp; Bytes pays for it; later also through paid work like event services and official hardware, never by locking features. Sponsors get no say in the roadmap.</p></details>
+      <details><summary>Why pictures instead of text?</summary><p>Because light is visual, and because text-heavy menus shut a lot of people out: beginners, people with dyslexia, people who don't read English well, people who think in images. Hold any icon to see its name, and labels are there for screen readers.</p></details>
+      <details><summary>I have a disability. Can I use Zcenery?</summary><p>That's exactly who we design for: everything with keys, touch or keyboard only, big targets, high contrast, no mouse needed. We're not there yet, and we'd love you to test the beta and tell us what doesn't work for you.</p></details>
+      <details><summary>Do I need the wing?</summary><p>No. A laptop (a second screen helps, and any monitor will do; touch is optional), a DMX interface (for example an Enttec DMX USB Pro) or an Art-Net node, and a few fixtures are enough: the faders and keys then appear on screen. The wing adds real motorized faders and buttons.</p></details>
+      <details><summary>Which laptop will I need?</summary><p>Any x86_64 laptop or PC that can boot from USB; a touchscreen helps. For a touchscreen as screen 2, connect its USB as well as its video: touch needs a USB data cable, power alone isn't enough. A Raspberry Pi 5 image is coming: it is built and now in testing, and it hasn't run on a real Pi yet, so for now use a laptop. Apple Silicon Macs can't start the console, but they can run Zcenery Studio, and so can a Raspberry Pi 4 or 5.</p></details>
+      <details><summary>Will it erase my laptop?</summary><p>Only if you choose to install. You can run Zcenery live from the USB stick and go back to your normal system by rebooting without it.</p></details>
+      <details><summary>Does it need the internet?</summary><p>No. No account needed, no cloud, no telemetry. Updates come as signed files on a USB stick. The console never goes online: it uses the network only for Art-Net and sACN. Shows from the library come to it on a USB stick.</p></details>
+      <details><summary>How is Zcenery built?</summary><p>With AI, openly. Zcenery is developed with <strong>Claude</strong>, an AI assistant made by Anthropic, working as an agent: it writes code, designs and documents step by step, and that will continue. Zyad decides what gets built and checks the results. Claude merges a change only once its tests pass, and every milestone has to pass its tests before we call it done. Before a new image goes on a stick, it is started on a virtual laptop with two screens to check that it boots and draws both. Using AI is how a small project can build a full lighting console; the tests and a person checking the results are how we keep it reliable.</p></details>
+      <details><summary>Who runs Zcenery?</summary><p>Zyad, the founder and owner. Zcenery is run through Bites &amp; Bytes, Zyad's company, together with a community of light lovers, makers and programmers. What we build is on <a href="whats-new.html">What's new</a>.</p></details>
+      <details><summary>Do you take donations?</summary><p>No. Zcenery never asks you for money. The founder keeps a regular job that pays his living. If Zcenery ever pays him, it will be through paid work by Bites &amp; Bytes, like event services or official hardware, never by locking features.</p></details>
+    </div>
+  </div>
+</section>
+
+
+<section id="press">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Press kit</span>
+      <h2>Writing about Zcenery?</h2>
+      <p>Use these in articles, videos and lessons about Zcenery. Contact: <a href="mailto:info@zcenery.nl">info@zcenery.nl</a></p>
+    </div>
+    <div class="downloads">
+      <a class="dl" href="assets/logo-horizontal-dark.svg" download><div class="thumb"><img src="assets/logo-horizontal-dark.svg" alt="" loading="lazy"></div>Logo, dark background<span>SVG</span></a>
+      <a class="dl" href="assets/logo-horizontal-light.svg" download><div class="thumb light"><img src="assets/logo-horizontal-light.svg" alt="" loading="lazy"></div>Logo, light background<span>SVG</span></a>
+      <a class="dl" href="assets/logo-mark.svg" download><div class="thumb"><img src="assets/logo-mark.svg" alt="" loading="lazy"></div>Icon<span>SVG</span></a>
+      <a class="dl" href="assets/product-illustration.svg" download><div class="thumb"><img src="assets/product-illustration.svg" alt="" loading="lazy"></div>Wing illustration<span>SVG</span></a>
+      <a class="dl" href="assets/poster-a2.pdf" download><div class="thumb"><img src="assets/poster-a2-thumb.jpg" alt="" width="99" height="140" loading="lazy"></div>Poster A2<span>PDF</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="led-line"></div>
+    <div class="foot">
+      <div>
+        <img src="assets/logo-horizontal-dark.svg" alt="Zcenery" width="150" height="27" style="margin-bottom:16px">
+        <p>Build your scene. Light design for everyone, made by Bites &amp; Bytes and a community.</p>
+        <p>info@zcenery.nl</p>
+      </div>
+      <div>
+        <h4>Zcenery</h4>
+        <ul>
+          <li><a href="#mission">Mission</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#lineup">Line-up</a></li>
+          <li><a href="#library">Library</a></li>
+          <li><a href="#download">Download</a></li>
+          <li><a href="start.html">Getting started</a></li>
+          <li><a href="whats-new.html">What's new</a></li>
+          <li><a href="features.html">All features</a></li>
+          <li><a href="#support">Help build it</a></li>
+          <li><a href="#press">Press kit</a></li>
+          <li><a href="library.html">Library</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="legal/licences.html">Licences</a></li>
+          <li><a href="legal/privacy.html">Privacy Policy</a></li>
+          <li><a href="legal/legal-notice.html">Legal Notice</a></li>
+          <li><a href="legal/library-rules.html">Library rules</a></li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:40px">© <span id="year">2026</span> Bites &amp; Bytes. Community-built, developed with Claude. No cookies, no trackers.</p>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>

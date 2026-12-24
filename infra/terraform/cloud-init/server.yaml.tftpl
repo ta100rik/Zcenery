@@ -1,0 +1,45 @@
+#cloud-config
+# k3s control plane (also runs pods). Terraform fills in the $${...} values.
+package_update: true
+packages: [curl, jq]
+write_files:
+  # Traefik, which k3s installs itself: certificates from Let's Encrypt, kept on a small volume.
+  - path: /var/lib/rancher/k3s/server/manifests/traefik-config.yaml
+    permissions: "0600"
+    content: |
+      apiVersion: helm.cattle.io/v1
+      kind: HelmChartConfig
+      metadata:
+        name: traefik
+        namespace: kube-system
+      spec:
+        valuesContent: |-
+          persistence:
+            enabled: true
+            size: 128Mi
+          certificatesResolvers:
+            letsencrypt:
+              acme:
+%{ if acme_email != "" ~}
+                email: ${acme_email}
+%{ endif ~}
+                storage: /data/acme.json
+                httpChallenge:
+                  entryPoint: web
+          nodeSelector:
+            node-role.kubernetes.io/control-plane: "true"
+          service:
+            spec:
+              externalTrafficPolicy: Local # keep the visitor's address (Traefik runs on this node)
+runcmd:
+  - |
+    set -eu
+    IFACE=$(ip -o -4 addr show | awk '$4 ~ /^${private_ip}\// {print $2}')
+    until [ -n "$IFACE" ]; do sleep 2; IFACE=$(ip -o -4 addr show | awk '$4 ~ /^${private_ip}\// {print $2}'); done
+    curl -sfL https://get.k3s.io | INSTALL_K3S_CHANNEL='${channel}' K3S_TOKEN='${token}' sh -s - server \
+      --node-ip ${private_ip} \
+      --node-external-ip ${public_ip} \
+      --advertise-address ${private_ip} \
+      --flannel-iface "$IFACE" \
+      --tls-san ${public_ip} \
+      --write-kubeconfig-mode 0600

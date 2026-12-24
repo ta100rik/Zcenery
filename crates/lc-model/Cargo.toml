@@ -1,0 +1,20 @@
+[package]
+name = "lc-model"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+# Tests sit in tests/ beside src/, as unit tests of the files they test (see ARCHITECTURE.md),
+# not as separate test programs.
+autotests = false
+
+[lints]
+workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+# GDTF fixture files (zip with description.xml), pure Rust.
+roxmltree = "0.21.3"
+zip = { version = "9", default-features = false, features = ["deflate"] }

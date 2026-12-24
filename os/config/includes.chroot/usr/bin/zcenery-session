@@ -1,0 +1,15 @@
+#!/bin/sh
+# Starts the Zcenery screens (D54). greetd runs this and starts it again when it stops.
+# If sway can't use the graphics card (for example a virtual machine without 3D),
+# it stops at once; then start it again and draw with the processor instead.
+# Everything sway and the app print goes to the system journal (tag "zcenery"), which
+# zcenery-log keeps on the USB stick as the one log, logs/log.txt (D63).
+export RUST_BACKTRACE=1
+# Software cursors only in a virtual machine (VirtualBox draws no hardware cursor).
+systemd-detect-virt -q && export WLR_NO_HARDWARE_CURSORS=1
+# Sway's normal log (errors): the debug log (-d) slowed the start (D192); zcenery-screens logs
+# the screens and inputs it finds.
+systemd-cat -t zcenery sway --config /etc/zcenery/sway.conf && exit 0
+echo "sway stopped: starting again with software drawing" | systemd-cat -t zcenery
+exec env WLR_RENDERER=pixman LIBGL_ALWAYS_SOFTWARE=1 \
+  systemd-cat -t zcenery sway --config /etc/zcenery/sway.conf

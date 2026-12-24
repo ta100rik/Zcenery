@@ -1,0 +1,58 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/lc-model",
+    "crates/lc-engine",
+    "crates/lc-core",
+    "crates/lc-store",
+    "crates/lc-io",
+    "crates/lc-wing",
+    "crates/lc-ui",
+    "crates/lc-widgets",
+    "apps/console",
+    "apps/studio",
+]
+
+[workspace.package]
+version = "0.2.4"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+rust-version = "1.95"
+
+# One version of each library for every crate (D140).
+[workspace.dependencies]
+lc-model = { path = "crates/lc-model" }
+lc-engine = { path = "crates/lc-engine" }
+lc-core = { path = "crates/lc-core" }
+lc-wing = { path = "crates/lc-wing" }
+lc-store = { path = "crates/lc-store" }
+lc-widgets = { path = "crates/lc-widgets" }
+lc-io = { path = "crates/lc-io" }
+lc-ui = { path = "crates/lc-ui" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["float_roundtrip"] }
+# No libudev: ports are found through sysfs, so the image needs no extra library.
+serialport = { version = "4.10.1", default-features = false }
+eframe = { version = "0.38", default-features = false, features = ["wgpu", "glow", "wayland", "x11", "default_fonts"] }
+egui_extras = { version = "0.38", default-features = false, features = ["svg"] }
+# Black-and-white symbols such as ✓ and ⚠ in the texts on screen.
+egui = { version = "0.38", default-features = false, features = ["monochrome_emoji_fonts"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+
+# Faster builds (D140): line numbers in our own code for backtraces, no debug info for the
+# libraries; that keeps target/ small and linking quick.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[profile.release]
+lto = "thin"
+strip = true

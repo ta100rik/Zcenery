@@ -1,0 +1,18 @@
+// VS Code asks to install these when you open the repo (Extensions › "Recommended").
+// See docs/vscode.md for what each one is for.
+{
+  "recommendations": [
+    // Rust: code completion, errors while you type, jump to definition (F12), run a test from the code.
+    "rust-lang.rust-analyzer",
+    // Rust debugger: the Run and Debug panel (F5) uses it to stop on breakpoints.
+    "vadimcn.vscode-lldb",
+    // Cargo.toml and the other .toml files: colours, checks, completion.
+    "tamasfe.even-better-toml",
+    // The wing's Raspberry Pi Pico: picotool and flashing help for firmware/.
+    "raspberry-pi.raspberry-pi-pico",
+    // Python: the website build (apps/web/build.py) and firmware/make-uf2.py.
+    "ms-python.python",
+    // Shows errors and warnings on the line itself, not only in the Problems panel.
+    "usernamehw.errorlens"
+  ]
+}

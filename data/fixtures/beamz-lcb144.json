@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/schemas/fixture.json",
+  "name": "LCB144 LED Colour Bar",
+  "shortName": "LCB144",
+  "manufacturer": {"name": "BeamZ"},
+  "categories": ["Pixel Bar", "Color Changer"],
+  "meta": {"authors": ["Zcenery"], "createDate": "2026-12-21", "lastModifyDate": "2026-12-21"},
+  "comment": "BeamZ LCB144, ref. 150.563 (the first model, not the MKII 150.706). From the BeamZ manual: modes 3, 5, 6, 12, 24 and 48 channels. Set the bar's menu Chnd to 5 for this profile.",
+  "physical": {"dimensions": [1000, 70, 70], "power": 30, "DMXconnector": "3-pin", "bulb": {"type": "LED"}},
+  "availableChannels": {
+    "Red": {"capability": {"type": "ColorIntensity", "color": "Red"}},
+    "Green": {"capability": {"type": "ColorIntensity", "color": "Green"}},
+    "Blue": {"capability": {"type": "ColorIntensity", "color": "Blue"}},
+    "Dimmer": {"capability": {"type": "Intensity"}},
+    "Sound / Strobe": {"capabilities": [
+      {"dmxRange": [0, 0], "type": "ShutterStrobe", "shutterEffect": "Open"},
+      {"dmxRange": [1, 5], "type": "Effect", "effectName": "Sound-controlled colours"},
+      {"dmxRange": [6, 10], "type": "ShutterStrobe", "shutterEffect": "Open"},
+      {"dmxRange": [11, 255], "type": "ShutterStrobe", "shutterEffect": "Strobe", "speedStart": "slow", "speedEnd": "fast"}
+    ]}
+  },
+  "modes": [
+    {"name": "5-channel", "shortName": "5ch", "channels": ["Red", "Green", "Blue", "Dimmer", "Sound / Strobe"]},
+    {"name": "3-channel", "shortName": "3ch", "channels": ["Red", "Green", "Blue"]}
+  ]
+}

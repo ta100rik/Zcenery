@@ -1,0 +1,21 @@
+[package]
+name = "lc-core"
+description = "Application layer: the ports the console needs (show storage, DMX out, the fader wing) and the engine loop that uses them"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+# Tests sit in tests/ beside src/, as unit tests of the files they test (see ARCHITECTURE.md),
+# not as separate test programs.
+autotests = false
+
+[lints]
+workspace = true
+
+[dependencies]
+lc-engine.workspace = true
+lc-wing.workspace = true
+
+[dev-dependencies]
+lc-model.workspace = true

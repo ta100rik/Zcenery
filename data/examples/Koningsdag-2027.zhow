@@ -1,0 +1,1439 @@
+{
+  "festival": {
+    "name": "Koningsdag-2027",
+    "trans": [
+      {
+        "id": 1,
+        "mini": true,
+        "name": "Blackout, then walk-in",
+        "zcenes": [
+          {
+            "at": 0.0,
+            "f": {},
+            "fade": 1.0,
+            "fx": [],
+            "g": {
+              "All": {
+                "dim": 0.0
+              }
+            },
+            "hold": 2.0,
+            "name": "Blackout",
+            "trig": "go"
+          },
+          {
+            "at": 0.0,
+            "f": {},
+            "fade": 2.0,
+            "fx": [],
+            "g": {
+              "All": {
+                "dim": 30.0,
+                "hue": 30.0,
+                "sat": 40.0
+              }
+            },
+            "name": "Walk-in",
+            "trig": "go"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "mini": true,
+        "name": "Straight on",
+        "zcenes": []
+      },
+      {
+        "id": 3,
+        "mini": true,
+        "name": "Short blackout",
+        "zcenes": [
+          {
+            "at": 0.0,
+            "f": {},
+            "fade": 0.5,
+            "fx": [],
+            "g": {
+              "All": {
+                "dim": 0.0
+              }
+            },
+            "hold": 1.5,
+            "name": "Blackout",
+            "trig": "go"
+          }
+        ]
+      }
+    ],
+    "zingers": [
+      {
+        "auto": false,
+        "fixtures": [],
+        "groups": [],
+        "name": "Opening act",
+        "slot": "14:00",
+        "trans": 2,
+        "zongs": [
+          {
+            "bpm": 120.0,
+            "len": 180.0,
+            "live": false,
+            "name": "Warm front",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0.0,
+                "f": {
+                  "1101": {
+                    "dim": 45.0
+                  },
+                  "201": {
+                    "dim": 80.0,
+                    "hue": 30.0,
+                    "sat": 60.0
+                  },
+                  "202": {
+                    "dim": 80.0,
+                    "hue": 30.0,
+                    "sat": 60.0
+                  },
+                  "203": {
+                    "dim": 80.0,
+                    "hue": 30.0,
+                    "sat": 60.0
+                  },
+                  "204": {
+                    "dim": 80.0,
+                    "hue": 30.0,
+                    "sat": 60.0
+                  },
+                  "205": {
+                    "dim": 80.0,
+                    "hue": 30.0,
+                    "sat": 60.0
+                  },
+                  "206": {
+                    "dim": 80.0,
+                    "hue": 30.0,
+                    "sat": 60.0
+                  }
+                },
+                "fade": 3.0,
+                "fx": [],
+                "g": {},
+                "name": "Amber wash",
+                "trig": "go"
+              },
+              {
+                "at": 0.0,
+                "f": {
+                  "1101": {
+                    "dim": 45.0
+                  },
+                  "201": {
+                    "dim": 100.0,
+                    "hue": 22.0,
+                    "sat": 85.0
+                  },
+                  "202": {
+                    "dim": 100.0,
+                    "hue": 22.0,
+                    "sat": 85.0
+                  },
+                  "203": {
+                    "dim": 100.0,
+                    "hue": 22.0,
+                    "sat": 85.0
+                  },
+                  "204": {
+                    "dim": 100.0,
+                    "hue": 22.0,
+                    "sat": 85.0
+                  },
+                  "205": {
+                    "dim": 100.0,
+                    "hue": 22.0,
+                    "sat": 85.0
+                  },
+                  "206": {
+                    "dim": 100.0,
+                    "hue": 22.0,
+                    "sat": 85.0
+                  }
+                },
+                "fade": 3.0,
+                "fx": [],
+                "g": {},
+                "name": "Hot amber",
+                "trig": "go"
+              },
+              {
+                "at": 0.0,
+                "f": {
+                  "1101": {
+                    "dim": 45.0
+                  },
+                  "201": {
+                    "dim": 40.0,
+                    "hue": 35.0,
+                    "sat": 40.0
+                  },
+                  "202": {
+                    "dim": 40.0,
+                    "hue": 35.0,
+                    "sat": 40.0
+                  },
+                  "203": {
+                    "dim": 40.0,
+                    "hue": 35.0,
+                    "sat": 40.0
+                  },
+                  "204": {
+                    "dim": 40.0,
+                    "hue": 35.0,
+                    "sat": 40.0
+                  },
+                  "205": {
+                    "dim": 40.0,
+                    "hue": 35.0,
+                    "sat": 40.0
+                  },
+                  "206": {
+                    "dim": 40.0,
+                    "hue": 35.0,
+                    "sat": 40.0
+                  }
+                },
+                "fade": 3.0,
+                "fx": [],
+                "g": {},
+                "name": "Low glow",
+                "trig": "go"
+              }
+            ]
+          },
+          {
+            "bpm": 120.0,
+            "len": 180.0,
+            "live": false,
+            "name": "Spots ballyhoo",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0.0,
+                "f": {
+                  "101": {
+                    "dim": 90.0,
+                    "hue": 200.0,
+                    "pan": -40.0,
+                    "sat": 30.0,
+                    "tilt": -25.0,
+                    "zoom": 12.0
+                  },
+                  "102": {
+                    "dim": 90.0,
+                    "hue": 200.0,
+                    "pan": -40.0,
+                    "sat": 30.0,
+                    "tilt": -25.0,
+                    "zoom": 12.0
+                  },
+                  "103": {
+                    "dim": 90.0,
+                    "hue": 200.0,
+                    "pan": -40.0,
+                    "sat": 30.0,
+                    "tilt": -25.0,
+                    "zoom": 12.0
+                  },
+                  "104": {
+                    "dim": 90.0,
+                    "hue": 200.0,
+                    "pan": -40.0,
+                    "sat": 30.0,
+                    "tilt": -25.0,
+                    "zoom": 12.0
+                  },
+                  "105": {
+                    "dim": 90.0,
+                    "hue": 200.0,
+                    "pan": -40.0,
+                    "sat": 30.0,
+                    "tilt": -25.0,
+                    "zoom": 12.0
+                  },
+                  "106": {
+                    "dim": 90.0,
+                    "hue": 200.0,
+                    "pan": -40.0,
+                    "sat": 30.0,
+                    "tilt": -25.0,
+                    "zoom": 12.0
+                  }
+                },
+                "fade": 1.5,
+                "fx": [],
+                "g": {},
+                "name": "Left",
+                "trig": "go"
+              },
+              {
+                "at": 0.0,
+                "f": {
+                  "101": {
+                    "dim": 90.0,
+                    "hue": 200.0,
+                    "pan": 40.0,
+                    "sat": 30.0,
+                    "tilt": 25.0,
+                    "zoom": 12.0
+                  },
+                  "102": {
+                    "dim": 90.0,
+                    "hue": 200.0,
+                    "pan": 40.0,
+                    "sat": 30.0,
+                    "tilt": 25.0,
+                    "zoom": 12.0
+                  },
+                  "103": {
+                    "dim": 90.0,
+                    "hue": 200.0,
+                    "pan": 40.0,
+                    "sat": 30.0,
+                    "tilt": 25.0,
+                    "zoom": 12.0
+                  },
+                  "104": {
+                    "dim": 90.0,
+                    "hue": 200.0,
+                    "pan": 40.0,
+                    "sat": 30.0,
+                    "tilt": 25.0,
+                    "zoom": 12.0
+                  },
+                  "105": {
+                    "dim": 90.0,
+                    "hue": 200.0,
+                    "pan": 40.0,
+                    "sat": 30.0,
+                    "tilt": 25.0,
+                    "zoom": 12.0
+                  },
+                  "106": {
+                    "dim": 90.0,
+                    "hue": 200.0,
+                    "pan": 40.0,
+                    "sat": 30.0,
+                    "tilt": 25.0,
+                    "zoom": 12.0
+                  }
+                },
+                "fade": 1.5,
+                "fx": [],
+                "g": {},
+                "name": "Right",
+                "trig": "go"
+              },
+              {
+                "at": 0.0,
+                "f": {
+                  "101": {
+                    "dim": 90.0,
+                    "hue": 200.0,
+                    "pan": 0.0,
+                    "sat": 30.0,
+                    "tilt": -45.0,
+                    "zoom": 12.0
+                  },
+                  "102": {
+                    "dim": 90.0,
+                    "hue": 200.0,
+                    "pan": 0.0,
+                    "sat": 30.0,
+                    "tilt": -45.0,
+                    "zoom": 12.0
+                  },
+                  "103": {
+                    "dim": 90.0,
+                    "hue": 200.0,
+                    "pan": 0.0,
+                    "sat": 30.0,
+                    "tilt": -45.0,
+                    "zoom": 12.0
+                  },
+                  "104": {
+                    "dim": 90.0,
+                    "hue": 200.0,
+                    "pan": 0.0,
+                    "sat": 30.0,
+                    "tilt": -45.0,
+                    "zoom": 12.0
+                  },
+                  "105": {
+                    "dim": 90.0,
+                    "hue": 200.0,
+                    "pan": 0.0,
+                    "sat": 30.0,
+                    "tilt": -45.0,
+                    "zoom": 12.0
+                  },
+                  "106": {
+                    "dim": 90.0,
+                    "hue": 200.0,
+                    "pan": 0.0,
+                    "sat": 30.0,
+                    "tilt": -45.0,
+                    "zoom": 12.0
+                  }
+                },
+                "fade": 1.5,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35.0
+                      },
+                      "grp": "",
+                      "ids": [],
+                      "rate": 0.25,
+                      "shape": "Sine",
+                      "size": 45.0,
+                      "spread": 180.0
+                    },
+                    "grp": null,
+                    "ids": [
+                      101,
+                      102,
+                      103,
+                      104,
+                      105,
+                      106
+                    ]
+                  }
+                ],
+                "g": {},
+                "name": "Centre",
+                "trig": "go"
+              }
+            ]
+          },
+          {
+            "bpm": 120.0,
+            "len": 180.0,
+            "live": false,
+            "name": "Blue sea",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0.0,
+                "f": {
+                  "101": {
+                    "dim": 60.0,
+                    "hue": 190.0,
+                    "sat": 70.0,
+                    "tilt": 30.0,
+                    "zoom": 30.0
+                  },
+                  "102": {
+                    "dim": 60.0,
+                    "hue": 190.0,
+                    "sat": 70.0,
+                    "tilt": 30.0,
+                    "zoom": 30.0
+                  },
+                  "103": {
+                    "dim": 60.0,
+                    "hue": 190.0,
+                    "sat": 70.0,
+                    "tilt": 30.0,
+                    "zoom": 30.0
+                  },
+                  "104": {
+                    "dim": 60.0,
+                    "hue": 190.0,
+                    "sat": 70.0,
+                    "tilt": 30.0,
+                    "zoom": 30.0
+                  },
+                  "105": {
+                    "dim": 60.0,
+                    "hue": 190.0,
+                    "sat": 70.0,
+                    "tilt": 30.0,
+                    "zoom": 30.0
+                  },
+                  "106": {
+                    "dim": 60.0,
+                    "hue": 190.0,
+                    "sat": 70.0,
+                    "tilt": 30.0,
+                    "zoom": 30.0
+                  },
+                  "201": {
+                    "dim": 85.0,
+                    "hue": 200.0,
+                    "sat": 90.0
+                  },
+                  "202": {
+                    "dim": 85.0,
+                    "hue": 200.0,
+                    "sat": 90.0
+                  },
+                  "203": {
+                    "dim": 85.0,
+                    "hue": 200.0,
+                    "sat": 90.0
+                  },
+                  "204": {
+                    "dim": 85.0,
+                    "hue": 200.0,
+                    "sat": 90.0
+                  },
+                  "205": {
+                    "dim": 85.0,
+                    "hue": 200.0,
+                    "sat": 90.0
+                  },
+                  "206": {
+                    "dim": 85.0,
+                    "hue": 200.0,
+                    "sat": 90.0
+                  },
+                  "401": {
+                    "dim": 70.0,
+                    "hue": 215.0,
+                    "sat": 100.0
+                  },
+                  "402": {
+                    "dim": 70.0,
+                    "hue": 215.0,
+                    "sat": 100.0
+                  },
+                  "403": {
+                    "dim": 70.0,
+                    "hue": 215.0,
+                    "sat": 100.0
+                  },
+                  "404": {
+                    "dim": 70.0,
+                    "hue": 215.0,
+                    "sat": 100.0
+                  }
+                },
+                "fade": 4.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "grp": "",
+                      "ids": [],
+                      "rate": 0.5,
+                      "shape": "Sine",
+                      "size": 100.0,
+                      "spread": 360.0
+                    },
+                    "grp": null,
+                    "ids": [
+                      101,
+                      102,
+                      103,
+                      104,
+                      105,
+                      106
+                    ]
+                  }
+                ],
+                "g": {},
+                "name": "Deep blue",
+                "trig": "go"
+              },
+              {
+                "at": 0.0,
+                "f": {},
+                "fade": 0.5,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "grp": "",
+                      "ids": [],
+                      "rate": 1.0,
+                      "shape": "Square",
+                      "size": 100.0,
+                      "spread": 360.0
+                    },
+                    "grp": null,
+                    "ids": [
+                      101,
+                      102,
+                      103,
+                      104,
+                      105,
+                      106,
+                      201,
+                      202,
+                      203,
+                      204,
+                      205,
+                      206,
+                      301,
+                      302,
+                      401,
+                      402,
+                      403,
+                      404,
+                      1101
+                    ]
+                  }
+                ],
+                "g": {},
+                "name": "Party",
+                "trig": "go"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "auto": false,
+        "fixtures": [],
+        "groups": [],
+        "name": "Oranje Boven",
+        "slot": "15:00",
+        "trans": 2,
+        "zongs": [
+          {
+            "bpm": 124.0,
+            "len": 200.0,
+            "live": false,
+            "name": "Koningslied",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0.0,
+                "f": {},
+                "fade": 2.0,
+                "fx": [],
+                "g": {
+                  "Front pars": {
+                    "dim": 80.0,
+                    "hue": 24.0,
+                    "sat": 100.0
+                  },
+                  "Washes": {
+                    "dim": 90.0,
+                    "hue": 24.0,
+                    "sat": 100.0
+                  }
+                },
+                "name": "Oranje",
+                "trig": "go"
+              },
+              {
+                "at": 9.0,
+                "f": {},
+                "fade": 1.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35.0
+                      },
+                      "rate": 0.5,
+                      "shape": "Sine",
+                      "size": 90.0,
+                      "spread": 90.0
+                    },
+                    "grp": "Spots",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 1.0,
+                      "shape": "Square",
+                      "size": 100.0,
+                      "spread": 360.0
+                    },
+                    "grp": "Front pars",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front pars": {
+                    "dim": 100.0,
+                    "hue": 24.0,
+                    "sat": 100.0
+                  },
+                  "Spots": {
+                    "dim": 85.0,
+                    "hue": 0.0,
+                    "sat": 0.0,
+                    "tilt": 30.0,
+                    "zoom": 15.0
+                  },
+                  "Washes": {
+                    "dim": 100.0,
+                    "hue": 24.0,
+                    "sat": 100.0
+                  }
+                },
+                "name": "Vlaggen",
+                "trig": "bar"
+              },
+              {
+                "at": 33.0,
+                "f": {},
+                "fade": 0.5,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "hue",
+                      "base": {
+                        "sat": 100.0
+                      },
+                      "rate": 0.5,
+                      "shape": "Square",
+                      "size": 180.0,
+                      "spread": 360.0
+                    },
+                    "grp": "Washes",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front pars": {
+                    "dim": 100.0,
+                    "hue": 235.0,
+                    "sat": 100.0
+                  },
+                  "Spots": {
+                    "dim": 90.0,
+                    "hue": 30.0,
+                    "sat": 0.0,
+                    "tilt": 20.0
+                  },
+                  "Washes": {
+                    "dim": 100.0,
+                    "hue": 0.0,
+                    "sat": 100.0
+                  }
+                },
+                "name": "Rood wit blauw",
+                "trig": "bar"
+              }
+            ]
+          },
+          {
+            "bpm": 128.0,
+            "len": 180.0,
+            "live": false,
+            "name": "Polonaise",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0.0,
+                "f": {},
+                "fade": 1.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 1.0,
+                      "shape": "Sine",
+                      "size": 100.0,
+                      "spread": 360.0
+                    },
+                    "grp": "Washes",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35.0
+                      },
+                      "rate": 0.3,
+                      "shape": "Sine",
+                      "size": 25.0,
+                      "spread": 360.0,
+                      "with": "tilt"
+                    },
+                    "grp": "Spots",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front pars": {
+                    "dim": 100.0,
+                    "hue": 55.0,
+                    "sat": 100.0
+                  },
+                  "Washes": {
+                    "dim": 100.0,
+                    "hue": 300.0,
+                    "sat": 100.0
+                  }
+                },
+                "name": "Polonaise",
+                "trig": "go"
+              },
+              {
+                "at": 17.0,
+                "f": {},
+                "fade": 0.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 2.13,
+                      "shape": "Saw",
+                      "size": 100.0,
+                      "spread": 0.0
+                    },
+                    "grp": "All",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front pars": {
+                    "dim": 100.0,
+                    "hue": 300.0,
+                    "sat": 100.0
+                  },
+                  "Spots": {
+                    "dim": 100.0,
+                    "hue": 30.0,
+                    "sat": 0.0
+                  },
+                  "Washes": {
+                    "dim": 100.0,
+                    "hue": 55.0,
+                    "sat": 100.0
+                  }
+                },
+                "name": "Iedereen springen",
+                "trig": "bar"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "auto": false,
+        "fixtures": [],
+        "groups": [],
+        "name": "DJ Tompouce",
+        "slot": "16:00",
+        "trans": 2,
+        "zongs": [
+          {
+            "bpm": 122.0,
+            "len": 240.0,
+            "live": false,
+            "name": "Warm-up",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0.0,
+                "f": {},
+                "fade": 4.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 0.25,
+                      "shape": "Sine",
+                      "size": 100.0,
+                      "spread": 0.0
+                    },
+                    "grp": "Washes",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front pars": {
+                    "dim": 60.0,
+                    "hue": 235.0,
+                    "sat": 100.0
+                  },
+                  "Washes": {
+                    "dim": 80.0,
+                    "hue": 275.0,
+                    "sat": 100.0
+                  }
+                },
+                "name": "Diep paars",
+                "trig": "go"
+              },
+              {
+                "at": 25.0,
+                "f": {},
+                "fade": 2.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "tilt",
+                      "rate": 0.25,
+                      "shape": "Bounce",
+                      "size": 40.0,
+                      "spread": 0.0
+                    },
+                    "grp": "Spots",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 2.03,
+                      "shape": "Saw",
+                      "size": 100.0,
+                      "spread": 360.0
+                    },
+                    "grp": "Front pars",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Spots": {
+                    "dim": 90.0,
+                    "hue": 185.0,
+                    "sat": 60.0,
+                    "tilt": 30.0
+                  },
+                  "Washes": {
+                    "dim": 100.0,
+                    "hue": 275.0,
+                    "sat": 100.0
+                  }
+                },
+                "name": "Build",
+                "trig": "bar"
+              },
+              {
+                "at": 41.0,
+                "f": {
+                  "301": {
+                    "dim": 100.0,
+                    "hue": 300.0,
+                    "sat": 100.0,
+                    "tilt": 40.0
+                  },
+                  "302": {
+                    "dim": 100.0,
+                    "hue": 300.0,
+                    "sat": 100.0,
+                    "tilt": 40.0
+                  }
+                },
+                "fade": 0.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "hue",
+                      "base": {
+                        "sat": 100.0
+                      },
+                      "rate": 0.15,
+                      "shape": "Sine",
+                      "size": 180.0,
+                      "spread": 360.0
+                    },
+                    "grp": "Washes",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35.0
+                      },
+                      "rate": 1.0,
+                      "shape": "Sine",
+                      "size": 90.0,
+                      "spread": 90.0
+                    },
+                    "grp": "Spots",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 8.0,
+                      "shape": "Square",
+                      "size": 100.0,
+                      "spread": 0.0
+                    },
+                    "grp": "Front pars",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front pars": {
+                    "dim": 100.0,
+                    "hue": 300.0,
+                    "sat": 100.0
+                  },
+                  "Spots": {
+                    "dim": 100.0,
+                    "hue": 30.0,
+                    "sat": 0.0,
+                    "tilt": 25.0
+                  },
+                  "Washes": {
+                    "dim": 100.0,
+                    "hue": 185.0,
+                    "sat": 100.0
+                  }
+                },
+                "name": "Drop",
+                "trig": "bar"
+              }
+            ]
+          },
+          {
+            "bpm": 126.0,
+            "len": 210.0,
+            "live": false,
+            "name": "Laatste plaat",
+            "out": null,
+            "zcenes": [
+              {
+                "at": 0.0,
+                "f": {},
+                "fade": 3.0,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "hue",
+                      "base": {
+                        "hue": 205.0,
+                        "sat": 100.0
+                      },
+                      "rate": 0.2,
+                      "shape": "Sine",
+                      "size": 35.0,
+                      "spread": 360.0
+                    },
+                    "grp": "Washes",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35.0
+                      },
+                      "rate": 0.15,
+                      "shape": "Sine",
+                      "size": 50.0,
+                      "spread": 90.0,
+                      "with": "tilt"
+                    },
+                    "grp": "Spots",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front pars": {
+                    "dim": 70.0,
+                    "hue": 185.0,
+                    "sat": 100.0
+                  },
+                  "Washes": {
+                    "dim": 100.0,
+                    "hue": 215.0,
+                    "sat": 100.0
+                  }
+                },
+                "name": "Oceaan",
+                "trig": "go"
+              },
+              {
+                "at": 33.0,
+                "f": {
+                  "301": {
+                    "dim": 100.0,
+                    "hue": 30.0,
+                    "sat": 0.0,
+                    "tilt": 50.0
+                  },
+                  "302": {
+                    "dim": 100.0,
+                    "hue": 30.0,
+                    "sat": 0.0,
+                    "tilt": 50.0
+                  }
+                },
+                "fade": 0.5,
+                "fx": [
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "base": {
+                        "hue": 22.0,
+                        "sat": 100.0
+                      },
+                      "rate": 7.0,
+                      "shape": "Random",
+                      "size": 100.0,
+                      "spread": 260.0
+                    },
+                    "grp": "Washes",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "pan",
+                      "base": {
+                        "tilt": 35.0
+                      },
+                      "rate": 6.0,
+                      "shape": "Random",
+                      "size": 6.0,
+                      "spread": 360.0
+                    },
+                    "grp": "Spots",
+                    "ids": []
+                  },
+                  {
+                    "fx": {
+                      "attr": "dim",
+                      "rate": 1.5,
+                      "shape": "Pulse",
+                      "size": 100.0,
+                      "spread": 260.0
+                    },
+                    "grp": "Front pars",
+                    "ids": []
+                  }
+                ],
+                "g": {
+                  "Front pars": {
+                    "dim": 100.0,
+                    "hue": 0.0,
+                    "sat": 100.0
+                  },
+                  "Spots": {
+                    "dim": 100.0,
+                    "hue": 30.0,
+                    "sat": 0.0
+                  },
+                  "Washes": {
+                    "dim": 100.0,
+                    "hue": 30.0,
+                    "sat": 100.0
+                  }
+                },
+                "name": "Vuurwerk",
+                "trig": "bar"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "addr": 1,
+      "id": 101,
+      "name": "Spot 1",
+      "t": -6.05,
+      "truss": "p1",
+      "type": "spot",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 1,
+      "id": 201,
+      "name": "Wash 1",
+      "t": -4.949999999999999,
+      "truss": "p1",
+      "type": "wash",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 8,
+      "id": 102,
+      "name": "Spot 2",
+      "t": -3.8499999999999996,
+      "truss": "p1",
+      "type": "spot",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 8,
+      "id": 202,
+      "name": "Wash 2",
+      "t": -2.7499999999999996,
+      "truss": "p1",
+      "type": "wash",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 15,
+      "id": 103,
+      "name": "Spot 3",
+      "t": -1.6499999999999995,
+      "truss": "p1",
+      "type": "spot",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 15,
+      "id": 203,
+      "name": "Wash 3",
+      "t": -0.5499999999999994,
+      "truss": "p1",
+      "type": "wash",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 22,
+      "id": 104,
+      "name": "Spot 4",
+      "t": 0.5500000000000007,
+      "truss": "p1",
+      "type": "spot",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 22,
+      "id": 204,
+      "name": "Wash 4",
+      "t": 1.6500000000000008,
+      "truss": "p1",
+      "type": "wash",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 29,
+      "id": 105,
+      "name": "Spot 5",
+      "t": 2.750000000000001,
+      "truss": "p1",
+      "type": "spot",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 29,
+      "id": 205,
+      "name": "Wash 5",
+      "t": 3.850000000000001,
+      "truss": "p1",
+      "type": "wash",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 36,
+      "id": 106,
+      "name": "Spot 6",
+      "t": 4.950000000000001,
+      "truss": "p1",
+      "type": "spot",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 36,
+      "id": 206,
+      "name": "Wash 6",
+      "t": 6.050000000000001,
+      "truss": "p1",
+      "type": "wash",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 43,
+      "id": 401,
+      "name": "LED par 1",
+      "t": -3.3,
+      "truss": "p4",
+      "type": "par",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 47,
+      "id": 402,
+      "name": "LED par 2",
+      "t": -1.1,
+      "truss": "p4",
+      "type": "par",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 51,
+      "id": 403,
+      "name": "LED par 3",
+      "t": 1.1,
+      "truss": "p4",
+      "type": "par",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 55,
+      "id": 404,
+      "name": "LED par 4",
+      "t": 3.3,
+      "truss": "p4",
+      "type": "par",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 59,
+      "id": 1101,
+      "name": "Hazer 1",
+      "t": 0.0,
+      "truss": null,
+      "type": "hazer",
+      "u": 1,
+      "x": 6.8,
+      "z": -4.2
+    },
+    {
+      "addr": 60,
+      "id": 301,
+      "name": "Beam 1",
+      "t": 0.0,
+      "truss": null,
+      "type": "beam",
+      "u": 1,
+      "x": -4.0,
+      "z": -2.2
+    },
+    {
+      "addr": 66,
+      "id": 302,
+      "name": "Beam 2",
+      "t": 0.0,
+      "truss": null,
+      "type": "beam",
+      "u": 1,
+      "x": 4.0,
+      "z": -2.2
+    }
+  ],
+  "format": "zcenery-show",
+  "groups": [],
+  "name": "Koningsdag-2027",
+  "power": {
+    "c": {
+      "101": "Back truss A",
+      "102": "Back truss A",
+      "103": "Back truss A",
+      "104": "Back truss B",
+      "105": "Back truss B",
+      "106": "Back truss B",
+      "201": "Back truss A",
+      "202": "Back truss A",
+      "203": "Back truss A",
+      "204": "Back truss B",
+      "205": "Back truss B",
+      "206": "Back truss B"
+    },
+    "v": 230.0
+  },
+  "room": {
+    "d": 10.5,
+    "h": 8.0,
+    "w": 18.0
+  },
+  "saved": "",
+  "scenery": [
+    {
+      "d": 0.3,
+      "h": 6.2,
+      "id": "p1",
+      "legs": 1,
+      "rot": 0.0,
+      "type": "truss",
+      "w": 14.6,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "d": 3.0,
+      "h": 0.6,
+      "id": "p2",
+      "legs": 0,
+      "rot": 0.0,
+      "type": "deck",
+      "w": 10.0,
+      "x": 0.0,
+      "z": -3.2
+    },
+    {
+      "d": 0.6,
+      "h": 1.7,
+      "id": "p3",
+      "legs": 0,
+      "rot": 0.0,
+      "type": "person",
+      "w": 0.6,
+      "x": 0.4,
+      "z": 1.2
+    },
+    {
+      "d": 0.3,
+      "h": 5.2,
+      "id": "p4",
+      "legs": 1,
+      "rot": 0.0,
+      "type": "truss",
+      "w": 9.0,
+      "x": 0.0,
+      "z": 2.8
+    }
+  ],
+  "types": {},
+  "version": 1,
+  "walk": {
+    "ids": [
+      401,
+      402,
+      403,
+      404
+    ],
+    "look": {
+      "dim": 50.0,
+      "hue": 28.0,
+      "sat": 45.0
+    }
+  }
+}

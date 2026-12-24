@@ -1,0 +1,35 @@
+# HOST is filled in by infra/up.sh (the domain, or <ip>.sslip.io).
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: site-http
+  namespace: zcenery
+spec:
+  entryPoints: [web]
+  routes:
+    - match: Host(`HOST`)
+      kind: Rule
+      middlewares:
+        - name: https-redirect
+      services:
+        - name: site
+          port: 80
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: site
+  namespace: zcenery
+spec:
+  entryPoints: [websecure]
+  routes:
+    - match: Host(`HOST`)
+      kind: Rule
+      middlewares:
+        - name: headers
+        - name: compress
+      services:
+        - name: site
+          port: 80
+  tls:
+    certResolver: letsencrypt

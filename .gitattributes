@@ -1,0 +1,8 @@
+# Check out text files with LF on every OS, so a Windows checkout
+# builds the OS images too (CRLF broke the Pi package list).
+* text=auto eol=lf
+*.sh text eol=lf
+*.command text eol=lf
+*.tftpl text eol=lf
+# Font licence as shipped by the font maker (CRLF), kept byte for byte.
+crates/lc-widgets/assets/fonts/OFL-SpaceGrotesk.txt -text

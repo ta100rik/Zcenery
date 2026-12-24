@@ -1,0 +1,47 @@
+// Settings for this repo only (your own VS Code settings stay as they are). See docs/vscode.md.
+{
+  // rust-analyzer understands both Rust workspaces: the apps (Cargo.toml) and the wing's
+  // Pico firmware (firmware/Cargo.toml, built for the RP2040 by firmware/.cargo/config.toml).
+  "rust-analyzer.linkedProjects": ["Cargo.toml", "firmware/Cargo.toml"],
+  // Check with clippy when you save, the same check as `make test`, so you see its warnings early.
+  "rust-analyzer.check.command": "clippy",
+  "rust-analyzer.check.allTargets": true,
+
+  // Format Rust on save (rustfmt), so `cargo fmt --check` in the tests never fails.
+  "[rust]": {
+    "editor.defaultFormatter": "rust-lang.rust-analyzer",
+    "editor.formatOnSave": true
+  },
+
+  // Every file in the repo uses LF line endings (.gitattributes), on Windows too.
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  // ...except in Markdown, where two spaces at the end of a line are a line break.
+  "[markdown]": { "files.trimTrailingWhitespace": false },
+
+  // Build output and downloaded packages: not shown in search, not watched.
+  "search.exclude": {
+    "**/target": true,
+    "**/node_modules": true,
+    "vm": true,
+    "os/build": true
+  },
+  "files.watcherExclude": {
+    "**/target/**": true,
+    "**/node_modules/**": true,
+    "vm/**": true,
+    "os/build/**": true
+  },
+
+  // Zcenery files are plain JSON (README): open them with JSON colours and checks.
+  "files.associations": {
+    "*.zhow": "json",
+    "*.zinger": "json",
+    "*.zong": "json",
+    "*.zcene": "json"
+  },
+
+  // Rust's long build output: keep more of it in the terminal.
+  "terminal.integrated.scrollback": 10000
+}

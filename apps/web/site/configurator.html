@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Configure your wing · Zcenery</title>
+<meta name="description" content="Put together your own Zcenery fader wing in 3D: pick motorised fader modules and a programmer module, then see the parts you need.">
+<link rel="canonical" href="https://zcenery.nl/configurator.html">
+<meta property="og:title" content="Configure your wing · Zcenery">
+<meta property="og:description" content="Put together your own Zcenery fader wing in 3D: pick motorised fader modules and a programmer module, then see the parts you need.">
+<meta property="og:url" content="https://zcenery.nl/configurator.html">
+<meta property="og:image" content="https://zcenery.nl/assets/og-image.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zcenery">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="An interactive 3D model of the Zcenery lighting console hardware: 3D-printed motorised fader modules, a programmer module with encoders and keypad, screen housings and a laptop cradle. Choose your own console (screens, fader modules, key modules, DMX universes, Ethernet) and get the order list as CSV or PDF; check that every printed part fits a 256 mm print bed. Looks like a product render of a DIY lighting desk.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="fonts.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* VOICE work: a product render and parts sheet for a DIY build
+   IDEA the console on a dark workbench, pulled apart like an assembly drawing
+   PICTURE the 3D wing filling the first screen, exploded on demand
+   COLOUR venue black, printed dark grey, sea teal brand, green for "fits the bed"
+   TYPE brand: Space Grotesk headings, Inter text, JetBrains Mono numbers
+   LAYOUT laptop: 3D model wide on the left, parts sheet on the right; phone: model, controls, sheet */
+:root{color-scheme:dark;--c-bg:#0A0D14;--c-panel:#121826;--c-panel2:#1A2233;--c-line:#2A3448;--c-ink:#E8ECF4;--c-dim:#8A94A8;--c-brand:#FFB224;--c-ok:#45d98c;--c-bad:#ff6262;--c-sel:#FF3D81}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--c-bg);color:var(--c-ink);font:14px/1.45 "Inter",system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--c-brand);outline-offset:2px}
+a{color:var(--c-brand)}
+.head{padding-block:24px 14px;display:flex;flex-wrap:wrap;gap:8px 32px;align-items:flex-end;justify-content:space-between}
+h1,h2,button{font-family:"Space Grotesk","Inter",system-ui,sans-serif;letter-spacing:-.01em}
+.brand{display:flex;gap:14px;align-items:center}.brand svg{width:44px;height:44px;flex:none}
+h1{font-size:34px;line-height:1.05;letter-spacing:-.02em;margin:0}
+.head p{margin:4px 0 0;color:var(--c-dim);max-width:70ch}
+.stats{display:flex;gap:22px;flex-wrap:wrap}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.stats span{color:var(--c-dim);font-size:13px}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);padding-bottom:28px}
+/* laptop: the viewer with the price and print lists under it on the left, choosing and buying on the right;
+   phone: one column in the order viewer, choose, buy, price, print */
+main .colL,main .side{display:contents}.fig{order:1}.cfg{order:2}.buy{order:3}.price{order:4}.prt{order:5}
+.buy,.prt{display:flex;flex-direction:column;gap:12px}
+@media(min-width:1000px){.grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+  main .colL,main .side{display:flex;flex-direction:column;gap:18px}.colL .price,.colL .prt{background:var(--c-panel);border:1px solid var(--c-line);border-radius:14px;padding:16px 18px}
+  .colL h2{font-size:20px;margin:0}.colL p{margin:0;color:var(--c-dim)}}
+.fig{position:relative;height:min(68vh,620px);min-height:360px;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#1A2233,#0A0D14 70%);border:1px solid var(--c-line);touch-action:none}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctl{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctl button,.ctl .cnt{background:#0d1216e6;border:1px solid var(--c-line);border-radius:8px;padding:6px 12px;min-height:38px}
+.ctl button.on{background:var(--c-brand);color:#0A0D14;border-color:var(--c-brand);font-weight:600}
+.cnt{display:flex;align-items:center;gap:8px;padding:2px 4px!important}
+.cnt button{min-height:32px!important;min-width:34px;padding:0!important}
+.cnt b{font-variant-numeric:tabular-nums}
+.info{position:absolute;left:10px;bottom:10px;right:10px;margin:0;font-size:14px;color:var(--c-dim);pointer-events:none}
+.info b{color:var(--c-sel)}
+.side{display:flex;flex-direction:column;gap:12px}
+.side h2{font-size:20px;margin:0}
+.side p{margin:0;color:var(--c-dim)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th{color:var(--c-dim);font-weight:500;text-align:left;font-size:13px;padding:5px 6px;border-bottom:1px solid var(--c-line)}
+td{padding:6px;border-bottom:1px solid #182128}
+td.n{text-align:right;white-space:nowrap}
+tr.pt{cursor:pointer}
+tr.pt.on td{background:color-mix(in srgb,var(--c-sel) 14%,transparent)}
+.price{margin-top:8px}.prods{flex-wrap:wrap;gap:6px}.prods button{background:var(--c-panel2);border:1px solid var(--c-line);border-radius:8px;min-height:40px;padding:0 10px;color:var(--c-ink);font:inherit;font-size:13px}
+.prods button.on{background:var(--c-brand);color:#0A0D14;border-color:var(--c-brand);font-weight:600}.prods button i{font-style:normal;font-size:11px;opacity:.8;margin-left:4px}
+.plines td{padding:6px}.plines tr.m td{border-top:1px solid var(--c-line);font-weight:600}.plines tr.t td{border-top:2px solid var(--c-line);font-weight:700;font-size:16px;color:var(--c-brand)}
+.plines td small{display:block;color:var(--c-dim);font-size:12px;font-weight:400}
+.mbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:8px 0 6px}.mbar span{display:block;height:100%}
+.slegend{font-weight:400;list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px;color:var(--c-dim)}.slegend b{color:var(--c-ink)}.slegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.fine{font-size:12px}
+.pchk{display:flex;align-items:center;gap:8px;min-height:40px}main a.btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--c-ink)}main a.porder{background:var(--c-brand);color:#0A0D14;border-color:var(--c-brand);font-weight:600}
+.notyet{background:color-mix(in srgb,var(--c-brand) 14%,transparent);border:1px solid var(--c-brand);border-radius:10px;padding:8px 12px;margin:6px 0 10px;color:var(--c-ink)!important}.notyet span{color:var(--c-dim)}
+
+.ok{color:var(--c-ok)}.bad{color:var(--c-bad)}
+.note{background:var(--c-panel2);border:1px solid var(--c-line);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--c-dim)}
+.note b{color:var(--c-ink)}
+.cfg{display:grid;gap:10px}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+@media(max-width:520px){.cg{grid-template-columns:1fr}}
+.cg label,.cg .lab{display:flex;flex-direction:column;gap:4px;color:var(--c-dim);font-size:13px}
+.cg select{font:inherit;font-size:14px;color:var(--c-ink);background:var(--c-panel2);border:1px solid var(--c-line);border-radius:8px;min-height:40px;padding:0 8px}
+.step{display:flex;align-items:center;gap:10px}
+.step button,main .btn{background:var(--c-panel2);border:1px solid var(--c-line);border-radius:8px;min-height:40px;min-width:40px}
+.step b{min-width:2ch;text-align:center;color:var(--c-ink);font-size:16px;font-variant-numeric:tabular-nums}
+.cg .chk{flex-direction:row;align-items:center;gap:8px;color:var(--c-ink);font-size:14px;min-height:40px}
+.chk input{width:20px;height:20px;accent-color:var(--c-brand)}
+.chk:has(input:disabled),.cg label:has(select:disabled){opacity:.45}
+.no{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:10px;border-radius:50%;background:var(--c-brand);color:#0A0D14;font-size:16px;vertical-align:2px}
+.tot{float:right;font-variant-numeric:tabular-nums}
+.order details{border-bottom:1px solid var(--c-line)}
+.order summary{display:flex;justify-content:space-between;gap:10px;padding:10px 6px;cursor:pointer;min-height:44px;align-items:center}
+.order summary b{font-variant-numeric:tabular-nums;font-weight:600}
+.order details[open] summary{color:var(--c-brand)}
+.order table{margin-bottom:8px}
+main .btn.on{border-color:var(--c-brand);color:var(--c-brand)}
+.sum{display:none}
+.side h2{margin-top:6px}
+main .btn{padding:0 16px;border-radius:8px;font:500 14px/1 "Inter",system-ui,sans-serif}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+#linkMsg{margin:6px 0 0;font-size:.85rem;color:var(--amber,#FFB224);overflow-wrap:anywhere}#linkMsg:empty{display:none}
+.warn{display:flex;flex-direction:column;gap:6px}
+.warn p{margin:0;padding:8px 10px;border-left:3px solid var(--c-sel);background:var(--c-panel2);border-radius:6px;color:var(--c-ink);font-size:13px}
+tfoot td{font-weight:600;border-bottom:0}
+
+/* this page uses the site's styles.css for the header and footer; undo its general rules inside the configurator */
+main section{padding:0}
+main .step{padding-top:0}main .step::before{content:none}
+main th{width:auto}
+main .note{margin-top:0}
+main .stats{display:flex;margin-top:0}
+.band{width:min(calc(var(--max) - 40px),100% - 40px);margin-inline:auto;padding-inline:0}
+main .step button{font-size:18px}
+.head h1{font-size:34px}
+.cfgfoot{margin-top:8px}
+
+/* the home page's look (Zyad, 21 Dec): hero with glow, badge and gradient word, LED stats, cards, pill buttons, gradient step numbers */
+.cfghero{padding:48px 0 8px}.cfghero h1{font-size:clamp(2.4rem,5vw,4rem);margin:0 0 .3em}.cfghero .lead{margin:0 0 22px}
+.cstats{display:flex;flex-wrap:wrap;gap:16px 40px}.cstats .stat b{font-size:2rem}
+main.grid{padding-top:24px;padding-bottom:72px}
+.fig{border-radius:var(--radius,16px)}
+main .cfg,main .buy,main .colL .price,main .colL .prt{background:var(--c-panel);border:1px solid var(--c-line);border-radius:var(--radius,16px);padding:22px 24px}
+main .side{gap:18px}
+.side h2,.colL h2{font-family:"Space Grotesk","Inter",system-ui,sans-serif;font-size:24px!important;font-weight:700;margin:0 0 4px!important}
+.no{background:none;width:auto;height:auto;margin-right:12px;font:700 22px/1 "Space Grotesk","Inter",sans-serif;background:var(--beam,linear-gradient(90deg,#FFB224,#FF3D81));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline;vertical-align:0}
+main .btn,.prods button,.ctl button{border-radius:999px!important;font:600 14px/1 "Space Grotesk","Inter",system-ui,sans-serif!important;padding:0 16px!important}
+.ctl button{padding:0 14px!important}.ctl button.on,.prods button.on,main .btn.on{background:var(--c-brand);color:#0A0D14;border-color:var(--c-brand)}
+.step button{border-radius:50%!important;padding:0!important;width:40px}
+.cg select{border-radius:10px}
+.notyet{border-radius:12px}
+.next .from{font:600 18px/1.4 "Space Grotesk","Inter",sans-serif;color:var(--c-ink)!important}.next .from b{color:var(--c-brand)}.next .from span{font:400 13px "Inter",sans-serif;color:var(--c-dim)}
+.buy h2 .tot{float:none;display:block;margin-top:6px;font:500 15px/1.3 "Inter",system-ui,sans-serif;color:var(--c-dim)}
+@media(max-width:520px){.cstats{gap:12px 24px}.cstats .stat b{font-size:1.6rem}.cstats .stat{padding-left:14px}}
+@media print{.site-header,footer,#linkMsg,.fig,.ctl,.row,.cg,.note,.cfghero{display:none!important}
+  *{color:#000!important;background:#fff!important;border-color:#bbb!important;box-shadow:none!important}
+  .grid{display:block}.side{gap:6px}a{text-decoration:none}.sum{display:block}.no{border:1px solid #000}}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Zcenery home"><img src="assets/logo-horizontal-dark.svg" alt="Zcenery" width="190" height="34"></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html#products">Studio &amp; Live</a>
+      <a href="features.html">Features</a>
+      <a href="library.html">Library</a>
+      <a href="help.html">Help</a>
+      <a href="index.html#download">Download</a>
+      <a class="lang" href="nl/index.html" hreflang="nl" lang="nl" title="Nederlands">NL</a>
+      <a class="btn btn-primary dl-studio" href="https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe" data-more="index.html#download">Download Studio</a>
+    </nav>
+  </div>
+</header>
+<section class="hero cfghero" aria-label="Configure your wing">
+  <div class="band">
+    <span class="badge"><span class="dot"></span>Open hardware · Every euro on screen</span>
+    <h1>Build your <span class="grad">wing.</span></h1>
+    <p class="lead">Choose your console. The 3D model, the shopping list, the price and the parts to print follow.</p>
+    <div class="cstats"><div class="stat"><b id="sw">—</b><span>console width</span></div><div class="stat"><b id="sf">12</b><span>motor faders</span></div><div class="stat"><b id="sp">—</b><span>printed parts</span></div></div>
+  </div>
+</section>
+<main class="band grid" id="main">
+  <div class="colL">
+  <div class="fig" id="fig">
+      <div class="ctl"><button id="bAss" class="on">Assembled</button><button id="bExp">Exploded</button><button id="bReset">Reset view</button></div>
+      <p class="info" id="info">Loading 3D model…</p>
+    </div>
+    <section class="prt" aria-label="Print">
+      <h2><span class="no">02</span>Print</h2>
+      <p>Bambu Lab P1S bed: 256 × 256 mm. Bigger parts print in two halves.</p>
+      <div class="scroll"><table><thead><tr><th>Part</th><th>Qty</th><th class="n">Size (mm)</th><th>Fits</th></tr></thead><tbody id="parts"></tbody></table></div>
+      <div class="note">Clip the modules together and plug each link cable into the next module. One power cable feeds everything, the laptop too; one USB-C cable to the laptop carries data and charging.</div>
+    </section>
+  </div>
+  <div class="side">
+    <section class="cfg" id="cfg" aria-label="Choose your console">
+      <h2><span class="no">01</span>Choose</h2>
+      <div class="row" id="presets"><button class="btn" data-preset="nocon" title="Laptop + screen 2 + Enttec: the wing is on screen 2">No console</button><button class="btn" data-preset="minimal">Minimal</button><button class="btn" data-preset="prototype">Prototype build</button></div>
+      <div class="cg">
+        <label>Screen 1<select id="cS1"><option value="laptop">My touch laptop</option><option value="t156">15.6" touchscreen</option><option value="t101">10.1" touchscreen</option></select></label>
+        <label>Screen 2<select id="cS2"><option value="t156">15.6" touchscreen</option><option value="t101">10.1" touchscreen</option><option value="own">My own monitor (no touch needed)</option><option value="none">None: switch at the top</option></select></label>
+        <div class="lab">Fader modules<span class="step"><button data-s="n" data-d="-1" aria-label="Fewer fader modules">−</button><b id="v_n">0</b><button data-s="n" data-d="1" aria-label="More fader modules">+</button></span></div>
+        <div class="lab">Key modules<span class="step"><button data-s="kb" data-d="-1" aria-label="Fewer key modules">−</button><b id="v_kb">0</b><button data-s="kb" data-d="1" aria-label="More key modules">+</button></span></div>
+        <div class="lab"><span id="lxu">Extra DMX universes</span><span class="step"><button data-s="xu" data-d="-1" aria-label="Fewer extra DMX universes">−</button><b id="v_xu">0</b><button data-s="xu" data-d="1" aria-label="More extra DMX universes">+</button></span></div>
+        <label><span id="lxt">Extra universes via</span><select id="cXT"><option value="enttec-own">My Enttec DMX USB Pro</option><option value="enttec">Enttec DMX USB Pro (buy)</option><option value="opendmx">Open DMX USB (buy)</option></select></label>
+        <label class="chk"><input type="checkbox" id="cEth"> Ethernet</label>
+        <label class="chk"><input type="checkbox" id="cCr"> Laptop cradle</label>
+      </div>
+    </section>
+    <section class="buy next" aria-label="Price and parts">
+      <h2><span class="no">03</span>Price and parts</h2>
+      <p>The open price of this console, every part to buy and, when ordering opens, the order itself: on the next page.</p>
+      <p class="from" id="from"></p>
+      <div class="row"><a class="btn btn-primary porder" id="next" href="order.html">See price and parts →</a><button class="btn" id="bLink" title="Copy a link to this build: whoever opens it sees the same console and kit list">🔗 Copy link</button></div>
+      <p class="msg" id="linkMsg" role="status" aria-live="polite"></p>
+      <p class="fine">Single parts for a build or a repair: the <a href="store.html">parts store</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap"><div class="led-line"></div>
+<p><a href="index.html">Home</a> · <a href="features.html">All features</a> · <a href="start.html">Getting started</a> · <a href="legal/privacy.html">Privacy Policy</a> · <a href="legal/licences.html">Licences</a> · <a href="legal/legal-notice.html">Legal Notice</a></p>
+<p>© 2026 Bites &amp; Bytes. Community-built. No cookies, no trackers.</p>
+</div></footer>
+<script src="main.js" defer></script>
+<script src="assets/vendor/three.min.js"></script>
+<script src="console.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const{BED,D,HB,FW,PW,CW,KW}=ZC.SIZE,HF=40,mm=v=>v/100,SLOPE=Math.atan((HB-HF)/D);
+/* the configuration lives in console.js; this page shows it and makes the order and print lists */
+const st={...ZC.PRESETS.minimal,...(ZC.fromQuery(location.search)||{}),exp:0,t:0,hl:null},SCR=ZC.SCR,ext=()=>ZC.ext(st),PARTS=()=>ZC.printed(st),KEYS=['n','kb','xu','xt','s1','s2','eth','lap'];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+/* the price, the Buy list and ordering are on the next page (order.html), with this configuration in its address */
+const fmt=v=>'€ '+Math.round(v);
+function renderNext(){const P=ZC.price(st),K=ZC.price(st,{route:'diy'}),q=ZC.toQuery(st);$('#next').href='order.html?'+q;
+  $('#from').innerHTML=P?`DIY parts kit <b>${fmt(K.total)}</b> · ready to play <b>${fmt(P.total)}</b> <span>incl. VAT</span>`:'No console: the parts list for the laptop setup is on the next page.'}
+function ui(){['n','kb','xu'].forEach(k=>$('#v_'+k).textContent=st[k]);$('#cS1').value=st.s1;$('#cS2').value=st.s2;$('#cXT').value=st.xt;$('#cXT').disabled=!st.xu;$('#cEth').checked=st.eth;$('#cCr').checked=st.lap;$('#cCr').disabled=ext()||!st.n;document.querySelectorAll('[data-s=kb]').forEach(b=>b.disabled=!st.n);$('#cS1 [value=laptop]').textContent=st.n?'My touch laptop':'My laptop (touch optional)';document.querySelectorAll('#cS2 [value=own],#cS2 [value=none]').forEach(o=>{o.disabled=!!st.n;o.hidden=!!st.n});$('#lxu').textContent=st.n?'Extra DMX universes':'DMX universes (USB)';$('#lxt').textContent=st.n?'Extra universes via':'Universes via';
+  document.querySelectorAll("[data-preset]").forEach(b=>b.classList.toggle('on',KEYS.every(k=>ZC.PRESETS[b.dataset.preset][k]===st[k])))}
+/* the build lives in the link (D197): every change updates the address, so Copy link or the browser's own share sends it */
+const link=()=>location.origin+location.pathname+'?'+ZC.toQuery(st);
+const keepLink=()=>{try{history.replaceState(null,'','?'+ZC.toQuery(st)+location.hash)}catch(e){}};
+let build3=null;const changed=()=>{Object.assign(st,ZC.fix(st));ui();renderNext();keepLink();if(build3)build3();else table()};
+$('#bLink').onclick=async()=>{const u=link();let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch(e){}
+  $('#linkMsg').textContent=ok?'Link copied: whoever opens it sees this console and kit list.':'Copy this link: '+u};
+$('#cfg').addEventListener('click',e=>{const p=e.target.closest("[data-preset]");if(p){KEYS.forEach(k=>st[k]=ZC.PRESETS[p.dataset.preset][k]);return changed()}
+  const b=e.target.closest('[data-s]');if(!b)return;const k=b.dataset.s,[lo,hi]=ZC.LIM[k];st[k]=Math.max(lo,Math.min(hi,st[k]+ +b.dataset.d));changed()});
+$('#cfg').addEventListener('change',e=>{const t=e.target,k={cS1:'s1',cS2:'s2',cXT:'xt',cEth:'eth',cCr:'lap'}[t.id];if(!k)return;st[k]=t.type=='checkbox'?t.checked:t.value;changed()});
+function table(){const P=PARTS();let total=0;
+  $('#parts').innerHTML=P.filter(p=>p[2]>0).map(([k,n,q,s])=>{total+=q;const fit=Math.max(s[0],s[1])<=BED&&s[2]<=BED;return`<tr class="pt${st.hl==k?' on':''}" data-p="${k}"><td>${n}</td><td class="n">${q}</td><td class="n">${s.join(' × ')}</td><td class="${fit?'ok':'bad'}">${fit?'✓':'split'}</td></tr>`}).join('');
+  $('#sp').textContent=total;$('#sf').textContent=st.n*4;$('#sw').textContent=st.n?Math.round((CW+st.n*FW+st.kb*KW+PW)/10)+' cm':'—'}
+$('#parts').addEventListener('click',e=>{const r=e.target.closest('[data-p]');if(!r)return;st.hl=st.hl==r.dataset.p?null:r.dataset.p;table();paint()});
+let paint=()=>{};
+ui();renderNext();
+if(!window.THREE){$('#info').textContent='The 3D library could not load, so only the parts sheet is shown.';table()}
+else try{
+const T=THREE,box=$('#fig'),scene=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.05,100),ren=new T.WebGLRenderer({antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));box.prepend(ren.domElement);
+scene.add(new T.HemisphereLight(0xcfe8ff,0x0a0d10,.75));const sun=new T.DirectionalLight(0xffffff,.9);sun.position.set(3,6,5);scene.add(sun);const rim=new T.DirectionalLight(0x38d4f2,.35);rim.position.set(-5,3,-6);scene.add(rim);
+const floor=new T.Mesh(new T.CircleGeometry(9,64),new T.MeshStandardMaterial({color:0x0b0f12,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.005;scene.add(floor);
+const M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.7,metalness:.05,...o});
+const C={print:0x262d33,plate:0x1d2328,key:0x2e373e,metal:0xb8c2c8,black:0x08090a,pcb:0x1f7a3d,lap:0x9aa3a8};
+const root=new T.Group();scene.add(root);let movers=[],picks=[];
+const mesh=(geo,col,part,o)=>{const m=new T.Mesh(geo,M(col,o));m.userData.part=part;picks.push(m);return m};
+const boxm=(w,h,d,col,part,o)=>mesh(new T.BoxGeometry(mm(w),mm(h),mm(d)),col,part,o);
+const mover=(obj,base,off)=>{obj.userData.base=base;obj.userData.off=off;movers.push(obj);root.add(obj);return obj};
+function tray(w,part){const s=new T.Shape();s.moveTo(0,0);s.lineTo(mm(D),0);s.lineTo(mm(D),mm(HB));s.lineTo(0,mm(HF));s.lineTo(0,0);
+  const g=new T.ExtrudeGeometry(s,{depth:mm(w)-.004,bevelEnabled:false});g.rotateY(Math.PI/2);g.translate(.002,0,0);return mesh(g,C.print,part)}
+function topGroup(){const g=new T.Group();g.rotation.x=SLOPE;return g}
+const key=(g,x,z,col)=>{const k=boxm(18,8,18,C.key,'key');k.position.set(mm(x),mm(4),mm(z));g.add(k);if(col!=null){const l=boxm(14,1,3,col,'key',{emissive:col,emissiveIntensity:.9});l.position.set(mm(x),mm(8.6),mm(z-6));g.add(l)}};
+const scrTex=(()=>{const c=document.createElement('canvas');c.width=712;c.height=400;const x=c.getContext('2d');x.fillStyle='#0A0D14';x.fillRect(0,0,712,400);x.fillStyle='#000';x.fillRect(0,0,712,56);x.translate(36,0);
+  ['Sel','Dim','Pan','Tilt','Col','Sat','Zoom'].forEach((t,i)=>{x.fillStyle='#8A94A8';x.font='16px sans-serif';x.fillText(t,10+i*90,22);x.fillStyle='#E8ECF4';x.font='bold 20px sans-serif';x.fillText(i==1?'80%':i==0?'6':'0°',10+i*90,46)});
+  const cols=['#45d98c','#45d98c','#45d98c','#c38cff','#c38cff','#2A3448','#2A3448','#2A3448','#2A3448','#2A3448','#2A3448','#38D4F2'];
+  cols.forEach((c,i)=>{const cx=10+(i%6)*104,cy=68+Math.floor(i/6)*96;x.fillStyle='#1A2233';x.fillRect(cx,cy,96,86);x.fillStyle=c;x.fillRect(cx+6,cy+72,i%5==0?80:30,6);for(let j=0;j<6;j++){x.fillStyle=i<5?['#ffb347','#8fd3ff','#2d6cff','#c38cff','#e0e0e0'][i]:'#2A3448';x.fillRect(cx+10+j*12,cy+34,6,24)}});
+  x.fillStyle='#121826';x.fillRect(10,268,620,122);x.strokeStyle='#45d98c';x.strokeRect(10,268,620,30);x.fillStyle='#E8ECF4';x.font='18px sans-serif';['1  Amber wash','2  Hot amber','3  Low glow'].forEach((t,i)=>x.fillText(t,24,290+i*34));
+  return new T.CanvasTexture(c)})();
+function build(){movers.forEach(o=>root.remove(o));movers=[];picks=[];const n=st.n,nc=!n,W=nc?700:CW+n*FW+st.kb*KW+PW,x0=-W/2,lift=mm(150);let x=x0;
+  /* side cap: a plain end cover (D45); none of the console when there is no console (D52) */
+  if(!nc){const g=new T.Group();g.add(tray(CW,'cap'));const tg=topGroup();tg.position.set(0,mm(HF),0);const p=boxm(CW-6,4,D-6,C.plate,'cap');p.position.set(mm(CW/2),mm(2),-mm(D/2));tg.add(p);g.add(tg);
+    mover(g,new T.Vector3(mm(x),0,0),new T.Vector3(-.5,0,0));x+=CW}
+  /* fader modules */
+  const lev=[.8,0,.3,.6,1,.2,0,.45,.7,0,.15,1,.5,.3,.9,.1,.6,.4,.2,.8,.3,.7,0,1];
+  for(let m=0;m<n;m++){const g=new T.Group(),pos=new T.Vector3(mm(x),0,0),off=new T.Vector3((m-(n-1)/2)*.32,0,0);g.add(tray(FW,'fshell'));
+    const pcb=boxm(51,3,21,C.pcb,'fshell');pcb.position.set(mm(FW/2),mm(12),-mm(D-60));g.add(pcb);
+    const tg=topGroup();tg.position.set(0,mm(HF),0);const plate=boxm(FW-4,4,D-4,C.plate,'ftop');plate.position.set(mm(FW/2),mm(2),-mm(D/2));tg.add(plate);
+    for(let i=0;i<4;i++){const cx=19+i*38,L=lev[(m*4+i)%lev.length];key(tg,cx,-22,null);key(tg,cx,-46,null);key(tg,cx,-70,i==0&&m==0?0x45d98c:m==1&&i<2?0xc38cff:null);
+      const slot=boxm(4,1,112,C.black,'ftop');slot.position.set(mm(cx),mm(4.4),-mm(146));tg.add(slot);
+      const knob=boxm(14,12,10,C.metal,'fknob',{metalness:.6,roughness:.35});knob.position.set(mm(cx),mm(10),-mm(92+100*(1-L)));tg.add(knob);
+      const led=boxm(30,1,5,[0x45d98c,0x45d98c,0x45d98c,0xc38cff,0xc38cff,0x25323b][(m*4+i)%6],'ftop',{emissive:[0x45d98c,0x45d98c,0x45d98c,0xc38cff,0xc38cff,0x111111][(m*4+i)%6],emissiveIntensity:.8});led.position.set(mm(cx),mm(4.6),-mm(222));tg.add(led)}
+    const g2=new T.Group();g2.add(tg);g.add(g2);tg.userData.lift=1;mover(g,pos,off);g.userData.top=tg;
+    [30,D-30].forEach(z=>{const clip=boxm(20,8,40,0x38d4f2,'clip');clip.position.set(0,mm(10),-mm(z));g.add(clip)});x+=FW}
+  /* key modules: 12 keys and their own Pico, like a fader module */
+  for(let m=0;m<st.kb;m++){const g=new T.Group();g.add(tray(KW,'kshell'));const tg=topGroup();tg.position.set(0,mm(HF),0);const p=boxm(KW-4,4,D-4,C.plate,'ktop');p.position.set(mm(KW/2),mm(2),-mm(D/2));tg.add(p);
+    for(let r=0;r<6;r++)for(let c=0;c<2;c++)key(tg,KW/2-14+c*28,-26-r*24,null);g.add(tg);g.userData.top=tg;
+    [30,D-30].forEach(z=>{const clip=boxm(20,8,40,0x38d4f2,'clip');clip.position.set(0,mm(10),-mm(z));g.add(clip)});mover(g,new T.Vector3(mm(x),0,0),new T.Vector3(.3,0,0));x+=KW}
+  /* programmer */
+  if(!nc){const g=new T.Group();g.add(tray(PW,'pshell'));const tg=topGroup();tg.position.set(0,mm(HF),0);const p=boxm(PW-4,4,D-4,C.plate,'ptop');p.position.set(mm(PW/2),mm(2),-mm(D/2));tg.add(p);
+    for(let r=0;r<2;r++)for(let c=0;c<3;c++){const e=mesh(new T.CylinderGeometry(mm(12),mm(13),mm(16),24),0x3a444b,'ptop',{metalness:.3});e.position.set(mm(60+c*55),mm(12),-mm(222-r*42));tg.add(e);const d=boxm(2,1,7,0x38d4f2,'ptop',{emissive:0x38d4f2});d.position.set(mm(60+c*55),mm(20.5),-mm(228-r*42));tg.add(d)}
+    for(let r=0;r<6;r++)for(let c=0;c<4;c++)key(tg,72+c*28,-26-r*24,r==3&&c==3?0xff6262:null);  // 24 keys: digits, Thru @ Full + Group Store, Update Delete Highlight Undo, Clear ◀ ▶ Enter
+    key(tg,30,-26,0x38d4f2);key(tg,30,-50,null);  // 2 page keys (D45)
+    {const usb=boxm(14,6,2,C.black,'pshell');usb.position.set(mm(PW-30),mm(22),mm(1));g.add(usb)}  // front USB-A: show stick and updates (D45)
+    g.add(tg);g.userData.top=tg;
+    [[40,0]].forEach(([cx])=>{  // the one DMX port
+    const xl=mesh(new T.CylinderGeometry(mm(11),mm(11),mm(6),20),C.black,'pshell');xl.rotation.x=Math.PI/2;xl.position.set(mm(cx),mm(34),-mm(D+2));g.add(xl)});
+    [[140,12,'RJ45'],[165,9,'USB-C'],[188,15,'HDMI'],[212,9,'USB-C power in']].forEach(([cx,w])=>{const c=boxm(w,w>18?16:8,4,C.black,'pshell');c.position.set(mm(cx),mm(30),-mm(D+1));g.add(c)});
+    mover(g,new T.Vector3(mm(x),0,0),new T.Vector3(.5,0,0))}
+  /* screen 2 above the faders; screen 1 above the programmer when it is a separate touchscreen */
+  const scrM=(t,part,leg,tex)=>{const S=SCR[t],[hw,hh,hd]=S.house,g=new T.Group(),h=boxm(hw,hh,hd,C.print,part);h.position.set(0,mm(hh/2),0);g.add(h);
+    const face=new T.Mesh(new T.PlaneGeometry(mm(S.face[0]),mm(S.face[1])),new T.MeshBasicMaterial(tex?{map:tex}:{color:0x0e2a36}));face.position.set(0,mm(hh/2+2),mm(hd/2+.2));g.add(face);
+    g.rotation.x=-.28;[-1,1].forEach(s=>{const l=boxm(30,140,20,C.print,leg);l.position.set(mm(s*(hw/2-45)),mm(-20),mm(-30));l.rotation.x=.28;g.add(l)});return g};
+  if(!SCR[st.s2].none)mover(scrM(st.s2,SCR[st.s2].own?'laptop':'scr',SCR[st.s2].own?'laptop':'stand',scrTex),new T.Vector3(mm(nc?-190:x0+CW+n*FW/2),mm(105),-mm(D+40)),new T.Vector3(0,.9,-.5));
+  const pcx=nc?220:x0+CW+n*FW+st.kb*KW+PW/2;
+  if(ext())mover(scrM(st.s1,'scr1','stand1',null),new T.Vector3(mm(pcx),mm(105),-mm(D+40)),new T.Vector3(.4,.9,-.5));
+  /* laptop in stand mode, in its printed cradle or on its own, above the programmer */
+  else{const g=new T.Group(),cx=pcx;if(st.lap)[-1,1].forEach(s=>{const c=boxm(150,40,120,0x38d4f2,'cradle',{roughness:.6});c.position.set(mm(s*80),mm(20),0);g.add(c)});
+    const base=boxm(308,10,204,C.lap,'laptop',{metalness:.5,roughness:.4});base.position.set(0,mm(45),-mm(60));g.add(base);
+    const lid=new T.Group();lid.position.set(0,mm(50),mm(40));lid.rotation.x=-.3;const back=boxm(308,204,8,C.lap,'laptop',{metalness:.5,roughness:.4});back.position.set(0,mm(102),0);lid.add(back);
+    const scr=new T.Mesh(new T.PlaneGeometry(mm(290),mm(172)),new T.MeshBasicMaterial({color:0x0e2a36}));scr.position.set(0,mm(104),mm(4.2));lid.add(scr);g.add(lid);
+    mover(g,new T.Vector3(mm(cx),0,-mm(D+60)),new T.Vector3(.4,.7,-.4))}
+  movers.forEach(o=>{if(o.userData.top)o.userData.top.userData.base=o.userData.top.position.clone()});orb.r=Math.max(11,11*W/750);place();table();paint()}
+paint=()=>{picks.forEach(m=>{const on=st.hl&&m.userData.part==st.hl;if(!m.userData.e0)m.userData.e0=m.material.emissive.getHex();m.material.emissive.setHex(on?0x8a6d00:m.userData.e0)})};
+const orb={th:.42,ph:.55,r:11};const place=()=>{cam.position.set(Math.sin(orb.th)*Math.cos(orb.ph)*orb.r,.6+Math.sin(orb.ph)*orb.r,Math.cos(orb.th)*Math.cos(orb.ph)*orb.r);cam.lookAt(0,.6,-1.4)};place();
+const cv=ren.domElement,ray=new T.Raycaster();let down=null;
+cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,m:0};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!down){hover(e);return}const dx=e.clientX-down.x,dy=e.clientY-down.y;down.m+=Math.abs(dx)+Math.abs(dy);orb.th-=dx*.006;orb.ph=Math.max(.05,Math.min(1.4,orb.ph+dy*.004));down.x=e.clientX;down.y=e.clientY;place()});
+cv.addEventListener('pointerup',e=>{if(down&&down.m<6){const p=pickAt(e);st.hl=p&&st.hl!=p?p:null;table();paint();$('#info').innerHTML=p?'<b>'+partName(p)+'</b>':'Tap a part to highlight it'}down=null});
+cv.addEventListener('wheel',e=>{e.preventDefault();orb.r=Math.max(4,Math.min(22,orb.r*(1+e.deltaY*.001)));place()},{passive:false});
+const partName=k=>(PARTS().find(p=>p[0]==k)||[,k])[1];
+function pickAt(e){const r=cv.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},cam);const h=ray.intersectObjects(picks)[0];return h?h.object.userData.part:null}
+function hover(e){const p=pickAt(e);if(p)$('#info').innerHTML='<b>'+partName(p)+'</b>'}
+new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(box);
+const setExp=v=>{st.exp=v;$('#bExp').classList.toggle('on',!!v);$('#bAss').classList.toggle('on',!v)};
+$('#bAss').onclick=()=>setExp(0);$('#bExp').onclick=()=>setExp(1);
+$('#bReset').onclick=()=>{Object.assign(orb,{th:.42,ph:.55,r:11});place()};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function loop(){st.t+=(st.exp-st.t)*(still?1:.08);movers.forEach(o=>{o.position.copy(o.userData.base).addScaledVector(o.userData.off,st.t);const tg=o.userData.top;if(tg)tg.position.set(tg.userData.base.x,tg.userData.base.y+st.t*.9,tg.userData.base.z)});ren.render(scene,cam);requestAnimationFrame(loop)})();
+build3=build;build();$('#info').textContent='Drag to orbit, scroll to zoom, tap a part to highlight it';
+}catch(err){$('#info').textContent='3D needs WebGL, which is turned off in this browser.';table()}
+}
+</script>
+
+</body>
+</html>
