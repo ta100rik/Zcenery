@@ -2,7 +2,7 @@
 // so a page that stands still costs nothing: an always-moving background made the old page lag.
 import { GROUPS } from './looks.mjs';
 import { addBackstage } from './backstage.mjs';
-import { Quality, firstStep } from './quality.mjs';
+import { Quality, drawsWithoutGraphicsCard, firstStep } from './quality.mjs';
 
 const DECK = { width: 13, height: 1, depth: 7 };
 const EASE_PER_SECOND = 5;      // how fast lamps and camera follow
@@ -190,15 +190,28 @@ class Lamp {
   }
 }
 
+// What draws the 3D: the graphics card or, without one, a program on the processor. Asked on a canvas of its own,
+// because the stage's canvas can't change its smoothing any more once it has been used.
+function rendererName() {
+  const gl = document.createElement('canvas').getContext('webgl');
+  if (!gl) return '';
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  gl.getExtension('WEBGL_lose_context')?.loseContext();
+  return name;
+}
+
 export class Stage {
   constructor(canvas, { calm = false, textRoom = { beside: 0.17, under: 0.2 }, onGiveUp = () => {} } = {}) {
     this.canvas = canvas;
     this.textRoom = textRoom;       // part of the picture kept free for the text, beside or under the stage
     this.onGiveUp = onGiveUp;       // called when this device is better off with the still picture
-    const sharpScreen = window.devicePixelRatio >= 2;   // smooths thin lines by itself
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !sharpScreen, powerPreference: 'low-power' });
+    const name = rendererName();
+    const sharpScreen = window.devicePixelRatio >= 2;                      // smooths thin lines by itself
+    const antialias = !sharpScreen && !drawsWithoutGraphicsCard(name);     // a processor takes three times as long with it
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias, powerPreference: 'low-power' });
     this.renderer.setClearColor(0x07090F);
-    this.quality = new Quality(firstStep({ calm, rendererName: this.rendererName() }));
+    this.quality = new Quality(firstStep({ calm, rendererName: name }));
     this.scene = new THREE.Scene();
     this.scene.fog = new THREE.Fog(0x07090F, 22, 48);
     this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
@@ -213,12 +226,6 @@ export class Stage {
 
   // False on slow devices and for visitors who asked for less motion: then every change is one jump.
   get glides() { return this.quality.glides; }
-
-  rendererName() {
-    const gl = this.renderer.getContext();
-    const info = gl.getExtension('WEBGL_debug_renderer_info');
-    return String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
-  }
 
   giveUp() {
     this.setVisible(false);

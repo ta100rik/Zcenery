@@ -7,14 +7,14 @@ const VERY_SLOW_MS = 55;         // so slow that a small step won't help: take t
 const HOPELESS_MS = 250;         // even one single frame would hold up the page
 const FRAMES_TO_JUDGE = 10;      // enough to look past the hiccups of a page that is still loading
 
+// Pixels per CSS pixel while the stage moves and when it stands still, where blur shows more.
 export const STEPS = [
-  { sharpness: 1.5, glides: true },
-  { sharpness: 1, glides: true },
-  { sharpness: 0.7, glides: true },
-  { sharpness: 0.5, glides: true },
-  { sharpness: 0.85, glides: false },
+  { sharpness: 1.5, atRest: 1.5, glides: true },
+  { sharpness: 1, atRest: 1, glides: true },
+  { sharpness: 0.7, atRest: 1, glides: true },
+  { sharpness: 0.5, atRest: 1, glides: true },
+  { sharpness: 0.85, atRest: 0.85, glides: false },
 ];
-const SHARPNESS_AT_REST = 0.85;   // the least for a picture that stands still
 export const FIRST_STILL_STEP = STEPS.findIndex((step) => !step.glides);
 export const LIGHTEST_GLIDING_STEP = FIRST_STILL_STEP - 1;
 export const PICTURE_ONLY = STEPS.length;
@@ -29,7 +29,7 @@ export class Quality {
 
   get pictureOnly() { return this.step >= PICTURE_ONLY; }
   get sharpness() { return STEPS[this.step].sharpness; }
-  get sharpnessAtRest() { return Math.max(this.sharpness, SHARPNESS_AT_REST); }
+  get sharpnessAtRest() { return STEPS[this.step].atRest; }
   get glides() { return !this.pictureOnly && STEPS[this.step].glides; }
 
   // Takes the time of one more frame. Answers true when the step changed.

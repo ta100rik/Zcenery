@@ -53,3 +53,7 @@ test('it knows computers without a graphics card by their renderer', () => {
   for (const name of ['Google SwiftShader', 'llvmpipe (LLVM 15)', 'ANGLE (Microsoft, Microsoft Basic Render Driver)']) assert.ok(drawsWithoutGraphicsCard(name), name);
   for (const name of ['Apple GPU', 'Adreno (TM) 610', 'Mali-G52', 'ANGLE (Intel, Intel(R) HD Graphics 4000)']) assert.ok(!drawsWithoutGraphicsCard(name), name);
 });
+
+test('a picture that stands still is never drawn with fewer pixels than one that moves', () => {
+  for (const { sharpness, atRest } of STEPS) assert.ok(atRest >= sharpness);
+});
