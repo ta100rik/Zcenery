@@ -59,7 +59,7 @@ function followScroll() {
 function enterChapter(number) {
   chapter = number;
   walk = { angle: 0, lift: 0 };
-  setLook(chapters[chapter].dataset.start);
+  play(chapters[chapter].dataset.start);
 }
 
 const limit = (value, least, most) => Math.min(most, Math.max(least, value));
@@ -95,7 +95,7 @@ async function start() {
   await loadThree();
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   stage = new Stage(show.querySelector('canvas'), { calm, onGiveUp: () => show.classList.remove('live') });
-  setLook(chapters[0].dataset.start);
+  play(chapters[0].dataset.start);
   fitWindow();
   connectControls();
   addEventListener('scroll', followScroll, { passive: true });

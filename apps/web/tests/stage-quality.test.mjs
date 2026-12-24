@@ -1,7 +1,7 @@
 // The 3D stage asks less of slow devices: fewer pixels, then no gliding, then the still picture.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { FIRST_STILL_STEP, Quality, STEPS, drawsWithoutGraphicsCard } from '../site/stage/quality.mjs';
+import { FIRST_STILL_STEP, LIGHTEST_GLIDING_STEP, Quality, STEPS, drawsWithoutGraphicsCard, firstStep } from '../site/stage/quality.mjs';
 
 function draw(quality, milliseconds, frames = 60) {
   for (let i = 0; i < frames && !quality.pictureOnly; i++) quality.frameTook(milliseconds);
@@ -20,11 +20,24 @@ test('a steady 30 frames a second lowers the sharpness but keeps the movement', 
   assert.equal(quality.step, FIRST_STILL_STEP - 1);
 });
 
-test('a slow device stops gliding within 12 frames and stays there', () => {
-  const quality = draw(new Quality(), 80, 12);
+test('a slow device stops gliding within 20 frames and stays there', () => {
+  const quality = draw(new Quality(), 80, 20);
   assert.equal(quality.glides, false);
   assert.equal(draw(quality, 80).step, FIRST_STILL_STEP);
   assert.equal(draw(quality, 33).step, FIRST_STILL_STEP);
+});
+
+test('without a graphics card the stage still glides, until its frames turn out slow', () => {
+  const rendererName = 'ANGLE (Microsoft, Microsoft Basic Render Driver)';
+  const step = firstStep({ calm: false, rendererName });
+  assert.equal(step, LIGHTEST_GLIDING_STEP);
+  assert.ok(draw(new Quality(step), 17).glides);
+  assert.ok(!draw(new Quality(step), 60).glides);
+});
+
+test('visitors who asked for less motion get no gliding', () => {
+  assert.equal(firstStep({ calm: true, rendererName: 'Apple GPU' }), FIRST_STILL_STEP);
+  assert.equal(firstStep({ calm: false, rendererName: 'Apple GPU' }), 0);
 });
 
 test('a device that needs a quarter second for one frame gets the picture', () => {

@@ -2,7 +2,7 @@
 // so a page that stands still costs nothing: an always-moving background made the old page lag.
 import { GROUPS } from './looks.mjs';
 import { addBackstage } from './backstage.mjs';
-import { FIRST_STILL_STEP, Quality, drawsWithoutGraphicsCard } from './quality.mjs';
+import { Quality, firstStep } from './quality.mjs';
 
 const DECK = { width: 13, height: 1, depth: 7 };
 const EASE_PER_SECOND = 5;      // how fast lamps and camera follow
@@ -198,8 +198,7 @@ export class Stage {
     const sharpScreen = window.devicePixelRatio >= 2;   // smooths thin lines by itself
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !sharpScreen, powerPreference: 'low-power' });
     this.renderer.setClearColor(0x07090F);
-    const startStill = calm || drawsWithoutGraphicsCard(this.rendererName());
-    this.quality = new Quality(startStill ? FIRST_STILL_STEP : 0);
+    this.quality = new Quality(firstStep({ calm, rendererName: this.rendererName() }));
     this.scene = new THREE.Scene();
     this.scene.fog = new THREE.Fog(0x07090F, 22, 48);
     this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
@@ -293,17 +292,22 @@ export class Stage {
 
   resize() {
     const { clientWidth: width, clientHeight: height } = this.canvas;
-    const sharpness = Math.min(window.devicePixelRatio, this.quality.sharpness);
-    const size = [width, height, sharpness].join();
-    if (!width || !height || size === this.size) return;   // phones say "resize" whenever their address bar hides
-    this.size = size;
-    this.narrow = width / height < NARROW;
-    this.renderer.setPixelRatio(sharpness);
+    if (width === this.width && height === this.height) return;   // phones say "resize" whenever their address bar hides
+    this.wake();
+  }
+
+  // Fits the drawing to the window and to how sharp it should be now.
+  fit(sharpness) {
+    const { clientWidth: width, clientHeight: height } = this.canvas;
+    const ratio = Math.min(window.devicePixelRatio, sharpness);
+    if (!width || !height) return;
+    if (width === this.width && height === this.height && ratio === this.renderer.getPixelRatio()) return;
+    Object.assign(this, { width, height, narrow: width / height < NARROW });
+    this.renderer.setPixelRatio(ratio);
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / height;
     const [right, up] = this.narrow ? [0, this.textRoom.under] : [this.textRoom.beside, 0];
     this.camera.setViewOffset(width, height, -right * width, up * height, width, height);
-    this.wake();
   }
 
   wake() {
@@ -316,11 +320,14 @@ export class Stage {
     this.frame = 0;
     const passed = this.last ? time - this.last : 0;   // 0 for the first frame after standing still
     const step = this.glides ? 1 - Math.exp(-EASE_PER_SECOND * Math.min(0.1, (passed || FIRST_FRAME) / 1000)) : 1;
+    this.fit(this.quality.sharpness);
     const lampsMove = this.moveLamps(step, time);
     const cameraMoves = this.moveCamera(step);
+    const moves = lampsMove || cameraMoves;
+    if (!moves) this.fit(this.quality.sharpnessAtRest);   // blur shows in a picture that stands still
     this.renderer.render(this.scene, this.camera);
     if (passed && this.quality.frameTook(passed)) this.changeQuality();
-    if (!this.visible || !(lampsMove || cameraMoves)) return;
+    if (!this.visible || !moves) return;
     this.wake();
     this.last = time;
   }
@@ -328,7 +335,6 @@ export class Stage {
   changeQuality() {
     if (this.quality.pictureOnly) { this.giveUp(); return; }
     if (!this.glides) this.movingUntil = 0;
-    this.resize();
   }
 
   moveLamps(step, time) {
