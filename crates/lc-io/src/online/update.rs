@@ -114,6 +114,8 @@ pub enum Found {
     Newer(Release),
     /// Updates can't be trusted yet: no release key is built in.
     NotSetUp,
+    /// Studio came from the Microsoft Store, which updates it.
+    ByMicrosoftStore,
 }
 
 /// Reads a release list's text and decides, for `running` on `target`.
@@ -151,6 +153,9 @@ pub(crate) fn url_ok(url: &str) -> bool {
 /// # Errors
 /// Offline, or the list is damaged or unsigned.
 pub fn check(running: &str) -> Result<Found, String> {
+    if lc_core::app_package::is_msix() {
+        return Ok(Found::ByMicrosoftStore);
+    }
     if RELEASE_KEYS.is_empty() {
         return Ok(Found::NotSetUp);
     }

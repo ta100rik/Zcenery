@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the Microsoft Store and Windows read about Zcenery Studio (docs/studio.md).
+     build-msix.ps1 fills in the version. Name, Publisher and PublisherDisplayName must be
+     exactly what Partner Center shows under Product identity; these are for testing. -->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap rescap">
+  <Identity
+    Name="Zcenery.ZceneryStudio"
+    Publisher="CN=Zcenery Studio Test"
+    Version="@VERSION@"
+    ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>Zcenery Studio</DisplayName>
+    <PublisherDisplayName>Zcenery</PublisherDisplayName>
+    <Logo>Images\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <!-- Windows 10 version 2004 and newer. -->
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="en-US" />
+    <Resource Language="nl-NL" />
+  </Resources>
+  <Applications>
+    <Application Id="ZceneryStudio" Executable="zcenery-studio.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="Zcenery Studio"
+        Description="Plan and program light shows: the line-up, scenes and the 3D stage"
+        BackgroundColor="transparent"
+        Square150x150Logo="Images\Square150x150Logo.png"
+        Square44x44Logo="Images\Square44x44Logo.png" />
+    </Application>
+  </Applications>
+  <Capabilities>
+    <!-- A normal desktop program. -->
+    <rescap:Capability Name="runFullTrust" />
+    <!-- Only for writing a USB stick or SD card: Studio starts a second copy of itself as
+         administrator, after Windows asks the person (D186). -->
+    <rescap:Capability Name="allowElevation" />
+  </Capabilities>
+</Package>
