@@ -28,7 +28,7 @@ fn only_walk_in(engine: &Engine) -> bool {
 fn bare() -> Engine {
     Engine::new(Show {
         lineup: lc_model::Lineup::default(),
-        ..Show::example()
+        ..crate::generic_example()
     })
 }
 

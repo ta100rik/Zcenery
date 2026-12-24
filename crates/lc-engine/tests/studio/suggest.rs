@@ -10,7 +10,7 @@ fn energy_follows_the_bpm() {
 
 #[test]
 fn a_starter_scene_lights_every_group_once_d215() {
-    let engine = Engine::new(Show::example());
+    let engine = Engine::new(crate::generic_example());
     let scene = engine.suggest_scene(0, 0, Energy::High).unwrap();
     assert_eq!(scene.trig, Trigger::Go);
     assert!(!scene.group_values.is_empty());
@@ -53,7 +53,7 @@ fn a_starter_scene_lights_every_group_once_d215() {
 
 #[test]
 fn songs_without_scenes_get_one_and_undo_takes_them_back_d215() {
-    let mut engine = Engine::new(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
     engine.show.lineup.artists[0].songs.push(Song::new("Empty"));
     let before = engine.show.lineup.clone();
     assert_eq!(engine.suggest_missing(), 1);

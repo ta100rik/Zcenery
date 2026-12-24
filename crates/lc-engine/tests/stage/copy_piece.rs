@@ -5,7 +5,7 @@ use lc_model::{PieceKind, TrussSide};
 
 /// The example show's truss "p1", with one of its fixtures on a leg, turned and coloured.
 fn truss_with_fixtures() -> Engine {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     let first = engine
         .show
         .fixtures
@@ -75,7 +75,7 @@ fn one_undo_takes_the_whole_copy_away() {
 
 #[test]
 fn a_piece_without_fixtures_is_copied_alone() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     let deck = engine.add_piece(PieceKind::Deck, 0.0, 0.0);
     let fixture_count = engine.show.fixtures.len();
     let copy = engine.copy_piece_with_fixtures(&deck).unwrap();
@@ -86,7 +86,7 @@ fn a_piece_without_fixtures_is_copied_alone() {
 
 #[test]
 fn a_copied_truss_stands_a_metre_away_not_on_top() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     let original = engine.show.piece("p1").unwrap().clone();
     let copy = engine.copy_piece_with_fixtures("p1").unwrap();
     let copied = engine.show.piece(&copy).unwrap();
@@ -96,7 +96,7 @@ fn a_copied_truss_stands_a_metre_away_not_on_top() {
 
 #[test]
 fn pasting_again_never_puts_a_truss_on_top_of_another() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     let mut last = "p1".to_owned();
     for _ in 0..3 {
         last = engine.copy_piece_with_fixtures(&last).unwrap();

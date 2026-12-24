@@ -4,7 +4,7 @@ use super::*;
 
 #[test]
 fn scenery_and_patch() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     let id = engine
         .add_fixture("spot", Place::Truss("p1".into()))
         .unwrap();
@@ -38,7 +38,7 @@ fn scenery_and_patch() {
 
 #[test]
 fn rig_check_lights_one_fixture_at_a_time() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     play(&mut engine);
     engine.programmer.selection = vec![201, 202];
     engine.check_start();
@@ -65,7 +65,7 @@ fn rig_check_lights_one_fixture_at_a_time() {
 /// typed in metres, to the centimetre.
 #[test]
 fn a_floor_fixture_stays_down_and_sizes_are_typed() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     let truss = engine
         .show
         .scenery
@@ -102,7 +102,7 @@ fn a_floor_fixture_stays_down_and_sizes_are_typed() {
 
 #[test]
 fn the_room_has_a_size_and_pieces_copy_and_line_up() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     // A smaller room pulls everything inside it and under its roof.
     engine.set_room(8.0, 6.0, 3.0);
     let room = engine.show.room;
@@ -155,7 +155,7 @@ fn the_room_has_a_size_and_pieces_copy_and_line_up() {
 
 #[test]
 fn ready_stages_mirror_spread_warnings_and_stage_undo() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     engine.now = 100.0;
     let hanging_before = engine
         .show
@@ -270,7 +270,7 @@ fn ready_stages_mirror_spread_warnings_and_stage_undo() {
 
 #[test]
 fn eight_of_one_fixture_hang_evenly_with_addresses_in_a_row() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     let truss = engine.add_piece(lc_model::PieceKind::Truss, 0.0, 2.0);
     let groups = engine.show.groups.len();
     let fixtures = engine.show.fixtures.len();
@@ -315,7 +315,7 @@ fn eight_of_one_fixture_hang_evenly_with_addresses_in_a_row() {
 
 #[test]
 fn a_fixture_keeps_its_own_colour_and_notes() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     let id = engine.show.fixtures[0].id;
     let other = engine.show.fixtures[1].id;
     engine.tag_fixtures(&[id, other], Some([239, 68, 68]));
@@ -346,7 +346,7 @@ fn drag_piece(engine: &mut Engine, id: &str, x: f64, z: f64) {
 
 #[test]
 fn a_piece_dragged_to_a_wall_stands_flush_against_it_and_never_sticks_out() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     engine.show.scenery.clear();
     engine.show.fixtures.clear();
     engine.set_room(12.0, 8.0, 6.0);
@@ -391,7 +391,7 @@ fn a_piece_dragged_to_a_wall_stands_flush_against_it_and_never_sticks_out() {
 
 #[test]
 fn a_quarter_metre_step_on_the_truss_height_adds_exactly_a_quarter_metre() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     let truss = engine.add_piece(lc_model::PieceKind::Truss, 0.0, 0.0);
     engine.set_piece_size(&truss, 2, 5.2);
     engine.size_piece(&truss, 2, 0.25);
@@ -405,7 +405,7 @@ fn a_quarter_metre_step_on_the_truss_height_adds_exactly_a_quarter_metre() {
 
 #[test]
 fn a_smaller_room_shrinks_the_stage_with_it_and_one_undo_brings_both_back() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     let before = engine.show.clone();
     let room = before.room;
     // Half as wide, as deep as before.
@@ -452,7 +452,7 @@ fn a_smaller_room_shrinks_the_stage_with_it_and_one_undo_brings_both_back() {
 /// show uses it; one undo brings it back.
 #[test]
 fn a_type_still_in_use_stays_in_my_fixtures() {
-    let mut engine = Engine::new(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
     let real = lc_model::open_fixture_library::catalogue()
         .iter()
         .find(|real| real.key == "robe/robin-600e-spot")
@@ -477,7 +477,7 @@ fn a_type_still_in_use_stays_in_my_fixtures() {
 /// channels, a fixture that would overlap moves to a free address, and scenes keep it.
 #[test]
 fn fixtures_change_to_another_dmx_mode_together() {
-    let mut engine = Engine::new(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
     let real = lc_model::open_fixture_library::catalogue()
         .iter()
         .find(|real| real.key == "robe/robin-600e-spot")
@@ -504,7 +504,7 @@ fn fixtures_change_to_another_dmx_mode_together() {
 /// level; a moving head is left alone (it is aimed by pan and tilt in scenes).
 #[test]
 fn a_fixed_light_is_tilted_by_hand_and_a_moving_head_is_not() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     let par = engine
         .show
         .fixtures
@@ -547,7 +547,7 @@ fn a_fixed_light_is_tilted_by_hand_and_a_moving_head_is_not() {
 #[test]
 fn fixtures_pieces_artists_and_songs_are_renamed_and_undo_brings_the_old_name_back() {
     use crate::Named;
-    let mut engine = Engine::new(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
     let first_piece = engine.show.scenery[0].kind;
     let cases = [
         Named::Fixture(201),
@@ -569,4 +569,55 @@ fn fixtures_pieces_artists_and_songs_are_renamed_and_undo_brings_the_old_name_ba
     assert_eq!(back.scenery[0].kind, first_piece);
     engine.rename(Named::Song(9, 9), "Nowhere");
     assert!(engine.message_is_error, "no such song");
+}
+
+#[test]
+fn generic_spots_become_real_ones_in_place_and_keep_their_scenes() {
+    let mut engine = Engine::new(crate::generic_example());
+    let spots: Vec<u32> = engine
+        .show
+        .fixtures
+        .iter()
+        .filter(|f| f.kind == "spot")
+        .map(|f| f.id)
+        .collect();
+    let starter = lc_model::starters()
+        .into_iter()
+        .find(|s| s.fixture.look == "spot")
+        .unwrap();
+    let before = engine.show.fixture(spots[0]).unwrap().clone();
+    engine.make_real(&spots, starter.fixture, starter.mode);
+    let after = engine.show.fixture(spots[0]).unwrap();
+    assert!(engine.show.fixture_type(&after.kind).unwrap().ofl);
+    assert_eq!(
+        (after.x, after.truss.clone()),
+        (before.x, before.truss.clone())
+    );
+    assert_eq!(
+        engine.show.all_groups()[1].1,
+        spots,
+        "still the Spots group"
+    );
+    for id in &spots {
+        let fixture = engine.show.fixture(*id).unwrap();
+        let footprint = engine.show.footprint(fixture);
+        assert!(
+            engine
+                .show
+                .clash(Some(*id), fixture.universe, fixture.addr, footprint)
+                .is_none()
+        );
+    }
+}
+
+#[test]
+fn a_new_fixture_never_takes_the_number_of_a_swapped_one() {
+    // The example's pars (401-404) are real ones now; a generic par must not be 401 again.
+    let mut engine = Engine::new(Show::example());
+    engine.add_fixture("par", Place::Floor(0.0, 0.0));
+    let mut ids: Vec<u32> = engine.show.fixtures.iter().map(|f| f.id).collect();
+    let count = ids.len();
+    ids.sort_unstable();
+    ids.dedup();
+    assert_eq!(ids.len(), count, "two fixtures share a number");
 }

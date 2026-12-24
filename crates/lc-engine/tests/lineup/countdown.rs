@@ -1,9 +1,8 @@
 use super::*;
-use lc_model::Show;
 
 #[test]
 fn the_clock_counts_down_the_song_and_the_set() {
-    let mut engine = Engine::new(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
     assert_eq!(
         engine.countdown().next,
         Some((0, 0)),

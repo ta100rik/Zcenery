@@ -6,7 +6,7 @@ use super::*;
 fn new_effects_circle_and_twinkle() {
     let lib = lc_model::effect_library();
     let get = |n: &str| lib.iter().find(|(index, _)| *index == n).unwrap().1.clone();
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     engine.programmer_effect("Circle", &get("Circle"), &[101]);
     let mut pans = vec![];
     let mut tilts = vec![];
@@ -21,7 +21,7 @@ fn new_effects_circle_and_twinkle() {
         pans.len() > 3 && tilts.len() > 3,
         "a circle moves pan and tilt"
     );
-    let mut engine = Engine::new(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
     engine.programmer_effect("Twinkle", &get("Twinkle"), &[201, 202, 203]);
     engine.tick(10.0);
     let dims: Vec<f64> = [201, 202, 203].map(|id| dim(&engine, id)).to_vec();
@@ -41,7 +41,7 @@ fn dim_to_zero_is_a_light_out_even_with_an_effect() {
         .find(|(index, _)| *index == "Twinkle")
         .unwrap()
         .clone();
-    let mut engine = Engine::new(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
     let ids = [201, 202, 203];
     engine.programmer_effect("Twinkle", &fx, &ids);
     engine.tick(10.0);
@@ -68,7 +68,7 @@ fn dim_to_zero_is_a_light_out_even_with_an_effect() {
 #[test]
 fn effect_presets_by_kind() {
     use lc_model::{EffectKind, effect_library};
-    let mut engine = Engine::new(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
     // Every kind has presets to pick from.
     for index in EffectKind::ALL {
         assert!(
@@ -108,7 +108,7 @@ fn effect_presets_by_kind() {
 
 #[test]
 fn every_running_effect_can_be_stopped() {
-    let mut engine = Engine::new(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
     let (wave, fx) = lc_model::effect_library()
         .into_iter()
         .find(|(n, _)| *n == "Wave")
@@ -132,7 +132,7 @@ fn every_running_effect_can_be_stopped() {
 #[test]
 fn tapping_sets_the_tempo_and_the_effects_follow() {
     let lib = lc_model::effect_library();
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     engine.programmer_effect("Circle", &lib[0].1, &[101]);
     let rate = engine
         .programmer
@@ -192,7 +192,7 @@ fn tapping_sets_the_tempo_and_the_effects_follow() {
 /// Effects stored in a scene follow the tap too (D169), not only the programmer's.
 #[test]
 fn a_scenes_effects_follow_the_tap() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     engine.tick(1.0);
     let before = engine.tempo.effects_clock;
     engine.tick(2.0);
@@ -215,7 +215,7 @@ fn a_scenes_effects_follow_the_tap() {
 #[test]
 fn a_scenes_specials_play_on_go_and_on_their_faders() {
     use lc_model::SpecialKind;
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     play(&mut engine);
     // The lamps that are on; the hazer keeps hazing.
     let haze = |id: &u32| {
@@ -305,7 +305,7 @@ fn a_scenes_specials_play_on_go_and_on_their_faders() {
 /// rest keep the scene; tap again and the scene is back. The scene itself stays as it was.
 #[test]
 fn a_special_scene_overlays_only_its_fixtures() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     play(&mut engine);
     let lit: Vec<u32> = engine
         .output
@@ -373,7 +373,7 @@ fn a_special_scene_overlays_only_its_fixtures() {
 
 #[test]
 fn a_blackout_special_leaves_only_the_door_lit_d176() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     play(&mut engine);
     let lit: Vec<u32> = engine
         .output

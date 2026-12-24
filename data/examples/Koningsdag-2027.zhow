@@ -643,6 +643,8 @@
                       "base": {
                         "tilt": 35.0
                       },
+                      "grp": "",
+                      "ids": [],
                       "rate": 0.5,
                       "shape": "Sine",
                       "size": 90.0,
@@ -654,6 +656,8 @@
                   {
                     "fx": {
                       "attr": "dim",
+                      "grp": "",
+                      "ids": [],
                       "rate": 1.0,
                       "shape": "Square",
                       "size": 100.0,
@@ -696,6 +700,8 @@
                       "base": {
                         "sat": 100.0
                       },
+                      "grp": "",
+                      "ids": [],
                       "rate": 0.5,
                       "shape": "Square",
                       "size": 180.0,
@@ -743,6 +749,8 @@
                   {
                     "fx": {
                       "attr": "dim",
+                      "grp": "",
+                      "ids": [],
                       "rate": 1.0,
                       "shape": "Sine",
                       "size": 100.0,
@@ -757,6 +765,8 @@
                       "base": {
                         "tilt": 35.0
                       },
+                      "grp": "",
+                      "ids": [],
                       "rate": 0.3,
                       "shape": "Sine",
                       "size": 25.0,
@@ -790,6 +800,8 @@
                   {
                     "fx": {
                       "attr": "dim",
+                      "grp": "",
+                      "ids": [],
                       "rate": 2.13,
                       "shape": "Saw",
                       "size": 100.0,
@@ -846,6 +858,8 @@
                   {
                     "fx": {
                       "attr": "dim",
+                      "grp": "",
+                      "ids": [],
                       "rate": 0.25,
                       "shape": "Sine",
                       "size": 100.0,
@@ -878,6 +892,8 @@
                   {
                     "fx": {
                       "attr": "tilt",
+                      "grp": "",
+                      "ids": [],
                       "rate": 0.25,
                       "shape": "Bounce",
                       "size": 40.0,
@@ -889,6 +905,8 @@
                   {
                     "fx": {
                       "attr": "dim",
+                      "grp": "",
+                      "ids": [],
                       "rate": 2.03,
                       "shape": "Saw",
                       "size": 100.0,
@@ -938,6 +956,8 @@
                       "base": {
                         "sat": 100.0
                       },
+                      "grp": "",
+                      "ids": [],
                       "rate": 0.15,
                       "shape": "Sine",
                       "size": 180.0,
@@ -952,6 +972,8 @@
                       "base": {
                         "tilt": 35.0
                       },
+                      "grp": "",
+                      "ids": [],
                       "rate": 1.0,
                       "shape": "Sine",
                       "size": 90.0,
@@ -963,6 +985,8 @@
                   {
                     "fx": {
                       "attr": "dim",
+                      "grp": "",
+                      "ids": [],
                       "rate": 8.0,
                       "shape": "Square",
                       "size": 100.0,
@@ -1014,6 +1038,8 @@
                         "hue": 205.0,
                         "sat": 100.0
                       },
+                      "grp": "",
+                      "ids": [],
                       "rate": 0.2,
                       "shape": "Sine",
                       "size": 35.0,
@@ -1028,6 +1054,8 @@
                       "base": {
                         "tilt": 35.0
                       },
+                      "grp": "",
+                      "ids": [],
                       "rate": 0.15,
                       "shape": "Sine",
                       "size": 50.0,
@@ -1078,6 +1106,8 @@
                         "hue": 22.0,
                         "sat": 100.0
                       },
+                      "grp": "",
+                      "ids": [],
                       "rate": 7.0,
                       "shape": "Random",
                       "size": 100.0,
@@ -1092,6 +1122,8 @@
                       "base": {
                         "tilt": 35.0
                       },
+                      "grp": "",
+                      "ids": [],
                       "rate": 6.0,
                       "shape": "Random",
                       "size": 6.0,
@@ -1103,6 +1135,8 @@
                   {
                     "fx": {
                       "attr": "dim",
+                      "grp": "",
+                      "ids": [],
                       "rate": 1.5,
                       "shape": "Pulse",
                       "size": 100.0,
@@ -1145,7 +1179,7 @@
       "name": "Spot 1",
       "t": -6.05,
       "truss": "p1",
-      "type": "spot",
+      "type": "ofl1",
       "u": 1,
       "x": 0.0,
       "z": 0.0
@@ -1156,167 +1190,167 @@
       "name": "Wash 1",
       "t": -4.949999999999999,
       "truss": "p1",
-      "type": "wash",
+      "type": "ofl2",
       "u": 2,
       "x": 0.0,
       "z": 0.0
     },
     {
-      "addr": 8,
+      "addr": 14,
       "id": 102,
       "name": "Spot 2",
       "t": -3.8499999999999996,
       "truss": "p1",
-      "type": "spot",
+      "type": "ofl1",
       "u": 1,
       "x": 0.0,
       "z": 0.0
     },
     {
-      "addr": 8,
+      "addr": 15,
       "id": 202,
       "name": "Wash 2",
       "t": -2.7499999999999996,
       "truss": "p1",
-      "type": "wash",
+      "type": "ofl2",
       "u": 2,
       "x": 0.0,
       "z": 0.0
     },
     {
-      "addr": 15,
+      "addr": 27,
       "id": 103,
       "name": "Spot 3",
       "t": -1.6499999999999995,
       "truss": "p1",
-      "type": "spot",
+      "type": "ofl1",
       "u": 1,
       "x": 0.0,
       "z": 0.0
     },
     {
-      "addr": 15,
+      "addr": 29,
       "id": 203,
       "name": "Wash 3",
       "t": -0.5499999999999994,
       "truss": "p1",
-      "type": "wash",
+      "type": "ofl2",
       "u": 2,
       "x": 0.0,
       "z": 0.0
     },
     {
-      "addr": 22,
+      "addr": 40,
       "id": 104,
       "name": "Spot 4",
       "t": 0.5500000000000007,
       "truss": "p1",
-      "type": "spot",
+      "type": "ofl1",
       "u": 1,
-      "x": 0.0,
-      "z": 0.0
-    },
-    {
-      "addr": 22,
-      "id": 204,
-      "name": "Wash 4",
-      "t": 1.6500000000000008,
-      "truss": "p1",
-      "type": "wash",
-      "u": 2,
-      "x": 0.0,
-      "z": 0.0
-    },
-    {
-      "addr": 29,
-      "id": 105,
-      "name": "Spot 5",
-      "t": 2.750000000000001,
-      "truss": "p1",
-      "type": "spot",
-      "u": 1,
-      "x": 0.0,
-      "z": 0.0
-    },
-    {
-      "addr": 29,
-      "id": 205,
-      "name": "Wash 5",
-      "t": 3.850000000000001,
-      "truss": "p1",
-      "type": "wash",
-      "u": 2,
-      "x": 0.0,
-      "z": 0.0
-    },
-    {
-      "addr": 36,
-      "id": 106,
-      "name": "Spot 6",
-      "t": 4.950000000000001,
-      "truss": "p1",
-      "type": "spot",
-      "u": 1,
-      "x": 0.0,
-      "z": 0.0
-    },
-    {
-      "addr": 36,
-      "id": 206,
-      "name": "Wash 6",
-      "t": 6.050000000000001,
-      "truss": "p1",
-      "type": "wash",
-      "u": 2,
       "x": 0.0,
       "z": 0.0
     },
     {
       "addr": 43,
+      "id": 204,
+      "name": "Wash 4",
+      "t": 1.6500000000000008,
+      "truss": "p1",
+      "type": "ofl2",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 53,
+      "id": 105,
+      "name": "Spot 5",
+      "t": 2.750000000000001,
+      "truss": "p1",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 57,
+      "id": 205,
+      "name": "Wash 5",
+      "t": 3.850000000000001,
+      "truss": "p1",
+      "type": "ofl2",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 66,
+      "id": 106,
+      "name": "Spot 6",
+      "t": 4.950000000000001,
+      "truss": "p1",
+      "type": "ofl1",
+      "u": 1,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 71,
+      "id": 206,
+      "name": "Wash 6",
+      "t": 6.050000000000001,
+      "truss": "p1",
+      "type": "ofl2",
+      "u": 2,
+      "x": 0.0,
+      "z": 0.0
+    },
+    {
+      "addr": 79,
       "id": 401,
       "name": "LED par 1",
       "t": -3.3,
       "truss": "p4",
-      "type": "par",
+      "type": "ofl4",
       "u": 1,
       "x": 0.0,
       "z": 0.0
     },
     {
-      "addr": 47,
+      "addr": 85,
       "id": 402,
       "name": "LED par 2",
       "t": -1.1,
       "truss": "p4",
-      "type": "par",
+      "type": "ofl4",
       "u": 1,
       "x": 0.0,
       "z": 0.0
     },
     {
-      "addr": 51,
+      "addr": 91,
       "id": 403,
       "name": "LED par 3",
       "t": 1.1,
       "truss": "p4",
-      "type": "par",
+      "type": "ofl4",
       "u": 1,
       "x": 0.0,
       "z": 0.0
     },
     {
-      "addr": 55,
+      "addr": 97,
       "id": 404,
       "name": "LED par 4",
       "t": 3.3,
       "truss": "p4",
-      "type": "par",
+      "type": "ofl4",
       "u": 1,
       "x": 0.0,
       "z": 0.0
     },
     {
-      "addr": 59,
+      "addr": 103,
       "id": 1101,
       "name": "Hazer 1",
       "t": 0.0,
@@ -1327,23 +1361,23 @@
       "z": -4.2
     },
     {
-      "addr": 60,
+      "addr": 104,
       "id": 301,
       "name": "Beam 1",
       "t": 0.0,
       "truss": null,
-      "type": "beam",
+      "type": "ofl3",
       "u": 1,
       "x": -4.0,
       "z": -2.2
     },
     {
-      "addr": 66,
+      "addr": 119,
       "id": 302,
       "name": "Beam 2",
       "t": 0.0,
       "truss": null,
-      "type": "beam",
+      "type": "ofl3",
       "u": 1,
       "x": 4.0,
       "z": -2.2
@@ -1421,7 +1455,279 @@
       "z": 2.8
     }
   ],
-  "types": {},
+  "types": {
+    "ofl1": {
+      "base": 1301,
+      "c": "Moving heads",
+      "ch": 13,
+      "col": 1,
+      "deg": 17.0,
+      "fixed": [
+        [
+          4,
+          128
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "flash": 0,
+      "floor": 0,
+      "haze": 0,
+      "look": "spot",
+      "maker": "Showtec",
+      "map": "PTpt-KSD-----",
+      "mode": "13ch",
+      "modes": [
+        [
+          "13ch",
+          13,
+          "PTpt-KSD-----",
+          [
+            [
+              4,
+              128
+            ],
+            [
+              6,
+              4
+            ]
+          ]
+        ],
+        [
+          "8ch",
+          8,
+          "PTKSD---",
+          [
+            [
+              3,
+              4
+            ]
+          ]
+        ]
+      ],
+      "n": "Phantom 50 LED Spot",
+      "ofl": 1,
+      "pt": 1,
+      "range": [
+        540.0,
+        270.0
+      ],
+      "u": 1,
+      "w": 400.0,
+      "wheel": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          10,
+          57,
+          100
+        ],
+        [
+          17,
+          298,
+          100
+        ],
+        [
+          24,
+          120,
+          99
+        ],
+        [
+          31,
+          351,
+          80
+        ],
+        [
+          38,
+          218,
+          100
+        ],
+        [
+          45,
+          120,
+          99
+        ],
+        [
+          52,
+          18,
+          94
+        ],
+        [
+          60,
+          243,
+          84
+        ]
+      ],
+      "zoom": 0
+    },
+    "ofl2": {
+      "ang": 1.5,
+      "base": 1401,
+      "c": "Moving heads",
+      "ch": 14,
+      "col": 1,
+      "fixed": [
+        [
+          0,
+          20
+        ]
+      ],
+      "flash": 0,
+      "floor": 0,
+      "haze": 0,
+      "look": "wash",
+      "maker": "Martin",
+      "map": "SDZPpTt--RGBW-",
+      "mode": "std",
+      "modes": [
+        [
+          "std",
+          14,
+          "SDZPpTt--RGBW-",
+          [
+            [
+              0,
+              20
+            ]
+          ]
+        ],
+        [
+          "ext",
+          25,
+          "SDZPpTt--RGBW------SD-RGB",
+          [
+            [
+              0,
+              20
+            ],
+            [
+              19,
+              20
+            ]
+          ]
+        ]
+      ],
+      "n": "MAC Aura",
+      "ofl": 1,
+      "pt": 1,
+      "range": [
+        540.0,
+        232.0
+      ],
+      "u": 2,
+      "w": 350.0,
+      "zoom": 1
+    },
+    "ofl3": {
+      "ang": 1.0,
+      "base": 1501,
+      "c": "Moving heads",
+      "ch": 15,
+      "col": 1,
+      "flash": 0,
+      "floor": 0,
+      "haze": 0,
+      "look": "beam",
+      "maker": "Robe",
+      "map": "PpTt---RGBW--ZD",
+      "mode": "2-8bitRGBW",
+      "modes": [
+        [
+          "1-16bitRGBW",
+          22,
+          "PpTt---R-G-B-W---ZzSDd",
+          [
+            [
+              19,
+              32
+            ]
+          ]
+        ],
+        [
+          "2-8bitRGBW",
+          15,
+          "PpTt---RGBW--ZD",
+          []
+        ],
+        [
+          "1-16bitCMY",
+          22,
+          "PpTt---C-M-Y-----ZzSDd",
+          [
+            [
+              19,
+              32
+            ]
+          ]
+        ],
+        [
+          "2-8bitCMY",
+          16,
+          "PpTt---CMY---ZSD",
+          [
+            [
+              14,
+              32
+            ]
+          ]
+        ]
+      ],
+      "n": "Robin LEDBeam 150",
+      "ofl": 1,
+      "pt": 1,
+      "range": [
+        450.0,
+        228.0
+      ],
+      "w": 300.0,
+      "zoom": 1
+    },
+    "ofl4": {
+      "aim": 30.0,
+      "ang": 1.0,
+      "base": 1601,
+      "c": "Static",
+      "ch": 6,
+      "col": 1,
+      "flash": 0,
+      "floor": 0,
+      "haze": 0,
+      "look": "par",
+      "maker": "Chauvet DJ",
+      "map": "DRGB--",
+      "mode": "6ch",
+      "modes": [
+        [
+          "11ch",
+          11,
+          "DRGB------Z",
+          []
+        ],
+        [
+          "6ch",
+          6,
+          "DRGB--",
+          []
+        ],
+        [
+          "5ch",
+          5,
+          "RGB-Z",
+          []
+        ]
+      ],
+      "n": "SlimPAR Pro QZ12",
+      "ofl": 1,
+      "pt": 0,
+      "w": 150.0,
+      "zoom": 1
+    }
+  },
   "version": 1,
   "walk": {
     "ids": [

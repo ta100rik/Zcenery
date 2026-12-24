@@ -418,3 +418,11 @@ impl Engine {
 #[cfg(test)]
 #[path = "../tests/lib/mod.rs"]
 mod tests;
+
+/// Koningsdag-2027 as it was with the generic fixtures (spot, wash, par, beam), before the
+/// example got real ones (24 Dec 2026): the engine tests count on its known channels.
+#[cfg(test)]
+pub(crate) fn generic_example() -> lc_model::Show {
+    lc_model::Show::open(include_str!("../tests/data/koningsdag-generic.zhow"))
+        .expect("the test show opens")
+}

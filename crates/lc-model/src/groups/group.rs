@@ -27,13 +27,26 @@ impl Show {
                 .map(|fixture| fixture.id)
                 .collect::<Vec<_>>()
         };
+        // A real fixture counts as the kind it looks like: a real spot is one of the Spots.
+        let looks_like = |fixture: &Fixture, kind: &str| {
+            self.fixture_type(&fixture.kind)
+                .map_or(fixture.kind == kind, |kind_type| {
+                    kind_type.look_key(&fixture.kind) == kind
+                })
+        };
         let mut groups = vec![
             ("All".to_owned(), pick(&|_| true)),
-            ("Spots".to_owned(), pick(&|fixture| fixture.kind == "spot")),
-            ("Washes".to_owned(), pick(&|fixture| fixture.kind == "wash")),
+            (
+                "Spots".to_owned(),
+                pick(&|fixture| looks_like(fixture, "spot")),
+            ),
+            (
+                "Washes".to_owned(),
+                pick(&|fixture| looks_like(fixture, "wash")),
+            ),
             (
                 "Front pars".to_owned(),
-                pick(&|fixture| fixture.kind == "par"),
+                pick(&|fixture| looks_like(fixture, "par")),
             ),
             ("Odd".to_owned(), pick(&|fixture| fixture.id % 2 == 1)),
             ("Even".to_owned(), pick(&|fixture| fixture.id % 2 == 0)),

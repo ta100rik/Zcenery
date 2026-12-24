@@ -3,7 +3,7 @@ use super::*;
 /// Koningsdag with every fixture on its truss's circuit, as by default (the example
 /// itself splits the back truss over two, SCRUM-53).
 fn by_truss() -> Show {
-    let mut show = Show::example();
+    let mut show = crate::generic_example();
     show.power.circuits.clear();
     show
 }
@@ -108,18 +108,18 @@ fn moving_fixtures_and_breakers_changes_the_plan_d183() {
 
 #[test]
 fn a_small_rig_needs_one_plug_and_a_huge_one_more_supplies_d183() {
-    let mut show = Show::example();
+    let mut show = crate::generic_example();
     show.fixtures.truncate(2);
     let plan = Engine::new(show).power_plan();
     assert_eq!(plan.supply, Supply::Single(16.0));
-    let mut engine = Engine::new(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
     engine.set_type_watts("spot", Some(20_000.0));
     assert_eq!(engine.power_plan().supply, Supply::TooMuch);
 }
 
 #[test]
 fn dmx_counts_channels_and_finds_overlaps_and_addresses_past_512_d183() {
-    let mut engine = Engine::new(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
     let plan = engine.dmx_plan();
     let one = plan.iter().find(|universe| universe.universe == 1).unwrap();
     assert!(one.overlaps.is_empty() && one.beyond.is_empty());

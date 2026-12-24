@@ -227,6 +227,19 @@ impl Engine {
         key
     }
 
+    /// Makes generic fixtures real ones (Zyad, 24 Dec: real lights in his older shows too):
+    /// the real type joins My fixtures in DMX mode `mode`, and the fixtures are swapped
+    /// for it, keeping their place and scenes.
+    pub fn make_real(
+        &mut self,
+        ids: &[u32],
+        real: &lc_model::open_fixture_library::CatalogueFixture,
+        mode: usize,
+    ) {
+        let key = self.add_real(real, mode);
+        self.swap_type(ids, &key);
+    }
+
     /// Puts fixtures of one real type in another of its DMX modes (Zyad, 24 Dec). They
     /// become that mode's type, which is made once; scenes keep what the fixtures do,
     /// and a fixture whose new footprint overlaps another moves to the next free address,

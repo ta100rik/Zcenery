@@ -236,7 +236,7 @@ fn the_wing_plays_the_scenes_of_the_song() {
 /// A scene copies into another artist's song (D121), as it was.
 #[test]
 fn a_scene_copies_into_another_song() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     let washes = engine.group_fixture_ids("Washes", None);
     engine.scene_edit(0, 0, None);
     engine.set_attr(&washes, Attribute::Dim, 70.0);
@@ -255,7 +255,7 @@ fn a_scene_copies_into_another_song() {
 /// Store, Update and Delete work on the current song's scenes (D119), not on cue lists.
 #[test]
 fn the_keys_store_scenes() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     let washes = engine.group_fixture_ids("Washes", None);
     engine.cue_song(0, 0);
     let n = engine.wing_scenes().len();
@@ -284,7 +284,7 @@ fn the_keys_store_scenes() {
 /// A scene tells what is in it (D123): its colour, that it moves, and the fixtures it lights.
 #[test]
 fn a_scene_tells_what_is_in_it() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     let spots = engine.group_fixture_ids("Spots", None);
     engine.scene_edit(0, 0, None);
     engine.set_attr(&spots, Attribute::Dim, 100.0);
@@ -316,7 +316,7 @@ fn a_scene_tells_what_is_in_it() {
 
 #[test]
 fn line_up_changes_can_be_undone() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     let before = engine.show.lineup.clone();
     let name = before.artists[0].name.clone();
     engine.show.lineup.artists[0].name.push('X');
@@ -339,7 +339,7 @@ fn line_up_changes_can_be_undone() {
 /// The undo history (D194) names each step and goes back to any of them.
 #[test]
 fn the_undo_history_names_steps_and_goes_back_to_one() {
-    let mut engine = Engine::new(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
     let start = engine.show.lineup.clone();
     let renamed = engine.show.lineup.clone();
     engine.show.lineup.artists[0].name.push('X');
