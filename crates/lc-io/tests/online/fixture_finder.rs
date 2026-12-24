@@ -96,10 +96,10 @@ fn the_open_fixture_library_needs_no_account() {
     let dir = temp("ofl");
     let online = online(&dir, false);
     assert!(
-        online.search("lat").0.is_empty(),
+        online.search("lat").hits.is_empty(),
         "words start, not middles"
     );
-    let (hits, errors) = online.search("flat cameo");
+    let Found { hits, errors, .. } = online.search("flat cameo");
     assert!(errors.is_empty(), "{errors:?}");
     assert_eq!(hits.len(), 1);
     assert_eq!(
@@ -123,7 +123,7 @@ fn gdtf_share_with_the_users_own_account_makers_first() {
     assert!(share_user(&dir).is_none(), "a wrong password is not kept");
     online.share_sign_in("zyad", "secret").unwrap();
     assert_eq!(share_user(&dir).as_deref(), Some("zyad"));
-    let (hits, errors) = online.search("acme spot");
+    let Found { hits, errors, .. } = online.search("acme spot");
     assert!(errors.is_empty(), "{errors:?}");
     let order: Vec<_> = hits.iter().map(|hit| (hit.source, hit.by_maker)).collect();
     assert_eq!(
@@ -149,7 +149,7 @@ fn an_ended_gdtf_share_session_signs_in_again() {
     let dir = temp("again");
     let online = online(&dir, true);
     online.share_sign_in("zyad", "secret").unwrap();
-    let (hits, errors) = online.search("spot 300");
+    let Found { hits, errors, .. } = online.search("spot 300");
     assert!(errors.is_empty(), "{errors:?}");
     assert!(hits.iter().any(|hit| hit.source == Source::GdtfShare));
 }
@@ -158,4 +158,21 @@ fn an_ended_gdtf_share_session_signs_in_again() {
 fn keys_become_words() {
     assert_eq!(words("flat-pro-18"), "Flat Pro 18");
     assert_eq!(words("mac-aura-xb"), "Mac Aura Xb");
+}
+
+#[test]
+fn a_model_number_is_found_inside_a_word_and_brands_list_every_fixture() {
+    let dir = temp("brands");
+    let online = online(&dir, false);
+    let found = online.search("18");
+    assert!(
+        found.hits.iter().any(|hit| hit.model == "Flat Pro 18"),
+        "{found:?}"
+    );
+    let (brands, errors) = online.brands();
+    assert!(errors.is_empty(), "{errors:?}");
+    let cameo = brands.iter().find(|brand| brand.name == "Cameo").unwrap();
+    let all = online.brand("cameo");
+    assert_eq!(all.total, cameo.fixtures);
+    assert!(all.hits.iter().all(|hit| hit.maker == "Cameo"));
 }

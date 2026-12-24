@@ -834,7 +834,6 @@ Searches the Open Fixture Library and, when you're signed in, GDTF Share. A fixt
 Searching…	Zoeken…
 Signed in as {}	Ingelogd als {}
 Signing in…	Inloggen…
-The first {}: type more to find fewer	De eerste {}: typ meer om minder te vinden
 User name	Gebruikersnaam
 Monitors	Monitoren
 Found by the console now	Nu door de console gevonden
@@ -1034,7 +1033,6 @@ Online	Online
 Sign in to GDTF Share…	Inloggen bij GDTF Share…
 Tap and hold (or right-click) to rename, refill or delete	Ingedrukt houden (of rechtsklikken) om te hernoemen, opnieuw te vullen of te verwijderen
 This group gets the fixtures selected now	Deze groep krijgt de fixtures die nu geselecteerd zijn
-Type a maker and model above, like: beamz led bar. Open Fixture Library, and GDTF Share once you're signed in.	Typ hierboven een merk en model, zoals: beamz led bar. Open Fixture Library, en GDTF Share zodra je bent ingelogd.
 Use the selection	De selectie gebruiken
 {} now has {}	{} heeft nu {}
 Group the selection	Selectie groeperen
@@ -1066,3 +1064,9 @@ Report "{}"?	"{}" melden?
 Reported: thank you, someone will look at it	Gemeld: dank je, iemand kijkt ernaar
 Sign in first: each person can report a file once.	Log eerst in: iedereen kan een bestand één keer melden.
 For a file that breaks the library rules. It is hidden when a few people report it, until someone looks. Nobody sees who reported it.	Voor een bestand dat de bibliotheekregels breekt. Als een paar mensen het melden, wordt het verborgen tot iemand kijkt. Niemand ziet wie het gemeld heeft.
+Listing the brands…	Merken ophalen…
+Only the Open Fixture Library is searched. GDTF Share has many more fixtures, with a free account:	Alleen de Open Fixture Library is doorzocht. GDTF Share heeft veel meer armaturen, met een gratis account:
+Show every fixture of {}	Toon alle armaturen van {}
+Type a maker and model above, like: beamz led bar. Or pick the brand:	Typ hierboven een merk en model, zoals: beamz led bar. Of kies het merk:
+{} of {} shown: type more to find fewer	{} van {} getoond: typ meer om minder te vinden
+← All brands	← Alle merken

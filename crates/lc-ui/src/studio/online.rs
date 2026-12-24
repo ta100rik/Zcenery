@@ -6,13 +6,16 @@ use std::sync::{Arc, mpsc};
 
 use eframe::egui::{self, RichText, Ui};
 use lc_engine::{Engine, tr, trf};
-use lc_io::online::{self, Fetched, Hit, Online, Source};
+use lc_io::online::{self, Brand, Fetched, Found, Hit, Online, Source};
 
 use crate::App;
 use lc_widgets::theme::{self, AMBER, BRAND, CUE, DIM};
 
+mod brands;
+
 enum Done {
-    Found(Vec<Hit>, Vec<String>),
+    Found(Found),
+    Brands(Vec<Brand>, Vec<String>),
     Got(Hit, Result<Fetched, String>),
     SignedIn(Result<(), String>),
 }
@@ -22,6 +25,12 @@ pub(crate) struct OnlineUi {
     online: Option<Arc<Online>>,
     query: String,
     hits: Vec<Hit>,
+    /// How many matched in all: more than `hits` when only the first are shown.
+    total: usize,
+    /// Every maker in the libraries, once they were listed (Zyad, 24 Dec: browse by brand).
+    brands: Vec<Brand>,
+    /// The maker whose fixtures are shown, when picked from the brands.
+    brand: Option<String>,
     /// What could not be searched, or the last download that went wrong.
     errors: Vec<String>,
     /// Searching, signing in or downloading.
@@ -121,10 +130,15 @@ impl App {
         for done in done {
             self.sui.online.busy = None;
             match done {
-                Done::Found(hits, errors) => {
-                    self.sui.online.hits = hits;
-                    self.sui.online.errors = errors;
+                Done::Found(found) => {
+                    self.sui.online.hits = found.hits;
+                    self.sui.online.total = found.total;
+                    self.sui.online.errors = found.errors;
                     self.sui.online.searched = true;
+                }
+                Done::Brands(brands, errors) => {
+                    self.sui.online.brands = brands;
+                    self.sui.online.errors = errors;
                 }
                 Done::SignedIn(Ok(())) => {
                     self.sui.online.password.clear();
@@ -217,12 +231,7 @@ impl App {
         if self.sui.online.hits.is_empty() {
             return;
         }
-        if self.sui.online.hits.len() >= online::MOST {
-            ui.label(theme::dim(trf(
-                "The first {}: type more to find fewer",
-                &[&online::MOST],
-            )));
-        }
+        how_many_shown(ui, &self.sui.online);
         let busy = self.sui.online.busy.is_some();
         let mut get = None;
         egui::ScrollArea::vertical()
@@ -304,18 +313,24 @@ impl App {
             .clicked();
         if (pressed || search_now || enter_on_a_new_query) && can_search {
             query.clone_into(&mut self.sui.online.query);
+            self.sui.online.brand = None;
             self.search_online(&ctx);
         }
-        if query.is_empty() {
+        self.sign_in_link(ui);
+        if query.is_empty() && self.sui.online.brand.is_none() {
             ui.label(theme::dim(tr(
-                "Type a maker and model above, like: beamz led bar. Open Fixture Library, and GDTF Share once you're signed in.",
+                "Type a maker and model above, like: beamz led bar. Or pick the brand:",
             )));
+            self.online_column_state(ui);
+            self.brand_list(ui, &ctx);
+            return;
         }
+        self.back_to_brands(ui);
         self.online_column_state(ui);
+        how_many_shown(ui, &self.sui.online);
         if let Some(hit) = self.online_column_hits(ui) {
             self.download_fixture(&ctx, hit);
         }
-        self.sign_in_link(ui);
         if is_busy {
             ctx.request_repaint_after(std::time::Duration::from_millis(200));
         }
@@ -357,11 +372,18 @@ impl App {
         to_add
     }
 
-    /// Opens the GDTF Share sign-in while nobody is signed in.
+    /// While nobody is signed in to GDTF Share: says that only the Open Fixture Library is
+    /// searched, so fewer fixtures show, and opens the sign-in (Zyad, 24 Dec: not every
+    /// fixture showed).
     fn sign_in_link(&mut self, ui: &mut Ui) {
         if online::share_user(self.store.root()).is_some() {
             return;
         }
+        ui.label(RichText::new(tr(
+            "Only the Open Fixture Library is searched. GDTF Share has many more fixtures, with a free account:",
+        ))
+        .small()
+        .color(AMBER));
         let sign_in = RichText::new(tr("Sign in to GDTF Share…")).color(CUE);
         if ui.add(egui::Button::new(sign_in).frame(false)).clicked() {
             self.open_dialog(crate::Dialog::Online);
@@ -372,8 +394,7 @@ impl App {
     fn search_online(&mut self, ctx: &egui::Context) {
         let query = self.sui.online.query.clone();
         self.online_job(ctx, tr("Searching…").into(), move |online| {
-            let (hits, errors) = online.search(&query);
-            Done::Found(hits, errors)
+            Done::Found(online.search(&query))
         });
     }
 
@@ -440,5 +461,15 @@ impl App {
         }
         ui.add_space(4.0);
         ui.label(RichText::new(tr("Powered by GDTF")).small().color(DIM));
+    }
+}
+
+/// "60 of 312 shown" when there were more than fit, so nobody thinks that is all.
+fn how_many_shown(ui: &mut Ui, state: &OnlineUi) {
+    if state.total > state.hits.len() {
+        ui.label(theme::dim(trf(
+            "{} of {} shown: type more to find fewer",
+            &[&state.hits.len(), &state.total],
+        )));
     }
 }
