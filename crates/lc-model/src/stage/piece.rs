@@ -96,6 +96,9 @@ pub struct Piece {
     pub height: f64,
     #[serde(default, with = "crate::fixture_types::flag")]
     pub legs: bool,
+    /// The operator's own name for it ("Front truss"); empty = its kind and number.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub name: String,
     /// Parts a newer Zcenery wrote that this one doesn't know: kept as they are, so
     /// saving here doesn't lose them.
     #[serde(flatten)]
@@ -176,6 +179,7 @@ impl Show {
             depth,
             height,
             legs: kind == PieceKind::Truss,
+            name: String::new(),
         });
         id
     }

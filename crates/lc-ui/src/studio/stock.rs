@@ -40,6 +40,8 @@ struct StockTaps {
     delete: Vec<u32>,
     /// One of My fixtures to take out of the library.
     remove_type: Option<String>,
+    /// A fixture in the show was double-clicked: rename it.
+    rename: Option<u32>,
 }
 
 impl App {
@@ -112,6 +114,9 @@ impl App {
         }
         if let Some(key) = taps.remove_type {
             engine.remove_type(&key);
+        }
+        if let Some(id) = taps.rename {
+            self.open_rename(lc_engine::Named::Fixture(id), engine);
         }
         if taps.import_a_file {
             self.scenery_step = SceneryStep::Fixtures;

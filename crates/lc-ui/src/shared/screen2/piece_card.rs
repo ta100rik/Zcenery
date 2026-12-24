@@ -10,7 +10,7 @@ impl App {
     /// in metres (D162), turn, copy and delete.
     pub(super) fn piece_card(&mut self, ui: &mut Ui, engine: &mut Engine, piece: &Piece) {
         card(ui, |ui| {
-            ui.heading(piece.kind.name());
+            ui.heading(piece_title(piece));
             place_row(ui, engine, piece);
             for size in sizes_to_set(piece.kind) {
                 size_row(ui, engine, piece, size);
@@ -155,4 +155,13 @@ fn turn_row(ui: &mut Ui, engine: &mut Engine, piece: &Piece) {
             engine.turn_piece(&piece.id, degrees);
         }
     });
+}
+
+/// What a piece is called on its card: the operator's own name, else its kind.
+fn piece_title(piece: &Piece) -> String {
+    if piece.name.is_empty() {
+        tr(piece.kind.name()).to_owned()
+    } else {
+        piece.name.clone()
+    }
 }

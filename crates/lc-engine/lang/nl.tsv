@@ -292,6 +292,7 @@ Top view · audience side	Bovenaanzicht · kant van het publiek
 Transitions: short runs of scenes between songs	Overgangen: korte reeksen scènes tussen nummers
 Trusses	Trussen
 Two	Twee
+Type a name	Typ een naam
 Type a name first	Typ eerst een naam
 USB stick	USB-stick
 Undo	Undo
@@ -1035,7 +1036,7 @@ This group gets the fixtures selected now	Deze groep krijgt de fixtures die nu g
 Use the selection	De selectie gebruiken
 {} now has {}	{} heeft nu {}
 Group the selection	Selectie groeperen
-Right-click to rename, refill or delete	Rechtsklikken om te hernoemen, opnieuw te vullen of te verwijderen
+Double-click to rename; right-click to rename, refill or delete	Dubbelklik om te hernoemen; rechtsklik om te hernoemen, opnieuw te vullen of te verwijderen
 At once	Tegelijk
 Make them a group	Maak er een groep van
 {} added, patched {} to {}	{} toegevoegd, gepatcht {} tot {}

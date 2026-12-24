@@ -19,6 +19,7 @@ fn piece(id: &str, kind: PieceKind, [x, z]: [f64; 2], [width, depth, height]: [f
         depth,
         height,
         legs: false,
+        name: String::new(),
     }
 }
 
@@ -253,6 +254,7 @@ fn every_scenery_piece_round_trips() {
             depth,
             height,
             legs: false,
+            name: String::new(),
         });
     }
     let text = show.to_json();
@@ -466,6 +468,7 @@ fn trusses_are_named_where_they_hang() {
         depth: 0.3,
         height: 6.0,
         legs: false,
+        name: String::new(),
     };
     let mut show = Show::example();
     show.scenery = vec![

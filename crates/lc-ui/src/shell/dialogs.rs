@@ -30,6 +30,7 @@ impl App {
         let edit = ui.add(
             egui::TextEdit::singleline(&mut self.new_name)
                 .char_limit(30)
+                .hint_text(tr("Type a name"))
                 .desired_width(360.0)
                 .font(theme::head(18.0)),
         );
@@ -43,6 +44,8 @@ impl App {
                 engine.rename(n, &self.new_name);
                 if !engine.message_is_error {
                     self.dialog = None;
+                    // The fixture card's name field shows the new name, not what it held.
+                    self.fixture_text = None;
                 }
             }
             // A group: its fixtures become the selection now on the stage.
@@ -53,11 +56,14 @@ impl App {
             {
                 engine.refill_group(index);
             }
-            if lc_widgets::icons::delete_button(ui, tr("Delete"), 1).clicked() {
+            if n.can_be_deleted_there()
+                && lc_widgets::icons::delete_button(ui, tr("Delete"), 1).clicked()
+            {
                 match n {
                     lc_engine::Named::Palette(index) => engine.delete_palette(index),
                     lc_engine::Named::Preset(index) => engine.delete_preset(index),
                     lc_engine::Named::Group(index) => engine.delete_group(index),
+                    _ => {}
                 }
                 self.dialog = None;
             }

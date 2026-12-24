@@ -91,6 +91,9 @@ fn fixture_row(
         let adds = ui.input(|input| input.modifiers.command || input.modifiers.shift);
         taps.pick = Some((fixture.id, adds));
     }
+    if row.double_clicked() {
+        taps.rename = Some(fixture.id);
+    }
     // The right-click menu works on the same fixtures as the bin.
     row.context_menu(|ui| {
         if icons::delete_item(ui, &delete_tip).clicked() {

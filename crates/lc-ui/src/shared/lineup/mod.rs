@@ -54,6 +54,18 @@ pub(crate) struct FSel {
     pub scene: usize,
 }
 
+impl FSel {
+    /// The name this block has, to rename it; the event and interludes have none here.
+    pub(crate) const fn named(self) -> Option<lc_engine::Named> {
+        match self.level {
+            Lv::Artist => Some(lc_engine::Named::Artist(self.artist)),
+            Lv::Song => Some(lc_engine::Named::Song(self.artist, self.song)),
+            Lv::Scene => Some(lc_engine::Named::Scene(self.artist, self.song, self.scene)),
+            Lv::Zhow | Lv::Interlude => None,
+        }
+    }
+}
+
 /// The line-up page's own state.
 pub(crate) struct LineupUi {
     pub sel: FSel,
