@@ -5,6 +5,7 @@
 //! (`lc-store` for files, `lc-io` for DMX and the fader wing) implement the ports here, and
 //! the screens (`lc-ui`) drive the engine through them.
 
+pub mod app_package;
 mod engine_loop;
 mod ports;
 pub mod wing;

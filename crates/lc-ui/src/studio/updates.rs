@@ -100,11 +100,13 @@ impl App {
         ui.add_space(6.0);
         let state = &self.sui.updates.state;
         let pressed = where_updates_stand(ui, state);
-        let is_busy = matches!(
+        let can_check = !matches!(
             state,
-            UpdateState::Checking(_) | UpdateState::Downloading { .. }
+            UpdateState::Checking(_)
+                | UpdateState::Downloading { .. }
+                | UpdateState::Found(Found::ByMicrosoftStore)
         );
-        if !is_busy && ui.button(tr("Check again")).clicked() {
+        if can_check && ui.button(tr("Check again")).clicked() {
             self.check_updates();
         }
         match pressed {
@@ -169,6 +171,9 @@ fn where_updates_stand(ui: &mut Ui, state: &UpdateState) -> Option<Pressed> {
         }
         UpdateState::Found(Found::UpToDate) => {
             ui.label(RichText::new(tr("✓ This is the newest version")).color(CUE));
+        }
+        UpdateState::Found(Found::ByMicrosoftStore) => {
+            ui.label(tr("The Microsoft Store keeps Studio up to date."));
         }
         UpdateState::Found(Found::NotSetUp) => {
             ui.label(theme::dim(tr(

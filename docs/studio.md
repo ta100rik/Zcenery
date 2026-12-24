@@ -230,6 +230,29 @@ Studio draws with Vulkan, Metal or DirectX where it can and falls back to OpenGL
 when they can't start (older laptops, some Pi setups); `zcenery --opengl` asks for OpenGL
 straight away. The console OS on a Pi 5 is a separate image (D182, `make pi`).
 
+## The Microsoft Store package (MSIX)
+
+The Store signs Studio for free, so people who get it there see no warning. On Windows, with
+Rust (MSVC) and the Windows SDK:
+
+```
+powershell -ExecutionPolicy Bypass -File apps/studio/msix/build-msix.ps1
+```
+
+This makes `target/studio/zcenery-studio_<version>_x64.msix`, unsigned: the Store signs it after
+the upload. What the Store reads is in `apps/studio/msix/AppxManifest.xml`; its Name, Publisher
+and PublisherDisplayName must be the ones Partner Center shows under Product identity.
+
+What is different when Studio runs from an MSIX (`lc_core::app_package::is_msix`):
+
+- **Updates** come from the Store. Studio doesn't look for them itself.
+- **Data** is in `%USERPROFILE%\Zcenery Studio`, because Windows deletes what a Store app wrote in
+  `%APPDATA%` when it is uninstalled. The first start copies the data of a Studio that was
+  installed with the setup program, without the downloads.
+- **Version**: the Store takes no version that starts with 0, so 0.2.4 is 1.2.4.0 there.
+- **Writing a USB stick or SD card** needs the `allowElevation` capability, which Microsoft
+  approves per app: explain in the submission that Studio asks for it only to write a stick.
+
 ## Not signed during the beta
 
 The Mac and Windows installers are not code signed for the beta (the owner's choice, D175),

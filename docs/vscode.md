@@ -46,6 +46,7 @@ The tasks (`.vscode/tasks.json`):
 |---|---|
 | Build everything | `cargo build --workspace` |
 | Studio: build Windows installer | `cargo packager -p lc-studio --release -f nsis`, into `target/studio/` (run *Setup: cargo-packager* once first) |
+| Studio: build Microsoft Store package | `apps/studio/msix/build-msix.ps1`, into `target/studio/` (needs the Windows SDK) |
 | Run: console app | `cargo run -p lc-app` (= `make run`) |
 | Run: Zcenery Studio | `cargo run -p lc-studio` (= `make run-studio`) |
 | Run: website with its server | `npm start` in `apps/server`, on http://localhost:8080 (stop: the bin icon in the terminal) |

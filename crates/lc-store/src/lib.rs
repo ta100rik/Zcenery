@@ -3,7 +3,9 @@
 //!
 //! Internal: `$XDG_DATA_HOME/zcenery` (or `~/.local/share/zcenery`). Zcenery Studio on a Mac
 //! keeps it in `~/Library/Application Support/Zcenery`, on Windows in `%APPDATA%\Zcenery`
-//! (D175). USB stick: a `Zcenery` folder on the first mounted stick under /media or /run/media.
+//! (D175), or in `%USERPROFILE%\Zcenery Studio` when it came from the Microsoft Store, because
+//! Windows deletes a Store app's `%APPDATA%` files with the app. USB stick: a `Zcenery` folder
+//! on the first mounted stick under /media or /run/media.
 
 pub mod history;
 
@@ -11,6 +13,13 @@ use std::path::{Path, PathBuf};
 
 use lc_core::{Place, ShowStore};
 use lc_engine::tr;
+
+/// The data folder of Studio from the Microsoft Store: outside `%APPDATA%`, so the shows
+/// stay when Studio is uninstalled, as they do with the setup program. Not named "Zcenery":
+/// that is what a clone of the source code is called.
+fn msix_data_root(env: impl Fn(&str) -> Option<std::ffi::OsString>) -> Option<PathBuf> {
+    env("USERPROFILE").map(|home| PathBuf::from(home).join("Zcenery Studio"))
+}
 
 /// Where this system keeps an app's own data, by the system's own rules (D175).
 fn data_root(os: &str, env: impl Fn(&str) -> Option<std::ffi::OsString>) -> Option<PathBuf> {
@@ -74,6 +83,38 @@ fn ext(place: &Path) -> String {
         .unwrap_or_default()
 }
 
+/// Downloads that Studio fetches again when it needs them, too big to copy along.
+const DOWNLOADS: [&str; 2] = ["live", "updates"];
+
+/// Copies the data of a Studio from the setup program to a Store Studio's folder, the first
+/// time only: `to` is made at the end, from a finished copy.
+fn copy_data_once(from: &Path, to: &Path) -> std::io::Result<()> {
+    if to.exists() || !from.is_dir() {
+        return Ok(());
+    }
+    let unfinished = to.with_extension("copying");
+    std::fs::remove_dir_all(&unfinished).ok();
+    copy_folder(from, &unfinished, &DOWNLOADS)?;
+    std::fs::rename(unfinished, to)
+}
+
+fn copy_folder(from: &Path, to: &Path, skip: &[&str]) -> std::io::Result<()> {
+    std::fs::create_dir_all(to)?;
+    for entry in std::fs::read_dir(from)? {
+        let entry = entry?;
+        let name = entry.file_name();
+        if skip.iter().any(|skipped| name == *skipped) {
+            continue;
+        }
+        if entry.file_type()?.is_dir() {
+            copy_folder(&entry.path(), &to.join(name), &[])?;
+        } else {
+            std::fs::copy(entry.path(), to.join(name))?;
+        }
+    }
+    Ok(())
+}
+
 /// Files in a folder that `keep` likes, by name.
 fn files(dir: &Path, keep: impl Fn(&Path) -> bool) -> Vec<PathBuf> {
     let mut list: Vec<PathBuf> = std::fs::read_dir(dir)
@@ -107,8 +148,17 @@ impl FileStore {
     /// The console's own storage.
     #[must_use]
     pub fn new() -> Self {
-        let root = data_root(std::env::consts::OS, |name| std::env::var_os(name))
+        let env = |name: &str| std::env::var_os(name);
+        let usual = data_root(std::env::consts::OS, env)
             .unwrap_or_else(|| std::env::temp_dir().join("zcenery"));
+        if !lc_core::app_package::is_msix() {
+            return Self { root: usual };
+        }
+        let Some(root) = msix_data_root(env) else {
+            return Self { root: usual };
+        };
+        // Best effort: when copying fails Studio starts empty and the old folder is untouched.
+        copy_data_once(&usual, &root).ok();
         Self { root }
     }
 

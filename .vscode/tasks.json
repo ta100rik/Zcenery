@@ -26,6 +26,14 @@
       "args": ["packager", "-p", "lc-studio", "--release", "-f", "nsis"],
       "problemMatcher": ["$rustc"]
     },
+    {
+      "label": "Studio: build Microsoft Store package",
+      "detail": "build-msix.ps1: the .msix in target/studio (Windows; needs the Windows SDK)",
+      "type": "process",
+      "command": "powershell",
+      "args": ["-ExecutionPolicy", "Bypass", "-File", "apps/studio/msix/build-msix.ps1"],
+      "problemMatcher": ["$rustc"]
+    },
 
     // ---------- Run ----------
     {

@@ -20,6 +20,34 @@ fn studio_keeps_its_data_where_each_system_wants_it_d175() {
     assert_eq!(super::data_root("windows", |_| None), None);
 }
 
+#[test]
+fn a_store_studio_keeps_its_data_outside_appdata() {
+    let env = |name: &str| (name == "USERPROFILE").then(|| "C:\\Users\\dj".into());
+    assert_eq!(
+        super::msix_data_root(env),
+        Some(std::path::PathBuf::from("C:\\Users\\dj").join("Zcenery Studio"))
+    );
+}
+
+#[test]
+fn a_store_studio_takes_the_older_data_along_once() {
+    let folder = tmp("msix-data").root;
+    let (old, new) = (folder.join("old"), folder.join("Zcenery"));
+    std::fs::create_dir_all(old.join("shows")).unwrap();
+    std::fs::create_dir_all(old.join("live")).unwrap();
+    std::fs::write(old.join("shows/Gig.zhow"), "first").unwrap();
+    std::fs::write(old.join("live/zcenery-live.iso"), "big").unwrap();
+
+    copy_data_once(&old, &new).unwrap();
+    std::fs::write(old.join("shows/Gig.zhow"), "second").unwrap();
+    copy_data_once(&old, &new).unwrap();
+
+    let copied = std::fs::read_to_string(new.join("shows/Gig.zhow")).unwrap();
+    assert_eq!(copied, "first");
+    assert!(!new.join("live").exists());
+    std::fs::remove_dir_all(folder).ok();
+}
+
 use super::*;
 
 fn tmp(name: &str) -> FileStore {
