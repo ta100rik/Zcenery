@@ -10,7 +10,7 @@ use lc_engine::{Engine, tr, trf};
 use lc_model::Show;
 
 use crate::App;
-use crate::shell::store::{Place, Role};
+use crate::shell::store::Place;
 use crate::shell::views::Dialog;
 use lc_widgets::icons::{self, Icon};
 use lc_widgets::theme::{self, BG, BRAND, CUE, DIM, INK, LINE, PANEL, PANEL2};
@@ -130,14 +130,9 @@ fn columns(width: f32, n: usize, gap: f32) -> f32 {
 }
 
 impl App {
-    /// The start page is on: Studio's workspace, the start screen or the first-start role.
+    /// The start page is on: Studio's workspace shows the start screen.
     pub(crate) fn start_page_on(&self) -> bool {
-        self.workspace_on()
-            && match self.dialog {
-                Some(Dialog::Welcome) => true,
-                Some(Dialog::Role) => self.settings.role.is_none(),
-                _ => false,
-            }
+        self.workspace_on() && self.dialog == Some(Dialog::Welcome)
     }
 
     pub(crate) fn start_page(&mut self, ui: &mut Ui, engine: &mut Engine) {
@@ -164,10 +159,6 @@ impl App {
 
     fn start_content(&mut self, ui: &mut Ui, engine: &mut Engine, width: f32) {
         self.start_header(ui, engine);
-        let Some(role) = self.settings.role else {
-            self.start_roles(ui, width);
-            return;
-        };
         self.start_actions(ui, engine, width);
         self.start_venues(ui, engine, width);
         // Recent shows and the examples, side by side.
@@ -183,7 +174,7 @@ impl App {
                 self.start_examples(ui, engine, half);
             });
         });
-        self.start_footer(ui, role);
+        start_footer(ui);
     }
 
     /// The logo, what Studio is for, and the way back to the open show.
@@ -204,14 +195,12 @@ impl App {
                     "Prepare the stage, the fixtures and the scenes here; the console plays them.",
                 )));
             });
-            if self.settings.role.is_some() {
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::TOP), |ui| {
-                    let back = trf("Back to {} ›", &[&engine.show.name]);
-                    if theme::btn(ui, back, false, BRAND).clicked() {
-                        self.dialog = None;
-                    }
-                });
-            }
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::TOP), |ui| {
+                let back = trf("Back to {} ›", &[&engine.show.name]);
+                if theme::btn(ui, back, false, BRAND).clicked() {
+                    self.dialog = None;
+                }
+            });
         });
     }
 
@@ -292,25 +281,6 @@ impl App {
         }
     }
 
-    /// Who you are, and the version.
-    fn start_footer(&mut self, ui: &mut Ui, role: Role) {
-        ui.add_space(28.0);
-        ui.separator();
-        ui.horizontal(|ui| {
-            let name = super::role::ROLES
-                .iter()
-                .find(|(one, _, _)| *one == role)
-                .map_or("", |(_, name, _)| tr(name));
-            ui.label(theme::dim(trf("You work as: {}", &[&name])));
-            if ui.link(tr("Change")).clicked() {
-                self.open_dialog(Dialog::Role);
-            }
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                ui.label(theme::dim(crate::shell::run::version()));
-            });
-        });
-    }
-
     /// The shows on this computer and a USB stick, newest first.
     fn start_recent(&mut self, ui: &mut Ui, engine: &mut Engine) {
         section(ui, tr("Recent shows"));
@@ -369,41 +339,13 @@ impl App {
             .on_hover_cursor(egui::CursorIcon::PointingHand)
             .clicked()
     }
+}
 
-    /// First start: who are you, as four big cards.
-    fn start_roles(&mut self, ui: &mut Ui, width: f32) {
-        ui.add_space(26.0);
-        ui.label(
-            RichText::new(tr("Who are you?"))
-                .font(theme::head(22.0))
-                .color(INK),
-        );
-        ui.label(theme::dim(tr(
-            "Studio shows the steps that fit your work. You can change this in View › Role.",
-        )));
-        ui.add_space(12.0);
-        let size = Vec2::new(columns(width, 2, CARD_GAP), 120.0);
-        let marks = [
-            (Icon::Song, CUE),
-            (Icon::Artist, BRAND),
-            (Icon::WalkInLights, theme::AMBER),
-            (Icon::Scene, theme::FX),
-        ];
-        for (row, row_marks) in super::role::ROLES.chunks(2).zip(marks.chunks(2)) {
-            ui.horizontal(|ui| {
-                ui.spacing_mut().item_spacing.x = CARD_GAP;
-                for ((role, name, about), (icon, colour)) in row.iter().zip(row_marks) {
-                    let role_card = Card {
-                        mark: Mark::Icon(*icon, *colour),
-                        title: tr(name),
-                        line: tr(about),
-                    };
-                    if role_card.show(ui, size).clicked() {
-                        self.set_role(*role);
-                    }
-                }
-            });
-            ui.add_space(CARD_GAP);
-        }
-    }
+/// The version, at the bottom of the start page.
+fn start_footer(ui: &mut Ui) {
+    ui.add_space(28.0);
+    ui.separator();
+    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.label(theme::dim(crate::shell::run::version()));
+    });
 }

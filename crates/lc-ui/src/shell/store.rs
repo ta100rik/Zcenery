@@ -36,23 +36,12 @@ pub struct Settings {
     pub studio: StudioLayout,
     /// Layouts the user saved under a name, from the View menu (D181).
     pub layouts: Vec<(String, StudioLayout)>,
-    /// Who uses Studio (D185); None until picked at the first start.
-    pub role: Option<Role>,
     /// The fader wing's modules from left to right, by id (M9): learned once by a Go
     /// press on each, kept for the next start.
     pub wing_order: Vec<u64>,
     /// The monitor each touch panel works on, when chosen in Settings: sway's name for the
     /// panel to the monitor's make, model and serial. `zcenery-screens` reads it (os/config).
     pub touch: std::collections::BTreeMap<String, String>,
-}
-
-/// Who uses Zcenery Studio (D185): it decides the steps to a finished show.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub enum Role {
-    Dj,
-    Event,
-    Venue,
-    Designer,
 }
 
 /// How Zcenery Studio lays out its window (D181), chosen in the View menu.

@@ -59,7 +59,6 @@ pub(crate) enum Dialog {
     /// The key map (D156).
     Keys,
     /// Studio: who are you (D185).
-    Role,
     /// Studio: make a USB stick (D186).
     Stick,
     /// Studio: save the rig as a venue template, and the saved ones (D196).

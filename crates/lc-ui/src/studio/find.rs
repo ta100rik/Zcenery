@@ -48,7 +48,6 @@ fn actions() -> Vec<Hit> {
         action(tr("Open…"), Jump::Dialog(Dialog::Files)),
         action(tr("Settings…"), Jump::Dialog(Dialog::Settings)),
         action(tr("Keyboard and mouse"), Jump::Dialog(Dialog::Keys)),
-        action(tr("Role"), Jump::Dialog(Dialog::Role)),
         action(tr("Full screen"), Jump::FullScreen),
         action(tr("Make a USB stick…"), Jump::Stick),
         action(tr("Set up a Raspberry Pi…"), Jump::Pi),

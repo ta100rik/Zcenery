@@ -1,40 +1,14 @@
-//! Who uses Studio (D185): a DJ, an event or festival maker, a venue's technician or a
-//! lighting designer. Picked at first start and changed in the View menu. The role decides
-//! the steps in the toolbar that lead to a finished show, where a show opens, and the
-//! order of the project tree.
+//! The steps to a finished show (D185), in Studio's toolbar as a checklist: done in green,
+//! the next one lit, a click goes there. The same steps for everyone (Zyad, 24 Dec 2026:
+//! the role question at first start is gone).
 
-use eframe::egui::{self, RichText, Ui};
-use lc_engine::{Engine, tr, tx};
+use eframe::egui::Ui;
+use lc_engine::{Engine, tr};
 use lc_model::Show;
 
 use super::problems::{Target, problems};
-use crate::shell::store::Role;
-use crate::{App, Dialog, Mode, View};
+use crate::{App, Mode, View};
 use lc_widgets::theme::{self, BRAND, CUE, DIM};
-
-/// The roles, with what each one does, for the picker.
-pub(crate) const ROLES: [(Role, &str, &str); 4] = [
-    (
-        Role::Dj,
-        tx("DJ or artist"),
-        tx("Your songs and your looks: start from a venue, then the scenes per song"),
-    ),
-    (
-        Role::Event,
-        tx("Event or festival maker"),
-        tx("The night: the venue, the line-up with times, and a look per act"),
-    ),
-    (
-        Role::Venue,
-        tx("Venue technician"),
-        tx("The rig: room, trusses, fixtures and the DMX patch, ready for every act"),
-    ),
-    (
-        Role::Designer,
-        tx("Lighting designer"),
-        tx("Everything, from the rig to every scene"),
-    ),
-];
 
 /// A step towards a finished show, shown in the toolbar.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -83,82 +57,37 @@ impl Step {
     }
 }
 
-/// The steps of a role, in order. A DJ brings the scenes to a venue that exists; a venue's
-/// technician makes the rig the acts play on.
-pub(crate) fn steps(role: Role) -> &'static [Step] {
-    match role {
-        Role::Dj => &[Step::Stage, Step::Lineup, Step::Scenes, Step::Check],
-        Role::Event => &[
-            Step::Stage,
-            Step::Fixtures,
-            Step::Lineup,
-            Step::Scenes,
-            Step::Check,
-        ],
-        Role::Venue => &[Step::Stage, Step::Fixtures, Step::Patch, Step::Check],
-        Role::Designer => &[
-            Step::Stage,
-            Step::Fixtures,
-            Step::Patch,
-            Step::Lineup,
-            Step::Scenes,
-            Step::Check,
-        ],
-    }
-}
+/// The steps, in order: the rig first, then the line-up and its scenes, then the check.
+pub(crate) const STEPS: [Step; 6] = [
+    Step::Stage,
+    Step::Fixtures,
+    Step::Patch,
+    Step::Lineup,
+    Step::Scenes,
+    Step::Check,
+];
 
 /// The first step that is not done yet: the one to do next.
-pub(crate) fn next_step(role: Role, show: &Show) -> Option<Step> {
-    steps(role).iter().copied().find(|step| !step.done(show))
+pub(crate) fn next_step(show: &Show) -> Option<Step> {
+    STEPS.into_iter().find(|step| !step.done(show))
 }
 
-/// Whether `step` is done for `role`: the check only once every step before it is.
-pub(crate) fn done_for(role: Role, step: Step, show: &Show) -> bool {
+/// Whether `step` is done: the check only once every step before it is.
+pub(crate) fn done_for(step: Step, show: &Show) -> bool {
     if step == Step::Check {
-        next_step(role, show).is_none()
+        next_step(show).is_none()
     } else {
         step.done(show)
     }
 }
 
 impl App {
-    /// The role picker, at Studio's first start and from View › Role.
-    pub(crate) fn role_ui(&mut self, ui: &mut Ui) {
-        ui.heading(tr("Who are you?"));
-        ui.label(theme::dim(tr(
-            "Studio shows the steps that fit your work. You can change this in View › Role.",
-        )));
-        ui.add_space(8.0);
-        for (role, name, about) in ROLES {
-            let on = self.settings.role == Some(role);
-            let button =
-                egui::Button::new(RichText::new(format!("{}\n{}", tr(name), tr(about))).size(15.0))
-                    .selected(on)
-                    .min_size(egui::vec2(ui.available_width(), 56.0));
-            if ui.add(button).clicked() {
-                self.set_role(role);
-            }
-        }
-    }
-
-    pub(crate) fn set_role(&mut self, role: Role) {
-        crate::shell::log::line(&format!("studio role {role:?}"));
-        let first = self.settings.role.is_none();
-        self.settings.role = Some(role);
-        self.store.save_settings(&self.settings);
-        // At first start the start screen comes next.
-        self.dialog = first.then_some(Dialog::Welcome);
-    }
-
     /// The steps in the toolbar: done in green, the next one lit; a click goes there.
     pub(crate) fn steps_bar(&mut self, ui: &mut Ui, engine: &mut Engine) {
-        let Some(role) = self.settings.role else {
-            return;
-        };
-        let next = next_step(role, &engine.show);
+        let next = next_step(&engine.show);
         let mut go = None;
-        for (index, step) in steps(role).iter().enumerate() {
-            let done = done_for(role, *step, &engine.show);
+        for (index, step) in STEPS.iter().enumerate() {
+            let done = done_for(*step, &engine.show);
             let text = format!(
                 "{} {} {}",
                 if done { "✓" } else { " " },
@@ -218,5 +147,5 @@ impl App {
 }
 
 #[cfg(test)]
-#[path = "../../tests/studio/role.rs"]
+#[path = "../../tests/studio/steps.rs"]
 mod tests;

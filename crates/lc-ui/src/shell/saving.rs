@@ -3,7 +3,7 @@
 
 use super::app::{App, clock_text};
 use super::run::start_mode;
-use super::views::{Dialog, Mode, View};
+use super::views::{Dialog, View};
 use crate::shell::store;
 use lc_core::Shared;
 use lc_engine::Engine;
@@ -41,10 +41,6 @@ impl App {
         self.stage.piece = None;
         self.dialog = None;
         self.mode = start_mode(&engine.show);
-        // A venue's technician works on the rig first (D185).
-        if self.studio && self.settings.role == Some(store::Role::Venue) {
-            self.mode = Mode::Scenery;
-        }
         self.view = View::Stage;
         self.saved_edits = if fresh { u64::MAX } else { engine.edit_count };
         self.committed_stores = engine.stores;

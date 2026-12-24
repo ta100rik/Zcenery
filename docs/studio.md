@@ -53,12 +53,10 @@ partition, so the show goes onto the card. Until a release has the Pi image, Stu
 **Ctrl+K, Find anything (D189):** type part of a name to find a fixture, group, artist,
 song, scene or menu action; Enter or a click goes there, Esc closes.
 
-**Who are you (D185):** at the first start Studio asks whether you are a DJ or artist, an
-event or festival maker, a venue technician or a lighting designer (change it in
-View › Role). The toolbar then shows that role's steps to a finished show, for example
-Stage, Line-up, Scenes, Check for a DJ, or Stage, Fixtures, DMX patch, Check for a venue
-technician. A step turns green when the show has it; the next one is lit; click one to go
-there.
+**Steps to a finished show (D185):** the toolbar shows Stage, Fixtures, DMX patch,
+Line-up, Scenes and Check. A step turns green when the show has it; the next one is lit;
+click one to go there. (Until 24 Dec 2026 Studio first asked for a role, which picked fewer
+steps; Zyad had that taken out. Old settings files with a role still load.)
 
 Studio and the console are two programs (D178): `zcenery-studio` from
 [`apps/studio`](../apps/studio) (`make run-studio`) and `zcenery` from

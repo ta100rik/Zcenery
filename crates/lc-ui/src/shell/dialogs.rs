@@ -101,7 +101,6 @@ impl App {
                 Dialog::Settings => self.settings_ui(ui, engine),
                 Dialog::Rename(n) => self.rename_ui(ui, engine, n),
                 Dialog::Keys => self.keys_ui(ui),
-                Dialog::Role => self.role_ui(ui),
                 Dialog::Stick => self.stick_ui(ui, engine),
                 Dialog::Venue => self.venue_ui(ui, engine),
                 Dialog::History => self.history_ui(ui, engine),
@@ -114,11 +113,9 @@ impl App {
             });
         });
         // The start screen only closes by choosing; the others also by tapping outside.
-        // The role picker at first start too (D185); later it closes like the others.
         // A stick being written keeps its window (D186).
-        let must_choose = dialog == Dialog::Welcome
-            || (dialog == Dialog::Role && self.settings.role.is_none())
-            || (dialog == Dialog::Stick && self.sui.stick_busy());
+        let must_choose =
+            dialog == Dialog::Welcome || (dialog == Dialog::Stick && self.sui.stick_busy());
         if response.should_close() && !must_choose {
             self.dialog = None;
         }

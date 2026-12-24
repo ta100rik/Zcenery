@@ -152,7 +152,6 @@ impl App {
         let name = lock(&eng).show.name.clone();
         let edits = lock(&eng).edit_count;
         let mode = start_mode(&lock(&eng).show);
-        let ask_role = studio && settings.role.is_none();
         let keyboards = [0, 1].map(|_| keyboard::OnScreenKeyboard::new(settings.keyboard));
         Self {
             studio,
@@ -186,12 +185,7 @@ impl App {
             gcat: 0,
             pad: None,
             stage: stage::Stage::default(),
-            // Studio asks who you are first (D185).
-            dialog: Some(if ask_role {
-                Dialog::Role
-            } else {
-                Dialog::Welcome
-            }),
+            dialog: Some(Dialog::Welcome),
             real_q: String::new(),
             more_reals: Vec::new(),
             real_letter: None,
