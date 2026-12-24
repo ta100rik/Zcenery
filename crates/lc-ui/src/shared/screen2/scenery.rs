@@ -1,6 +1,6 @@
 //! Screen 2 in Scenery mode: the room, the pieces, the fixture library and the patch.
 
-use super::patch_card::{mode_row, tag_row, tilt_stepper, turn_stepper};
+use super::patch_card::{mode_row, real_row, tag_row, tilt_stepper, turn_stepper};
 use super::*;
 
 impl App {
@@ -50,6 +50,7 @@ impl App {
                     let tag = engine.show.fixture(ids[0]).and_then(|fixture| fixture.tag);
                     tag_row(ui, engine, &ids, tag);
                     mode_row(ui, engine, &ids);
+                    let _ = real_row(ui, engine, &ids);
                     // Turned and tilted show the first one; a tap turns or tilts them all.
                     if let Some(first) = engine.show.fixture(ids[0]).cloned() {
                         turn_stepper(ui, engine, &first);

@@ -4,7 +4,7 @@ use super::*;
 
 #[test]
 fn grand_master_and_blackout() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     play(&mut engine);
     assert!(dim(&engine, 201) > 0.0);
     engine.set_grand_master(0.0);
@@ -18,7 +18,7 @@ fn grand_master_and_blackout() {
 /// A scene raised on the wing adds to the line-up: the highest brightness wins (HTP).
 #[test]
 fn scene_faders_add_highest_wins() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     play(&mut engine);
     let full = dim(&engine, 201);
     // Low glow is less on the washes: on top of Amber wash it lowers nothing.
@@ -29,7 +29,7 @@ fn scene_faders_add_highest_wins() {
 
 #[test]
 fn the_haze_button_runs_the_hazer_but_a_blackout_stops_it_d227() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     assert!(engine.has_haze());
     play(&mut engine);
     engine.set_haze(true);
@@ -51,7 +51,7 @@ fn the_haze_button_runs_the_hazer_but_a_blackout_stops_it_d227() {
 
 #[test]
 fn programmer_wins_and_store_makes_a_scene() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     engine.cue_song(0, 0);
     engine.programmer.selection = vec![101];
     engine.set_attr(&[101], Attribute::Pan, 45.0);
@@ -75,7 +75,7 @@ fn programmer_wins_and_store_makes_a_scene() {
 /// Clear all (D136) empties the programmer in one tap; Undo brings it back.
 #[test]
 fn clear_all_empties_the_programmer_and_undo_brings_it_back() {
-    let mut engine = Engine::new(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
     engine.programmer.selection = vec![201, 202];
     engine.set_attr(&[201, 202], Attribute::Dim, 80.0);
     engine.clear_all();
@@ -90,7 +90,7 @@ fn clear_all_empties_the_programmer_and_undo_brings_it_back() {
 
 #[test]
 fn dmx_maps_values() {
-    let mut engine = Engine::new(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
     engine.programmer.selection = vec![101];
     engine.set_attr(&[101], Attribute::Dim, 100.0);
     engine.set_attr(&[101], Attribute::Pan, 90.0);
@@ -105,7 +105,7 @@ fn dmx_maps_values() {
 
 #[test]
 fn blocks_go_into_the_programmer() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     engine.apply_block(Block::Colour(5), &[201]);
     assert_eq!(engine.programmer.values[&201].hue, Some(225.0));
     engine.apply_block(Block::Intensity(2), &[201]);
@@ -114,7 +114,7 @@ fn blocks_go_into_the_programmer() {
 
 #[test]
 fn groups() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     engine.group(1);
     assert!(
         engine
@@ -133,7 +133,7 @@ fn groups() {
 #[test]
 fn own_groups_are_named_refilled_and_deleted() {
     use crate::Named;
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     engine.select(vec![201, 202]);
     engine.store_group(0);
     let all = engine.show.all_groups();
@@ -155,7 +155,7 @@ fn own_groups_are_named_refilled_and_deleted() {
 #[test]
 fn own_palettes_and_rename() {
     use crate::Named;
-    let mut engine = Engine::new(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
     engine.select(vec![201, 202]);
     engine.store_palette(true);
     assert!(engine.message_is_error, "nothing to store yet");
@@ -183,7 +183,7 @@ fn own_palettes_and_rename() {
 /// a position; a fixture is in one part only, and the scene's effect plays with it.
 #[test]
 fn a_scene_is_made_of_parts() {
-    let mut engine = Engine::new(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
     let (wave, fx) = lc_model::effect_library()
         .into_iter()
         .find(|(n, _)| *n == "Wave")
@@ -236,7 +236,7 @@ fn a_scene_is_made_of_parts() {
 /// D83: a part is named by what is in it, counted by type.
 #[test]
 fn parts_are_named_by_their_fixtures() {
-    let engine = Engine::new(Show::example());
+    let engine = Engine::new(crate::generic_example());
     assert_eq!(engine.fixture_kinds_name(&[101, 102, 103]), "3 Spots");
     assert_eq!(
         engine.fixture_kinds_name(&[101, 201, 202]),
@@ -250,7 +250,7 @@ fn parts_are_named_by_their_fixtures() {
 
 #[test]
 fn a_real_fixture_gets_dmx_in_its_own_layout() {
-    let mut engine = Engine::new(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
     let real = lc_model::open_fixture_library::catalogue()
         .iter()
         .find(|real| real.key == "robe/robin-600e-spot")
@@ -279,7 +279,7 @@ fn a_real_fixture_gets_dmx_in_its_own_layout() {
 /// dimmer/strobe channel (held "open" while on) goes dark too.
 #[test]
 fn a_real_fixture_closes_its_shutter_when_it_is_off() {
-    let mut engine = Engine::new(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
     let real = lc_model::open_fixture_library::catalogue()
         .iter()
         .find(|real| real.key == "robe/robin-600e-spot")
@@ -303,7 +303,7 @@ fn a_real_fixture_closes_its_shutter_when_it_is_off() {
 /// A colour wheel (D159) turns to the colour asked for: open for white, else the nearest.
 #[test]
 fn a_colour_wheel_turns_to_the_nearest_colour() {
-    let mut engine = Engine::new(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
     let real = lc_model::open_fixture_library::catalogue()
         .iter()
         .find(|real| {
@@ -353,7 +353,7 @@ fn a_colour_wheel_turns_to_the_nearest_colour() {
 
 #[test]
 fn blind_keeps_the_programmer_off_stage() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     play(&mut engine);
     let washes = engine.group_fixture_ids("Washes", None);
     let w = washes[0];
@@ -397,7 +397,7 @@ fn blind_keeps_the_programmer_off_stage() {
 
 #[test]
 fn a_tap_picks_one_a_double_press_adds_or_removes() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     engine.select(vec![1, 2]);
     engine.tap(5, false);
     assert_eq!(
@@ -422,7 +422,7 @@ fn a_tap_picks_one_a_double_press_adds_or_removes() {
 
 #[test]
 fn next_steps_through_the_selection_and_all_brings_it_back() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     engine.select(vec![5, 2, 9]);
     engine.step(1);
     assert_eq!(
@@ -452,7 +452,7 @@ fn next_steps_through_the_selection_and_all_brings_it_back() {
 
 #[test]
 fn the_playing_scenes_fader_takes_it_down_to_0() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     play(&mut engine);
     engine.tick(150.0);
     let index = engine
@@ -483,7 +483,7 @@ fn the_playing_scenes_fader_takes_it_down_to_0() {
 
 #[test]
 fn clear_all_while_editing_goes_back_to_the_stored_scene() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     engine.scene_edit(0, 0, Some(0));
     let stored = engine.programmer.values.clone();
     assert!(!stored.is_empty());

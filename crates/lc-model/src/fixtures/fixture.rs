@@ -177,7 +177,7 @@ impl Show {
     ) -> Option<Fixture> {
         let kind_type = self.fixture_type(kind)?;
         let n = kind_type.footprint();
-        let id = self
+        let mut id = self
             .fixtures
             .iter()
             .filter(|fixture| fixture.kind == kind)
@@ -185,6 +185,10 @@ impl Show {
             .chain([kind_type.base - 1])
             .max()?
             + 1;
+        // A swapped fixture keeps its number, so another type can hold this one already.
+        while self.fixture(id).is_some() {
+            id += 1;
+        }
         let mut universe = kind_type.universe.unwrap_or(1);
         while universe < MAX_UNIVERSES && self.next_free(None, universe, n).is_none() {
             universe += 1;

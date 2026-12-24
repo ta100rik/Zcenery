@@ -2,7 +2,7 @@ use super::*;
 
 #[test]
 fn every_kind_of_change_gets_a_line() {
-    let before = Show::example();
+    let before = crate::generic_example();
     let mut after = before.clone();
     assert!(changes(&before, &after).is_empty());
     after.fixtures[0].addr += 50;

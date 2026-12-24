@@ -27,7 +27,7 @@ fn parses_the_command_line() {
 
 #[test]
 fn keys_build_the_command() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     for key in [
         Key::Digit(1),
         Key::Digit(0),
@@ -52,7 +52,7 @@ fn keys_build_the_command() {
 
 #[test]
 fn backspace_takes_whole_words() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     for key in [
         Key::Digit(1),
         Key::Thru,

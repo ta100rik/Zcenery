@@ -4,7 +4,7 @@ use super::*;
 
 #[test]
 fn the_example_opens_dark_with_its_line_up() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     assert!(
         engine.output.walk && only_walk_in(&engine),
         "nothing plays yet, the walk-in lamps are on"
@@ -17,16 +17,16 @@ fn the_example_opens_dark_with_its_line_up() {
 
 #[test]
 fn opened_shows_start_dark() {
-    let mut engine = Engine::example();
-    engine.load(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
+    engine.load(crate::generic_example());
     assert!(only_walk_in(&engine));
 }
 
 #[test]
 fn a_show_opens_with_nothing_playing() {
-    let mut other_engine = Engine::example();
+    let mut other_engine = Engine::new(crate::generic_example());
     other_engine.set_grand_master(0.4);
-    other_engine.load(Show::example());
+    other_engine.load(crate::generic_example());
     assert!(
         (other_engine.output.grand_master - 0.4).abs() < 1e-9,
         "the grand master stays"
@@ -34,17 +34,18 @@ fn a_show_opens_with_nothing_playing() {
     other_engine.tick(10.0);
     assert!(only_walk_in(&other_engine));
     // Broken values are left out, not trusted.
-    let json_text =
-        Show::example()
-            .to_json()
-            .replacen("\"scenery\"", "\"playback\":{\"gm\":9},\"scenery\"", 1);
+    let json_text = crate::generic_example().to_json().replacen(
+        "\"scenery\"",
+        "\"playback\":{\"gm\":9},\"scenery\"",
+        1,
+    );
     let pb = Show::open(&json_text).unwrap().playback.unwrap();
     assert!((pb.grand_master - 1.0).abs() < 1e-9);
 }
 
 #[test]
 fn programmer_and_selection_are_saved_haze_stays_off() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     let id = engine.show.fixtures[0].id;
     engine.programmer.selection = vec![id];
     engine
@@ -66,7 +67,7 @@ fn programmer_and_selection_are_saved_haze_stays_off() {
 
 #[test]
 fn swapping_fixtures_keeps_the_scenes() {
-    let mut engine = Engine::example();
+    let mut engine = Engine::new(crate::generic_example());
     let washes = engine.show.all_groups()[2].1.clone();
     let before = engine.show.lineup.clone();
     engine.swap_type(&washes, "spot");
@@ -135,7 +136,7 @@ fn the_school_hall_patch_reaches_the_usb_stick() {
 /// the scenes, and the operator turns them off.
 #[test]
 fn walk_in_lamps_are_on_from_start_up() {
-    let mut engine = Engine::new(Show::example());
+    let mut engine = Engine::new(crate::generic_example());
     engine.programmer.selection = vec![201, 202];
     engine.store_walk();
     let text = engine.show.to_json();
@@ -198,6 +199,27 @@ fn every_scene_of_every_example_plays() {
                     );
                 }
             }
+        }
+    }
+}
+
+#[test]
+fn the_example_shows_hang_real_fixtures_without_overlapping_addresses() {
+    // Zyad, 24 Dec: real lights in the example shows too; only a hazer, fog machine,
+    // laser or fresnel may still be generic (the built-in library has none that works).
+    let still_generic = ["hazer", "fog", "laser", "fresnel"];
+    for show in &Show::examples()[..2] {
+        for fixture in &show.fixtures {
+            let kind = show.fixture_type(&fixture.kind).unwrap();
+            assert!(
+                kind.ofl || still_generic.contains(&fixture.kind.as_str()),
+                "{}: {} is generic",
+                show.name,
+                fixture.name
+            );
+            let footprint = show.footprint(fixture);
+            let clash = show.clash(Some(fixture.id), fixture.universe, fixture.addr, footprint);
+            assert!(clash.is_none(), "{}: {} overlaps", show.name, fixture.name);
         }
     }
 }

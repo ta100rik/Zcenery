@@ -7,7 +7,7 @@ fn text_of(pdf: &[u8]) -> String {
 
 #[test]
 fn the_paperwork_is_a_pdf_with_patch_plot_and_running_order_d179() {
-    let engine = Engine::new(Show::example());
+    let engine = Engine::new(crate::generic_example());
     let pdf = engine.paperwork();
     let text = text_of(&pdf);
     assert!(text.starts_with("%PDF-1.4"));
@@ -38,7 +38,7 @@ fn the_paperwork_is_a_pdf_with_patch_plot_and_running_order_d179() {
 
 #[test]
 fn the_pdf_points_to_every_object_where_it_is_d179() {
-    let pdf = Engine::new(Show::example()).paperwork();
+    let pdf = Engine::new(crate::generic_example()).paperwork();
     let text = text_of(&pdf);
     let xref: usize = text
         .rsplit("startxref\n")
@@ -85,7 +85,7 @@ fn accents_and_brackets_are_safe_in_pdf_text_d179() {
 
 #[test]
 fn a_long_show_runs_onto_more_pages_and_an_empty_one_still_prints_d179() {
-    let mut show = Show::example();
+    let mut show = crate::generic_example();
     let first = show.fixtures[0].clone();
     for index in 0..80 {
         let mut more = first.clone();

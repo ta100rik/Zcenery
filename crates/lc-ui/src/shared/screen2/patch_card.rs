@@ -12,6 +12,10 @@ impl App {
         card(ui, |ui| {
             heading(ui, engine, &fixture);
             mode_row(ui, engine, &with_the_selection(engine, id));
+            if real_row(ui, engine, &with_the_selection(engine, id)) {
+                // The name field shows the new name the swap gave.
+                self.fixture_text = None;
+            }
             self.personality(ui, engine, &fixture);
             turn_stepper(ui, engine, &fixture);
             tilt_stepper(ui, engine, &fixture);
@@ -94,6 +98,57 @@ pub(super) fn mode_row(ui: &mut Ui, engine: &mut Engine, ids: &[u32]) {
     if let Some(mode) = picked {
         engine.set_mode(&same, &mode);
     }
+}
+
+/// A generic fixture can become a real one of the same kind (Zyad, 24 Dec), with every
+/// fixture in `ids` of the same type as the first. Shown only for a generic type that a
+/// real fixture of the library looks like. Says whether they became real.
+pub(super) fn real_row(ui: &mut Ui, engine: &mut Engine, ids: &[u32]) -> bool {
+    let Some(kind) = ids
+        .first()
+        .and_then(|id| engine.show.fixture(*id))
+        .map(|fixture| fixture.kind.clone())
+    else {
+        return false;
+    };
+    let Some(kind_type) = engine.show.fixture_type(&kind) else {
+        return false;
+    };
+    let look = kind_type.look_key(&kind).to_owned();
+    let alike: Vec<lc_model::Starter> = lc_model::starters()
+        .into_iter()
+        .filter(|starter| starter.fixture.look == look)
+        .collect();
+    if kind_type.ofl || alike.is_empty() {
+        return false;
+    }
+    let same: Vec<u32> = ids
+        .iter()
+        .copied()
+        .filter(|id| engine.show.fixture(*id).is_some_and(|f| f.kind == kind))
+        .collect();
+    let mut picked = None;
+    ui.horizontal(|ui| {
+        ui.label(dim(tr("Real fixture")));
+        egui::ComboBox::from_id_salt(("make-real", &kind))
+            .selected_text(tr("Generic: pick the real one…"))
+            .show_ui(ui, |ui| {
+                for starter in &alike {
+                    let real = starter.fixture;
+                    if ui
+                        .selectable_label(false, format!("{} {}", real.brand, real.model))
+                        .clicked()
+                    {
+                        picked = Some(*starter);
+                    }
+                }
+            });
+    });
+    let Some(starter) = picked else {
+        return false;
+    };
+    engine.make_real(&same, starter.fixture, starter.mode);
+    true
 }
 
 /// "14ch (14 ch)" reads double: a mode's name, and its channels only when the name

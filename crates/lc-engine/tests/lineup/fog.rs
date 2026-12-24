@@ -6,7 +6,7 @@ use lc_model::{FogTimer, Show};
 fn engine() -> (Engine, u32) {
     let mut engine = Engine::new(Show {
         lineup: lc_model::Lineup::default(),
-        ..Show::example()
+        ..crate::generic_example()
     });
     let hazer = engine.smoke_fixtures()[0];
     engine.show.lineup.artists[0].songs[0].smoke = Some(FogTimer {
