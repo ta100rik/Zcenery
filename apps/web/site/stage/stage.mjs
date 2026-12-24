@@ -1,6 +1,7 @@
 // Draws the home page's 3D stage with three.js (global THREE). It draws only while something changes,
 // so a page that stands still costs nothing: an always-moving background made the old page lag.
 import { GROUPS } from './looks.mjs';
+import { addBackstage } from './backstage.mjs';
 import { FIRST_STILL_STEP, Quality, drawsWithoutGraphicsCard } from './quality.mjs';
 
 const DECK = { width: 13, height: 1, depth: 7 };
@@ -53,7 +54,7 @@ const glow = (uniforms, vertexShader, fragmentShader) => new THREE.ShaderMateria
   uniforms, vertexShader, fragmentShader, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
 });
 
-function box(scene, material, [w, h, d], [x, y, z]) {
+export function box(scene, material, [w, h, d], [x, y, z]) {
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
   mesh.position.set(x, y, z);
   scene.add(mesh);
@@ -92,7 +93,7 @@ function addTrusses(scene) {
   }
 }
 
-function addPerson(scene, material, x, y, z) {
+export function addPerson(scene, material, x, y, z) {
   const person = new THREE.Group();
   const limb = (top, bottom, length, [px, py], lean = 0) => {
     const mesh = new THREE.Mesh(new THREE.CylinderGeometry(top, bottom, length, 10), material);
@@ -234,6 +235,7 @@ export class Stage {
     addTrusses(this.scene);
     addBand(this.scene, dark);
     addCrowd(this.scene);
+    addBackstage(this.scene);
     this.buildLamps(dark);
   }
 
