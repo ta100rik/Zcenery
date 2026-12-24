@@ -4,7 +4,8 @@
 //! Internal: `$XDG_DATA_HOME/zcenery` (or `~/.local/share/zcenery`). Zcenery Studio on a Mac
 //! keeps it in `~/Library/Application Support/Zcenery`, on Windows in `%APPDATA%\Zcenery`
 //! (D175), or in `%USERPROFILE%\Zcenery Studio` when it came from the Microsoft Store, because
-//! Windows deletes a Store app's `%APPDATA%` files with the app. USB stick: a `Zcenery` folder on the first mounted stick under /media or /run/media.
+//! Windows deletes a Store app's `%APPDATA%` files with the app. USB stick: a `Zcenery` folder
+//! on the first mounted stick under /media or /run/media.
 
 pub mod history;
 
