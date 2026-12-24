@@ -321,7 +321,10 @@ fn ticket_from(mut stream: TcpStream, server: &str) -> Option<String> {
 }
 
 /// Opens a web page in this computer's browser.
-fn open_page(url: &str) -> Result<(), String> {
+///
+/// # Errors
+/// The browser could not be started.
+pub fn open_page(url: &str) -> Result<(), String> {
     let mut command = if cfg!(target_os = "windows") {
         // Not `cmd /C start`: cmd reads the & in a web address as the end of the command.
         let mut command = crate::stick::disks::quiet("rundll32");

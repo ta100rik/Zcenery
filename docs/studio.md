@@ -72,6 +72,9 @@ library is kept up; the website only shows it.
 - **Find**: search by name, tag or maker, filter on venues, artists or scenes. A venue opens as
   the show (the current one is saved first); an artist joins the line-up; a scene goes into the
   song chosen in the line-up. Signed in, ★ stars a file. Finding needs no profile.
+- **Report** (on Find, not on your own files or the examples): sends the same report as the
+  website; it needs the Zcenery profile. The library rules are linked at the top of the
+  dialog. The Microsoft Store asks for both (policy 11.12).
 - **Share**: this show (the venue) or one artist of the line-up, with a name, a note, tags and
   what changed. Shared again with the same name it becomes a new version. A show with errors in
   Problems gets a warning first.

@@ -1073,3 +1073,9 @@ Copy	Kopiëren
 Paste	Plakken
 {} copied: Ctrl+V puts a copy beside it	{} gekopieerd: Ctrl+V zet er een kopie naast
 The copied piece is gone: copy another one	Het gekopieerde stuk is weg: kopieer een ander
+Library rules	Bibliotheekregels
+Report	Melden
+Report "{}"?	"{}" melden?
+Reported: thank you, someone will look at it	Gemeld: dank je, iemand kijkt ernaar
+Sign in first: each person can report a file once.	Log eerst in: iedereen kan een bestand één keer melden.
+For a file that breaks the library rules. It is hidden when a few people report it, until someone looks. Nobody sees who reported it.	Voor een bestand dat de bibliotheekregels breekt. Als een paar mensen het melden, wordt het verborgen tot iemand kijkt. Niemand ziet wie het gemeld heeft.
