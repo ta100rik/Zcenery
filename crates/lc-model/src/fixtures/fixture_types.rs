@@ -63,6 +63,11 @@ pub struct FixtureType {
     /// The DMX mode of a real fixture.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mode: Option<String>,
+    /// Every DMX mode the real fixture has, so another can be picked later (Zyad, 24 Dec:
+    /// "some fixtures have different modes, this should also be adjustable"). Empty for
+    /// built-in types and for types saved before modes could be changed.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub modes: Vec<crate::open_fixture_library::FixtureMode>,
     /// The real channel layout, one letter per channel (see `ofl::FixtureMode`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub map: Option<String>,
@@ -78,6 +83,20 @@ pub struct FixtureType {
 }
 
 impl FixtureType {
+    /// This real fixture in another of its DMX modes: the same light with that mode's
+    /// channels. None when it has no mode of that name.
+    #[must_use]
+    pub fn in_mode(&self, name: &str) -> Option<Self> {
+        let mode = self.modes.iter().find(|mode| mode.0 == name)?;
+        Some(Self {
+            mode: Some(mode.0.clone()),
+            channels: Some(mode.1),
+            map: Some(mode.2.clone()).filter(|text| !text.is_empty()),
+            fixed: mode.3.clone(),
+            ..self.clone()
+        })
+    }
+
     /// The channels, in order from the fixture's address.
     #[must_use]
     pub fn chans(&self) -> Vec<Channel> {
@@ -345,7 +364,10 @@ impl Show {
         }) {
             return key.clone();
         }
-        let n = self.types.len() + 1;
+        // The first free number: a type taken out of My fixtures leaves a gap.
+        let n = (1..)
+            .find(|n| !self.types.contains_key(&format!("ofl{n}")))
+            .unwrap_or(1);
         let key = format!("ofl{n}");
         let base = u32::try_from(1301 + 100 * (n - 1)).unwrap_or(u32::MAX);
         self.types

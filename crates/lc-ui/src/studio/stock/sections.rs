@@ -29,7 +29,7 @@ pub(super) fn in_this_show(
             if fixtures.is_empty() {
                 ui.label(theme::dim(tr("The fixtures you add show up here.")));
             }
-            for fixture in found {
+            for fixture in &found {
                 fixture_row(ui, fixture, types, selection, taps);
             }
             if !selection.is_empty() {
@@ -39,7 +39,7 @@ pub(super) fn in_this_show(
                     taps.delete = selection.clone();
                 }
             }
-            if !fixtures.is_empty() {
+            if !found.is_empty() {
                 ui.label(theme::dim(tr(
                     "Ctrl+click selects more. Delete or right-click deletes; Ctrl+Z brings it back.",
                 )));
@@ -59,9 +59,11 @@ fn fixture_row(
     let kind = types.iter().find(|(key, _)| *key == fixture.kind);
     let look = kind.map_or(fixture.kind.as_str(), |(key, kind)| kind.look_key(key));
     let type_name = kind.map_or(fixture.kind.as_str(), |(_, kind)| kind.name.as_str());
-    let note = format!("{type_name} · {}.{}", fixture.universe, fixture.addr);
+    // Only the address beside the name, so a long name still fits; the type on hover.
+    let note = format!("{}.{}", fixture.universe, fixture.addr);
     let is_selected = selection.contains(&fixture.id);
-    let row = pic_row_response(ui, icons::fixture(look), &fixture.name, &note, is_selected);
+    let row = pic_row_response(ui, icons::fixture(look), &fixture.name, &note, is_selected)
+        .on_hover_text(type_name);
     if row.clicked() {
         let adds = ui.input(|input| input.modifiers.command || input.modifiers.shift);
         taps.pick = Some((fixture.id, adds));

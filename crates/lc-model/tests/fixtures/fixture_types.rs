@@ -23,3 +23,19 @@ fn imports_an_ofl_moving_head() {
     assert_eq!(kind_type.footprint(), 3);
     assert!(from_ofl(&serde_json::json!({"name": "x"})).is_none());
 }
+
+/// A real fixture's type keeps every mode, so it can be put in another one.
+#[test]
+fn a_real_type_can_be_put_in_another_mode() {
+    let real = crate::open_fixture_library::catalogue()
+        .iter()
+        .find(|real| real.modes.len() > 1)
+        .expect("a fixture with two modes");
+    let first = real.to_type(0);
+    assert_eq!(first.modes.len(), real.modes.len());
+    let other = &real.modes[1];
+    let second = first.in_mode(&other.0).expect("that mode");
+    assert_eq!(second.mode.as_deref(), Some(other.0.as_str()));
+    assert_eq!(second.footprint(), other.1);
+    assert!(first.in_mode("no such mode").is_none());
+}

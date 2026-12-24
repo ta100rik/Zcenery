@@ -213,6 +213,7 @@ impl CatalogueFixture {
             ofl: true,
             maker: Some(self.brand.clone()).filter(|maker| !maker.is_empty()),
             mode: mode_ref.map(|mode| mode.0.clone()),
+            modes: self.modes.clone(),
             map: mode_ref
                 .map(|mode| mode.2.clone())
                 .filter(|text| !text.is_empty()),
