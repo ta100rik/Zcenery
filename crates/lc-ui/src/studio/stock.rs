@@ -29,8 +29,9 @@ pub(crate) fn matches(find: &str, text: &str) -> bool {
 struct StockTaps {
     /// The key of a fixture type to hang.
     fixture: Option<String>,
-    /// A real fixture from the catalogue: it becomes one of My fixtures first.
-    real_fixture: Option<CatalogueFixture>,
+    /// A real fixture from the catalogue, in this DMX mode: it becomes one of My fixtures
+    /// first.
+    real_fixture: Option<(CatalogueFixture, usize)>,
     piece: Option<PieceKind>,
     import_a_file: bool,
     my_files: bool,
@@ -76,6 +77,7 @@ impl App {
                     sections::nothing_found_hint(ui, &find, &types);
                 }
                 sections::set_pieces(ui, &find, adding.as_ref(), &mut taps);
+                sections::starter_fixtures(ui, &find, &mut taps);
                 sections::builtin_fixtures(ui, engine, (&find, &types), &mut taps);
             });
         self.apply_stock_taps(engine, taps);
@@ -89,8 +91,8 @@ impl App {
                 .desired_width(f32::INFINITY),
         );
         ui.add_space(4.0);
-        // Generic (built in, and your own) or Online (Zyad, 21 Dec).
-        let modes = [(false, tr("Generic"), BRAND), (true, tr("Online"), CUE)];
+        // Built in (real and generic fixtures, and your own) or Online (Zyad, 21 Dec).
+        let modes = [(false, tr("Built in"), BRAND), (true, tr("Online"), CUE)];
         if let Some(online) = theme::segmented(ui, &modes, self.sui.stock_online) {
             self.sui.stock_online = online;
         }
@@ -128,7 +130,7 @@ impl App {
             self.stage.adding = Some(Adding::Piece(kind));
         }
         let fixture = match taps.real_fixture {
-            Some(real) => Some(engine.add_real(&real, 0)),
+            Some((real, mode)) => Some(engine.add_real(&real, mode)),
             None => taps.fixture,
         };
         if let Some(key) = fixture {

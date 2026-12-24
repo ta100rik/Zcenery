@@ -201,7 +201,7 @@ pub(super) fn real_fixtures(ui: &mut Ui, find: &str, taps: &mut StockTaps) -> bo
                 let name = format!("{} {}", real.brand, real.model);
                 let note = format!("{channels} ch");
                 if pic_row(ui, icons::fixture(&real.look), &name, &note, false) {
-                    taps.real_fixture = Some((*real).clone());
+                    taps.real_fixture = Some(((*real).clone(), 0));
                 }
             }
         },
@@ -268,6 +268,58 @@ pub(super) fn set_pieces(ui: &mut Ui, find: &str, adding: Option<&Adding>, taps:
 }
 
 /// The fixtures that come with Zcenery, one section per kind, in the order of the list.
+/// Real fixtures first, by kind (Zyad, 24 Dec: real ones instead of the generic ones): a
+/// click hangs one in the mode it is listed in; the fixture card changes the mode.
+pub(super) fn starter_fixtures(ui: &mut Ui, find: &str, taps: &mut StockTaps) {
+    let found: Vec<lc_model::Starter> = lc_model::starters()
+        .into_iter()
+        .filter(|starter| {
+            let real = starter.fixture;
+            let words = format!("{} {} {}", real.brand, real.model, starter.category);
+            matches(find, &format!("{words} {}", tr(starter.category)))
+        })
+        .collect();
+    let mut seen = std::collections::HashSet::new();
+    let categories: Vec<&str> = found
+        .iter()
+        .map(|starter| starter.category)
+        .filter(|category| seen.insert(*category))
+        .collect();
+    for category in categories {
+        let of_this_kind: Vec<_> = found
+            .iter()
+            .filter(|starter| starter.category == category)
+            .collect();
+        section(
+            ui,
+            ("stock-real", category),
+            true,
+            (Icon::Select, BRAND),
+            tr(category),
+            Some(of_this_kind.len()),
+            |ui| {
+                for starter in of_this_kind {
+                    let real = starter.fixture;
+                    let name = format!("{} {}", real.brand, real.model);
+                    let channels = real.modes.get(starter.mode).map_or(0, |mode| mode.1);
+                    let note = format!("{channels} ch");
+                    let mode = real
+                        .modes
+                        .get(starter.mode)
+                        .map_or("", |mode| mode.0.as_str());
+                    let row = pic_row_response(ui, icons::fixture(&real.look), &name, &note, false)
+                        .on_hover_text(trf("{} in DMX mode {}", &[&name, &mode]));
+                    if row.clicked() {
+                        taps.real_fixture = Some((real.clone(), starter.mode));
+                    }
+                }
+            },
+        );
+    }
+}
+
+/// The generic fixtures, folded away under "Generic" now that real ones come first: for a
+/// fixture that is not in the library, or a quick sketch.
 pub(super) fn builtin_fixtures(
     ui: &mut Ui,
     engine: &Engine,
@@ -277,39 +329,30 @@ pub(super) fn builtin_fixtures(
     let found: Vec<&(String, FixtureType)> = types
         .iter()
         .filter(|(key, _)| !engine.show.types.contains_key(key))
-        .filter(|(_, kind)| matches(find, &format!("{} {}", kind.name, kind.category)))
+        .filter(|(_, kind)| {
+            let words = format!("{} {} {}", kind.name, kind.category, tr("Generic"));
+            matches(find, &words)
+        })
         .collect();
-    for category in categories_in_order(&found) {
-        let of_this_kind: Vec<_> = found
-            .iter()
-            .filter(|(_, kind)| kind.category == category)
-            .collect();
-        section(
-            ui,
-            ("stock", category),
-            true,
-            (Icon::Select, BRAND),
-            category,
-            Some(of_this_kind.len()),
-            |ui| {
-                for (key, kind) in of_this_kind {
-                    let picture = icons::fixture(kind.look_key(key));
-                    let note = format!("{} ch", kind.footprint());
-                    if pic_row(ui, picture, &kind.name, &note, false) {
-                        taps.fixture = Some(key.clone());
-                    }
-                }
-            },
-        );
+    if found.is_empty() {
+        return;
     }
-}
-
-/// Every category once, in the order it first shows up.
-fn categories_in_order<'a>(types: &[&'a (String, FixtureType)]) -> Vec<&'a str> {
-    let mut seen = std::collections::HashSet::new();
-    types
-        .iter()
-        .map(|(_, kind)| kind.category.as_str())
-        .filter(|category| seen.insert(*category))
-        .collect()
+    // Open while searching (its own fold state then), so a typed "hazer" shows it.
+    section(
+        ui,
+        ("stock-generic", find.is_empty()),
+        !find.is_empty(),
+        (Icon::Select, DIM),
+        tr("Generic"),
+        Some(found.len()),
+        |ui| {
+            for (key, kind) in found {
+                let picture = icons::fixture(kind.look_key(key));
+                let note = format!("{} ch", kind.footprint());
+                if pic_row(ui, picture, &kind.name, &note, false) {
+                    taps.fixture = Some(key.clone());
+                }
+            }
+        },
+    );
 }
