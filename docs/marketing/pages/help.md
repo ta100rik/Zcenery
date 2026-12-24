@@ -19,7 +19,7 @@ Zcenery Studio is the free app where you prepare your show and make the USB stic
 
 1. Download **[Studio for Windows](https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe)**.
 2. Run the setup file. The beta isn't signed yet, so Windows shows *"Windows protected your PC"*. Click **More info**, then **Run anyway**.
-3. Start Studio and pick who you are (DJ or artist, event or festival maker, venue technician, lighting designer).
+3. Start Studio: it opens on its start page with New show, Open a show and the example shows.
 
 **Mac, Linux and Raspberry Pi:** during the beta, testers get these installers from us. [Mail us](#mail) to join the beta. On a Mac, the first start shows a warning: open Studio once, then go to **System Settings › Privacy & Security** and click **Open Anyway**.
 

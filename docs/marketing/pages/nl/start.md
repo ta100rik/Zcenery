@@ -19,15 +19,11 @@ Studio draait op Macs met Intel en Apple Silicon (.dmg), Windows (setup .exe), L
 
 De bèta-installers zijn nog niet ondertekend, dus de eerste keer zie je een waarschuwing. **Mac:** open Studio één keer, ga dan naar Systeeminstellingen › Privacy en beveiliging en klik op **Open toch**. **Windows:** klik bij "Windows heeft uw pc beschermd" op **Meer informatie** en dan op **Toch uitvoeren**.
 
-## 2. Vertel Studio wie je bent
+## 2. Open Studio
 
-Bij de eerste start vraagt Studio of je DJ of artiest bent, evenement- of festivalmaker, zaaltechnicus of lichtontwerper. De werkbalk laat dan de stappen naar een klare show voor jouw rol zien, en elke stap wordt groen als hij af is. Je rol pas je later aan in Beeld › Rol.
+Studio opent op zijn startpagina: begin een nieuwe show, open er een, of kies een recente show, een van je zaalsjablonen of een voorbeeldshow. Met Bestand › Nieuwe show of voorbeeld… kom je er weer. De werkbalk toont de zes stappen naar een klare show: Stage, Fixtures, DMX patch, Line-up, Scenes en Check. Elke stap krijgt een vinkje als je show hem heeft.
 
-![Studio vraagt: Wie ben je? DJ of artiest, evenement- of festivalmaker, zaaltechnicus of lichtontwerper.]({up}assets/showcase/s01-role.jpg?v=20261224)
-
-Daarna opent Studio op zijn startpagina: begin een nieuwe show, open er een, of kies een recente show, een van je zaalsjablonen of een voorbeeldshow. Met Bestand › Nieuwe show of voorbeeld… kom je er weer.
-
-![De startpagina van Studio: Nieuwe show, Een show openen, recente shows en voorbeeldshows.]({up}assets/showcase/s02-start.jpg?v=20261224)
+![De startpagina van Studio: Nieuwe show, Een show openen, recente shows en voorbeeldshows.]({up}assets/showcase/s02-start-norole.jpg?v=20261224)
 
 ## Probeer het: je eerste set in 10 minuten
 
