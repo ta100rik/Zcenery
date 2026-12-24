@@ -19,15 +19,11 @@ Studio runs on Intel and Apple Silicon Macs (.dmg), Windows (setup .exe), Linux 
 
 The beta installers aren't signed yet, so the first start shows a warning. **Mac:** open Studio once, then go to System Settings › Privacy &amp; Security and click **Open Anyway**. **Windows:** on "Windows protected your PC" click **More info**, then **Run anyway**.
 
-## 2. Tell Studio who you are
+## 2. Open Studio
 
-At the first start Studio asks whether you are a DJ or artist, an event or festival maker, a venue technician or a lighting designer. The toolbar then shows the steps to a finished show for your role, and each step turns green when it is done. You can change your role later in View › Role.
+Studio opens on its start page: start a new show, open one, or pick a recent show, one of your venue templates or an example show. File › New show or example… brings you back to it. The toolbar shows the six steps to a finished show: Stage, Fixtures, DMX patch, Line-up, Scenes and Check. Each step gets a tick when your show has it.
 
-![Studio asks: Who are you? DJ or artist, Event or festival maker, Venue technician, or Lighting designer.]({up}assets/showcase/s01-role.jpg?v=20261224)
-
-Then Studio opens on its start page: start a new show, open one, or pick a recent show, one of your venue templates or an example show. File › New show or example… brings you back to it.
-
-![The Studio start page: New show, Open a show, recent shows and example shows.]({up}assets/showcase/s02-start.jpg?v=20261224)
+![The Studio start page: New show, Open a show, recent shows and example shows.]({up}assets/showcase/s02-start-norole.jpg?v=20261224)
 
 ## Try it: your first set in 10 minutes
 
@@ -71,7 +67,7 @@ Never built a rig before? Follow these steps with the exact sizes below, and you
 
 ## 3. Build the stage
 
-In **1 Scenery** you build the venue: first the room in metres, then the trusses and scenery, then the fixtures from the Open Fixture Library. Each fixture gets the next free DMX address and its own 3D model; select one to turn it or slide it along its truss with its handles. A fixture that isn't in the list? **Library › Find fixtures online** searches the Open Fixture Library and the makers' own GDTF files on GDTF Share, or import a **.gdtf** file yourself.
+In **1 Scenery** you build the venue: first the room in metres, then the trusses and scenery, then the fixtures from the Open Fixture Library. Each fixture gets the next free DMX address and its own 3D model; select one to turn it or slide it along its truss with its handles. A fixture that isn't in the list? **Library › Find fixtures online** searches 2,301 fixtures from 217 brands in the Open Fixture Library and the QLC+ fixture library, without an account: type a name, or browse by brand or by type of light. Sign in to GDTF Share for the makers' own GDTF files too, or import a **.gdtf** file yourself.
 
 Working in the same venue again? **File › Save as venue template…** keeps its rig, and the next show there starts from the start page with one click. No time to build it? Open an example show or take a venue from the Library menu.
 

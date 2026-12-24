@@ -19,15 +19,11 @@ Studio draait op Macs met Intel en Apple Silicon (.dmg), Windows (setup .exe), L
 
 De bèta-installers zijn nog niet ondertekend, dus de eerste keer zie je een waarschuwing. **Mac:** open Studio één keer, ga dan naar Systeeminstellingen › Privacy en beveiliging en klik op **Open toch**. **Windows:** klik bij "Windows heeft uw pc beschermd" op **Meer informatie** en dan op **Toch uitvoeren**.
 
-## 2. Vertel Studio wie je bent
+## 2. Open Studio
 
-Bij de eerste start vraagt Studio of je DJ of artiest bent, evenement- of festivalmaker, zaaltechnicus of lichtontwerper. De werkbalk laat dan de stappen naar een klare show voor jouw rol zien, en elke stap wordt groen als hij af is. Je rol pas je later aan in Beeld › Rol.
+Studio opent op zijn startpagina: begin een nieuwe show, open er een, of kies een recente show, een van je zaalsjablonen of een voorbeeldshow. Met Bestand › Nieuwe show of voorbeeld… kom je er weer. De werkbalk toont de zes stappen naar een klare show: Stage, Fixtures, DMX patch, Line-up, Scenes en Check. Elke stap krijgt een vinkje als je show hem heeft.
 
-![Studio vraagt: Wie ben je? DJ of artiest, evenement- of festivalmaker, zaaltechnicus of lichtontwerper.]({up}assets/showcase/s01-role.jpg?v=20261224)
-
-Daarna opent Studio op zijn startpagina: begin een nieuwe show, open er een, of kies een recente show, een van je zaalsjablonen of een voorbeeldshow. Met Bestand › Nieuwe show of voorbeeld… kom je er weer.
-
-![De startpagina van Studio: Nieuwe show, Een show openen, recente shows en voorbeeldshows.]({up}assets/showcase/s02-start.jpg?v=20261224)
+![De startpagina van Studio: Nieuwe show, Een show openen, recente shows en voorbeeldshows.]({up}assets/showcase/s02-start-norole.jpg?v=20261224)
 
 ## Probeer het: je eerste set in 10 minuten
 
@@ -71,7 +67,7 @@ Nog nooit een rig gebouwd? Volg deze stappen met precies deze maten, en je hebt 
 
 ## 3. Bouw het podium
 
-In **1 Decor** bouw je de zaal: eerst de ruimte in meters, dan de truss en het decor, dan de armaturen uit de Open Fixture Library. Elke armatuur krijgt het volgende vrije DMX-adres en een eigen 3D-model; selecteer er een om hem met zijn grepen te draaien of langs zijn truss te schuiven. Staat een armatuur er niet tussen? **Bibliotheek › Armaturen online zoeken** zoekt in de Open Fixture Library en in de eigen GDTF-bestanden van de makers op GDTF Share, of importeer zelf een **.gdtf**-bestand.
+In **1 Decor** bouw je de zaal: eerst de ruimte in meters, dan de truss en het decor, dan de armaturen uit de Open Fixture Library. Elke armatuur krijgt het volgende vrije DMX-adres en een eigen 3D-model; selecteer er een om hem met zijn grepen te draaien of langs zijn truss te schuiven. Staat een armatuur er niet tussen? **Bibliotheek › Armaturen online zoeken** zoekt in 2.301 armaturen van 217 merken uit de Open Fixture Library en de QLC+-armatuurbibliotheek, zonder account: typ een naam, of blader per merk of per soort lamp. Log in bij GDTF Share voor ook de eigen GDTF-bestanden van de makers, of importeer zelf een **.gdtf**-bestand.
 
 Werk je vaker in dezelfde zaal? **Bestand › Bewaren als zaalsjabloon…** bewaart de rig, en de volgende show daar begin je met één klik op de startpagina. Geen tijd om te bouwen? Open een voorbeeldshow of haal een zaal uit het menu Bibliotheek.
 

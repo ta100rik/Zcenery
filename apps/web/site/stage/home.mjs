@@ -1,6 +1,7 @@
 // The home page's stage: loads three.js after the page is shown, then lets the faders, the scene buttons,
 // Go and scrolling play it. Without WebGL or JavaScript the still picture stays and the faders stay hidden.
-import { GROUPS, LOOKS, cameraAt, nextLook } from './looks.mjs';
+import { GROUPS, LOOKS, cameraAt, nextLook, walkAround } from './looks.mjs';
+import { onDrag } from './drag.mjs';
 import { Stage } from './stage.mjs';
 
 const SWEEP_SECONDS = 5;
@@ -9,7 +10,12 @@ const chapters = [...show.querySelectorAll('.chapter')];
 const faders = Object.fromEntries(GROUPS.map((name) => [name, show.querySelector(`input[data-group="${name}"]`)]));
 const sceneButtons = [...show.querySelectorAll('button[data-look]')];
 
+const backstage = document.getElementById('code');
+const MOST_AROUND = 0.8;        // radians that a visitor can walk around backstage, to each side
+const MOST_UP = 4, MOST_DOWN = -3;   // metres
+
 let stage, look, chapter = 0, chapterHeight = 1;
+let walk = { angle: 0, lift: 0 };
 
 function loadThree() {
   return new Promise((resolve, reject) => {
@@ -45,13 +51,28 @@ function play(name) {
 function followScroll() {
   const progress = window.scrollY / chapterHeight;
   const nearest = Math.min(chapters.length - 1, Math.max(0, Math.round(progress)));
-  stage.setCamera(cameraAt(stage.glides ? progress : nearest));
-  if (nearest === chapter) return;
-  chapter = nearest;
+  if (nearest !== chapter) enterChapter(nearest);
+  const view = cameraAt(stage.glides ? progress : nearest);
+  stage.setCamera(walkAround(view, walk.angle, walk.lift));
+}
+
+function enterChapter(number) {
+  chapter = number;
+  walk = { angle: 0, lift: 0 };
   setLook(chapters[chapter].dataset.start);
 }
 
+const limit = (value, least, most) => Math.min(most, Math.max(least, value));
+
+function lookAround(right, down) {
+  if (chapters[chapter] !== backstage) return;
+  walk.angle = limit(walk.angle - right * 2, -MOST_AROUND, MOST_AROUND);
+  walk.lift = limit(walk.lift + down * 8, MOST_DOWN, MOST_UP);
+  followScroll();
+}
+
 function connectControls() {
+  onDrag(backstage, lookAround);
   for (const group of GROUPS) {
     faders[group].addEventListener('input', () => {
       stage.setGroup(group, { level: faders[group].value / 100 });
@@ -59,7 +80,7 @@ function connectControls() {
     });
   }
   sceneButtons.forEach((button) => button.addEventListener('click', () => play(button.dataset.look)));
-  show.querySelectorAll('.go-key').forEach((key) => key.addEventListener('click', () => play(nextLook(look))));
+  show.querySelector('.go-key').addEventListener('click', () => play(nextLook(look)));
 }
 
 // Measured once per window size: asking for a height on every scroll makes slow phones stutter.

@@ -50,13 +50,19 @@
 .go-key { width: 72px; height: 72px; margin-bottom: 28px; border: 0; border-radius: 14px; background: #3EE07A; color: #04150A; font: 700 1.3rem var(--head); cursor: pointer; box-shadow: 0 5px 0 #1F8A48; transition: transform .08s, box-shadow .08s; }
 .go-key:hover { background: #5BEB90; }
 .go-key:active { transform: translateY(4px); box-shadow: 0 1px 0 #1F8A48; }
-.go-key.big { width: 132px; height: 132px; margin-top: 16px; border-radius: 24px; font-size: 2.3rem; }
 .scene-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 32px; }
 .scene-keys button { padding: 6px 6px 12px; border: 2px solid transparent; border-radius: 16px; background: rgba(18, 24, 38, .9); color: var(--haze); font: 600 1rem var(--head); cursor: pointer; }
 .scene-keys button:hover { background: var(--panel); }
 .scene-keys button[aria-pressed="true"] { border-color: var(--amber); }
 .scene-keys i { display: block; aspect-ratio: 1; margin-bottom: 10px; border-radius: 10px; background: conic-gradient(from 150deg at 50% 8%, var(--a), var(--b) 60deg, transparent 60deg), #07090F; }
-.show:not(.live) .scene-keys, .show:not(.live) .go-key.big { visibility: hidden; }
+.show:not(.live) .scene-keys { visibility: hidden; }
+
+/* Backstage: drag to look around. Up and down still scrolls the page on a touchscreen. */
+.live #code { cursor: grab; touch-action: pan-y; user-select: none; }
+.live #code.dragging { cursor: grabbing; }
+.drag-hint { margin: 0; color: var(--haze); font: 600 1.05rem var(--head); }
+.drag-hint::before { content: "↔"; margin-right: 10px; color: var(--amber); }
+.show:not(.live) .drag-hint { display: none; }
 
 /* After the stage */
 .home .statement { padding-block: clamp(100px, 14vw, 210px); }
@@ -79,12 +85,6 @@
 .wing .lead { color: var(--ink); }
 .wing .btn-primary { background: var(--ink); color: var(--haze); }
 .wing .btn-primary:hover { background: var(--panel); }
-.home .open-code { background: var(--haze); color: var(--ink); }
-.open-code .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px clamp(32px, 5vw, 88px); align-items: end; }
-.open-code h2 { margin: 0; }
-.open-code .lead { color: var(--ink); }
-.open-code .btn-primary { background: var(--ink); color: var(--haze); }
-.open-code .btn-primary:hover { background: var(--panel); }
 .home .stats { grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: clamp(40px, 6vw, 88px); }
 .home .stat { border: 0; padding: 0; }
 .home .stat b { font-size: clamp(3rem, 7.5vw, 7rem); letter-spacing: -.05em; white-space: nowrap; }
@@ -109,12 +109,11 @@
   .lane { width: auto; font-size: .72rem; }
   .lane input { height: 104px; }
   .go-key { width: 50px; height: 56px; justify-self: end; }
-  .go-key.big { width: 104px; height: 104px; }
   .scene-keys { gap: 8px; margin-top: 16px; }
   .scene-keys button { font-size: .85rem; }
   .reel { gap: 14px; }
   .reel figure { flex-basis: 86vw; }
-  .rows > div, .wing .wrap, .open-code .wrap { grid-template-columns: 1fr; }
+  .rows > div, .wing .wrap { grid-template-columns: 1fr; }
   .home .stats { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {

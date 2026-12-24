@@ -19,7 +19,7 @@ Zcenery Studio is de gratis app waarin je je show voorbereidt en de USB-stick vo
 
 1. Download **[Studio voor Windows](https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe)**.
 2. Start het installatiebestand. De bèta is nog niet ondertekend, dus Windows toont *"Uw pc is beveiligd door Windows"*. Klik op **Meer informatie** en dan op **Toch uitvoeren**.
-3. Start Studio en kies wie je bent (DJ of artiest, maker van events of festivals, zaaltechnicus, lichtontwerper).
+3. Start Studio: hij opent op zijn startpagina met New show, Open a show en de voorbeeldshows.
 
 **Mac, Linux en Raspberry Pi:** tijdens de bèta krijgen testers deze installers van ons. [Mail ons](#mail) om mee te doen met de bèta. Op een Mac geeft de eerste start een waarschuwing: open Studio één keer, ga dan naar **Systeeminstellingen › Privacy en beveiliging** en klik op **Open toch**.
 
