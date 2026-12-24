@@ -275,6 +275,31 @@ fn a_real_fixture_gets_dmx_in_its_own_layout() {
     assert_eq!(dims[at + 24], 255, "the dimmer is full");
 }
 
+/// In a blackout the shutter closes, so a light whose only dimmer is a combined
+/// dimmer/strobe channel (held "open" while on) goes dark too.
+#[test]
+fn a_real_fixture_closes_its_shutter_when_it_is_off() {
+    let mut engine = Engine::new(Show::example());
+    let real = lc_model::open_fixture_library::catalogue()
+        .iter()
+        .find(|real| real.key == "robe/robin-600e-spot")
+        .expect("in the catalogue");
+    let index = engine.add_real(real, 1);
+    let id = engine.order()[0];
+    engine.swap_type(&[id], &index);
+    let fixture = engine.show.fixture(id).cloned().expect("fixture");
+    engine.programmer.values.insert(id, {
+        let mut look = lc_model::PartialLook::default();
+        look.set(Attribute::Dim, 0.0);
+        look
+    });
+    engine.tick(1.0);
+    let (dims, _) = engine.dmx(fixture.universe);
+    let at = usize::from(fixture.addr) - 1;
+    assert_eq!(dims[at + 23], 0, "the shutter is closed");
+    assert_eq!(dims[at + 24], 0, "the dimmer is off");
+}
+
 /// A colour wheel (D159) turns to the colour asked for: open for white, else the nearest.
 #[test]
 fn a_colour_wheel_turns_to_the_nearest_colour() {

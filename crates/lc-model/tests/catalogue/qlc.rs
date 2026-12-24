@@ -98,5 +98,34 @@ const WITH_RESET: &str = r#"<FixtureDefinition>
 #[test]
 fn a_maintenance_channel_is_never_held_on_its_reset() {
     let real = read(WITH_RESET).unwrap();
-    assert!(real.modes[0].3.is_empty(), "nothing held: no constant reset");
+    assert!(
+        real.modes[0].3.is_empty(),
+        "nothing held: no constant reset"
+    );
+}
+
+/// One channel for dimmer and strobe, as on Chauvet's MiN Wash: its "open" is held only
+/// while the light is on, so it works as the light's shutter.
+const DIMMER_STROBE: &str = r#"<FixtureDefinition>
+ <Manufacturer>Acme</Manufacturer>
+ <Model>Wash</Model>
+ <Type>Color Changer</Type>
+ <Channel Name="Dimmer/Strobe">
+  <Group Byte="0">Intensity</Group>
+  <Capability Min="0" Max="7">Off</Capability>
+  <Capability Min="8" Max="134">Dimmer 100% to 0%</Capability>
+  <Capability Min="240" Max="255" Preset="ShutterOpen">Open</Capability>
+ </Channel>
+ <Channel Name="Red" Preset="IntensityRed"/>
+ <Mode Name="2 Channel">
+  <Channel Number="0">Dimmer/Strobe</Channel>
+  <Channel Number="1">Red</Channel>
+ </Mode>
+</FixtureDefinition>"#;
+
+#[test]
+fn a_dimmer_strobe_channel_works_as_the_shutter() {
+    let mode = &read(DIMMER_STROBE).unwrap().modes[0];
+    assert_eq!(mode.2, "SR", "the colour carries the brightness");
+    assert_eq!(mode.3, [[0, 240]]);
 }

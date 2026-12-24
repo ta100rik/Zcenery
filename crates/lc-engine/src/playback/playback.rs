@@ -434,7 +434,14 @@ fn real_dmx(
             };
         }
     }
+    let is_off = dim <= 0.0;
     for [j, values] in &ty.fixed {
+        // A shutter is held open only while the light is on: in a blackout it closes (0),
+        // so a light whose only dimmer is a dimmer/strobe channel goes dark too.
+        let is_shutter = map.chars().nth(usize::from(*j)) == Some('S');
+        if is_shutter && is_off {
+            continue;
+        }
         if let Some(slot) = at.checked_add(usize::from(*j)).filter(|slot| *slot < 512) {
             dmx[slot] = u8::try_from(*values).unwrap_or(255);
         }
