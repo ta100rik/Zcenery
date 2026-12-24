@@ -307,6 +307,10 @@ fn within_limits(fixture: Fixture) -> Fixture {
         universe: fixture.universe.clamp(1, MAX_UNIVERSES),
         addr: fixture.addr.clamp(1, 512),
         rot: or_zero(fixture.rot).rem_euclid(360.0),
+        tilt: fixture
+            .tilt
+            .filter(|tilt| tilt.is_finite())
+            .map(|tilt| tilt.clamp(0.0, crate::MAX_TILT)),
         notes: fixture.notes.chars().take(MAX_NOTES).collect(),
         ..fixture
     }

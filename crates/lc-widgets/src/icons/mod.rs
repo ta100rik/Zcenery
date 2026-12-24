@@ -20,4 +20,6 @@ pub use icon::Icon;
 pub use pictures::{attr, fixture, key, named, piece};
 pub use rig_map::{scene_summary_in, stage_map};
 pub use shapes::paint;
-pub use widgets::{button, delete_button, delete_item, dot, draw, labelled, picture, show, tile};
+pub use widgets::{
+    button, delete_button, delete_item, dot, draw, labelled, picture, row_delete_button, show, tile,
+};

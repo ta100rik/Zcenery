@@ -17,11 +17,13 @@ pub(super) fn selection(ui: &mut Ui, engine: &mut Engine, open: Option<Pad>) -> 
         .cell(ui, Pad::Sel, |ui| what_is_selected(ui, engine))
         .on_hover_text(tr("Tap to select fixtures"));
     // Saturation is in the colour picker (D161), so it has no cell of its own.
-    for (attr_index, attr) in ATTRIBUTES
+    let shown: Vec<(usize, &lc_model::AttributeInfo)> = ATTRIBUTES
         .iter()
         .enumerate()
         .filter(|(_, attr)| attr.attr != lc_model::Attribute::Sat)
-    {
+        .filter(|(_, attr)| selection_has(engine, attr.attr))
+        .collect();
+    for (attr_index, attr) in shown {
         let response = cells
             .cell(ui, Pad::Attribute(attr_index), |ui| {
                 attribute_value(ui, engine, attr);
@@ -42,6 +44,20 @@ pub(super) fn selection(ui: &mut Ui, engine: &mut Engine, open: Option<Pad>) -> 
     ui.separator();
     reset_button(ui, engine);
     cells.tapped
+}
+
+/// Whether a selected fixture can do this, so a par shows no pan and tilt: it is aimed by
+/// hand in Scenery (Zyad, 24 Dec). With nothing selected every attribute shows.
+fn selection_has(engine: &Engine, attr: lc_model::Attribute) -> bool {
+    let selection = &engine.programmer.selection;
+    selection.is_empty()
+        || selection.iter().any(|id| {
+            engine
+                .show
+                .fixture(*id)
+                .and_then(|fixture| engine.show.fixture_type(&fixture.kind))
+                .is_some_and(|kind_type| kind_type.has(attr))
+        })
 }
 
 /// The cells of the header: which one is open, how wide they are, and which was tapped.
