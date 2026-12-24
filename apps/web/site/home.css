@@ -1,0 +1,118 @@
+/* The home page only: a 3D stage behind the first four chapters (stage/), then large type and pictures.
+   The other pages share styles.css. */
+.home { --side: max(28px, calc((100vw - 1360px) / 2)); }
+.home .wrap { max-width: none; padding-inline: var(--side); }
+.home h1 { font-size: clamp(3.1rem, 7.4vw, 7.2rem); line-height: .95; letter-spacing: -.045em; }
+.home h2 { font-size: clamp(2.3rem, 5.2vw, 4.8rem); line-height: 1; letter-spacing: -.04em; max-width: 15ch; text-wrap: balance; }
+.home section { padding-block: clamp(72px, 10vw, 144px); }
+.home .site-header { position: fixed; inset-inline: 0; background: rgba(7, 9, 15, .9); border-bottom-color: transparent; }
+.text-link { color: var(--haze); font: 600 1.1rem var(--head); text-decoration-color: var(--amber); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.text-link:hover { color: var(--amber); }
+
+/* The stage stays in place while the four chapters scroll over it */
+.show { position: relative; background: #07090F; }
+.show-back { position: absolute; inset: 0; }
+.show-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.show-stage img, .show-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.show-stage canvas { opacity: 0; transition: opacity .5s; }
+.live .show-stage canvas { opacity: 1; }
+.show-stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 9, 15, .82), rgba(7, 9, 15, .4) 38%, transparent 62%); }
+.home .chapter { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding-block: 96px 48px; }
+.chapter .wrap { width: 100%; pointer-events: none; }
+.chapter .wrap > * { pointer-events: auto; max-width: 560px; }
+.home .chapter h1 { max-width: none; width: fit-content; }
+.chapter h2 { font-size: clamp(2.4rem, 5vw, 4.6rem); }
+.chapter .lead { max-width: 30ch; color: var(--haze); }
+
+/* The last word of the slogan turns: Zcene, Zong, Zinger, Zhow. One tool makes them all. */
+.rot { display: inline-grid; vertical-align: baseline; }
+.rot > span { grid-area: 1 / 1; opacity: 0; animation: word 10s infinite; padding-bottom: .12em; }
+.rot > span:nth-child(2) { animation-delay: 2.5s; }
+.rot > span:nth-child(3) { animation-delay: 5s; }
+.rot > span:nth-child(4) { animation-delay: 7.5s; }
+@keyframes word {
+  0% { opacity: 0; transform: translateY(.35em); }
+  4%, 23% { opacity: 1; transform: none; }
+  27%, 100% { opacity: 0; transform: translateY(-.35em); }
+}
+
+/* The faders. Hidden until the stage runs, so there is never a fader that does nothing. */
+.desk { display: flex; align-items: flex-end; gap: clamp(8px, 1.6vw, 22px); width: fit-content; margin-top: clamp(20px, 4vh, 48px); visibility: hidden; flex-wrap: wrap; }
+.live .desk { visibility: visible; }
+.desk-hint { flex: 0 0 100%; margin: 0; font: 600 1.05rem var(--head); color: var(--haze); }
+.lane { justify-items: center; gap: 8px; width: 56px; color: var(--haze); font: 500 .82rem var(--body); white-space: nowrap; }
+.lane input { --lamp: var(--amber); --level: 50%; appearance: none; writing-mode: vertical-lr; direction: rtl; width: 44px; height: 148px; min-height: 0; padding: 0; margin: 0; border: 0; border-radius: 10px; background: none; cursor: grab; touch-action: none; }
+.lane input:active { cursor: grabbing; }
+.lane input::-webkit-slider-runnable-track { width: 6px; height: 100%; margin-inline: auto; border-radius: 3px; background: linear-gradient(0deg, var(--lamp) var(--level), #2A3448 var(--level)); }
+.lane input::-moz-range-track { width: 6px; height: 100%; border-radius: 3px; background: linear-gradient(0deg, var(--lamp) var(--level), #2A3448 var(--level)); }
+.lane input::-webkit-slider-thumb { appearance: none; width: 38px; height: 22px; margin-left: -16px; border-radius: 5px; background: linear-gradient(180deg, #F6F8FC 44%, #10151F 44% 56%, #C9D0DD 56%); }
+.lane input::-moz-range-thumb { width: 38px; height: 22px; border: 0; border-radius: 5px; background: linear-gradient(180deg, #F6F8FC 44%, #10151F 44% 56%, #C9D0DD 56%); }
+.go-key { width: 72px; height: 72px; margin-bottom: 28px; border: 0; border-radius: 14px; background: #3EE07A; color: #04150A; font: 700 1.3rem var(--head); cursor: pointer; box-shadow: 0 5px 0 #1F8A48; transition: transform .08s, box-shadow .08s; }
+.go-key:hover { background: #5BEB90; }
+.go-key:active { transform: translateY(4px); box-shadow: 0 1px 0 #1F8A48; }
+.go-key.big { width: 132px; height: 132px; margin-top: 16px; border-radius: 24px; font-size: 2.3rem; }
+.scene-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 32px; }
+.scene-keys button { padding: 6px 6px 12px; border: 2px solid transparent; border-radius: 16px; background: rgba(18, 24, 38, .9); color: var(--haze); font: 600 1rem var(--head); cursor: pointer; }
+.scene-keys button:hover { background: var(--panel); }
+.scene-keys button[aria-pressed="true"] { border-color: var(--amber); }
+.scene-keys i { display: block; aspect-ratio: 1; margin-bottom: 10px; border-radius: 10px; background: conic-gradient(from 150deg at 50% 8%, var(--a), var(--b) 60deg, transparent 60deg), #07090F; }
+.show:not(.live) .scene-keys, .show:not(.live) .go-key.big { visibility: hidden; }
+
+/* After the stage */
+.home .statement { padding-block: clamp(100px, 14vw, 210px); }
+.home .statement h2 { max-width: 17ch; font-size: clamp(2.6rem, 7.4vw, 7rem); }
+.home .gallery { padding-top: 0; scroll-margin-top: 110px; }
+.gallery-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.reel { display: flex; gap: 24px; overflow-x: auto; padding: 28px var(--side) 24px; scroll-padding-inline: var(--side); scroll-snap-type: x mandatory; scrollbar-color: var(--line) transparent; }
+.reel figure { flex: 0 0 min(76vw, 1040px); margin: 0; scroll-snap-align: start; }
+.reel img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: 18px; }
+.reel figcaption { margin-top: 16px; font: 600 clamp(1.1rem, 1.8vw, 1.5rem) var(--head); }
+.rows { margin: clamp(32px, 5vw, 72px) 0 0; }
+.rows > div { display: grid; grid-template-columns: 3fr 2fr; gap: 8px 32px; align-items: baseline; padding: clamp(18px, 2.2vw, 32px) 0; border-top: 1px solid var(--line); }
+.rows dt { font: 600 clamp(1.5rem, 3vw, 2.7rem)/1.1 var(--head); letter-spacing: -.03em; }
+.rows dd { margin: 0; color: #C2C9D6; font-size: 1.1rem; }
+.more-link { margin: 28px 0 40px; }
+.home .wing { background: var(--amber); color: var(--ink); }
+.wing .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 5vw, 88px); align-items: center; }
+.wing img { width: 100%; }
+.home .wing h2 { font-size: clamp(2.2rem, 4.2vw, 4rem); }
+.wing .lead { color: var(--ink); }
+.wing .btn-primary { background: var(--ink); color: var(--haze); }
+.wing .btn-primary:hover { background: var(--panel); }
+.home .stats { grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: clamp(40px, 6vw, 88px); }
+.home .stat { border: 0; padding: 0; }
+.home .stat b { font-size: clamp(3rem, 7.5vw, 7rem); letter-spacing: -.05em; white-space: nowrap; }
+.home #reliability h2 { max-width: 18ch; }
+.promise { margin: 0 0 clamp(56px, 8vw, 110px); }
+.promise blockquote { margin: 0; font: 600 clamp(1.8rem, 4.2vw, 3.9rem)/1.12 var(--head); letter-spacing: -.035em; max-width: 24ch; text-wrap: balance; }
+.promise blockquote p { margin: 0 0 .6em; }
+.promise figcaption { color: var(--mute); }
+.support h3 { font-size: 1.6rem; }
+.home #download { background: linear-gradient(0deg, rgba(7, 9, 15, .6), rgba(7, 9, 15, .6)), url("assets/stage-wide.jpg") center / cover; }
+.home #download .fine { max-width: 60ch; color: var(--haze); }
+.home .section-head { max-width: none; }
+
+@media (max-width: 860px) {
+  .home { --side: 20px; }
+  .show-stage::after { background: linear-gradient(180deg, transparent 30%, rgba(7, 9, 15, .82) 62%); }
+  .home .chapter { align-items: flex-end; padding-block: 88px 28px; }
+  .chapter .lead { margin-bottom: 12px; }
+  .chapter .cta-row { margin: 12px 0; }
+  .desk { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px 2px; width: 100%; margin-top: 14px; }
+  .desk-hint { grid-column: 1 / -1; }
+  .lane { width: auto; font-size: .72rem; }
+  .lane input { height: 104px; }
+  .go-key { width: 50px; height: 56px; justify-self: end; }
+  .go-key.big { width: 104px; height: 104px; }
+  .scene-keys { gap: 8px; margin-top: 16px; }
+  .scene-keys button { font-size: .85rem; }
+  .reel { gap: 14px; }
+  .reel figure { flex-basis: 86vw; }
+  .rows > div, .wing .wrap { grid-template-columns: 1fr; }
+  .home .stats { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rot > span { animation: none; }
+  .rot > span:first-child { opacity: 1; }
+  .show-stage canvas, .go-key { transition: none; }
+}

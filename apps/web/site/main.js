@@ -24,7 +24,7 @@
   // Pictures open big in a viewer with zoom: wheel, + and −, double-click, drag to move, pinch on touch;
   // arrows or ← → go to the other pictures on the page, Esc closes. Our own code, no third party.
   var pics = Array.prototype.filter.call(document.querySelectorAll("main img"), function (im) {
-    return !im.closest(".dl, .logo, header, footer");
+    return !im.closest(".dl, .logo, .show-stage, header, footer");
   });
   if (pics.length) {
     var NLb = document.documentElement.lang === "nl";
