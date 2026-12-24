@@ -80,6 +80,7 @@ Nog steeds donker? [Mail ons](#mail) het model van de lamp, de interface en een 
 - **Een lamp zonder motoren richten:** selecteer hem in **1 Scenery** en gebruik **Tilted** op zijn kaart (5° per tik) en **Turned**. Het werkt ook voor meerdere lampen tegelijk.
 - **Hernoemen:** dubbelklik op een lamp, een decorstuk, een artiest, een nummer, een scène of een groep, typ de nieuwe naam en druk op Enter. Escape annuleert.
 - **DMX-modus:** een echte lamp met meer dan één modus heeft een lijst **DMX mode** op zijn kaart. Kies dezelfde modus als op het display van de lamp. Je scènes blijven staan.
+- **Maak een algemene lamp echt:** een algemene lamp (uit **Generic** in de bibliotheek, of uit een oudere show) heeft een lijst **Real fixture** op zijn kaart. Kies welke echte lamp het moet zijn. Selecteer er eerst meer om ze allemaal tegelijk te veranderen.
 - **Verwijderen:** druk op **Delete**, klik met rechts en kies de rode prullenbak, of klik op de prullenbak in de rij van de lamp in **In this show**. **Ctrl+Z** haalt hem terug.
 
 </details>

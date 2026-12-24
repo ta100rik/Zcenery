@@ -80,6 +80,7 @@ Still dark? [Mail us](#mail) the fixture model, the interface and a photo of the
 - **Aim a light without motors:** select it in **1 Scenery** and use **Tilted** on its card (5° a tap) and **Turned**. It works for several lights at once.
 - **Rename:** double-click a light, a set piece, an artist, a song, a scene or a group, type the new name and press Enter. Escape cancels.
 - **DMX mode:** a real fixture with more than one mode has a **DMX mode** list on its card. Pick the same mode as on the light's own display. Your scenes stay.
+- **Make a generic light real:** a generic light (from **Generic** in the library, or from an older show) has a **Real fixture** list on its card. Pick the real light it should be. Select several first to change them all at once.
 - **Delete:** press **Delete**, right-click and pick the red bin, or click the bin on the light's row in **In this show**. **Ctrl+Z** brings it back.
 
 </details>

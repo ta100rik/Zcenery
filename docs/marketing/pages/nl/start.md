@@ -27,43 +27,43 @@ Studio opent op zijn startpagina: begin een nieuwe show, open er een, of kies ee
 
 ## Probeer het: je eerste set in 10 minuten
 
-Nog nooit een rig gebouwd? Volg deze stappen met precies deze maten, en je hebt een klein podium met zes lampen en je eerste scène. Je scherm ziet er net zo uit als de plaatjes, en de roze kaders laten zien waar je klikt.
+Nog nooit een rig gebouwd? Volg deze stappen met precies deze maten, en je hebt een klein podium met zes echte lampen en je eerste scène. Je scherm ziet er net zo uit als de plaatjes, en de roze kaders laten zien waar je klikt.
 
 **1. Kies de zaal.** Klik op **New show**. Je krijgt een lege vloer. Klik onder **1 Room** op **Small 10×6×4 m**: een zaal van 10 m breed, 6 m diep en 4 m hoog.
 
-![Studio met een nieuwe, lege show: de kaart Room met breedte 10.00 m, diepte 6.00 m en hoogte 4.00 m, en Small 10×6×4 m gekozen.]({up}assets/start/01-room.jpg?v=20261224)
+![Studio met een nieuwe, lege show: de kaart Room met breedte 10.00 m, diepte 6.00 m en hoogte 4.00 m, en Small 10×6×4 m gekozen. Links de bibliotheek met In this show, Set pieces en de echte lampen.]({up}assets/start/01-room-027.jpg?v=20261224)
 
-**2. Zet een podium neer.** Klik op **Next** en dan onder Scenery op **Stage deck**. Een podiumdeel van 4 × 2 m en 0,5 m hoog komt midden in de zaal. Studio laat nu vier aanzichten zien: 3D, Top, Front en Side.
+**2. Zet een podium neer.** Klik op **Next** en dan in de bibliotheek onder **Set pieces** op **Stage deck**. Een podiumdeel van 4 × 2 m en 0,5 m hoog komt midden in de zaal. Studio laat nu vier aanzichten zien: 3D, Top, Front en Side.
 
-![De vier aanzichten Top, Front, Side en 3D met een podiumdeel van 4 bij 2 m, en zijn kaart met X, Z, breedte, diepte en hoogte.]({up}assets/start/02-deck.jpg?v=20261224)
+![De vier aanzichten Top, Front, Side en 3D met een podiumdeel van 4 bij 2 m, en zijn kaart met X, Z, breedte, diepte en hoogte.]({up}assets/start/02-deck-027.jpg?v=20261224)
 
-**3. Hang een truss op.** Klik links in de bibliotheek op **Truss** en klik dan in het Top-aanzicht net achter het podium. Er komt een truss van 6 m. Studio waarschuwt *Truss goes through the roof*: hij is 5 m hoog en de zaal maar 4 m. Klik op **−** naast Height tot er **3.00 m** staat.
+**3. Hang een truss op.** Klik in de bibliotheek op **Truss** en klik dan in het Top-aanzicht net achter het podium. Er komt een truss van 6 m. Studio waarschuwt *Truss goes through the roof*: hij is 5 m hoog en de zaal maar 4 m. Klik op **−** naast Height tot er **3.00 m** staat.
 
-![Een truss van 6 m achter het podium op 3.00 m hoogte, in de aanzichten Top, Front en Side, met zijn kaart: lengte 6.00 m en hoogte 3.00 m.]({up}assets/start/03-truss.jpg?v=20261224)
+![Een truss van 6 m achter het podium op 3.00 m hoogte, in de aanzichten Top, Front en Side, met zijn kaart: lengte 6.00 m en hoogte 3.00 m.]({up}assets/start/03-truss-027.jpg?v=20261224)
 
-**4. Hang vier lampen tegelijk.** Zet **At once** met **+** op **4** en laat **Make them a group** aan. Klik in de bibliotheek op **LED par** en klik dan op de truss. Studio verdeelt de vier pars netjes en geeft elk het volgende vrije DMX-adres.
+**4. Hang vier echte lampen tegelijk.** Zet **At once** met **+** op **4** en laat **Make them a group** aan. Typ **SlimPAR** in het zoekvak bovenaan de bibliotheek en klik onder **Static** op **Chauvet DJ SlimPAR Pro QZ12**. Klik dan op de truss. Studio verdeelt de vier pars netjes, geeft elk het volgende vrije DMX-adres en kent alle zes kanalen van deze lamp.
 
-![De bibliotheek links met At once op 4 en Make them a group aangevinkt, boven de lijst met armaturen met LED par.]({up}assets/start/04-at-once.jpg?v=20261224)
+![De bibliotheek met SlimPAR in het zoekvak, At once op 4, Make them a group aangevinkt, en de Chauvet DJ SlimPAR Pro QZ12 onder Static.]({up}assets/start/04-at-once-027.jpg?v=20261224)
 
-**5. Geef de groep een naam.** Studio vraagt om een naam voor de groep. Typ **Back pars** en klik op **Save**. Op de console pak je deze vier dan met één knop.
+**5. Geef de groep een naam.** Studio vraagt om een naam voor de groep. Typ **Back pars** en klik op **Save**. Op de console pak je deze vier dan met één knop. De vier pars staan nu bovenaan de bibliotheek in **In this show**, elk met een eigen prullenbak.
 
-![Het venster Rename met de naam Back pars, en de vier LED pars op de truss.]({up}assets/start/05-group.jpg?v=20261224)
+![Het venster Rename met de naam Back pars. Links staan in In this show de vier SlimPAR Pro QZ12 pars.]({up}assets/start/05-group-027.jpg?v=20261224)
 
-**6. Zet een voortruss met twee spots neer.** Klik weer op **Truss** en klik vóór het podium, zodat Z op **2.00 m** staat, en zet ook deze Height op **3.00 m**. Zet **At once** op **2**, selecteer de nieuwe truss en klik op **Spot**: aan elk eind één spot. Noem ze **Front spots**. Tip: met de knop met vier vierkantjes rechtsboven op het podium krijg je één groot 3D-beeld.
+**6. Zet een voortruss met twee moving heads neer.** Klik weer op **Truss** en klik vóór het podium, zodat Z op **2.00 m** staat, en zet ook deze Height op **3.00 m**. Zet **At once** op **2**, selecteer de nieuwe truss, zoek **Phantom 50** en klik onder **Moving heads** op **Showtec Phantom 50 LED Spot**: aan elk eind één. Noem ze **Front spots**. Tip: met de knop met vier vierkantjes rechtsboven op het podium krijg je één groot 3D-beeld.
 
-![Eén groot 3D-beeld: de achtertruss met LED pars 401 tot 404 en de voortruss met spots 101 en 102 aan beide einden, boven het podium.]({up}assets/start/06-front-truss.jpg?v=20261224)
+![Eén groot 3D-beeld: de achtertruss met de vier SlimPAR pars en de voortruss met aan beide einden een Phantom 50 LED Spot, boven het podium. In this show toont alle zes lampen.]({up}assets/start/06-front-truss-027.jpg?v=20261224)
 
-**7. Geef ze een kleur.** Klik bovenaan op **2 Build**. Klik onder **Own** op **Back pars** en dan op het kleurvak in de selectiebalk. Kies **Blue** en **Full**. Klik dan op **Front spots**, kies **White** en **Full**, en klik op **Done**. Het 3D-podium laat het meteen zien.
+**7. Geef ze een kleur.** Klik bovenaan op **2 Build**. Klik onder **Own** op **Back pars** en dan op het kleurvak in de selectiebalk. Kies **Blue** en **Full**. Klik dan op **Front spots**, kies **White** en **Full**, en klik op **Done**.
 
-![Het paneel Colour met de ronde kleurkiezer, de kleurvlakken Red tot White en Off, Half en Full, terwijl de vier achterpars blauw oplichten op het 3D-podium.]({up}assets/start/07-colour.jpg?v=20261224)
+![Het paneel Colour met de ronde kleurkiezer, de kleurvlakken Red tot White en Off, Half en Full. De selectiebalk toont de vier achterpars op blauw, 100%.]({up}assets/start/07-colour-027.jpg?v=20261224)
 
 **8. Bewaar het als scène.** Klik in de line-up op **+** naast **Song 1**. *Scene 1* staat nu in het nummer, en elke stap in de werkbalk heeft een groen vinkje. Studio heeft Artist 1 en Song 1 al voor je neergezet: klik erop om ze echte namen en tijden te geven.
 
-![De line-up met New show, Artist 1, Song 1 en Scene 1, en de kaart van Scene 1. Elke stap in de werkbalk heeft een vinkje en de statusbalk zegt No problems.]({up}assets/start/08-scene.jpg?v=20261224)
+![De line-up met New show, Artist 1, Song 1 en Scene 1, en de kaart van Scene 1. Elke stap in de werkbalk heeft een vinkje en de statusbalk zegt No problems.]({up}assets/start/08-scene-027.jpg?v=20261224)
 
 **9. Kijk zoals het publiek.** Klik rechtsboven op het podium op **Audience**: je staat in de zaal en ziet de blauwe bundels. Maak nu een tweede scène voor het refrein, of zet meer nummers neer.
 
-![Het 3D-podium vanuit het publiek: twee trussen, vier blauwe bundels van de achterpars en de witte spots.]({up}assets/start/09-audience.jpg?v=20261224)
+![Het 3D-podium vanuit het publiek: de achtertruss met vier blauwe bundels van de SlimPAR pars, tussen de twee poten van de truss.]({up}assets/start/09-audience-027.jpg?v=20261224)
 
 ## 3. Bouw het podium
 
@@ -71,7 +71,7 @@ In **1 Decor** bouw je de zaal: eerst de ruimte in meters, dan de truss en het d
 
 Werk je vaker in dezelfde zaal? **Bestand › Bewaren als zaalsjabloon…** bewaart de rig, en de volgende show daar begin je met één klik op de startpagina. Geen tijd om te bouwen? Open een voorbeeldshow of haal een zaal uit het menu Bibliotheek.
 
-![Studio in 1 Scenery: de zaal, trussen en armaturen op het 3D-podium, links de bibliotheek met decorstukken en armaturen, en eronder de kaart Room met breedte, diepte en hoogte.]({up}assets/showcase/s03-scenery.jpg?v=20261224)
+![Studio in 1 Scenery: de zaal, trussen en armaturen op het 3D-podium, links de lijst In this show met elke lamp, en eronder de kaart Room met breedte, diepte en hoogte.]({up}assets/showcase/s03-scenery-027.jpg?v=20261224)
 
 ## 4. Zet de line-up neer
 

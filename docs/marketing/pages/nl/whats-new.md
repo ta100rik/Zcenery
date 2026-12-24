@@ -14,6 +14,9 @@ Elke week het nieuwe in Zcenery in gewone woorden, de nieuwste week bovenaan. Al
 
 ### Studio 0.2.7
 
+- **14 echte lampen ingebouwd.** De bibliotheek begint met echte lampen van Showtec, Chauvet DJ, Martin, Eurolite, Robe, cameo, ETC en Stairville: zes moving heads, zes vaste lampen en twee effecten. Ze werken offline. De algemene lampen zijn weggevouwen onder Generic.
+- **Real fixture:** kies op de kaart van een algemene lamp welke echte lamp het moet zijn. Selecteer er eerst meer en ze veranderen allemaal tegelijk, met één keer ongedaan maken.
+- **Echte lampen in de voorbeelden:** de voorbeeldshows Koningsdag en Polderpop gebruiken nu echte lampen, met dezelfde plekken, scènes en line-up.
 - **Verwijder het zoals jij wilt.** Druk op Delete, klik met rechts, of klik op de rode prullenbak: elke verwijderknop in Studio is nu dezelfde prullenbak. Ctrl+Z haalt het terug.
 - **In this show:** een lijst met elke lamp in je show, bovenaan de bibliotheekkolom. Klik er een aan om hem op het podium te selecteren, Ctrl+klik om er meer bij te nemen.
 - **DMX-modi:** de kaart van een echte lamp heeft een lijst DMX mode. Verander één lamp of meerdere tegelijk, en je scènes blijven staan.

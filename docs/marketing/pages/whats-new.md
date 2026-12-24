@@ -14,6 +14,9 @@ Every week, the new things in Zcenery in plain words, newest week first. Everyth
 
 ### Studio 0.2.7
 
+- **14 real lights built in.** The library starts with real lights from Showtec, Chauvet DJ, Martin, Eurolite, Robe, cameo, ETC and Stairville: six moving heads, six static lights and two effects. They work offline. The generic ones are folded away under Generic.
+- **Real fixture:** on a generic light's card, pick the real light it should be. Select several first and they all change at once, with one undo.
+- **Real lights in the examples:** the Koningsdag and Polderpop example shows use real lights now, with the same places, scenes and line-up.
 - **Delete it your way.** Press Delete, right-click, or click the red bin: every delete in Studio is the same bin now. Ctrl+Z brings it back.
 - **In this show:** a list of every light in your show, at the top of the library column. Click one to select it on the stage, Ctrl+click to add more.
 - **DMX modes:** a real fixture's card has a DMX mode list. Change one light, or several at once, and your scenes stay.
