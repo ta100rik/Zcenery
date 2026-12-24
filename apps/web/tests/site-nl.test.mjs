@@ -42,3 +42,10 @@ test('every local link and picture on the English and Dutch pages exists', () =>
     }
   }
 });
+
+test('every page with a footer links to the source code on GitHub', () => {
+  for (const p of [...PAGES, 'library.html', 'configurator.html', 'order.html', 'store.html']) {
+    const footer = readFileSync(join(SITE, p), 'utf8').split('<footer')[1];
+    assert.ok(footer.includes('href="https://github.com/ta100rik/Zcenery"'), p);
+  }
+});

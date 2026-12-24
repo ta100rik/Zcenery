@@ -218,6 +218,12 @@ NL = [
      'href="start.html">Aan de slag</a>\n    </div>'),
     ("Mac, Linux and Raspberry Pi: beta testers get Studio from us. The beta installer isn't signed yet, so Windows may warn you the first time.",
      'Mac, Linux en Raspberry Pi: bètatesters krijgen Studio van ons. De bèta-installer is nog niet ondertekend, dus Windows kan de eerste keer waarschuwen.'),
+    ('<h2>The code is open.</h2>',
+     '<h2>De code is open.</h2>'),
+    ('Read it, change it, build on it. The source code of Zcenery is on GitHub.',
+     'Lees hem, verander hem, bouw erop verder. De broncode van Zcenery staat op GitHub.'),
+    ('See it on GitHub</a>',
+     'Bekijk hem op GitHub</a>'),
 ]
 
 # Links to pages that exist only in English (or in the site root) go one folder up; the legal

@@ -79,6 +79,12 @@
 .wing .lead { color: var(--ink); }
 .wing .btn-primary { background: var(--ink); color: var(--haze); }
 .wing .btn-primary:hover { background: var(--panel); }
+.home .open-code { background: var(--haze); color: var(--ink); }
+.open-code .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px clamp(32px, 5vw, 88px); align-items: end; }
+.open-code h2 { margin: 0; }
+.open-code .lead { color: var(--ink); }
+.open-code .btn-primary { background: var(--ink); color: var(--haze); }
+.open-code .btn-primary:hover { background: var(--panel); }
 .home .stats { grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: clamp(40px, 6vw, 88px); }
 .home .stat { border: 0; padding: 0; }
 .home .stat b { font-size: clamp(3rem, 7.5vw, 7rem); letter-spacing: -.05em; white-space: nowrap; }
@@ -108,7 +114,7 @@
   .scene-keys button { font-size: .85rem; }
   .reel { gap: 14px; }
   .reel figure { flex-basis: 86vw; }
-  .rows > div, .wing .wrap { grid-template-columns: 1fr; }
+  .rows > div, .wing .wrap, .open-code .wrap { grid-template-columns: 1fr; }
   .home .stats { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
