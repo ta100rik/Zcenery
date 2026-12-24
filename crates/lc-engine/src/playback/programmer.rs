@@ -337,15 +337,30 @@ impl Engine {
     pub fn fixtures_name(&self, ids: &[u32]) -> String {
         let mut want = ids.to_vec();
         want.sort_unstable();
-        self.show
+        let same: Vec<String> = self
+            .show
             .all_groups()
             .into_iter()
-            .find(|(_, group)| {
+            .filter(|(_, group)| {
                 let mut group = group.clone();
                 group.sort_unstable();
                 !group.is_empty() && group == want
             })
-            .map_or_else(|| numbers(&want), |(n, _)| n)
+            .map(|(name, _)| name)
+            .collect();
+        // The operator's own name for them comes before an automatic one.
+        same.iter()
+            .find(|name| self.is_own_group(name, None))
+            .or_else(|| same.first())
+            .map_or_else(|| numbers(&want), Clone::clone)
+    }
+
+    /// Whether a group is one the operator made and named (the venue's or the artist's),
+    /// not an automatic one (All, Spots, a truss).
+    #[must_use]
+    pub fn is_own_group(&self, name: &str, artist: Option<&lc_model::Artist>) -> bool {
+        self.show.groups.iter().any(|group| group.name == name)
+            || artist.is_some_and(|artist| artist.groups.iter().any(|group| group.name == name))
     }
 
     /// These fixtures get values together: they become one part of the scene being

@@ -123,7 +123,14 @@ impl Engine {
             })
             .filter(|group| !group.1.is_empty())
             .collect();
-        groups.sort_by_key(|group| std::cmp::Reverse(group.1.len()));
+        // Biggest first; of two the same size, the operator's own group wins, so the scene
+        // says "Back pars" and not the automatic "Front pars" for the same fixtures.
+        groups.sort_by_key(|group| {
+            (
+                std::cmp::Reverse(group.1.len()),
+                !self.is_own_group(&group.0, artist),
+            )
+        });
         let mut scene = Scene {
             name: name.into(),
             fade: 2.0,
@@ -155,14 +162,13 @@ impl Engine {
         for effect in fxs.filter(|effect| !effect.ids.is_empty()) {
             let mut want = effect.ids.clone();
             want.sort_unstable();
-            let grp = self
-                .artist_group_names(artist)
-                .into_iter()
-                .find(|group_name| {
-                    let mut ids = self.group_fixture_ids(group_name, artist);
-                    ids.sort_unstable();
-                    ids == want
-                });
+            let mut names = self.artist_group_names(artist);
+            names.sort_by_key(|group_name| !self.is_own_group(group_name, artist));
+            let grp = names.into_iter().find(|group_name| {
+                let mut ids = self.group_fixture_ids(group_name, artist);
+                ids.sort_unstable();
+                ids == want
+            });
             scene.fx.push(SceneEffect {
                 ids: if grp.is_some() {
                     vec![]

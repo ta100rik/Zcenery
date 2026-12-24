@@ -223,3 +223,44 @@ fn the_example_shows_hang_real_fixtures_without_overlapping_addresses() {
         }
     }
 }
+
+#[test]
+fn a_scene_uses_the_operators_own_group_name_over_an_automatic_one() {
+    // Website tutorial, 24 Dec: the pars were grouped as "Back pars", yet the scene said
+    // "Front pars" (the automatic group with the same fixtures).
+    let mut engine = Engine::new(crate::generic_example());
+    let pars = engine.show.all_groups()[3].1.clone();
+    engine.select(pars.clone());
+    engine.store_group(0);
+    let own = engine.show.groups.len() - 1;
+    engine.rename(crate::Named::Group(own), "Back pars");
+    assert_eq!(engine.fixtures_name(&pars), "Back pars");
+    let scene = engine
+        .suggest_scene(0, 0, crate::studio::suggest::Energy::Medium)
+        .unwrap();
+    assert!(
+        scene.group_values.contains_key("Back pars"),
+        "{:?}",
+        scene.group_values.keys()
+    );
+    assert!(!scene.group_values.contains_key("Front pars"));
+}
+
+#[test]
+fn a_stored_scene_uses_the_operators_own_group_name() {
+    let mut engine = Engine::new(crate::generic_example());
+    let pars = engine.show.all_groups()[3].1.clone();
+    engine.select(pars.clone());
+    engine.store_group(0);
+    let own = engine.show.groups.len() - 1;
+    engine.rename(crate::Named::Group(own), "Back pars");
+    engine.set_attr(&pars, lc_model::Attribute::Dim, 100.0);
+    let scene = engine.scene_of(None, "Test");
+    assert!(
+        scene.group_values.contains_key("Back pars"),
+        "{:?}",
+        scene.group_values.keys()
+    );
+    assert!(!scene.group_values.contains_key("Front pars"));
+}
+
