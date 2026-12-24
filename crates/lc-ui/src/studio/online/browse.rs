@@ -36,7 +36,9 @@ impl App {
             return;
         }
         if state.grouping() == Grouping::Type {
-            ui.label(theme::dim(tr("Types come from the Open Fixture Library")));
+            ui.label(theme::dim(tr(
+                "Types come from the Open Fixture Library and QLC+",
+            )));
         }
         let mut picked = None;
         egui::ScrollArea::vertical()
