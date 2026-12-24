@@ -121,7 +121,7 @@ impl Stage {
             floor: vec![],
         };
         let work: f32 = if self.work { 1.0 } else { 0.55 };
-        room_lines(painter, cam, &engine.show.room, work);
+        room_lines(painter, cam, &engine.show.room, self.work);
         let air = air(engine);
         let spill = Spill::of(engine);
         self.pieces(&mut scene, cam, engine, work, &spill);
