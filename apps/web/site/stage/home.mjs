@@ -1,6 +1,7 @@
 // The home page's stage: loads three.js after the page is shown, then lets the faders, the scene buttons,
 // Go and scrolling play it. Without WebGL or JavaScript the still picture stays and the faders stay hidden.
 import { GROUPS, LOOKS, cameraAt, nextLook } from './looks.mjs';
+import { CodePanel } from './code-panel.mjs';
 import { Stage } from './stage.mjs';
 
 const SWEEP_SECONDS = 5;
@@ -8,6 +9,8 @@ const show = document.querySelector('.show');
 const chapters = [...show.querySelectorAll('.chapter')];
 const faders = Object.fromEntries(GROUPS.map((name) => [name, show.querySelector(`input[data-group="${name}"]`)]));
 const sceneButtons = [...show.querySelectorAll('button[data-look]')];
+
+const looks = { ...LOOKS, yours: { ...LOOKS.yours } };   // visitors change their own look, not the original
 
 let stage, look, chapter = 0, chapterHeight = 1;
 
@@ -25,15 +28,17 @@ function paintFader(name) {
   faders[name].style.setProperty('--level', faders[name].value + '%');
 }
 
+function setLamps(group) {
+  const { color, level, fan = 0 } = looks[look][group];
+  stage.setGroup(group, { color, level, fan });
+  faders[group].value = Math.round(level * 100);
+  faders[group].style.setProperty('--lamp', color);
+  paintFader(group);
+}
+
 function setLook(name) {
   look = name;
-  for (const group of GROUPS) {
-    const lamp = LOOKS[name][group];
-    stage.setGroup(group, lamp);
-    faders[group].value = Math.round(lamp.level * 100);
-    faders[group].style.setProperty('--lamp', lamp.color);
-    paintFader(group);
-  }
+  GROUPS.forEach(setLamps);
   sceneButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.look === name)));
 }
 
@@ -59,6 +64,7 @@ function connectControls() {
     });
   }
   sceneButtons.forEach((button) => button.addEventListener('click', () => play(button.dataset.look)));
+  new CodePanel(show.querySelector('.code-panel'), looks.yours, setLamps);
   show.querySelectorAll('.go-key').forEach((key) => key.addEventListener('click', () => play(nextLook(look))));
 }
 

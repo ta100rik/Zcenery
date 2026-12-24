@@ -2,10 +2,11 @@
 
 export const GROUPS = ['wash', 'spots', 'beams', 'floor', 'wall'];
 
-const AMBER = '#FFB224', MAGENTA = '#FF3D81', CYAN = '#38D4F2', VIOLET = '#7C5CFF', WHITE = '#FFF1DC', RED = '#FF4A2E';
+export const COLORS = { AMBER: '#FFB224', RED: '#FF4A2E', MAGENTA: '#FF3D81', VIOLET: '#7C5CFF', CYAN: '#38D4F2', WHITE: '#FFF1DC' };
+const { AMBER, RED, MAGENTA, VIOLET, CYAN, WHITE } = COLORS;
 
 // One look: per lamp group its colour, its level (0 to 1) and how far its beams fan out (-1 to 1).
-const lamp = (color, level, fan = 0) => ({ color, level, fan });
+const lamp = (color, level, fan) => ({ color, level, fan });
 
 export const LOOKS = {
   worklight: { wash: lamp(WHITE, 1), spots: lamp(WHITE, 0.35), beams: lamp(WHITE, 0), floor: lamp(WHITE, 0), wall: lamp(WHITE, 0.08) },
@@ -13,6 +14,8 @@ export const LOOKS = {
   ocean: { wash: lamp(VIOLET, 0.4), spots: lamp(CYAN, 0.7, -0.4), beams: lamp(CYAN, 0.75, 0.3), floor: lamp(VIOLET, 0.6, 0.9), wall: lamp(CYAN, 0.55) },
   solo: { wash: lamp(AMBER, 0.1), spots: lamp(WHITE, 1, -1), beams: lamp(VIOLET, 0.15, 1), floor: lamp(VIOLET, 0.2, 0.3), wall: lamp(VIOLET, 0.15) },
   drop: { wash: lamp(RED, 0.5), spots: lamp(AMBER, 0.9, 1), beams: lamp(WHITE, 1, 1), floor: lamp(RED, 0.9, 1), wall: lamp(AMBER, 0.9) },
+  // The look that visitors change themselves, in the piece of code on the home page.
+  yours: { wash: lamp(VIOLET, 0.5), spots: lamp(CYAN, 0.9, 0.5), beams: lamp(MAGENTA, 1, 1), floor: lamp(VIOLET, 0.5, 0.5), wall: lamp(CYAN, 0.6) },
 };
 
 // The looks that Go steps through, in order.
@@ -28,6 +31,7 @@ export const CAMERAS = [
   { from: [15, 11, 15], at: [0, 2.6, 0] },
   { from: [-9, 3.2, 13], at: [0, 3.6, -1] },
   { from: [0, 1.9, 13.5], at: [0, 4.6, -2] },
+  { from: [7, 4.2, 16], at: [0, 3.9, 0] },
 ];
 
 const mix = (a, b, t) => a + (b - a) * t;
