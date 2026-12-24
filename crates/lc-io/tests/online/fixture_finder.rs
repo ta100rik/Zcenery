@@ -19,14 +19,27 @@ fn reply(status: u16, body: &str) -> Result<Reply, String> {
 
 impl Web for Fake {
     fn get(&self, url: &str, cookie: Option<&str>) -> Result<Reply, String> {
-        if url == OFL_TREE {
-            return reply(
-                200,
-                r#"{"tree":[{"path":"fixtures/cameo/flat-pro-18.json"},{"path":"fixtures/manufacturers.json"},{"path":"fixtures/acme/spot-300.json"},{"path":"README.md"}]}"#,
-            );
-        }
-        if url.ends_with("manufacturers.json") {
-            return reply(200, r#"{"cameo":{"name":"Cameo"},"acme":{"name":"Acme"}}"#);
+        if url == OFL_DOWNLOAD {
+            let gz = crate::online::tar_gz::tests::tar_gz(&[
+                (
+                    "ofl-master/fixtures/manufacturers.json",
+                    r#"{"cameo":{"name":"Cameo"},"acme":{"name":"Acme"}}"#,
+                ),
+                (
+                    "ofl-master/fixtures/cameo/flat-pro-18.json",
+                    r#"{"name":"Flat Pro 18","categories":["Color Changer"]}"#,
+                ),
+                (
+                    "ofl-master/fixtures/acme/spot-300.json",
+                    r#"{"name":"Spot 300","categories":["Moving Head","Color Changer"]}"#,
+                ),
+                ("ofl-master/README.md", "readme"),
+            ]);
+            return Ok(Reply {
+                status: 200,
+                body: gz,
+                cookies: Vec::new(),
+            });
         }
         if url.ends_with("cameo/flat-pro-18.json") {
             return reply(200, r#"{"name":"Flat Pro 18"}"#);
@@ -111,7 +124,7 @@ fn the_open_fixture_library_needs_no_account() {
         Fetched::Ofl(r#"{"name":"Flat Pro 18"}"#.into())
     );
     // The list is kept: no account, no GDTF Share.
-    assert!(cache_dir(&dir).join("ofl.json").exists());
+    assert!(cache_dir(&dir).join(OFL_KEPT).exists());
     assert!(share_user(&dir).is_none());
 }
 
@@ -169,10 +182,26 @@ fn a_model_number_is_found_inside_a_word_and_brands_list_every_fixture() {
         found.hits.iter().any(|hit| hit.model == "Flat Pro 18"),
         "{found:?}"
     );
-    let (brands, errors) = online.brands();
+    let (brands, errors) = online.groups(Grouping::Brand);
     assert!(errors.is_empty(), "{errors:?}");
     let cameo = brands.iter().find(|brand| brand.name == "Cameo").unwrap();
-    let all = online.brand("cameo");
+    let all = online.group(Grouping::Brand, "cameo");
     assert_eq!(all.total, cameo.fixtures);
     assert!(all.hits.iter().all(|hit| hit.maker == "Cameo"));
+}
+
+#[test]
+fn fixtures_are_browsed_by_their_type_of_light() {
+    let dir = temp("types");
+    let online = online(&dir, false);
+    let (types, errors) = online.groups(Grouping::Type);
+    assert!(errors.is_empty(), "{errors:?}");
+    let named: Vec<(&str, usize)> = types
+        .iter()
+        .map(|t| (t.name.as_str(), t.fixtures))
+        .collect();
+    assert_eq!(named, [("Color Changer", 2), ("Moving Head", 1)]);
+    let heads = online.group(Grouping::Type, "moving head");
+    assert_eq!(heads.hits.len(), 1);
+    assert_eq!(heads.hits[0].model, "Spot 300");
 }

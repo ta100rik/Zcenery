@@ -4,6 +4,7 @@
 #[allow(clippy::module_inception)]
 pub mod fixture_finder;
 pub mod live;
+mod tar_gz;
 pub use fixture_finder::*;
 pub mod profile;
 pub mod update;

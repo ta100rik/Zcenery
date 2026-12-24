@@ -1064,9 +1064,13 @@ Report "{}"?	"{}" melden?
 Reported: thank you, someone will look at it	Gemeld: dank je, iemand kijkt ernaar
 Sign in first: each person can report a file once.	Log eerst in: iedereen kan een bestand één keer melden.
 For a file that breaks the library rules. It is hidden when a few people report it, until someone looks. Nobody sees who reported it.	Voor een bestand dat de bibliotheekregels breekt. Als een paar mensen het melden, wordt het verborgen tot iemand kijkt. Niemand ziet wie het gemeld heeft.
-Listing the brands…	Merken ophalen…
 Only the Open Fixture Library is searched. GDTF Share has many more fixtures, with a free account:	Alleen de Open Fixture Library is doorzocht. GDTF Share heeft veel meer armaturen, met een gratis account:
 Show every fixture of {}	Toon alle armaturen van {}
-Type a maker and model above, like: beamz led bar. Or pick the brand:	Typ hierboven een merk en model, zoals: beamz led bar. Of kies het merk:
 {} of {} shown: type more to find fewer	{} van {} getoond: typ meer om minder te vinden
 ← All brands	← Alle merken
+Brands	Merken
+Listing them…	Ophalen…
+Type a maker and model above, like: beamz led bar. Or browse:	Typ hierboven een merk en model, zoals: beamz led bar. Of blader:
+Types	Soorten
+Types come from the Open Fixture Library	Soorten komen uit de Open Fixture Library
+← All types	← Alle soorten

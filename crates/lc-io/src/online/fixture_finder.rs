@@ -15,7 +15,12 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
-const OFL_TREE: &str = "https://api.github.com/repos/OpenLightingProject/open-fixture-library/git/trees/master?recursive=1";
+/// The whole Open Fixture Library in one download (about 3 MB): every fixture's file, so
+/// the list has each fixture's real name and its types of light.
+const OFL_DOWNLOAD: &str =
+    "https://codeload.github.com/OpenLightingProject/open-fixture-library/tar.gz/refs/heads/master";
+/// Where the list is kept. A new name when what is kept changes, so an old list is not used.
+const OFL_KEPT: &str = "ofl-with-types.json";
 const OFL_RAW: &str =
     "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/fixtures/";
 const SHARE: &str = "https://gdtf-share.com/apis/public/";
@@ -35,9 +40,18 @@ pub struct Found {
     pub errors: Vec<String>,
 }
 
-/// A maker and how many of its fixtures the libraries have.
+/// How fixtures can be browsed (Zyad, 24 Dec: by brand, or by type of light).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Grouping {
+    Brand,
+    /// The Open Fixture Library's categories: Moving Head, Color Changer, Laser and so on.
+    /// GDTF Share's list has none.
+    Type,
+}
+
+/// A brand or a type of light, and how many fixtures the libraries have of it.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Brand {
+pub struct Group {
     pub name: String,
     pub fixtures: usize,
 }
@@ -59,6 +73,8 @@ pub struct Hit {
     pub about: String,
     /// GDTF Share: uploaded by the maker itself.
     pub by_maker: bool,
+    /// Its types of light (Open Fixture Library only).
+    pub types: Vec<String>,
     /// OFL: `maker/key`; GDTF Share: the revision id.
     id: String,
 }
@@ -188,6 +204,8 @@ struct Item {
     about: String,
     #[serde(default)]
     by_maker: bool,
+    #[serde(default)]
+    types: Vec<String>,
     id: String,
 }
 
@@ -291,47 +309,26 @@ impl Online {
     }
 
     fn ofl_list(&self) -> Result<Vec<Item>, String> {
-        if let Some(kept) = self.kept("ofl.json", OFL_KEEP) {
+        if let Some(kept) = self.kept(OFL_KEPT, OFL_KEEP) {
             return Ok(kept.items);
         }
         let reach = |err: String| format!("could not reach the Open Fixture Library: {err}");
-        let reply = self.web.get(OFL_TREE, None).map_err(reach)?;
+        let reply = self.web.get(OFL_DOWNLOAD, None).map_err(reach)?;
         if reply.status != 200 {
             return Err(format!(
-                "the Open Fixture Library list answered {}",
+                "the Open Fixture Library answered {}",
                 reply.status
             ));
         }
-        let tree: Value = serde_json::from_slice(&reply.body).map_err(|err| err.to_string())?;
-        let makers: Value = self
-            .web
-            .get(&format!("{OFL_RAW}manufacturers.json"), None)
-            .ok()
-            .filter(|reply| reply.status == 200)
-            .and_then(|reply| serde_json::from_slice(&reply.body).ok())
-            .unwrap_or_default();
-        let items: Vec<Item> = tree["tree"]
-            .as_array()
-            .into_iter()
-            .flatten()
-            .filter_map(|entry| entry["path"].as_str())
-            .filter_map(|path| path.strip_prefix("fixtures/")?.strip_suffix(".json"))
-            .filter_map(|id| {
-                let (maker, key) = id.split_once('/')?;
-                (!key.contains('/')).then_some((id, maker, key))
-            })
-            .map(|(id, maker, key)| Item {
-                maker: makers[maker]["name"].as_str().unwrap_or(maker).to_owned(),
-                model: words(key),
-                about: String::new(),
-                by_maker: false,
-                id: id.to_owned(),
-            })
-            .collect();
+        let files = super::tar_gz::files_where(&reply.body, |path| {
+            path.contains("/fixtures/") && path.ends_with(".json")
+        })
+        .map_err(reach)?;
+        let items = ofl_items(&files);
         if items.is_empty() {
             return Err("the Open Fixture Library list was empty".into());
         }
-        self.keep("ofl.json", &items);
+        self.keep(OFL_KEPT, &items);
         Ok(items)
     }
 
@@ -380,6 +377,7 @@ impl Online {
                     model: entry["fixture"].as_str()?.trim().to_owned(),
                     about: about.join(" · "),
                     by_maker,
+                    types: Vec::new(),
                     id: rid,
                 })
             })
@@ -417,30 +415,36 @@ impl Online {
         found(all, MOST, errors)
     }
 
-    /// Every maker in the libraries with how many fixtures it has, A to Z (Zyad, 24 Dec:
-    /// find your own fixture by brand).
+    /// Every brand or every type of light with how many fixtures it has, A to Z (Zyad,
+    /// 24 Dec: find your own fixture by brand or type).
     #[must_use]
-    pub fn brands(&self) -> (Vec<Brand>, Vec<String>) {
+    pub fn groups(&self, by: Grouping) -> (Vec<Group>, Vec<String>) {
         let (share, ofl, errors) = self.lists();
-        let mut counts: std::collections::BTreeMap<String, Brand> = Default::default();
+        let mut counts: std::collections::BTreeMap<String, Group> = Default::default();
         for item in share.iter().chain(&ofl) {
-            counts
-                .entry(item.maker.to_lowercase())
-                .or_insert_with(|| Brand {
-                    name: item.maker.clone(),
-                    fixtures: 0,
-                })
-                .fixtures += 1;
+            for name in group_names(item, by) {
+                counts
+                    .entry(name.to_lowercase())
+                    .or_insert_with(|| Group {
+                        name: name.clone(),
+                        fixtures: 0,
+                    })
+                    .fixtures += 1;
+            }
         }
         (counts.into_values().collect(), errors)
     }
 
-    /// Every fixture of one maker, in the same order as a search, with no limit (Zyad,
-    /// 24 Dec: "just all the fixtures of every brand").
+    /// Every fixture of one brand or type, in the same order as a search, with no limit
+    /// (Zyad, 24 Dec: "just all the fixtures of every brand").
     #[must_use]
-    pub fn brand(&self, maker: &str) -> Found {
+    pub fn group(&self, by: Grouping, name: &str) -> Found {
         let (share, ofl, errors) = self.lists();
-        let all = in_order(&share, &ofl, |item| item.maker.eq_ignore_ascii_case(maker));
+        let all = in_order(&share, &ofl, |item| {
+            group_names(item, by)
+                .iter()
+                .any(|group| group.eq_ignore_ascii_case(name))
+        });
         found(all, usize::MAX, errors)
     }
 
@@ -513,7 +517,53 @@ fn in_order(share: &[Item], ofl: &[Item], keep: impl Fn(&Item) -> bool) -> Vec<H
             model: item.model.clone(),
             about: item.about.clone(),
             by_maker: item.by_maker,
+            types: item.types.clone(),
             id: item.id.clone(),
+        })
+        .collect()
+}
+
+/// The brand or the types of light an item is listed under.
+fn group_names(item: &Item, by: Grouping) -> Vec<String> {
+    match by {
+        Grouping::Brand => vec![item.maker.clone()],
+        Grouping::Type => item.types.clone(),
+    }
+}
+
+/// The fixtures in the Open Fixture Library's files: `<folder>/fixtures/<maker>/<key>.json`,
+/// with the makers' names from `fixtures/manufacturers.json`.
+fn ofl_items(files: &[(String, Vec<u8>)]) -> Vec<Item> {
+    let makers: Value = files
+        .iter()
+        .find(|(path, _)| path.ends_with("/fixtures/manufacturers.json"))
+        .and_then(|(_, body)| serde_json::from_slice(body).ok())
+        .unwrap_or_default();
+    files
+        .iter()
+        .filter_map(|(path, body)| {
+            let (_, id) = path.split_once("/fixtures/")?;
+            let (maker, key) = id.strip_suffix(".json")?.split_once('/')?;
+            if key.contains('/') {
+                return None;
+            }
+            let fixture: Value = serde_json::from_slice(body).ok()?;
+            let types = fixture["categories"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(|category| category.as_str().map(str::to_owned))
+                .collect();
+            Some(Item {
+                maker: makers[maker]["name"].as_str().unwrap_or(maker).to_owned(),
+                model: fixture["name"]
+                    .as_str()
+                    .map_or_else(|| words(key), str::to_owned),
+                about: String::new(),
+                by_maker: false,
+                types,
+                id: format!("{maker}/{key}"),
+            })
         })
         .collect()
 }

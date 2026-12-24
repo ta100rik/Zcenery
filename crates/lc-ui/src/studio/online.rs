@@ -6,16 +6,16 @@ use std::sync::{Arc, mpsc};
 
 use eframe::egui::{self, RichText, Ui};
 use lc_engine::{Engine, tr, trf};
-use lc_io::online::{self, Brand, Fetched, Found, Hit, Online, Source};
+use lc_io::online::{self, Fetched, Found, Group, Grouping, Hit, Online, Source};
 
 use crate::App;
 use lc_widgets::theme::{self, AMBER, BRAND, CUE, DIM};
 
-mod brands;
+mod browse;
 
 enum Done {
     Found(Found),
-    Brands(Vec<Brand>, Vec<String>),
+    Groups(Grouping, Vec<Group>, Vec<String>),
     Got(Hit, Result<Fetched, String>),
     SignedIn(Result<(), String>),
 }
@@ -27,10 +27,15 @@ pub(crate) struct OnlineUi {
     hits: Vec<Hit>,
     /// How many matched in all: more than `hits` when only the first are shown.
     total: usize,
-    /// Every maker in the libraries, once they were listed (Zyad, 24 Dec: browse by brand).
-    brands: Vec<Brand>,
-    /// The maker whose fixtures are shown, when picked from the brands.
-    brand: Option<String>,
+    /// Browsing by brand or by type of light (Zyad, 24 Dec), and what that lists once it
+    /// was listed.
+    grouping: Option<Grouping>,
+    groups: Vec<Group>,
+    /// The grouping last asked for, so a list that failed is not asked for again every
+    /// frame; switching asks again.
+    asked: Option<Grouping>,
+    /// The brand or type whose fixtures are shown, when one was picked.
+    picked: Option<String>,
     /// What could not be searched, or the last download that went wrong.
     errors: Vec<String>,
     /// Searching, signing in or downloading.
@@ -136,8 +141,10 @@ impl App {
                     self.sui.online.errors = found.errors;
                     self.sui.online.searched = true;
                 }
-                Done::Brands(brands, errors) => {
-                    self.sui.online.brands = brands;
+                Done::Groups(grouping, groups, errors) => {
+                    if self.sui.online.grouping() == grouping {
+                        self.sui.online.groups = groups;
+                    }
                     self.sui.online.errors = errors;
                 }
                 Done::SignedIn(Ok(())) => {
@@ -313,19 +320,19 @@ impl App {
             .clicked();
         if (pressed || search_now || enter_on_a_new_query) && can_search {
             query.clone_into(&mut self.sui.online.query);
-            self.sui.online.brand = None;
+            self.sui.online.picked = None;
             self.search_online(&ctx);
         }
         self.sign_in_link(ui);
-        if query.is_empty() && self.sui.online.brand.is_none() {
+        if query.is_empty() && self.sui.online.picked.is_none() {
             ui.label(theme::dim(tr(
-                "Type a maker and model above, like: beamz led bar. Or pick the brand:",
+                "Type a maker and model above, like: beamz led bar. Or browse:",
             )));
             self.online_column_state(ui);
-            self.brand_list(ui, &ctx);
+            self.browse(ui, &ctx);
             return;
         }
-        self.back_to_brands(ui);
+        self.back_to_browsing(ui);
         self.online_column_state(ui);
         how_many_shown(ui, &self.sui.online);
         if let Some(hit) = self.online_column_hits(ui) {
