@@ -49,6 +49,15 @@ impl Stage {
                 _ => {}
             }
         }
+        if scenery
+            && resp.secondary_clicked()
+            && let Some(at) = resp.interact_pointer_pos()
+        {
+            self.select_under(cam, engine, at);
+        }
+        if scenery {
+            self.right_click_menu(resp, engine);
+        }
         if resp.clicked() && self.click(ui, resp, cam, engine, scenery, view) {
             return;
         }
@@ -147,7 +156,9 @@ impl Stage {
             }
             (_, _, Some(id), _) => {
                 self.piece = None;
-                if ui.input(|i| i.modifiers.shift) {
+                // Ctrl+click (Zyad, 24 Dec) or Shift+click adds to the selection or takes
+                // a fixture out of it.
+                if ui.input(|i| i.modifiers.shift || i.modifiers.command) {
                     engine.toggle(id);
                 } else {
                     engine.tap(id, resp.double_clicked());

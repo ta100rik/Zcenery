@@ -61,7 +61,13 @@ impl App {
                             let copies = engine.mirror_fixtures(&ids);
                             engine.select(copies);
                         }
-                        if btn(ui, format!("Delete {} fixtures", ids.len()), false, PROG).clicked()
+                        if btn(
+                            ui,
+                            lc_engine::trf("Delete {} fixtures", &[&ids.len()]),
+                            false,
+                            PROG,
+                        )
+                        .clicked()
                         {
                             engine.delete_fixtures(&ids);
                         }

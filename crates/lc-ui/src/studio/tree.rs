@@ -28,11 +28,21 @@ pub(super) fn pic_row(
     note: &str,
     on: bool,
 ) -> bool {
+    pic_row_response(ui, pic, text, note, on).clicked()
+}
+
+/// A [`pic_row`] whose response is kept, for a right-click menu or a Ctrl+click.
+pub(super) fn pic_row_response(
+    ui: &mut Ui,
+    pic: egui::ImageSource<'static>,
+    text: &str,
+    note: &str,
+    on: bool,
+) -> egui::Response {
     drawn_row(ui, text, note, on, |ui, at| {
         let rect = egui::Rect::from_center_size(at, egui::vec2(20.0, 20.0));
         egui::Image::new(pic).paint_at(ui, rect);
     })
-    .clicked()
 }
 
 /// A row with whatever `icon` draws around the point it is given on the left.

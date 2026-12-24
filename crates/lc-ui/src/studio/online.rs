@@ -230,7 +230,9 @@ impl App {
         if let Some(what) = &self.sui.online.busy {
             ui.horizontal(|ui| {
                 ui.spinner();
-                ui.label(theme::dim(what.as_str()));
+                // Cut short, not wider: a long fixture name while it downloads pushed the
+                // column wider (Zyad's test, 24 Dec).
+                ui.add(egui::Label::new(theme::dim(what.as_str())).truncate());
             });
         }
         for error in &self.sui.online.errors {
@@ -364,7 +366,9 @@ impl App {
         if let Some(what) = &state.busy {
             ui.horizontal(|ui| {
                 ui.spinner();
-                ui.label(theme::dim(what.as_str()));
+                // Cut short, not wider: a long fixture name while it downloads pushed the
+                // column wider (Zyad's test, 24 Dec).
+                ui.add(egui::Label::new(theme::dim(what.as_str())).truncate());
             });
         }
         for error in &state.errors {

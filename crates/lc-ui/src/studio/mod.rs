@@ -148,6 +148,9 @@ impl App {
             egui::Panel::left("studio-project")
                 .resizable(true)
                 .default_size(240.0)
+                // A long name in the list must not push the column wider (Zyad's test,
+                // 24 Dec): dragging its edge still makes it wider, up to this.
+                .size_range(200.0..=420.0)
                 .frame(bar(theme::PANEL))
                 .show(ui, |ui| {
                     // Scenery has no use for the line-up: the library to add from (Zyad, 21 Dec).
