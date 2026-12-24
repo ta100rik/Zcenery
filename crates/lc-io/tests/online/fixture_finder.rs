@@ -19,14 +19,60 @@ fn reply(status: u16, body: &str) -> Result<Reply, String> {
 
 impl Web for Fake {
     fn get(&self, url: &str, cookie: Option<&str>) -> Result<Reply, String> {
-        if url == OFL_TREE {
-            return reply(
-                200,
-                r#"{"tree":[{"path":"fixtures/cameo/flat-pro-18.json"},{"path":"fixtures/manufacturers.json"},{"path":"fixtures/acme/spot-300.json"},{"path":"README.md"}]}"#,
-            );
+        if url == OFL_DOWNLOAD {
+            let gz = crate::online::tar_gz::tests::tar_gz(&[
+                (
+                    "ofl-master/fixtures/manufacturers.json",
+                    r#"{"cameo":{"name":"Cameo"},"acme":{"name":"Acme"}}"#,
+                ),
+                (
+                    "ofl-master/fixtures/cameo/flat-pro-18.json",
+                    r#"{"name":"Flat Pro 18","categories":["Color Changer"]}"#,
+                ),
+                (
+                    "ofl-master/fixtures/acme/spot-300.json",
+                    r#"{"name":"Spot 300","categories":["Moving Head","Color Changer"]}"#,
+                ),
+                ("ofl-master/README.md", "readme"),
+            ]);
+            return Ok(Reply {
+                status: 200,
+                body: gz,
+                cookies: Vec::new(),
+            });
         }
-        if url.ends_with("manufacturers.json") {
-            return reply(200, r#"{"cameo":{"name":"Cameo"},"acme":{"name":"Acme"}}"#);
+        if url == qlc::QLC_DOWNLOAD {
+            let qxf = |maker: &str, model: &str, kind: &str| {
+                format!(
+                    "<!DOCTYPE FixtureDefinition><FixtureDefinition><Manufacturer>{maker}</Manufacturer><Model>{model}</Model><Type>{kind}</Type></FixtureDefinition>"
+                )
+            };
+            let (same, laser) = (
+                qxf("Cameo", "Flat Pro 18", "Color Changer"),
+                qxf("Acme", "Laser 1", "Laser"),
+            );
+            let gz = crate::online::tar_gz::tests::tar_gz(&[
+                (
+                    "qlcplus-master/resources/fixtures/Cameo/Cameo-Flat-Pro-18.qxf",
+                    &same,
+                ),
+                (
+                    "qlcplus-master/resources/fixtures/Acme/Acme-Laser-1.qxf",
+                    &laser,
+                ),
+                (
+                    "qlcplus-master/resources/fixtures/FixturesMap.xml",
+                    "<FixturesMap/>",
+                ),
+            ]);
+            return Ok(Reply {
+                status: 200,
+                body: gz,
+                cookies: Vec::new(),
+            });
+        }
+        if url == format!("{}Acme/Acme-Laser-1.qxf", qlc::QLC_RAW) {
+            return reply(200, "<FixtureDefinition/>");
         }
         if url.ends_with("cameo/flat-pro-18.json") {
             return reply(200, r#"{"name":"Flat Pro 18"}"#);
@@ -96,10 +142,10 @@ fn the_open_fixture_library_needs_no_account() {
     let dir = temp("ofl");
     let online = online(&dir, false);
     assert!(
-        online.search("lat").0.is_empty(),
+        online.search("lat").hits.is_empty(),
         "words start, not middles"
     );
-    let (hits, errors) = online.search("flat cameo");
+    let Found { hits, errors, .. } = online.search("flat cameo");
     assert!(errors.is_empty(), "{errors:?}");
     assert_eq!(hits.len(), 1);
     assert_eq!(
@@ -111,7 +157,7 @@ fn the_open_fixture_library_needs_no_account() {
         Fetched::Ofl(r#"{"name":"Flat Pro 18"}"#.into())
     );
     // The list is kept: no account, no GDTF Share.
-    assert!(cache_dir(&dir).join("ofl.json").exists());
+    assert!(cache_dir(&dir).join(OFL_KEPT).exists());
     assert!(share_user(&dir).is_none());
 }
 
@@ -123,7 +169,7 @@ fn gdtf_share_with_the_users_own_account_makers_first() {
     assert!(share_user(&dir).is_none(), "a wrong password is not kept");
     online.share_sign_in("zyad", "secret").unwrap();
     assert_eq!(share_user(&dir).as_deref(), Some("zyad"));
-    let (hits, errors) = online.search("acme spot");
+    let Found { hits, errors, .. } = online.search("acme spot");
     assert!(errors.is_empty(), "{errors:?}");
     let order: Vec<_> = hits.iter().map(|hit| (hit.source, hit.by_maker)).collect();
     assert_eq!(
@@ -149,7 +195,7 @@ fn an_ended_gdtf_share_session_signs_in_again() {
     let dir = temp("again");
     let online = online(&dir, true);
     online.share_sign_in("zyad", "secret").unwrap();
-    let (hits, errors) = online.search("spot 300");
+    let Found { hits, errors, .. } = online.search("spot 300");
     assert!(errors.is_empty(), "{errors:?}");
     assert!(hits.iter().any(|hit| hit.source == Source::GdtfShare));
 }
@@ -158,4 +204,62 @@ fn an_ended_gdtf_share_session_signs_in_again() {
 fn keys_become_words() {
     assert_eq!(words("flat-pro-18"), "Flat Pro 18");
     assert_eq!(words("mac-aura-xb"), "Mac Aura Xb");
+}
+
+#[test]
+fn a_model_number_is_found_inside_a_word_and_brands_list_every_fixture() {
+    let dir = temp("brands");
+    let online = online(&dir, false);
+    let found = online.search("18");
+    assert!(
+        found.hits.iter().any(|hit| hit.model == "Flat Pro 18"),
+        "{found:?}"
+    );
+    let (brands, errors) = online.groups(Grouping::Brand);
+    assert!(errors.is_empty(), "{errors:?}");
+    let cameo = brands.iter().find(|brand| brand.name == "Cameo").unwrap();
+    let all = online.group(Grouping::Brand, "cameo");
+    assert_eq!(all.total, cameo.fixtures);
+    assert!(all.hits.iter().all(|hit| hit.maker == "Cameo"));
+}
+
+#[test]
+fn fixtures_are_browsed_by_their_type_of_light() {
+    let dir = temp("types");
+    let online = online(&dir, false);
+    let (types, errors) = online.groups(Grouping::Type);
+    assert!(errors.is_empty(), "{errors:?}");
+    let named: Vec<(&str, usize)> = types
+        .iter()
+        .map(|t| (t.name.as_str(), t.fixtures))
+        .collect();
+    assert_eq!(
+        named,
+        [("Color Changer", 2), ("Laser", 1), ("Moving Head", 1)],
+        "the QLC+ copy of the Flat Pro 18 is not counted twice"
+    );
+    let heads = online.group(Grouping::Type, "moving head");
+    assert_eq!(heads.hits.len(), 1);
+    assert_eq!(heads.hits[0].model, "Spot 300");
+}
+
+#[test]
+fn qlc_needs_no_account_and_a_fixture_both_libraries_have_shows_once() {
+    let dir = temp("qlc");
+    let online = online(&dir, false);
+    let Found { hits, errors, .. } = online.search("acme laser");
+    assert!(errors.is_empty(), "{errors:?}");
+    assert_eq!(hits.len(), 1);
+    assert_eq!(hits[0].source, Source::Qlc);
+    assert_eq!(
+        online.fetch(&hits[0]).unwrap(),
+        Fetched::Qlc("<FixtureDefinition/>".into())
+    );
+    let flat = online.search("flat pro 18").hits;
+    let sources: Vec<Source> = flat.iter().map(|hit| hit.source).collect();
+    assert_eq!(
+        sources,
+        [Source::Ofl],
+        "once, from the Open Fixture Library"
+    );
 }

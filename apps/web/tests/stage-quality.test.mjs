@@ -1,0 +1,42 @@
+// The 3D stage asks less of slow devices: fewer pixels, then no gliding, then the still picture.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { FIRST_STILL_STEP, Quality, STEPS, drawsWithoutGraphicsCard } from '../site/stage/quality.mjs';
+
+function draw(quality, milliseconds, frames = 60) {
+  for (let i = 0; i < frames && !quality.pictureOnly; i++) quality.frameTook(milliseconds);
+  return quality;
+}
+
+test('a fast device keeps the sharpest picture, also after one slow frame', () => {
+  const quality = draw(new Quality(), 16);
+  quality.frameTook(400);
+  assert.equal(draw(quality, 16).step, 0);
+});
+
+test('a steady 30 frames a second lowers the sharpness but keeps the movement', () => {
+  const quality = draw(new Quality(), 33);
+  assert.ok(quality.glides);
+  assert.equal(quality.step, FIRST_STILL_STEP - 1);
+});
+
+test('a slow device stops gliding within 12 frames and stays there', () => {
+  const quality = draw(new Quality(), 80, 12);
+  assert.equal(quality.glides, false);
+  assert.equal(draw(quality, 80).step, FIRST_STILL_STEP);
+  assert.equal(draw(quality, 33).step, FIRST_STILL_STEP);
+});
+
+test('a device that needs a quarter second for one frame gets the picture', () => {
+  assert.ok(draw(new Quality(), 300).pictureOnly);
+});
+
+test('sharpness goes down with the gliding steps', () => {
+  const gliding = STEPS.filter((step) => step.glides).map((step) => step.sharpness);
+  assert.deepEqual(gliding, [...gliding].sort((a, b) => b - a));
+});
+
+test('it knows computers without a graphics card by their renderer', () => {
+  for (const name of ['Google SwiftShader', 'llvmpipe (LLVM 15)', 'ANGLE (Microsoft, Microsoft Basic Render Driver)']) assert.ok(drawsWithoutGraphicsCard(name), name);
+  for (const name of ['Apple GPU', 'Adreno (TM) 610', 'Mali-G52', 'ANGLE (Intel, Intel(R) HD Graphics 4000)']) assert.ok(!drawsWithoutGraphicsCard(name), name);
+});

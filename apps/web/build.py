@@ -77,7 +77,7 @@ TEMPLATE = """<!doctype html>
 {body}
 </div></main>
 <footer><div class="wrap"><div class="led-line"></div>
-<p>{links}</p>
+<p>{links} · <a href="https://github.com/ta100rik/Zcenery">GitHub</a></p>
 <p>{foot}</p>
 </div></footer>
 <script src="{up}main.js" defer></script>

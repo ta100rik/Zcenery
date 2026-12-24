@@ -15,7 +15,12 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
-const OFL_TREE: &str = "https://api.github.com/repos/OpenLightingProject/open-fixture-library/git/trees/master?recursive=1";
+/// The whole Open Fixture Library in one download (about 3 MB): every fixture's file, so
+/// the list has each fixture's real name and its types of light.
+const OFL_DOWNLOAD: &str =
+    "https://codeload.github.com/OpenLightingProject/open-fixture-library/tar.gz/refs/heads/master";
+/// Where the list is kept. A new name when what is kept changes, so an old list is not used.
+const OFL_KEPT: &str = "ofl-with-types.json";
 const OFL_RAW: &str =
     "https://raw.githubusercontent.com/OpenLightingProject/open-fixture-library/master/fixtures/";
 const SHARE: &str = "https://gdtf-share.com/apis/public/";
@@ -26,11 +31,38 @@ const TIMEOUT: Duration = Duration::from_secs(60);
 /// The most hits one search shows.
 pub const MOST: usize = 60;
 
+/// What a search found: the first hits, how many matched in all, and what could not be
+/// searched (the hits from the other source still come).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Found {
+    pub hits: Vec<Hit>,
+    pub total: usize,
+    pub errors: Vec<String>,
+}
+
+/// How fixtures can be browsed (Zyad, 24 Dec: by brand, or by type of light).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Grouping {
+    Brand,
+    /// The Open Fixture Library's categories: Moving Head, Color Changer, Laser and so on.
+    /// GDTF Share's list has none.
+    Type,
+}
+
+/// A brand or a type of light, and how many fixtures the libraries have of it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Group {
+    pub name: String,
+    pub fixtures: usize,
+}
+
 /// Where a fixture was found.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Source {
     Ofl,
     GdtfShare,
+    /// The fixture library of the free QLC+ lighting software (Zyad, 24 Dec), no account.
+    Qlc,
 }
 
 /// One fixture found online.
@@ -43,6 +75,8 @@ pub struct Hit {
     pub about: String,
     /// GDTF Share: uploaded by the maker itself.
     pub by_maker: bool,
+    /// Its types of light (Open Fixture Library only).
+    pub types: Vec<String>,
     /// OFL: `maker/key`; GDTF Share: the revision id.
     id: String,
 }
@@ -52,6 +86,8 @@ pub struct Hit {
 pub enum Fetched {
     /// An Open Fixture Library `.json`.
     Ofl(String),
+    /// A QLC+ `.qxf`.
+    Qlc(String),
     /// A `.gdtf` file.
     Gdtf(Vec<u8>),
 }
@@ -172,6 +208,8 @@ struct Item {
     about: String,
     #[serde(default)]
     by_maker: bool,
+    #[serde(default)]
+    types: Vec<String>,
     id: String,
 }
 
@@ -275,47 +313,26 @@ impl Online {
     }
 
     fn ofl_list(&self) -> Result<Vec<Item>, String> {
-        if let Some(kept) = self.kept("ofl.json", OFL_KEEP) {
+        if let Some(kept) = self.kept(OFL_KEPT, OFL_KEEP) {
             return Ok(kept.items);
         }
         let reach = |err: String| format!("could not reach the Open Fixture Library: {err}");
-        let reply = self.web.get(OFL_TREE, None).map_err(reach)?;
+        let reply = self.web.get(OFL_DOWNLOAD, None).map_err(reach)?;
         if reply.status != 200 {
             return Err(format!(
-                "the Open Fixture Library list answered {}",
+                "the Open Fixture Library answered {}",
                 reply.status
             ));
         }
-        let tree: Value = serde_json::from_slice(&reply.body).map_err(|err| err.to_string())?;
-        let makers: Value = self
-            .web
-            .get(&format!("{OFL_RAW}manufacturers.json"), None)
-            .ok()
-            .filter(|reply| reply.status == 200)
-            .and_then(|reply| serde_json::from_slice(&reply.body).ok())
-            .unwrap_or_default();
-        let items: Vec<Item> = tree["tree"]
-            .as_array()
-            .into_iter()
-            .flatten()
-            .filter_map(|entry| entry["path"].as_str())
-            .filter_map(|path| path.strip_prefix("fixtures/")?.strip_suffix(".json"))
-            .filter_map(|id| {
-                let (maker, key) = id.split_once('/')?;
-                (!key.contains('/')).then_some((id, maker, key))
-            })
-            .map(|(id, maker, key)| Item {
-                maker: makers[maker]["name"].as_str().unwrap_or(maker).to_owned(),
-                model: words(key),
-                about: String::new(),
-                by_maker: false,
-                id: id.to_owned(),
-            })
-            .collect();
+        let files = super::tar_gz::files_where(&reply.body, |path| {
+            path.contains("/fixtures/") && path.ends_with(".json")
+        })
+        .map_err(reach)?;
+        let items = ofl_items(&files);
         if items.is_empty() {
             return Err("the Open Fixture Library list was empty".into());
         }
-        self.keep("ofl.json", &items);
+        self.keep(OFL_KEPT, &items);
         Ok(items)
     }
 
@@ -364,6 +381,7 @@ impl Online {
                     model: entry["fixture"].as_str()?.trim().to_owned(),
                     about: about.join(" · "),
                     by_maker,
+                    types: Vec::new(),
                     id: rid,
                 })
             })
@@ -373,28 +391,72 @@ impl Online {
     }
 
     /// Fixtures whose maker and name hold every word of `query`: GDTF Share files from the
-    /// makers first, then the Open Fixture Library, then GDTF Share files from users. GDTF Share
-    /// is searched only when an account is kept. The errors are what could not be searched;
-    /// the hits from the other source still come.
+    /// makers first, then the Open Fixture Library, then QLC+, then GDTF Share files from users.
+    /// GDTF Share is searched only when an account is kept. Gives the first [`MOST`] and how many in all.
     #[must_use]
-    pub fn search(&self, query: &str) -> (Vec<Hit>, Vec<String>) {
+    pub fn search(&self, query: &str) -> Found {
         let words: Vec<String> = query.split_whitespace().map(str::to_lowercase).collect();
-        let mut errors = Vec::new();
         if words.is_empty() {
-            return (Vec::new(), errors);
+            return Found::default();
         }
-        // Every word typed starts a word of the maker, the name or the file name, so "robe"
-        // finds Robe and not strobes.
-        let matches = |item: &Item| {
-            let text = format!("{} {} {}", item.maker, item.model, item.id).to_lowercase();
-            let parts: Vec<&str> = text
-                .split(|c: char| !c.is_alphanumeric())
-                .filter(|part| !part.is_empty())
-                .collect();
-            words
+        let lists = self.lists();
+        let all = in_order(&lists, |item| holds_every_word(item, &words));
+        let mut errors = lists.errors;
+        // Nothing with every word ("beamz led bar"): what the first word finds, often the
+        // maker's other fixtures, rather than nothing (Zyad, 21 Dec).
+        if all.is_empty() && words.len() > 1 {
+            let fewer = self.search(&words[0]);
+            if !fewer.hits.is_empty() {
+                errors.extend(fewer.errors);
+                let note = format!(
+                    "Nothing called \"{}\": these match \"{}\"",
+                    query.trim(),
+                    words[0]
+                );
+                errors.insert(0, note);
+                return Found { errors, ..fewer };
+            }
+        }
+        found(all, MOST, errors)
+    }
+
+    /// Every brand or every type of light with how many fixtures it has, A to Z (Zyad,
+    /// 24 Dec: find your own fixture by brand or type).
+    #[must_use]
+    pub fn groups(&self, by: Grouping) -> (Vec<Group>, Vec<String>) {
+        let lists = self.lists();
+        let mut counts: std::collections::BTreeMap<String, Group> = Default::default();
+        for hit in in_order(&lists, |_| true) {
+            for name in group_names(&hit.maker, &hit.types, by) {
+                counts
+                    .entry(name.to_lowercase())
+                    .or_insert_with(|| Group {
+                        name: name.clone(),
+                        fixtures: 0,
+                    })
+                    .fixtures += 1;
+            }
+        }
+        (counts.into_values().collect(), lists.errors)
+    }
+
+    /// Every fixture of one brand or type, in the same order as a search, with no limit
+    /// (Zyad, 24 Dec: "just all the fixtures of every brand").
+    #[must_use]
+    pub fn group(&self, by: Grouping, name: &str) -> Found {
+        let lists = self.lists();
+        let all = in_order(&lists, |item| {
+            group_names(&item.maker, &item.types, by)
                 .iter()
-                .all(|word| parts.iter().any(|part| part.starts_with(word.as_str())))
-        };
+                .any(|group| group.eq_ignore_ascii_case(name))
+        });
+        found(all, usize::MAX, lists.errors)
+    }
+
+    /// GDTF Share's list (only with an account), the Open Fixture Library's and QLC+'s, and
+    /// what could not be reached.
+    fn lists(&self) -> Lists {
+        let mut errors = Vec::new();
         let mut share = Vec::new();
         if account(&self.data).is_some() {
             match self.share_list() {
@@ -402,55 +464,20 @@ impl Online {
                 Err(err) => errors.push(format!("GDTF Share: {err}")),
             }
         }
-        let ofl = self.ofl_list().unwrap_or_else(|err| {
-            errors.push(err);
-            Vec::new()
-        });
-        let hit = |source: Source| {
-            move |item: &Item| Hit {
-                source,
-                maker: item.maker.clone(),
-                model: item.model.clone(),
-                about: item.about.clone(),
-                by_maker: item.by_maker,
-                id: item.id.clone(),
-            }
+        let mut or_none = |list: Result<Vec<Item>, String>| {
+            list.unwrap_or_else(|err| {
+                errors.push(err);
+                Vec::new()
+            })
         };
-        let hits = share
-            .iter()
-            .filter(|item| item.by_maker && matches(item))
-            .map(hit(Source::GdtfShare))
-            .chain(
-                ofl.iter()
-                    .filter(|item| matches(item))
-                    .map(hit(Source::Ofl)),
-            )
-            .chain(
-                share
-                    .iter()
-                    .filter(|item| !item.by_maker && matches(item))
-                    .map(hit(Source::GdtfShare)),
-            )
-            .take(MOST)
-            .collect::<Vec<_>>();
-        // Nothing with every word ("beamz led bar"): what the first word finds, often the
-        // maker's other fixtures, rather than nothing (Zyad, 21 Dec).
-        if hits.is_empty() && words.len() > 1 {
-            let (fewer, more_errors) = self.search(&words[0]);
-            if !fewer.is_empty() {
-                errors.extend(more_errors);
-                errors.insert(
-                    0,
-                    format!(
-                        "Nothing called \"{}\": these match \"{}\"",
-                        query.trim(),
-                        words[0]
-                    ),
-                );
-                return (fewer, errors);
-            }
+        let ofl = or_none(self.ofl_list());
+        let qlc = or_none(self.qlc_list());
+        Lists {
+            share,
+            ofl,
+            qlc,
+            errors,
         }
-        (hits, errors)
     }
 
     /// Downloads a fixture file.
@@ -478,8 +505,138 @@ impl Online {
                 let reply = self.share_get(&format!("downloadFile.php?rid={}", hit.id))?;
                 Ok(Fetched::Gdtf(reply.body))
             }
+            Source::Qlc => self.qlc_fetch(&hit.id).map(Fetched::Qlc),
         }
     }
+}
+
+/// The fixture lists of every library, and what could not be reached.
+struct Lists {
+    share: Vec<Item>,
+    ofl: Vec<Item>,
+    qlc: Vec<Item>,
+    errors: Vec<String>,
+}
+
+/// The items that pass `keep`: GDTF Share files from the makers first, then the Open
+/// Fixture Library, then QLC+, then GDTF Share files from users. A QLC+ fixture that the
+/// Open Fixture Library has too (same maker and model) shows once, from the Open Fixture
+/// Library.
+fn in_order(lists: &Lists, keep: impl Fn(&Item) -> bool) -> Vec<Hit> {
+    let in_ofl: std::collections::HashSet<String> = lists.ofl.iter().map(same_fixture).collect();
+    let makers_files = lists
+        .share
+        .iter()
+        .filter(|item| item.by_maker)
+        .map(|item| (Source::GdtfShare, item));
+    let library = lists.ofl.iter().map(|item| (Source::Ofl, item));
+    let qlc = lists
+        .qlc
+        .iter()
+        .filter(|item| !in_ofl.contains(&same_fixture(item)))
+        .map(|item| (Source::Qlc, item));
+    let users_files = lists
+        .share
+        .iter()
+        .filter(|item| !item.by_maker)
+        .map(|item| (Source::GdtfShare, item));
+    makers_files
+        .chain(library)
+        .chain(qlc)
+        .chain(users_files)
+        .filter(|(_, item)| keep(item))
+        .map(|(source, item)| Hit {
+            source,
+            maker: item.maker.clone(),
+            model: item.model.clone(),
+            about: item.about.clone(),
+            by_maker: item.by_maker,
+            types: item.types.clone(),
+            id: item.id.clone(),
+        })
+        .collect()
+}
+
+/// What makes two libraries' fixtures the same one: the maker and the model, in letters
+/// and digits only, so "American DJ" "Vizi Beam 5R" matches "American-DJ" "Vizi Beam 5R".
+fn same_fixture(item: &Item) -> String {
+    format!("{} {}", item.maker, item.model)
+        .chars()
+        .filter(char::is_ascii_alphanumeric)
+        .collect::<String>()
+        .to_lowercase()
+}
+
+/// The brand or the types of light a fixture is listed under.
+fn group_names(maker: &str, types: &[String], by: Grouping) -> Vec<String> {
+    match by {
+        Grouping::Brand => vec![maker.to_owned()],
+        Grouping::Type => types.to_vec(),
+    }
+}
+
+/// The fixtures in the Open Fixture Library's files: `<folder>/fixtures/<maker>/<key>.json`,
+/// with the makers' names from `fixtures/manufacturers.json`.
+fn ofl_items(files: &[(String, Vec<u8>)]) -> Vec<Item> {
+    let makers: Value = files
+        .iter()
+        .find(|(path, _)| path.ends_with("/fixtures/manufacturers.json"))
+        .and_then(|(_, body)| serde_json::from_slice(body).ok())
+        .unwrap_or_default();
+    files
+        .iter()
+        .filter_map(|(path, body)| {
+            let (_, id) = path.split_once("/fixtures/")?;
+            let (maker, key) = id.strip_suffix(".json")?.split_once('/')?;
+            if key.contains('/') {
+                return None;
+            }
+            let fixture: Value = serde_json::from_slice(body).ok()?;
+            let types = fixture["categories"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter_map(|category| category.as_str().map(str::to_owned))
+                .collect();
+            Some(Item {
+                maker: makers[maker]["name"].as_str().unwrap_or(maker).to_owned(),
+                model: fixture["name"]
+                    .as_str()
+                    .map_or_else(|| words(key), str::to_owned),
+                about: String::new(),
+                by_maker: false,
+                types,
+                id: format!("{maker}/{key}"),
+            })
+        })
+        .collect()
+}
+
+/// The first `most` of `all`, with how many there were.
+fn found(mut all: Vec<Hit>, most: usize, errors: Vec<String>) -> Found {
+    let total = all.len();
+    all.truncate(most);
+    Found {
+        hits: all,
+        total,
+        errors,
+    }
+}
+
+/// Whether every word typed is in the maker, the name or the file name. A word starts a
+/// word there, so "robe" finds Robe and not strobes. A word with a digit may also sit inside
+/// one, so "144" finds the LCB144.
+fn holds_every_word(item: &Item, words: &[String]) -> bool {
+    let text = format!("{} {} {}", item.maker, item.model, item.id).to_lowercase();
+    let parts: Vec<&str> = text
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|part| !part.is_empty())
+        .collect();
+    let joined: String = parts.concat();
+    words.iter().all(|word| {
+        parts.iter().any(|part| part.starts_with(word.as_str()))
+            || (word.chars().any(|c| c.is_ascii_digit()) && joined.contains(word.as_str()))
+    })
 }
 
 /// `"flat-pro-18"` → `"Flat Pro 18"`.
@@ -495,6 +652,8 @@ fn words(key: &str) -> String {
         .collect::<Vec<_>>()
         .join(" ")
 }
+
+mod qlc;
 
 #[cfg(test)]
 #[path = "../../tests/online/fixture_finder.rs"]

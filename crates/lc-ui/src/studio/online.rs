@@ -6,13 +6,16 @@ use std::sync::{Arc, mpsc};
 
 use eframe::egui::{self, RichText, Ui};
 use lc_engine::{Engine, tr, trf};
-use lc_io::online::{self, Fetched, Hit, Online, Source};
+use lc_io::online::{self, Fetched, Found, Group, Grouping, Hit, Online, Source};
 
 use crate::App;
 use lc_widgets::theme::{self, AMBER, BRAND, CUE, DIM};
 
+mod browse;
+
 enum Done {
-    Found(Vec<Hit>, Vec<String>),
+    Found(Found),
+    Groups(Grouping, Vec<Group>, Vec<String>),
     Got(Hit, Result<Fetched, String>),
     SignedIn(Result<(), String>),
 }
@@ -22,6 +25,17 @@ pub(crate) struct OnlineUi {
     online: Option<Arc<Online>>,
     query: String,
     hits: Vec<Hit>,
+    /// How many matched in all: more than `hits` when only the first are shown.
+    total: usize,
+    /// Browsing by brand or by type of light (Zyad, 24 Dec), and what that lists once it
+    /// was listed.
+    grouping: Option<Grouping>,
+    groups: Vec<Group>,
+    /// The grouping last asked for, so a list that failed is not asked for again every
+    /// frame; switching asks again.
+    asked: Option<Grouping>,
+    /// The brand or type whose fixtures are shown, when one was picked.
+    picked: Option<String>,
     /// What could not be searched, or the last download that went wrong.
     errors: Vec<String>,
     /// Searching, signing in or downloading.
@@ -72,6 +86,7 @@ fn column_hit(ui: &mut Ui, hit: &Hit, state: &OnlineUi) -> bool {
             let source = match hit.source {
                 Source::Ofl => tr("Open Fixture Library"),
                 Source::GdtfShare => tr("GDTF Share"),
+                Source::Qlc => tr("QLC+"),
             };
             add_pressed = ui
                 .add_enabled(state.busy.is_none(), egui::Button::new(tr("Add")))
@@ -121,10 +136,17 @@ impl App {
         for done in done {
             self.sui.online.busy = None;
             match done {
-                Done::Found(hits, errors) => {
-                    self.sui.online.hits = hits;
-                    self.sui.online.errors = errors;
+                Done::Found(found) => {
+                    self.sui.online.hits = found.hits;
+                    self.sui.online.total = found.total;
+                    self.sui.online.errors = found.errors;
                     self.sui.online.searched = true;
+                }
+                Done::Groups(grouping, groups, errors) => {
+                    if self.sui.online.grouping() == grouping {
+                        self.sui.online.groups = groups;
+                    }
+                    self.sui.online.errors = errors;
                 }
                 Done::SignedIn(Ok(())) => {
                     self.sui.online.password.clear();
@@ -141,21 +163,32 @@ impl App {
         }
     }
 
+    /// Adds a GDTF or QLC+ fixture once its file was read; Some when it was added.
+    fn add_read(
+        &mut self,
+        engine: &mut Engine,
+        hit: &Hit,
+        read: Result<lc_model::CatalogueFixture, String>,
+    ) -> Option<String> {
+        match read {
+            Ok(real) => {
+                self.add_real_fixture(engine, real);
+                Some(String::new())
+            }
+            Err(err) => {
+                self.sui.online.errors = vec![format!("{} {}: {err}", hit.maker, hit.model)];
+                None
+            }
+        }
+    }
+
     fn add_fetched(&mut self, engine: &mut Engine, hit: &Hit, fetched: Fetched) {
         let added = match fetched {
             Fetched::Ofl(text) => engine.import_ofl(&text).inspect(|key| {
                 self.add_type.clone_from(key);
             }),
-            Fetched::Gdtf(bytes) => match lc_model::gdtf::read(&bytes) {
-                Ok(real) => {
-                    self.add_real_fixture(engine, real);
-                    Some(String::new())
-                }
-                Err(err) => {
-                    self.sui.online.errors = vec![format!("{} {}: {err}", hit.maker, hit.model)];
-                    None
-                }
-            },
+            Fetched::Gdtf(bytes) => self.add_read(engine, hit, lc_model::gdtf::read(&bytes)),
+            Fetched::Qlc(text) => self.add_read(engine, hit, lc_model::qlc::read(&text)),
         };
         if added.is_some() {
             self.sui
@@ -170,7 +203,7 @@ impl App {
         self.online_done(engine);
         self.head(ui, tr("Find fixtures online"));
         ui.label(theme::dim(tr(
-            "Searches the Open Fixture Library and, when you're signed in, GDTF Share. A fixture you add comes with its real channels and shows first under Real fixtures.",
+            "Searches the Open Fixture Library and QLC+, and when you're signed in, GDTF Share. A fixture you add comes with its real channels and shows first under Real fixtures.",
         )));
         ui.add_space(6.0);
         let ctx = ui.ctx().clone();
@@ -217,12 +250,7 @@ impl App {
         if self.sui.online.hits.is_empty() {
             return;
         }
-        if self.sui.online.hits.len() >= online::MOST {
-            ui.label(theme::dim(trf(
-                "The first {}: type more to find fewer",
-                &[&online::MOST],
-            )));
-        }
+        how_many_shown(ui, &self.sui.online);
         let busy = self.sui.online.busy.is_some();
         let mut get = None;
         egui::ScrollArea::vertical()
@@ -234,6 +262,7 @@ impl App {
                         (Source::Ofl, _) => tr("Open Fixture Library"),
                         (Source::GdtfShare, true) => tr("GDTF Share, by the maker"),
                         (Source::GdtfShare, false) => tr("GDTF Share, by a user"),
+                        (Source::Qlc, _) => tr("QLC+"),
                     };
                     let done = self.sui.online.is_added(hit);
                     let fill = if n % 2 == 0 {
@@ -304,18 +333,26 @@ impl App {
             .clicked();
         if (pressed || search_now || enter_on_a_new_query) && can_search {
             query.clone_into(&mut self.sui.online.query);
+            self.sui.online.picked = None;
             self.search_online(&ctx);
         }
-        if query.is_empty() {
+        self.sign_in_link(ui);
+        if query.is_empty() && self.sui.online.picked.is_none() {
             ui.label(theme::dim(tr(
-                "Type a maker and model above, like: beamz led bar. Open Fixture Library, and GDTF Share once you're signed in.",
+                "Type a maker and model above, like: beamz led bar. Or browse:",
             )));
+            self.online_column_state(ui);
+            self.browse(ui, &ctx);
+            qlc_credit(ui);
+            return;
         }
+        self.back_to_browsing(ui);
         self.online_column_state(ui);
+        how_many_shown(ui, &self.sui.online);
         if let Some(hit) = self.online_column_hits(ui) {
             self.download_fixture(&ctx, hit);
         }
-        self.sign_in_link(ui);
+        qlc_credit(ui);
         if is_busy {
             ctx.request_repaint_after(std::time::Duration::from_millis(200));
         }
@@ -357,11 +394,18 @@ impl App {
         to_add
     }
 
-    /// Opens the GDTF Share sign-in while nobody is signed in.
+    /// While nobody is signed in to GDTF Share: says that only the Open Fixture Library is
+    /// searched, so fewer fixtures show, and opens the sign-in (Zyad, 24 Dec: not every
+    /// fixture showed).
     fn sign_in_link(&mut self, ui: &mut Ui) {
         if online::share_user(self.store.root()).is_some() {
             return;
         }
+        ui.label(RichText::new(tr(
+            "The Open Fixture Library and QLC+ are searched. GDTF Share has more fixtures, with a free account:",
+        ))
+        .small()
+        .color(AMBER));
         let sign_in = RichText::new(tr("Sign in to GDTF Share…")).color(CUE);
         if ui.add(egui::Button::new(sign_in).frame(false)).clicked() {
             self.open_dialog(crate::Dialog::Online);
@@ -372,8 +416,7 @@ impl App {
     fn search_online(&mut self, ctx: &egui::Context) {
         let query = self.sui.online.query.clone();
         self.online_job(ctx, tr("Searching…").into(), move |online| {
-            let (hits, errors) = online.search(&query);
-            Done::Found(hits, errors)
+            Done::Found(online.search(&query))
         });
     }
 
@@ -440,5 +483,26 @@ impl App {
         }
         ui.add_space(4.0);
         ui.label(RichText::new(tr("Powered by GDTF")).small().color(DIM));
+        qlc_credit(ui);
     }
+}
+
+/// "60 of 312 shown" when there were more than fit, so nobody thinks that is all.
+fn how_many_shown(ui: &mut Ui, state: &OnlineUi) {
+    if state.total > state.hits.len() {
+        ui.label(theme::dim(trf(
+            "{} of {} shown: type more to find fewer",
+            &[&state.hits.len(), &state.total],
+        )));
+    }
+}
+
+/// The credit QLC+ is owed for its fixture library (Apache License 2.0).
+fn qlc_credit(ui: &mut Ui) {
+    ui.hyperlink_to(
+        RichText::new(tr("Fixtures from QLC+ (qlcplus.org), Apache License 2.0"))
+            .small()
+            .color(DIM),
+        "https://www.qlcplus.org",
+    );
 }

@@ -830,11 +830,9 @@ Nothing found online	Niets online gevonden
 Open Fixture Library	Open Fixture Library
 Powered by GDTF	Powered by GDTF
 Search online	Online zoeken
-Searches the Open Fixture Library and, when you're signed in, GDTF Share. A fixture you add comes with its real channels and shows first under Real fixtures.	Zoekt in de Open Fixture Library en, als je bent ingelogd, in GDTF Share. Een armatuur die je toevoegt komt met zijn echte kanalen en staat bovenaan bij Echte armaturen.
 Searching…	Zoeken…
 Signed in as {}	Ingelogd als {}
 Signing in…	Inloggen…
-The first {}: type more to find fewer	De eerste {}: typ meer om minder te vinden
 User name	Gebruikersnaam
 Monitors	Monitoren
 Found by the console now	Nu door de console gevonden
@@ -1034,7 +1032,6 @@ Online	Online
 Sign in to GDTF Share…	Inloggen bij GDTF Share…
 Tap and hold (or right-click) to rename, refill or delete	Ingedrukt houden (of rechtsklikken) om te hernoemen, opnieuw te vullen of te verwijderen
 This group gets the fixtures selected now	Deze groep krijgt de fixtures die nu geselecteerd zijn
-Type a maker and model above, like: beamz led bar. Open Fixture Library, and GDTF Share once you're signed in.	Typ hierboven een merk en model, zoals: beamz led bar. Open Fixture Library, en GDTF Share zodra je bent ingelogd.
 Use the selection	De selectie gebruiken
 {} now has {}	{} heeft nu {}
 Group the selection	Selectie groeperen
@@ -1066,3 +1063,16 @@ Report "{}"?	"{}" melden?
 Reported: thank you, someone will look at it	Gemeld: dank je, iemand kijkt ernaar
 Sign in first: each person can report a file once.	Log eerst in: iedereen kan een bestand één keer melden.
 For a file that breaks the library rules. It is hidden when a few people report it, until someone looks. Nobody sees who reported it.	Voor een bestand dat de bibliotheekregels breekt. Als een paar mensen het melden, wordt het verborgen tot iemand kijkt. Niemand ziet wie het gemeld heeft.
+Show every fixture of {}	Toon alle armaturen van {}
+{} of {} shown: type more to find fewer	{} van {} getoond: typ meer om minder te vinden
+← All brands	← Alle merken
+Brands	Merken
+Listing them…	Ophalen…
+Type a maker and model above, like: beamz led bar. Or browse:	Typ hierboven een merk en model, zoals: beamz led bar. Of blader:
+Types	Soorten
+← All types	← Alle soorten
+Fixtures from QLC+ (qlcplus.org), Apache License 2.0	Armaturen van QLC+ (qlcplus.org), Apache License 2.0
+QLC+	QLC+
+Searches the Open Fixture Library and QLC+, and when you're signed in, GDTF Share. A fixture you add comes with its real channels and shows first under Real fixtures.	Doorzoekt de Open Fixture Library en QLC+, en als je bent ingelogd GDTF Share. Een armatuur die je toevoegt komt met zijn echte kanalen en staat bovenaan bij Echte armaturen.
+The Open Fixture Library and QLC+ are searched. GDTF Share has more fixtures, with a free account:	De Open Fixture Library en QLC+ worden doorzocht. GDTF Share heeft meer armaturen, met een gratis account:
+Types come from the Open Fixture Library and QLC+	Soorten komen uit de Open Fixture Library en QLC+

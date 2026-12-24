@@ -20,6 +20,7 @@ Every week, the new things in Zcenery in plain words, newest week first. Everyth
 
 ### The website
 
+- **The code is open:** the source code of Zcenery is now public on [GitHub](https://github.com/ta100rik/Zcenery).
 - **Price and parts:** the configurator now looks like the home page, and its next page shows the open price of your console, line by line, with the parts list. Ordering comes later.
 
 ## Week of 14 to 20 December 2026

@@ -92,8 +92,9 @@ fn a_floor_fixture_stays_down_and_sizes_are_typed() {
     let part = engine.show.piece(&truss.id).unwrap();
     assert!((part.width - 7.37).abs() < 1e-9);
     assert!(
-        (part.x - 1.23).abs() < 1e-9 && (part.z - engine.show.room.area().3).abs() < 1e-9,
-        "kept on the stage"
+        (part.x - 1.23).abs() < 1e-9
+            && (part.z + part.footprint()[1] / 2.0 - engine.show.room.depth / 2.0).abs() < 1e-9,
+        "kept inside the room, against the front wall"
     );
     engine.set_piece_size(&truss.id, 2, 0.0);
     assert!((engine.show.piece(&truss.id).unwrap().height - 0.1).abs() < 1e-9);
@@ -105,8 +106,8 @@ fn the_room_has_a_size_and_pieces_copy_and_line_up() {
     // A smaller room pulls everything inside it and under its roof.
     engine.set_room(8.0, 6.0, 3.0);
     let room = engine.show.room;
-    let (x_from, x_to, z_from, z_to) = room.area();
     for piece in &engine.show.scenery {
+        let (x_from, x_to, z_from, z_to) = room.piece_area(piece.footprint());
         assert!(piece.x >= x_from && piece.x <= x_to && piece.z >= z_from && piece.z <= z_to);
         assert!(piece.height <= room.height);
     }
@@ -125,7 +126,10 @@ fn the_room_has_a_size_and_pieces_copy_and_line_up() {
     );
     engine.set_room(18.0, 10.0, 8.0);
 
-    // A copy stands beside the original, with its size.
+    // A copy stands beside the original, with its size (on an empty stage: the shrunk
+    // pieces from above would be lines to snap to).
+    engine.show.scenery.clear();
+    engine.show.fixtures.clear();
     let deck = engine.add_piece(lc_model::PieceKind::Deck, 0.0, 0.0);
     engine.set_piece_size(&deck, 0, 2.0);
     let copy = engine.duplicate_piece(&deck).unwrap();
@@ -331,4 +335,115 @@ fn a_fixture_keeps_its_own_colour_and_notes() {
         None,
         "undo takes the colour back"
     );
+}
+
+/// Drags piece `id` to `x`, `z` the way the 3D stage does: the 25 cm grid, then the snap.
+fn drag_piece(engine: &mut Engine, id: &str, x: f64, z: f64) {
+    let on_grid = |metres: f64| (metres / 0.25).round() * 0.25;
+    let (x, z, _) = engine.edge_snap(id, on_grid(x), on_grid(z));
+    engine.place_piece(id, x, z);
+}
+
+#[test]
+fn a_piece_dragged_to_a_wall_stands_flush_against_it_and_never_sticks_out() {
+    let mut engine = Engine::example();
+    engine.show.scenery.clear();
+    engine.show.fixtures.clear();
+    engine.set_room(12.0, 8.0, 6.0);
+    let (half_width, half_depth) = (6.0, 4.0);
+    for kind in [lc_model::PieceKind::Deck, lc_model::PieceKind::Truss] {
+        let id = engine.add_piece(kind, 0.0, 0.0);
+        // Each wall, and a little past it, and a corner.
+        for (x, z) in [
+            (5.9, 0.0),
+            (9.0, 0.0),
+            (-5.8, 0.0),
+            (0.0, -3.9),
+            (0.0, 3.9),
+            (9.0, 9.0),
+        ] {
+            drag_piece(&mut engine, &id, x, z);
+            let piece = engine.show.piece(&id).unwrap();
+            let [width, depth] = piece.footprint();
+            let warnings: Vec<String> = engine
+                .stage_warnings()
+                .into_iter()
+                .map(|w| w.text)
+                .collect();
+            assert!(warnings.is_empty(), "{kind:?} to {x}, {z}: {warnings:?}");
+            let side_gap = half_width - (piece.x.abs() + width / 2.0);
+            let end_gap = half_depth - (piece.z.abs() + depth / 2.0);
+            let touches = if x == 0.0 {
+                end_gap
+            } else if z == 0.0 {
+                side_gap
+            } else {
+                side_gap.max(end_gap)
+            };
+            assert!(
+                touches.abs() < 1e-9,
+                "{kind:?} to {x}, {z}: {touches} m from the wall"
+            );
+        }
+        engine.delete_piece(&id);
+    }
+}
+
+#[test]
+fn a_quarter_metre_step_on_the_truss_height_adds_exactly_a_quarter_metre() {
+    let mut engine = Engine::example();
+    let truss = engine.add_piece(lc_model::PieceKind::Truss, 0.0, 0.0);
+    engine.set_piece_size(&truss, 2, 5.2);
+    engine.size_piece(&truss, 2, 0.25);
+    engine.size_piece(&truss, 2, 0.25);
+    let height = engine.show.piece(&truss).unwrap().height;
+    assert!(
+        (height - 5.7).abs() < 1e-9,
+        "5.20 m + 2 × 0.25 m is {height} m"
+    );
+}
+
+#[test]
+fn a_smaller_room_shrinks_the_stage_with_it_and_one_undo_brings_both_back() {
+    let mut engine = Engine::example();
+    let before = engine.show.clone();
+    let room = before.room;
+    // Half as wide, as deep as before.
+    engine.set_room(room.width / 2.0, room.depth, room.height);
+    for (old, new) in before.scenery.iter().zip(&engine.show.scenery) {
+        let [old_width, _] = old.footprint();
+        let [new_width, _] = new.footprint();
+        assert!(
+            (new_width - old_width / 2.0).abs() < 0.02,
+            "{:?}: {old_width} m wide became {new_width} m",
+            old.kind
+        );
+        assert!(
+            (new.x - old.x / 2.0).abs() < 0.02,
+            "{:?} keeps its place",
+            old.kind
+        );
+    }
+    assert!(
+        engine.stage_warnings().is_empty(),
+        "{:?}",
+        engine.stage_warnings()
+    );
+    // Every fixture still hangs on its truss, now at half the distance from its middle.
+    for (old, new) in before.fixtures.iter().zip(&engine.show.fixtures) {
+        if old.truss.is_some() && old.side.is_under() {
+            assert!((new.along_truss.abs() - old.along_truss.abs() / 2.0).abs() < 0.02);
+        }
+    }
+    engine.undo();
+    assert_eq!(engine.show.room, before.room);
+    assert_eq!(
+        engine.show.scenery, before.scenery,
+        "one undo brings the stage back"
+    );
+
+    // A bigger room leaves the stage as it was.
+    engine.now += 10.0;
+    engine.set_room(30.0, 20.0, 12.0);
+    assert_eq!(engine.show.scenery, before.scenery);
 }

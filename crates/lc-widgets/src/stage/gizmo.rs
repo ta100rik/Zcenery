@@ -222,7 +222,7 @@ impl PieceGizmo {
                 mul(u, -1.0),
             ),
         ];
-        // A truss is a bar: only its length; and its height is its own drag (D163).
+        // A truss is a bar: only its length, no depth.
         if piece.kind != lc_model::PieceKind::Truss {
             ways.push((
                 PieceHandle::Side(1, true),
@@ -234,12 +234,14 @@ impl PieceGizmo {
                 add(middle, mul(v, -piece.depth / 2.0)),
                 mul(v, -1.0),
             ));
-            ways.push((
-                PieceHandle::Top,
-                add(pos, [0.0, piece.height, 0.0]),
-                [0.0, 1.0, 0.0],
-            ));
         }
+        // Every piece shows its height dot, a truss too, so it is plain that it can be
+        // dragged up and down (Zyad, 24 Dec: that wasn't clear).
+        ways.push((
+            PieceHandle::Top,
+            add(pos, [0.0, piece.height, 0.0]),
+            [0.0, 1.0, 0.0],
+        ));
         let dots = ways
             .into_iter()
             .filter_map(|(handle, at, way)| {
