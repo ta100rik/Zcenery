@@ -1,46 +1,38 @@
+//! Tests: the steps to a finished show in Studio's toolbar.
+
 use super::*;
 
 #[test]
-fn every_role_ends_with_the_check_d185() {
-    for (role, _, _) in ROLES {
-        assert_eq!(steps(role).last(), Some(&Step::Check), "{role:?}");
-    }
-    assert!(
-        !steps(Role::Dj).contains(&Step::Patch),
-        "a DJ doesn't patch"
-    );
-    assert!(
-        !steps(Role::Venue).contains(&Step::Scenes),
-        "a venue makes no scenes"
-    );
+fn the_steps_end_with_the_check_d185() {
+    assert_eq!(STEPS.last(), Some(&Step::Check));
 }
 
 #[test]
 fn a_new_show_starts_at_the_stage_and_the_example_is_done_d185() {
-    let new = Show::new("New");
-    for (role, _, _) in ROLES {
-        assert_eq!(next_step(role, &new), Some(Step::Stage), "{role:?}");
-        assert_eq!(next_step(role, &Show::example()), None, "{role:?}");
-    }
+    assert_eq!(next_step(&Show::new("New")), Some(Step::Stage));
+    assert_eq!(next_step(&Show::example()), None);
 }
 
 #[test]
 fn the_check_waits_for_the_steps_before_it_d185() {
     let new = Show::new("New");
     assert!(Step::Check.done(&new), "no errors in an empty show");
-    assert!(
-        !done_for(Role::Dj, Step::Check, &new),
-        "but the stage is still empty"
-    );
-    assert!(done_for(Role::Dj, Step::Check, &Show::example()));
+    assert!(!done_for(Step::Check, &new), "but the stage is still empty");
+    assert!(done_for(Step::Check, &Show::example()));
 }
 
 #[test]
 fn a_song_without_scenes_is_the_next_step_d185() {
     let mut show = Show::example();
     show.lineup.artists[0].songs[0].scenes.clear();
-    assert_eq!(next_step(Role::Dj, &show), Some(Step::Scenes));
-    assert_eq!(next_step(Role::Venue, &show), None, "not a venue's step");
+    assert_eq!(next_step(&show), Some(Step::Scenes));
+}
+
+#[test]
+fn old_settings_with_a_role_still_load() {
+    let settings: crate::shell::store::Settings =
+        serde_json::from_str(r#"{"role": "Venue", "lang": "nl"}"#).unwrap();
+    assert_eq!(settings.lang, "nl");
 }
 
 #[test]

@@ -13,8 +13,8 @@ mod menu;
 pub(crate) mod online;
 pub(crate) mod problems;
 pub mod profile;
-mod role;
 pub(crate) mod start;
+mod steps;
 pub(crate) mod stick;
 mod stock;
 mod tree;
@@ -125,7 +125,7 @@ impl App {
     pub(crate) fn workspace(&mut self, ui: &mut Ui, engine: &mut Engine) {
         // The start page fills the window below the menu (not a pop-up).
         if self.start_page_on() {
-            if self.settings.role.is_some() && ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+            if ui.input(|i| i.key_pressed(egui::Key::Escape)) {
                 self.dialog = None;
             }
             self.start_page(ui, engine);
@@ -246,7 +246,7 @@ impl App {
                         self.set_mode(mode, engine);
                     }
                     ui.add_space(12.0);
-                    // The steps to a finished show for this role (D185).
+                    // The steps to a finished show (D185).
                     self.steps_bar(ui, engine);
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         self.gear(ui);

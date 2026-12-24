@@ -247,7 +247,6 @@ impl App {
         ui.separator();
         self.panel_checkboxes(ui);
         ui.separator();
-        ui.menu_button(tr("Role"), |ui| self.role_items(ui));
         ui.menu_button(tr("Saved layouts"), |ui| self.saved_layouts(ui));
         if item(ui, tr("Reset layout"), "") {
             self.set_layout(StudioLayout::default());
@@ -299,19 +298,6 @@ impl App {
         ui.checkbox(&mut panels.big, tr("Bigger text (touch screen)"));
         if panels != now {
             self.set_layout(panels);
-        }
-    }
-
-    fn role_items(&mut self, ui: &mut Ui) {
-        for (role, name, _) in super::role::ROLES {
-            let mark = if self.settings.role == Some(role) {
-                "●"
-            } else {
-                "  "
-            };
-            if item(ui, &format!("{mark}  {}", tr(name)), "") {
-                self.set_role(role);
-            }
         }
     }
 

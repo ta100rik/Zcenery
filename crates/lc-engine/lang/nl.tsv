@@ -566,20 +566,9 @@ typical	gangbaar
 {} and {} share channels	{} en {} delen kanalen
 {} fixtures: more than 32 on one line needs a DMX splitter	{} armaturen: meer dan 32 op één lijn vraagt een DMX-splitter
 {} is on circuit {}	{} zit op groep {}
-DJ or artist	DJ of artiest
 DMX patch	DMX-patch
-Event or festival maker	Evenement- of festivalmaker
-Everything, from the rig to every scene	Alles, van de rig tot elke scène
 Go to this step	Ga naar deze stap
-Lighting designer	Lichtontwerper
-Role	Rol
 Stage	Podium
-Studio shows the steps that fit your work. You can change this in View › Role.	Studio laat de stappen zien die bij je werk passen. Je kunt dit wijzigen in Beeld › Rol.
-The night: the venue, the line-up with times, and a look per act	De avond: de zaal, de line-up met tijden, en een look per act
-The rig: room, trusses, fixtures and the DMX patch, ready for every act	De rig: zaal, trussen, armaturen en de DMX-patch, klaar voor elke act
-Venue technician	Zaaltechnicus
-Who are you?	Wie ben je?
-Your songs and your looks: start from a venue, then the scenes per song	Jouw nummers en looks: begin met een zaal, dan de scènes per nummer
 Action	Actie
 Artist	Artiest
 Find a fixture, song, scene or action…	Zoek een armatuur, nummer, scène of actie…
@@ -792,7 +781,6 @@ Venue templates	Zaalsjablonen
 Turned	Gedraaid
 An empty floor: add trusses and fixtures	Een lege vloer: voeg trussen en armaturen toe
 Back to {} ›	Terug naar {} ›
-Change	Wijzigen
 Example show: {}. Step 1 Scenery shows the rig, 2 Build the scenes; the console plays them	Voorbeeldshow: {}. Stap 1 Decor toont de rig, 2 Bouwen de scènes; de console speelt ze
 From this computer or a USB stick	Van deze computer of een USB-stick
 No shows yet: start one above, or open an example	Nog geen shows: begin er een hierboven, of open een voorbeeld
@@ -800,7 +788,6 @@ Prepare the stage, the fixtures and the scenes here; the console plays them.	Ber
 Recent shows	Recente shows
 Start	Beginnen
 The rig is ready, the line-up is empty	De rig staat klaar, de line-up is leeg
-You work as: {}	Je werkt als: {}
 {} fixtures · {} acts on the line-up	{} armaturen · {} acts in de line-up
 Added a {}	{} toegevoegd
 Added {}	{} toegevoegd
