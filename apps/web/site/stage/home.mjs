@@ -1,7 +1,7 @@
 // The home page's stage: loads three.js after the page is shown, then lets the faders, the scene buttons,
 // Go and scrolling play it. Without WebGL or JavaScript the still picture stays and the faders stay hidden.
-import { GROUPS, LOOKS, cameraAt, nextLook } from './looks.mjs';
-import { CodePanel } from './code-panel.mjs';
+import { GROUPS, LOOKS, cameraAt, nextLook, walkAround } from './looks.mjs';
+import { onDrag } from './drag.mjs';
 import { Stage } from './stage.mjs';
 
 const SWEEP_SECONDS = 5;
@@ -10,9 +10,12 @@ const chapters = [...show.querySelectorAll('.chapter')];
 const faders = Object.fromEntries(GROUPS.map((name) => [name, show.querySelector(`input[data-group="${name}"]`)]));
 const sceneButtons = [...show.querySelectorAll('button[data-look]')];
 
-const looks = { ...LOOKS, yours: { ...LOOKS.yours } };   // visitors change their own look, not the original
+const backstage = document.getElementById('code');
+const MOST_AROUND = 0.8;        // radians that a visitor can walk around backstage, to each side
+const MOST_UP = 4, MOST_DOWN = -3;   // metres
 
 let stage, look, chapter = 0, chapterHeight = 1;
+let walk = { angle: 0, lift: 0 };
 
 function loadThree() {
   return new Promise((resolve, reject) => {
@@ -28,17 +31,15 @@ function paintFader(name) {
   faders[name].style.setProperty('--level', faders[name].value + '%');
 }
 
-function setLamps(group) {
-  const { color, level, fan = 0 } = looks[look][group];
-  stage.setGroup(group, { color, level, fan });
-  faders[group].value = Math.round(level * 100);
-  faders[group].style.setProperty('--lamp', color);
-  paintFader(group);
-}
-
 function setLook(name) {
   look = name;
-  GROUPS.forEach(setLamps);
+  for (const group of GROUPS) {
+    const lamp = LOOKS[name][group];
+    stage.setGroup(group, lamp);
+    faders[group].value = Math.round(lamp.level * 100);
+    faders[group].style.setProperty('--lamp', lamp.color);
+    paintFader(group);
+  }
   sceneButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.look === name)));
 }
 
@@ -50,13 +51,28 @@ function play(name) {
 function followScroll() {
   const progress = window.scrollY / chapterHeight;
   const nearest = Math.min(chapters.length - 1, Math.max(0, Math.round(progress)));
-  stage.setCamera(cameraAt(stage.glides ? progress : nearest));
-  if (nearest === chapter) return;
-  chapter = nearest;
+  if (nearest !== chapter) enterChapter(nearest);
+  const view = cameraAt(stage.glides ? progress : nearest);
+  stage.setCamera(walkAround(view, walk.angle, walk.lift));
+}
+
+function enterChapter(number) {
+  chapter = number;
+  walk = { angle: 0, lift: 0 };
   setLook(chapters[chapter].dataset.start);
 }
 
+const limit = (value, least, most) => Math.min(most, Math.max(least, value));
+
+function lookAround(right, down) {
+  if (chapters[chapter] !== backstage) return;
+  walk.angle = limit(walk.angle - right * 2, -MOST_AROUND, MOST_AROUND);
+  walk.lift = limit(walk.lift + down * 8, MOST_DOWN, MOST_UP);
+  followScroll();
+}
+
 function connectControls() {
+  onDrag(backstage, lookAround);
   for (const group of GROUPS) {
     faders[group].addEventListener('input', () => {
       stage.setGroup(group, { level: faders[group].value / 100 });
@@ -64,7 +80,6 @@ function connectControls() {
     });
   }
   sceneButtons.forEach((button) => button.addEventListener('click', () => play(button.dataset.look)));
-  new CodePanel(show.querySelector('.code-panel'), looks.yours, setLamps);
   show.querySelectorAll('.go-key').forEach((key) => key.addEventListener('click', () => play(nextLook(look))));
 }
 

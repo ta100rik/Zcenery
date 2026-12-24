@@ -58,14 +58,12 @@
 .scene-keys i { display: block; aspect-ratio: 1; margin-bottom: 10px; border-radius: 10px; background: conic-gradient(from 150deg at 50% 8%, var(--a), var(--b) 60deg, transparent 60deg), #07090F; }
 .show:not(.live) .scene-keys, .show:not(.live) .go-key.big { visibility: hidden; }
 
-/* The code that visitors change: every value is a button */
-.home #code h2 { width: min-content; min-width: 13.5ch; max-width: none; font-size: clamp(2.2rem, 3.9vw, 3.6rem); }
-.code-panel { width: fit-content; margin: 20px 0 28px; padding: 18px 24px; border-radius: 16px; background: rgba(18, 24, 38, .94); color: #A9B2C4; font: 500 clamp(.86rem, 1.25vw, 1.12rem)/2.1 var(--mono); }
-.show:not(.live) .code-panel { display: none; }
-.code-panel .hint { color: var(--mute); }
-.code-panel button { min-height: 30px; padding: 0 7px; border: 0; border-radius: 6px; background: var(--lamp, #2A3448); color: var(--haze); font: inherit; line-height: 1.6; cursor: pointer; }
-.code-panel button[style] { color: var(--ink); }
-.code-panel button:hover { box-shadow: 0 0 0 2px var(--haze); }
+/* Backstage: drag to look around. Up and down still scrolls the page on a touchscreen. */
+.live #code { cursor: grab; touch-action: pan-y; user-select: none; }
+.live #code.dragging { cursor: grabbing; }
+.drag-hint { margin: 0; color: var(--haze); font: 600 1.05rem var(--head); }
+.drag-hint::before { content: "↔"; margin-right: 10px; color: var(--amber); }
+.show:not(.live) .drag-hint { display: none; }
 
 /* After the stage */
 .home .statement { padding-block: clamp(100px, 14vw, 210px); }
@@ -115,11 +113,9 @@
   .go-key.big { width: 104px; height: 104px; }
   .scene-keys { gap: 8px; margin-top: 16px; }
   .scene-keys button { font-size: .85rem; }
-  .code-panel { margin: 12px 0 18px; padding: 12px 14px; font-size: clamp(.72rem, 3.5vw, .95rem); }
-  .code-panel button { min-height: 28px; padding: 0 6px; }
   .reel { gap: 14px; }
   .reel figure { flex-basis: 86vw; }
-  .rows > div, .wing .wrap, .open-code .wrap { grid-template-columns: 1fr; }
+  .rows > div, .wing .wrap { grid-template-columns: 1fr; }
   .home .stats { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
