@@ -52,6 +52,17 @@ function Save-Icons {
     }
 }
 
+# One index with every picture: makepri's standard setup puts the 125 and 150 % pictures in
+# separate indexes, meant for separate packages that we don't make.
+function Save-IndexConfig([string]$Path) {
+    Invoke-Tool (Find-SdkTool 'makepri.exe') @('createconfig', '/o', '/cf', $Path, '/dq', 'en-US')
+    $config = New-Object System.Xml.XmlDocument
+    $config.Load($Path)
+    $packaging = $config.DocumentElement.SelectSingleNode('packaging')
+    if ($packaging) { $config.DocumentElement.RemoveChild($packaging) | Out-Null }
+    $config.Save($Path)
+}
+
 function Save-Layout([string]$StudioVersion) {
     if (Test-Path $Layout) { Remove-Item -Recurse -Force $Layout }
     New-Item -ItemType Directory $Layout | Out-Null
@@ -59,9 +70,8 @@ function Save-Layout([string]$StudioVersion) {
     Save-Icons
     # The picture index is made before the manifest is there: it must not list the manifest.
     $config = "$Repo/target/msix-priconfig.xml"
-    $makepri = Find-SdkTool 'makepri.exe'
-    Invoke-Tool $makepri @('createconfig', '/o', '/cf', $config, '/dq', 'en-US')
-    Invoke-Tool $makepri @('new', '/o', '/pr', $Layout, '/cf', $config, '/in', 'Zcenery.ZceneryStudio', '/of', "$Layout/resources.pri")
+    Save-IndexConfig $config
+    Invoke-Tool (Find-SdkTool 'makepri.exe') @('new', '/o', '/pr', $Layout, '/cf', $config, '/in', 'Zcenery.ZceneryStudio', '/of', "$Layout/resources.pri")
     $manifest = Get-Content -Raw -Encoding UTF8 "$PSScriptRoot/AppxManifest.xml"
     $manifest = $manifest.Replace('@VERSION@', (Get-StoreVersion $StudioVersion))
     [System.IO.File]::WriteAllText("$Layout/AppxManifest.xml", $manifest)

@@ -3,7 +3,7 @@
 //!
 //! Internal: `$XDG_DATA_HOME/zcenery` (or `~/.local/share/zcenery`). Zcenery Studio on a Mac
 //! keeps it in `~/Library/Application Support/Zcenery`, on Windows in `%APPDATA%\Zcenery`
-//! (D175), or in `%USERPROFILE%\Zcenery` when it came from the Microsoft Store, because
+//! (D175), or in `%USERPROFILE%\Zcenery Studio` when it came from the Microsoft Store, because
 //! Windows deletes a Store app's `%APPDATA%` files with the app. USB stick: a `Zcenery` folder on the first mounted stick under /media or /run/media.
 
 pub mod history;
@@ -14,9 +14,10 @@ use lc_core::{Place, ShowStore};
 use lc_engine::tr;
 
 /// The data folder of Studio from the Microsoft Store: outside `%APPDATA%`, so the shows
-/// stay when Studio is uninstalled, as they do with the setup program.
+/// stay when Studio is uninstalled, as they do with the setup program. Not named "Zcenery":
+/// that is what a clone of the source code is called.
 fn msix_data_root(env: impl Fn(&str) -> Option<std::ffi::OsString>) -> Option<PathBuf> {
-    env("USERPROFILE").map(|home| PathBuf::from(home).join("Zcenery"))
+    env("USERPROFILE").map(|home| PathBuf::from(home).join("Zcenery Studio"))
 }
 
 /// Where this system keeps an app's own data, by the system's own rules (D175).

@@ -25,7 +25,7 @@ fn a_store_studio_keeps_its_data_outside_appdata() {
     let env = |name: &str| (name == "USERPROFILE").then(|| "C:\\Users\\dj".into());
     assert_eq!(
         super::msix_data_root(env),
-        Some(std::path::PathBuf::from("C:\\Users\\dj").join("Zcenery"))
+        Some(std::path::PathBuf::from("C:\\Users\\dj").join("Zcenery Studio"))
     );
 }
 

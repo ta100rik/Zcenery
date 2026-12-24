@@ -246,7 +246,7 @@ and PublisherDisplayName must be the ones Partner Center shows under Product ide
 What is different when Studio runs from an MSIX (`lc_core::app_package::is_msix`):
 
 - **Updates** come from the Store. Studio doesn't look for them itself.
-- **Data** is in `%USERPROFILE%\Zcenery`, because Windows deletes what a Store app wrote in
+- **Data** is in `%USERPROFILE%\Zcenery Studio`, because Windows deletes what a Store app wrote in
   `%APPDATA%` when it is uninstalled. The first start copies the data of a Studio that was
   installed with the setup program, without the downloads.
 - **Version**: the Store takes no version that starts with 0, so 0.2.4 is 1.2.4.0 there.
