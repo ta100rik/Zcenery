@@ -15,9 +15,37 @@ pub(super) fn sky(painter: &egui::Painter, rect: Rect) {
     painter.add(Shape::mesh(sky));
 }
 
-/// The floor of the room (D163): a dark surface with a faint metre grid, its walls and roof
-/// as thin lines.
-pub(super) fn room_lines(painter: &egui::Painter, cam: &Cam, room: &lc_model::Room, work: f32) {
+/// The room's colours: the floor, its metre grid, and the walls.
+struct RoomColours {
+    floor: Color32,
+    grid: Color32,
+    wall: Color32,
+}
+
+/// A dark venue: a near-black floor with a faint grid.
+const DARK_ROOM: RoomColours = RoomColours {
+    floor: Color32::from_rgb(9, 11, 15),
+    grid: Color32::from_rgb(0x1a, 0x21, 0x2d),
+    wall: Color32::from_rgb(0x2a, 0x34, 0x48),
+};
+
+/// With the work light on, a clearly lit grey floor whose grid and walls stand out (Zyad,
+/// 24 Dec: the floor was hard to see).
+const LIT_ROOM: RoomColours = RoomColours {
+    floor: Color32::from_rgb(52, 56, 64),
+    grid: Color32::from_rgb(86, 94, 108),
+    wall: Color32::from_rgb(120, 132, 152),
+};
+
+/// The floor of the room (D163) with its metre grid, its walls and roof as thin lines:
+/// dark, or lit when the work light is on.
+pub(super) fn room_lines(
+    painter: &egui::Painter,
+    cam: &Cam,
+    room: &lc_model::Room,
+    work_light: bool,
+) {
+    let colours = if work_light { &LIT_ROOM } else { &DARK_ROOM };
     let (hw, hd) = (room.width / 2.0, room.depth / 2.0);
     let floor = [
         [-hw, 0.0, -hd],
@@ -30,13 +58,9 @@ pub(super) fn room_lines(painter: &egui::Painter, cam: &Cam, room: &lc_model::Ro
         .map(|corner| cam.project(*corner).map(|x| x.0))
         .collect();
     if let Some(pts) = pts {
-        painter.add(Shape::convex_polygon(
-            pts,
-            shade(Color32::from_rgb(9, 11, 15), work.max(0.8)),
-            Stroke::NONE,
-        ));
+        painter.add(Shape::convex_polygon(pts, colours.floor, Stroke::NONE));
     }
-    let grid = Stroke::new(1.0, Color32::from_rgb(0x1a, 0x21, 0x2d));
+    let grid = Stroke::new(1.0, colours.grid);
     let (nx, nz) = (hw.floor() as i32, hd.floor() as i32);
     for i in -nx..=nx {
         let x = f64::from(i);
@@ -46,8 +70,8 @@ pub(super) fn room_lines(painter: &egui::Painter, cam: &Cam, room: &lc_model::Ro
         let z = f64::from(i);
         seg(painter, cam, [-hw, 0.0, z], [hw, 0.0, z], grid);
     }
-    let wall = Stroke::new(1.0, Color32::from_rgb(0x2a, 0x34, 0x48));
-    let roof = Stroke::new(1.0, Color32::from_rgb(0x2a, 0x34, 0x48).gamma_multiply(0.6));
+    let wall = Stroke::new(1.0, colours.wall);
+    let roof = Stroke::new(1.0, colours.wall.gamma_multiply(0.6));
     for i in 0..4 {
         let (start, end) = (floor[i], floor[(i + 1) % 4]);
         seg(painter, cam, start, end, wall);

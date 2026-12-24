@@ -42,7 +42,7 @@ impl Engine {
         .fitted();
         self.show.room = room;
         for piece in &mut self.show.scenery {
-            (piece.x, piece.z) = room.keep(piece.x, piece.z);
+            (piece.x, piece.z) = room.keep_piece(piece.x, piece.z, piece.footprint());
             piece.height = piece.height.min(room.height);
         }
         for fixture in self

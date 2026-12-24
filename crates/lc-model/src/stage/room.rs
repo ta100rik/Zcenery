@@ -61,4 +61,21 @@ impl Room {
         let (x0, x1, z0, z1) = self.area();
         (x.clamp(x0, x1), z.clamp(z0, z1))
     }
+
+    /// Where the middle of a piece with this footprint (width, depth on the floor) may
+    /// stand so that all of it stays inside the walls: (x from, x to, z from, z to). A piece
+    /// bigger than the room can only stand in its middle.
+    #[must_use]
+    pub fn piece_area(&self, [width, depth]: [f64; 2]) -> (f64, f64, f64, f64) {
+        let free = |wall_to_wall: f64, size: f64| ((wall_to_wall - size) / 2.0).max(0.0);
+        let (x, z) = (free(self.width, width), free(self.depth, depth));
+        (-x, x, -z, z)
+    }
+
+    /// A piece's middle moved just far enough that the whole piece is inside the walls.
+    #[must_use]
+    pub fn keep_piece(&self, x: f64, z: f64, footprint: [f64; 2]) -> (f64, f64) {
+        let (x0, x1, z0, z1) = self.piece_area(footprint);
+        (x.clamp(x0, x1), z.clamp(z0, z1))
+    }
 }

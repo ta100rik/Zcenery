@@ -100,7 +100,7 @@ fn sizes_to_set(kind: PieceKind) -> Vec<SizeToSet> {
 /// Where it stands in the room, in metres.
 fn place_row(ui: &mut Ui, engine: &mut Engine, piece: &Piece) {
     ui.horizontal(|ui| {
-        let (x_from, x_to, z_from, z_to) = engine.show.room.area();
+        let (x_from, x_to, z_from, z_to) = engine.show.room.piece_area(piece.footprint());
         let (mut x, mut z) = (piece.x, piece.z);
         let moved_x = metres(ui, "X", &mut x, x_from..=x_to);
         let moved_z = metres(ui, "Z", &mut z, z_from..=z_to);
