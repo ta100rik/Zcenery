@@ -227,6 +227,9 @@ fn read_mode(mode: Node, channels: &HashMap<&str, Channel>) -> Option<FixtureMod
         if let (Some(open), Ok(index)) = (channel.open_at, u16::try_from(number))
             && open > 0
         {
+            // A channel with an "open" works as the shutter, also when it is a combined
+            // dimmer/strobe channel: open while the light is on, closed (0) when it is off.
+            map[number] = 'S';
             fixed.push([index, open]);
         }
     }
