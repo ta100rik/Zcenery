@@ -29,6 +29,46 @@ Then Studio opens on its start page: start a new show, open one, or pick a recen
 
 ![The Studio start page: New show, Open a show, recent shows and example shows.]({up}assets/showcase/s02-start.jpg?v=20261224)
 
+## Try it: your first set in 10 minutes
+
+Never built a rig before? Follow these steps with the exact sizes below, and you have a small stage with six lights and your first scene. Your screen looks just like the pictures, and the pink frames show where to click.
+
+**1. Pick the room.** Click **New show**. You get an empty floor. Under **1 Room**, click **Small 10×6×4 m**: a room 10 m wide, 6 m deep and 4 m high.
+
+![Studio with a new, empty show: the Room card with width 10.00 m, depth 6.00 m and height 4.00 m, and Small 10×6×4 m picked.]({up}assets/start/01-room.jpg?v=20261224)
+
+**2. Put down a stage.** Click **Next**, then **Stage deck** under Scenery. A deck of 4 × 2 m, 0.5 m high, lands in the middle of the room. Studio now shows four views: 3D, Top, Front and Side.
+
+![The four views Top, Front, Side and 3D with a stage deck of 4 by 2 m, and its card with X, Z, width, depth and height.]({up}assets/start/02-deck.jpg?v=20261224)
+
+**3. Hang a truss.** Click **Truss** in the library on the left, then click on the Top view just behind the deck. A truss of 6 m goes up. Studio warns *Truss goes through the roof*: it is 5 m high and the room only 4 m. Click **−** next to Height until it says **3.00 m**.
+
+![A 6 m truss behind the stage deck at a height of 3.00 m, shown in the Top, Front and Side views, with its card: length 6.00 m and height 3.00 m.]({up}assets/start/03-truss.jpg?v=20261224)
+
+**4. Hang four lights at once.** Set **At once** to **4** with **+**, and keep **Make them a group** on. Click **LED par** in the library, then click the truss. Studio spreads the four pars evenly and gives each one the next free DMX address.
+
+![The library on the left with At once set to 4 and Make them a group ticked, above the list of fixtures with LED par.]({up}assets/start/04-at-once.jpg?v=20261224)
+
+**5. Name the group.** Studio asks for the group's name. Type **Back pars** and click **Save**. On the console you will pick these four with one button.
+
+![The Rename window with the name Back pars, and the four LED pars on the truss.]({up}assets/start/05-group.jpg?v=20261224)
+
+**6. Add a front truss with two spots.** Click **Truss** again and click in front of the deck, so its Z says **2.00 m**, and set its Height to **3.00 m** too. Set **At once** to **2**, select the new truss and click **Spot**: one spot on each end. Name them **Front spots**. Tip: the four-squares button at the top right of the stage switches to one big 3D view.
+
+![One big 3D view: the back truss with LED pars 401 to 404 and the front truss with spots 101 and 102 on both ends, above the stage deck.]({up}assets/start/06-front-truss.jpg?v=20261224)
+
+**7. Give them a colour.** Click **2 Build** at the top. Under **Own**, click **Back pars**, then the colour box in the selection bar. Pick **Blue** and **Full**. Then click **Front spots**, pick **White** and **Full**, and click **Done**. The 3D stage shows it straight away.
+
+![The Colour panel with the round colour picker, the colour swatches Red to White and Off, Half and Full, while the four back pars light up blue on the 3D stage.]({up}assets/start/07-colour.jpg?v=20261224)
+
+**8. Save it as a scene.** Click **+** next to **Song 1** in the line-up. *Scene 1* is stored in the song, and every step in the toolbar has a green tick. Studio has put in Artist 1 and Song 1 for you: click them to give them real names and times.
+
+![The line-up with New show, Artist 1, Song 1 and Scene 1, and the Scene 1 card. Every step in the toolbar has a tick and the status bar says No problems.]({up}assets/start/08-scene.jpg?v=20261224)
+
+**9. Look at it like the audience.** Click **Audience** at the top right of the stage: you stand in the room and see the blue beams. Now make a second scene for the chorus, or add more songs.
+
+![The 3D stage seen from the audience: two trusses, four blue beams from the back pars and the white spots.]({up}assets/start/09-audience.jpg?v=20261224)
+
 ## 3. Build the stage
 
 In **1 Scenery** you build the venue: first the room in metres, then the trusses and scenery, then the fixtures from the Open Fixture Library. Each fixture gets the next free DMX address and its own 3D model; select one to turn it or slide it along its truss with its handles. A fixture that isn't in the list? **Library › Find fixtures online** searches the Open Fixture Library and the makers' own GDTF files on GDTF Share, or import a **.gdtf** file yourself.
@@ -61,7 +101,7 @@ Plug in the USB stick and click **Set up Zcenery Live…** in Studio's toolbar a
 
 The first step shows what changed since the show on the stick, or since the last stick Studio wrote: fixtures, the patch, the stage and the line-up down to each scene. Studio then keeps a copy of the shows already on the stick, writes the image, reads every byte back, and puts your show in the stick's **shows** folder.
 
-![The Set up Zcenery Live window: Computer: USB stick or Raspberry Pi 5: SD card, then 1 the show, 2 Zcenery Live, the console software, with Download Zcenery Live, 3 the USB stick, and Write the stick.]({up}assets/showcase/s15-setup-live.jpg?v=20261224)
+![The Set up Zcenery Live window: Computer: USB stick or Raspberry Pi 5: SD card, then 1 the show, 2 Zcenery Live, the console software, with Download Zcenery Live, 3 the USB stick, and Write the stick.]({up}assets/start/10-setup-live.jpg?v=20261224)
 
 ## 8. Start the console and play
 
