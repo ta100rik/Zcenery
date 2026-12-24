@@ -285,7 +285,7 @@ impl App {
                     "Example show: {}. Step 1 Scenery shows the rig, 2 Build the scenes; the console plays them",
                     &[&show.name],
                 );
-                self.open(engine, show.clone(), true);
+                self.open_example(engine, show);
                 engine.say(&opened);
             }
             ui.add_space(10.0);

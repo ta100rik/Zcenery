@@ -173,7 +173,7 @@ impl App {
                     if theme::chip(ui, format!("{name} · {} fixtures", show.fixtures.len()), false, theme::BRAND)
                         .clicked()
                     {
-                        self.open(engine, show.clone(), true);
+                        self.open_example(engine, show);
                         engine.say(&if self.studio {
                             format!("Example show: {name}. Step 1 Scenery shows the rig, 2 Build the scenes; the console plays them")
                         } else {
