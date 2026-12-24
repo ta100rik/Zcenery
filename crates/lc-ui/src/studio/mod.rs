@@ -136,6 +136,10 @@ impl App {
         if std::mem::take(&mut self.stage.want_online) {
             self.search_online_for("");
         }
+        self.stage.rename_on_double_click = true;
+        if let Some(named) = self.stage.want_rename.take() {
+            self.open_rename(named, engine);
+        }
         self.toolbar(ui, engine);
         self.status_bar(ui, engine);
         let bar = |fill| {

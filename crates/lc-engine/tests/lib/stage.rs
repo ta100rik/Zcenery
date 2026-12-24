@@ -543,3 +543,30 @@ fn a_fixed_light_is_tilted_by_hand_and_a_moving_head_is_not() {
     engine.tilt_fixtures(&[head], 10.0);
     assert_eq!(engine.show.fixture(head).unwrap().tilt, None);
 }
+
+#[test]
+fn fixtures_pieces_artists_and_songs_are_renamed_and_undo_brings_the_old_name_back() {
+    use crate::Named;
+    let mut engine = Engine::new(Show::example());
+    let first_piece = engine.show.scenery[0].kind;
+    let cases = [
+        Named::Fixture(201),
+        Named::Piece(0),
+        Named::Artist(0),
+        Named::Song(0, 0),
+    ];
+    for named in cases {
+        let before = engine.name_of(named);
+        engine.rename(named, "  Front left ");
+        assert_eq!(engine.name_of(named), "Front left", "{named:?}");
+        engine.undo();
+        assert_eq!(engine.name_of(named), before, "{named:?}");
+    }
+    // A piece's own name goes into the file; without one it is called by its kind.
+    engine.rename(Named::Piece(0), "Main deck");
+    let back = Show::open(&engine.show.to_json()).unwrap();
+    assert_eq!(back.scenery[0].name, "Main deck");
+    assert_eq!(back.scenery[0].kind, first_piece);
+    engine.rename(Named::Song(9, 9), "Nowhere");
+    assert!(engine.message_is_error, "no such song");
+}

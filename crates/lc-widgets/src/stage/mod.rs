@@ -330,6 +330,11 @@ pub struct Stage {
     /// offline); a tap sets `want_online` for the app to open the search.
     pub online_button: bool,
     pub want_online: bool,
+    /// A double-click on a fixture asks to rename it (Studio, Zyad 24 Dec) instead of
+    /// adding it to the selection (the console keeps that); the fixture waits in
+    /// `want_rename` for the app to open the Rename window.
+    pub rename_on_double_click: bool,
+    pub want_rename: Option<lc_engine::Named>,
 }
 
 impl Default for Stage {
@@ -346,6 +351,8 @@ impl Default for Stage {
             add_menu: false,
             online_button: false,
             want_online: false,
+            rename_on_double_click: false,
+            want_rename: None,
             piece: None,
             work: false,
             grab: None,

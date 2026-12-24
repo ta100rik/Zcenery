@@ -87,10 +87,18 @@ pub fn on_what(engine: &Engine, fixture: &Fixture) -> String {
         .map_or_else(
             || tr("the floor").to_owned(),
             |piece| {
+                // Its own name when it has one, else "truss 3".
+                let called = if piece.name.is_empty() {
+                    format!(
+                        "{} {}",
+                        piece.kind.name().to_lowercase(),
+                        piece.id.trim_start_matches('p')
+                    )
+                } else {
+                    piece.name.clone()
+                };
                 format!(
-                    "{} {}{}",
-                    piece.kind.name().to_lowercase(),
-                    piece.id.trim_start_matches('p'),
+                    "{called}{}",
                     if fixture.side.is_under() {
                         String::new()
                     } else {

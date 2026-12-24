@@ -72,6 +72,9 @@ impl App {
         if let Some(action) = taps.action {
             self.act(engine, action);
         }
+        if let Some(named) = taps.rename.and_then(FSel::named) {
+            self.open_rename(named, engine);
+        }
     }
 }
 
@@ -82,6 +85,8 @@ struct ChartTaps {
     toggle: Option<String>,
     select: Option<FSel>,
     action: Option<Act>,
+    /// A block was double-clicked in Studio: rename it.
+    rename: Option<FSel>,
 }
 
 /// Where a time is on the chart: the night from `start` to `end`, in seconds.
@@ -259,8 +264,19 @@ impl Chart<'_> {
         text_left
     }
 
-    /// A double tap plays a song; a tap on the + does its action, on the arrow opens or
-    /// closes the row, anywhere else selects it.
+    /// A double tap renames the block in Studio (Zyad, 24 Dec; the play button plays),
+    /// and on the console plays a song.
+    fn double_tapped(&mut self, row: &Row) {
+        if self.app.studio {
+            self.taps.select = Some(row.sel);
+            self.taps.rename = Some(row.sel);
+        } else if row.sel.level == Lv::Song {
+            self.taps.action = Some(Act::Play(row.sel.artist, row.sel.song));
+        }
+    }
+
+    /// A double tap renames or plays (see `double_tapped`); a tap on the + does its action,
+    /// on the arrow opens or closes the row, anywhere else selects it.
     fn name_tapped(
         &mut self,
         row: &Row,
@@ -268,8 +284,8 @@ impl Chart<'_> {
         resp: &egui::Response,
         plus: Option<(Act, &'static str)>,
     ) {
-        if resp.double_clicked() && row.sel.level == Lv::Song {
-            self.taps.action = Some(Act::Play(row.sel.artist, row.sel.song));
+        if resp.double_clicked() {
+            self.double_tapped(row);
         } else if resp.clicked() {
             let at = resp
                 .interact_pointer_pos()
@@ -351,8 +367,8 @@ impl Chart<'_> {
         };
         let resp = ui.interact(bar_rect, id, sense);
         paint_bar(&ui.painter().with_clip_rect(row_rect), row, bar, bar_rect);
-        if resp.double_clicked() && row.sel.level == Lv::Song {
-            self.taps.action = Some(Act::Play(row.sel.artist, row.sel.song));
+        if resp.double_clicked() {
+            self.double_tapped(row);
         } else if resp.clicked() {
             self.taps.select = Some(row.sel);
         }

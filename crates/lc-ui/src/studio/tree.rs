@@ -14,10 +14,40 @@ use lc_widgets::theme::{self, BRAND, CUE, DIM, FX, GRP, INK, KEYHI, SEL};
 /// A row of the tree: its icon in `col`, the text, and a small note on the right; `on`
 /// marks what is selected now (filled), a hover lights it.
 fn row(ui: &mut Ui, icon: Icon, col: egui::Color32, text: &str, note: &str, on: bool) -> bool {
+    icon_row(ui, icon, col, text, note, on).clicked()
+}
+
+/// A [`row`] whose response is kept, to tell a click from a double-click.
+fn icon_row(
+    ui: &mut Ui,
+    icon: Icon,
+    col: egui::Color32,
+    text: &str,
+    note: &str,
+    on: bool,
+) -> egui::Response {
     drawn_row(ui, text, note, on, |ui, at| {
         icons::paint(ui, at, 6.5, icon, col);
     })
-    .clicked()
+}
+
+/// What the rows of the tree ask for: go somewhere, or rename something.
+#[derive(Default)]
+struct TreeTaps {
+    go: Option<Target>,
+    rename: Option<Named>,
+}
+
+impl TreeTaps {
+    /// A click on a row goes to `target`; a double-click renames `named` (Zyad, 24 Dec:
+    /// double-click renames everywhere in Studio).
+    fn row(&mut self, response: &egui::Response, target: Target, named: Named) {
+        if response.double_clicked() {
+            self.rename = Some(named);
+        } else if response.clicked() {
+            self.go = Some(target);
+        }
+    }
 }
 
 /// A row of the library: its picture, the name and a note (Zyad, 21 Dec).
@@ -150,26 +180,28 @@ impl App {
         );
         ui.add_space(6.0);
         ui.separator();
-        let mut target = None;
-        let mut name_it = None;
+        let mut taps = TreeTaps::default();
         egui::ScrollArea::vertical()
             .auto_shrink([false, false])
             .show(ui, |ui| {
                 // A mouse list, not touch keys: tighter rows than the console.
                 ui.spacing_mut().item_spacing.y = 2.0;
                 ui.spacing_mut().interact_size.y = 28.0;
-                target = scenery_branch(ui, engine);
+                scenery_branch(ui, engine, &mut taps);
                 ui.add_space(4.0);
                 let group_taps = groups_branch(ui, engine);
-                name_it = self.apply_group_taps(engine, group_taps);
+                if let Some(named) = self.apply_group_taps(engine, group_taps) {
+                    taps.rename = Some(named);
+                }
                 ui.add_space(4.0);
                 let picked_song = (self.view == View::Lineup).then_some(self.lineup.sel);
-                target = lineup_branch(ui, engine, self.lineup.sel.artist, picked_song).or(target);
+                let open_artist = self.lineup.sel.artist;
+                lineup_branch(ui, engine, open_artist, picked_song, &mut taps);
             });
-        if let Some(named) = name_it {
+        if let Some(named) = taps.rename {
             self.open_rename(named, engine);
         }
-        if let Some(target) = target {
+        if let Some(target) = taps.go {
             if matches!(target, Target::Song(..) | Target::Artist(_)) && self.mode == Mode::Scenery
             {
                 self.set_mode(Mode::Build, engine);
@@ -200,8 +232,7 @@ impl App {
 }
 
 /// The stage and its fixtures; a fixture's row is lit when it alone is selected.
-fn scenery_branch(ui: &mut Ui, engine: &Engine) -> Option<Target> {
-    let mut target = None;
+fn scenery_branch(ui: &mut Ui, engine: &Engine, taps: &mut TreeTaps) {
     let show = &engine.show;
     let scenery = (Icon::Scene, GRP);
     section(
@@ -214,7 +245,7 @@ fn scenery_branch(ui: &mut Ui, engine: &Engine) -> Option<Target> {
         |ui| {
             let pieces = trf("Stage: {} pieces", &[&show.scenery.len()]);
             if row(ui, Icon::Measure, GRP, &pieces, "", false) {
-                target = Some(Target::Scenery);
+                taps.go = Some(Target::Scenery);
             }
             let fixtures = lc_engine::fixtures(show.fixtures.len());
             let select = (Icon::Select, BRAND);
@@ -222,14 +253,14 @@ fn scenery_branch(ui: &mut Ui, engine: &Engine) -> Option<Target> {
                 for fixture in &show.fixtures {
                     let address = format!("{}.{:03}", fixture.universe, fixture.addr);
                     let is_selected = engine.programmer.selection == [fixture.id];
-                    if row(ui, Icon::Flash, BRAND, &fixture.name, &address, is_selected) {
-                        target = Some(Target::Fixture(fixture.id));
-                    }
+                    let response =
+                        icon_row(ui, Icon::Flash, BRAND, &fixture.name, &address, is_selected);
+                    let id = fixture.id;
+                    taps.row(&response, Target::Fixture(id), Named::Fixture(id));
                 }
             });
         },
     );
-    target
 }
 
 /// Your own groups, made here with a real keyboard for the console (Zyad, 21 Dec): a click
@@ -253,11 +284,14 @@ fn groups_branch(ui: &mut Ui, engine: &Engine) -> GroupTaps {
                 let response = drawn_row(ui, &group.name, &size, is_selected, |ui, at| {
                     icons::paint(ui, at, 6.5, Icon::Select, SEL);
                 })
-                .on_hover_text(tr("Right-click to rename, refill or delete"));
+                .on_hover_text(tr(
+                    "Double-click to rename; right-click to rename, refill or delete",
+                ));
                 if response.clicked() {
                     taps.select = Some(group.ids.clone());
                 }
-                if response.secondary_clicked() {
+                // Double-click renames, as everywhere in Studio (Zyad, 24 Dec).
+                if response.secondary_clicked() || response.double_clicked() {
                     taps.rename = Some(index);
                 }
             }
@@ -275,8 +309,8 @@ fn lineup_branch(
     engine: &Engine,
     open_artist: usize,
     picked_song: Option<FSel>,
-) -> Option<Target> {
-    let mut target = None;
+    taps: &mut TreeTaps,
+) {
     let artists = &engine.show.lineup.artists;
     let artist_mark = (Icon::Artist, CUE);
     let count = Some(artists.len());
@@ -290,7 +324,7 @@ fn lineup_branch(
         |ui| {
             if artists.is_empty() && row(ui, Icon::Add, CUE, tr("Add the first artist"), "", false)
             {
-                target = Some(Target::Lineup);
+                taps.go = Some(Target::Lineup);
             }
             for (artist_index, artist) in artists.iter().enumerate() {
                 let id = ("tree-artist", artist_index);
@@ -302,13 +336,12 @@ fn lineup_branch(
                             sel.artist == artist_index && sel.song == song_index
                         });
                         let scenes = trf("{} scenes", &[&song.scenes.len()]);
-                        if row(ui, Icon::Song, FX, &song.name, &scenes, is_picked) {
-                            target = Some(Target::Song(artist_index, song_index));
-                        }
+                        let response = icon_row(ui, Icon::Song, FX, &song.name, &scenes, is_picked);
+                        let at = (artist_index, song_index);
+                        taps.row(&response, Target::Song(at.0, at.1), Named::Song(at.0, at.1));
                     }
                 });
             }
         },
     );
-    target
 }

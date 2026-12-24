@@ -14,32 +14,81 @@ pub enum Named {
     /// The operator's own group (in `show.groups`): named in Studio with a real keyboard,
     /// picked on the console with a tap (Zyad, 21 Dec).
     Group(usize),
+    /// A fixture, by its number (Zyad, 24 Dec: double-click renames in Studio).
+    Fixture(u32),
+    /// A set piece, by its place in the scenery.
+    Piece(usize),
+    /// An artist on the line-up.
+    Artist(usize),
+    /// A song: its artist and its place among their songs.
+    Song(usize, usize),
+    /// A scene: its artist, song and place in the song.
+    Scene(usize, usize, usize),
+}
+
+impl Named {
+    /// Whether the Rename dialog offers Delete for it: only the operator's own blocks.
+    #[must_use]
+    pub const fn can_be_deleted_there(self) -> bool {
+        matches!(self, Self::Palette(_) | Self::Preset(_) | Self::Group(_))
+    }
 }
 
 impl Engine {
-    /// The name of an own colour, position or preset (empty when it is not there).
+    /// The name of something the operator can rename (empty when it is not there).
     #[must_use]
     pub fn name_of(&self, named: Named) -> String {
+        let lineup = &self.show.lineup;
+        let name = match named {
+            Named::Palette(index) => self.show.palettes.get(index).map(|it| &it.name),
+            Named::Preset(index) => self.show.presets.get(index).map(|it| &it.name),
+            Named::Group(index) => self.show.groups.get(index).map(|it| &it.name),
+            Named::Fixture(id) => self.show.fixture(id).map(|it| &it.name),
+            Named::Piece(index) => self.show.scenery.get(index).map(|it| &it.name),
+            Named::Artist(artist) => lineup.artists.get(artist).map(|it| &it.name),
+            Named::Song(artist, song) => lineup
+                .artists
+                .get(artist)
+                .and_then(|it| it.songs.get(song))
+                .map(|it| &it.name),
+            Named::Scene(artist, song, scene) => lineup
+                .artists
+                .get(artist)
+                .and_then(|it| it.songs.get(song))
+                .and_then(|it| it.scenes.get(scene))
+                .map(|it| &it.name),
+        };
+        name.cloned().unwrap_or_default()
+    }
+
+    /// Where the name of `named` is kept, to change it.
+    fn name_spot(&mut self, named: Named) -> Option<&mut String> {
+        let show = &mut self.show;
+        let artists = &mut show.lineup.artists;
         match named {
-            Named::Palette(index) => self
-                .show
-                .palettes
-                .get(index)
-                .map_or_else(String::new, |palette| palette.name.clone()),
-            Named::Preset(index) => self
-                .show
-                .presets
-                .get(index)
-                .map_or_else(String::new, |preset| preset.name.clone()),
-            Named::Group(index) => self
-                .show
-                .groups
-                .get(index)
-                .map_or_else(String::new, |group| group.name.clone()),
+            Named::Palette(index) => show.palettes.get_mut(index).map(|it| &mut it.name),
+            Named::Preset(index) => show.presets.get_mut(index).map(|it| &mut it.name),
+            Named::Group(index) => show.groups.get_mut(index).map(|it| &mut it.name),
+            Named::Fixture(id) => show
+                .fixtures
+                .iter_mut()
+                .find(|it| it.id == id)
+                .map(|it| &mut it.name),
+            Named::Piece(index) => show.scenery.get_mut(index).map(|it| &mut it.name),
+            Named::Artist(artist) => artists.get_mut(artist).map(|it| &mut it.name),
+            Named::Song(artist, song) => artists
+                .get_mut(artist)
+                .and_then(|it| it.songs.get_mut(song))
+                .map(|it| &mut it.name),
+            Named::Scene(artist, song, scene) => artists
+                .get_mut(artist)
+                .and_then(|it| it.songs.get_mut(song))
+                .and_then(|it| it.scenes.get_mut(scene))
+                .map(|it| &mut it.name),
         }
     }
 
-    /// Gives an own colour, position or preset a new name (at most 30 characters).
+    /// Gives something a new name (at most 30 characters); one undo puts the old one back.
     pub fn rename(&mut self, named: Named, name: &str) {
         let name: String = name
             .trim()
@@ -50,27 +99,18 @@ impl Engine {
         if name.is_empty() {
             return self.warn(tr("Type a name first"));
         }
-        let spot = match named {
-            Named::Palette(index) => self
-                .show
-                .palettes
-                .get_mut(index)
-                .map(|palette| &mut palette.name),
-            Named::Preset(index) => self
-                .show
-                .presets
-                .get_mut(index)
-                .map(|preset| &mut preset.name),
-            Named::Group(index) => self.show.groups.get_mut(index).map(|group| &mut group.name),
-        };
-        match spot {
-            Some(clean) => {
-                clean.clone_from(&name);
-                self.changed();
-                self.say(&trf("Renamed to {}", &[&name]));
-            }
-            None => self.warn(tr("Nothing to rename there")),
+        if self.name_spot(named).is_none() {
+            return self.warn(tr("Nothing to rename there"));
         }
+        if self.name_of(named) == name {
+            return;
+        }
+        self.undo_push_stage();
+        if let Some(spot) = self.name_spot(named) {
+            spot.clone_from(&name);
+        }
+        self.changed();
+        self.say(&trf("Renamed to {}", &[&name]));
     }
 
     /// Stores the colour (or position) of the first selected fixture as the operator's own block.

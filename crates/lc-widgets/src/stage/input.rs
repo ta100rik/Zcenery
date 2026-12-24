@@ -2,6 +2,7 @@
 
 use super::toolbar::add_menu_area;
 use super::*;
+use lc_engine::Named;
 
 impl Stage {
     pub(super) fn input(
@@ -161,16 +162,32 @@ impl Stage {
                 if ui.input(|i| i.modifiers.shift || i.modifiers.command) {
                     engine.toggle(id);
                 } else {
-                    engine.tap(id, resp.double_clicked());
+                    self.fixture_tapped(engine, id, resp.double_clicked());
                 }
             }
             (true, _, None, Some(i)) => {
                 self.piece = Some(engine.show.scenery[i].id.clone());
                 engine.programmer.selection.clear();
+                if resp.double_clicked() && self.rename_on_double_click {
+                    self.want_rename = Some(Named::Piece(i));
+                }
             }
             (_, _, None, _) => self.piece = None,
         }
         false
+    }
+}
+
+impl Stage {
+    /// A plain tap on a fixture picks it; a double tap renames it in Studio, and on the
+    /// console adds it to the selection.
+    fn fixture_tapped(&mut self, engine: &mut Engine, id: u32, double: bool) {
+        if double && self.rename_on_double_click {
+            engine.select(vec![id]);
+            self.want_rename = Some(Named::Fixture(id));
+        } else {
+            engine.tap(id, double);
+        }
     }
 }
 
