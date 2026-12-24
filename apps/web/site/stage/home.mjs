@@ -9,7 +9,7 @@ const chapters = [...show.querySelectorAll('.chapter')];
 const faders = Object.fromEntries(GROUPS.map((name) => [name, show.querySelector(`input[data-group="${name}"]`)]));
 const sceneButtons = [...show.querySelectorAll('button[data-look]')];
 
-let stage, look, chapter = 0;
+let stage, look, chapter = 0, chapterHeight = 1;
 
 function loadThree() {
   return new Promise((resolve, reject) => {
@@ -43,9 +43,9 @@ function play(name) {
 }
 
 function followScroll() {
-  const progress = (window.scrollY - show.offsetTop) / chapters[0].offsetHeight;
-  stage.setCamera(cameraAt(progress));
+  const progress = window.scrollY / chapterHeight;
   const nearest = Math.min(chapters.length - 1, Math.max(0, Math.round(progress)));
+  stage.setCamera(cameraAt(stage.glides ? progress : nearest));
   if (nearest === chapter) return;
   chapter = nearest;
   setLook(chapters[chapter].dataset.start);
@@ -62,17 +62,25 @@ function connectControls() {
   show.querySelectorAll('.go-key').forEach((key) => key.addEventListener('click', () => play(nextLook(look))));
 }
 
+// Measured once per window size: asking for a height on every scroll makes slow phones stutter.
+function fitWindow() {
+  chapterHeight = chapters[0].offsetHeight;
+  stage.resize();
+  followScroll();
+}
+
 async function start() {
+  if (navigator.connection?.saveData) return;   // the visitor asked for small pages: the picture is enough
   await loadThree();
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  stage = new Stage(show.querySelector('canvas'), { calm });
+  stage = new Stage(show.querySelector('canvas'), { calm, onGiveUp: () => show.classList.remove('live') });
   setLook(chapters[0].dataset.start);
-  followScroll();
+  fitWindow();
   connectControls();
   addEventListener('scroll', followScroll, { passive: true });
-  addEventListener('resize', () => { stage.resize(); followScroll(); });
-  new IntersectionObserver(([entry]) => stage.setVisible(entry.isIntersecting)).observe(show);
+  addEventListener('resize', fitWindow);
   show.classList.add('live');
+  new IntersectionObserver(([entry]) => show.classList.contains('live') && stage.setVisible(entry.isIntersecting)).observe(show);
 }
 
 start().catch((error) => console.warn('The 3D stage is off, the picture stays:', error.message));
