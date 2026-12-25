@@ -14,8 +14,25 @@ pub struct SceneEffect {
     pub grp: Option<String>,
     #[serde(default)]
     pub ids: Vec<u32>,
-    #[serde(deserialize_with = "effect_without_fixtures")]
+    #[serde(
+        serialize_with = "write_effect_without_fixtures",
+        deserialize_with = "effect_without_fixtures"
+    )]
     pub fx: Effect,
+}
+
+/// Writes a scene's effect without its fixtures (`ids`) and group (`grp`): the scene
+/// effect around it holds those, so the file says them once.
+fn write_effect_without_fixtures<S: serde::Serializer>(
+    effect: &Effect,
+    serializer: S,
+) -> Result<S::Ok, S::Error> {
+    let mut json = serde_json::to_value(effect).map_err(serde::ser::Error::custom)?;
+    if let Some(object) = json.as_object_mut() {
+        object.remove("ids");
+        object.remove("grp");
+    }
+    json.serialize(serializer)
 }
 
 /// A scene's effect is stored without its fixtures; they come from the group.

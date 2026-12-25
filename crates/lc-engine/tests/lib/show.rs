@@ -263,4 +263,3 @@ fn a_stored_scene_uses_the_operators_own_group_name() {
     );
     assert!(!scene.group_values.contains_key("Front pars"));
 }
-
