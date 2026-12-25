@@ -137,3 +137,26 @@ fn reads_the_prototype_files() {
     assert_eq!(clock_text(21.0 * 3600.0 + 5.0 * 60.0), "21:05");
     assert!(LineupFile::open(r#"{"format":"zcenery-show","version":1}"#).is_none());
 }
+
+#[test]
+fn a_scene_effect_is_written_without_its_fixtures_and_read_back_the_same() {
+    // The website's composed show (apps/web/tests/data/composed.zhow) and the example shows
+    // keep a scene's effect without "ids" and "grp": the scene effect around it says them.
+    let effect = crate::SceneEffect {
+        grp: Some("Spots".into()),
+        ids: vec![],
+        fx: crate::Effect {
+            ids: vec![101, 102],
+            grp: "Spots".into(),
+            ..crate::Effect::shaped(crate::Attribute::Tilt, crate::Shape::Sine, 4.0, 30.0)
+        },
+    };
+    let json = serde_json::to_value(&effect).unwrap();
+    assert!(
+        json["fx"].get("ids").is_none() && json["fx"].get("grp").is_none(),
+        "{json}"
+    );
+    let back: crate::SceneEffect = serde_json::from_value(json).unwrap();
+    assert_eq!(back.grp.as_deref(), Some("Spots"));
+    assert!(back.fx.ids.is_empty());
+}
