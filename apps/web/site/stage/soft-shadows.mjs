@@ -4,8 +4,8 @@
 
 export const NEAREST = 0.5, FURTHEST = 30;   // metres from the lamp; every shadow lamp uses the same
 
-const LOOKS = 10;        // samples to find what blocks the light
-const BLURS = 16;        // samples to blur the edge
+const LOOKS = 8;         // samples to find what blocks the light
+const BLURS = 12;        // samples to blur the edge
 
 // Without `textureLod` Windows unrolls the loops below, and then preparing one material takes about half a second.
 const SOFT_SHADOW = `
@@ -34,6 +34,7 @@ const SOFT_SHADOW = `
       if (depth < place.z) { blocked += 1.0; distance += metresAway(depth); }
     }
     if (blocked < 0.5) return 1.0;
+    if (blocked > ${LOOKS}.0 - 0.5) return 0.0;
     float blocker = distance / blocked;
     float blur = max(1.2 / shadowMapSize.x, lampSize * (here - blocker) / blocker / here);
     float lit = 0.0;

@@ -19,11 +19,17 @@ export const LOOKS = {
 // The looks that Go steps through, in order.
 export const SHOW_ORDER = ['sunset', 'ocean', 'solo', 'drop'];
 
-// The scenes a visitor can play in each chapter. The stage has a realistic picture of each (assets/stage/photo-*.webp),
-// shown on slow devices when nothing moves.
+// The scenes a visitor can play in each chapter. The stage has a realistic picture of each (assets/stage/photo-*.webp), and one for
+// narrow windows, shown on slow devices when nothing moves.
 export const PHOTOS = [SHOW_ORDER, ['worklight'], SHOW_ORDER, ['backstage']];
 
-export const photoOf = (chapter, look) => (PHOTOS[chapter].includes(look) ? `photo-${chapter}-${look}.webp` : null);
+export function photoOf(chapter, look, narrow = false) {
+  if (!PHOTOS[chapter].includes(look)) return null;
+  return `photo-${chapter}-${look}${narrow ? '-narrow' : ''}.webp`;
+}
+
+// Below this width / height the text stands under the stage, not beside it.
+export const NARROW = 0.9;
 
 export function nextLook(name) {
   return SHOW_ORDER[(SHOW_ORDER.indexOf(name) + 1) % SHOW_ORDER.length];
