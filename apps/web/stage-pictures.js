@@ -1,5 +1,5 @@
 // Makes the still pictures of the home page's 3D stage: a realistic one of each scene (site/assets/stage/photo-*.webp),
-// one for phones and the wide one above the text pages (site/assets/stage-*.jpg). Run it after changing site/stage/:
+// for wide and for narrow windows, and the one above the text pages (site/assets/stage-wide.jpg). Run it after changing site/stage/:
 //   (cd apps/web/site && python3 -m http.server 8080) & node apps/web/stage-pictures.js
 const { chromium } = require('playwright');
 const fs = require('node:fs');
@@ -10,13 +10,14 @@ const ASSETS = path.join(__dirname, 'site/assets');
 const AT_ONCE = 3;   // more would only wait for each other
 
 const FIXED = [
-  { file: 'stage-phone.jpg', width: 640, height: 1280, chapter: 0, look: 'sunset' },
   { file: 'stage-wide.jpg', width: 1600, height: 900, chapter: 0, look: 'sunset', textRoom: { beside: 0, under: 0 } },
 ];
 
 async function photos() {
   const { PHOTOS, photoOf } = await import('./site/stage/looks.mjs');
-  return PHOTOS.flatMap((looks, chapter) => looks.map((look) => ({ file: `stage/${photoOf(chapter, look)}`, width: 2160, height: 1080, chapter, look })));
+  const shapes = [{ narrow: false, width: 2160, height: 1080 }, { narrow: true, width: 1260, height: 1401 }];
+  return PHOTOS.flatMap((looks, chapter) => looks.flatMap((look) => shapes.map(({ narrow, ...size }) => (
+    { file: `stage/${photoOf(chapter, look, narrow)}`, ...size, chapter, look }))));
 }
 
 // Runs in the page. Answers the picture as a data URL.
