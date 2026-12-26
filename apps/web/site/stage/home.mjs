@@ -101,20 +101,27 @@ function fitWindow() {
   followScroll();
 }
 
+// The opening movement. A device that doesn't draw steadily yet keeps the picture until the visitor scrolls or plays.
+function open(steady) {
+  if (stage.gaveUp) return;
+  show.classList.add('live');
+  if (steady) stage.sweep(SWEEP_SECONDS);
+}
+
 async function start() {
   if (navigator.connection?.saveData) return;   // the visitor asked for small pages: the picture is enough
+  if (document.readyState !== 'complete') await new Promise((resolve) => { addEventListener('load', resolve, { once: true }); });   // the page itself comes first
   await loadScript('three.min.js');
   await loadScript('GLTFLoader.min.js');
   const { Stage } = await import('./stage.mjs');   // needs three.js
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   stage = new Stage(show.querySelector('canvas'), { calm, onDrawn, onGiveUp: () => show.classList.remove('live') });
-  play(chapters[0].dataset.start);
+  setLook(chapters[0].dataset.start);
   fitWindow();
   connectControls();
   addEventListener('scroll', followScroll, { passive: true });
   addEventListener('resize', fitWindow);
-  await stage.ready;
-  show.classList.add('live');
+  open(await stage.ready);
   new IntersectionObserver(([entry]) => show.classList.contains('live') && stage.setVisible(entry.isIntersecting)).observe(show);
 }
 
