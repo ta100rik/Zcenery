@@ -6,7 +6,7 @@
 
 ## 1. What it is
 
-- A **lighting console you print yourself**: a modular "wing" of 3D-printed modules, played by **your own laptop** beside it, a **computer built into the wing**, or both. The laptop runs the Zcenery OS from a USB stick, or on a Raspberry Pi 5 (D11, D15, D182).
+- A **lighting console you print yourself**: a modular "wing" of 3D-printed modules, connected to **your own laptop**, which runs the Zcenery OS from a USB stick, or on a Raspberry Pi 5 (D11, D15, D182).
 - Made for hobby, club, commercial and paid shows, so the reliability bar is high (D13).
 - **Simple first**: pictures and icons instead of text, big touch buttons, one way of working in three steps (D28, D30, D44).
 - Free and open: no tiers, no account needed, works offline: the console has no online functions; shows come by USB stick (D152). Not a copy of another brand (D1).
@@ -31,12 +31,11 @@
 | **Fader modules** (1–6) | 4 motorised, touch-sensitive 100 mm faders + 12 keys (Go, Back, Flash per fader), own Pico (D4, D26) |
 | **Key modules** (0–4) | 12 extra keys, own Pico (D41) |
 | **Side cap** (left end) | A plain end cover (D45) |
-| **Computer module** (0 or 1, beside the programmer) | A small mini PC (Intel N100/N150, 12 V) under a printed grille, on its own 12 V step-down; HDMI for both screens and a USB socket for the Zcenery Live stick. The buyer picks: own computer, built in, or both. With both, a button gives the wing to one of the two. Designed on paper, not built yet (Zyad, 26 Dec 2026) |
 | **Joining** | Snap clips, no tools, and one link cable per joint: 12 V + RS485 bus (D42) |
 | **Screens** | Always two touchscreens: screen 1 = the laptop (in a printed cradle) or a 15.6"/10.1" touchscreen; screen 2 = 15.6" 1920×1080 (or 10.1") above the faders (D16, D27, D41) |
 | **Status light** | RGB LED strip: colour per fader and state (D19) |
 | **Power** | **One power cable for the whole console**: a USB-C power brick (140 or 240 W) into the programmer feeds every module, the screens and the hub, and charges the laptop; no mains inside the printed case (D49) |
-| **Computer link** | Own computer: one USB-C cable: data, and charging for the laptop; the laptop does the work (D42, D49) |
+| **Computer link** | One USB-C cable: data, and charging for the laptop; the laptop does the work (D42, D49) |
 | **More DMX** | Extra universes only through USB DMX interfaces in the laptop: Enttec DMX USB Pro or Open DMX USB (D43); plus Art-Net 4 and sACN over Ethernet (D6) |
 | **Printing** | Bambu P1S, 256 mm bed; every part split to fit (D18) |
 | **Ordering** | The console configurator on the 3D wing page makes the order list (CSV, PDF) and the print list; it is the only kit list, there is no hand-made copy (D41) |

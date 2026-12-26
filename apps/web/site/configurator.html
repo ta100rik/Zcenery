@@ -86,7 +86,6 @@ tr.pt.on td{background:color-mix(in srgb,var(--c-sel) 14%,transparent)}
 .note b{color:var(--c-ink)}
 .cfg{display:grid;gap:10px}
 .cg{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
-.cg .wide{grid-column:1/-1}
 @media(max-width:520px){.cg{grid-template-columns:1fr}}
 .cg label,.cg .lab{display:flex;flex-direction:column;gap:4px;color:var(--c-dim);font-size:13px}
 .cg select{font:inherit;font-size:14px;color:var(--c-ink);background:var(--c-panel2);border:1px solid var(--c-line);border-radius:8px;min-height:40px;padding:0 8px}
@@ -182,7 +181,7 @@ main .btn,.prods button,.ctl button{border-radius:999px!important;font:600 14px/
       <h2><span class="no">02</span>Print</h2>
       <p>Bambu Lab P1S bed: 256 × 256 mm. Bigger parts print in two halves.</p>
       <div class="scroll"><table><thead><tr><th>Part</th><th>Qty</th><th class="n">Size (mm)</th><th>Fits</th></tr></thead><tbody id="parts"></tbody></table></div>
-      <div class="note">Clip the modules together and plug each link cable into the next module. One power cable feeds everything. A computer beside the wing needs one USB-C cable, for data and charging; one built in needs none.</div>
+      <div class="note">Clip the modules together and plug each link cable into the next module. One power cable feeds everything, the laptop too; one USB-C cable to the laptop carries data and charging.</div>
     </section>
   </div>
   <div class="side">
@@ -190,7 +189,6 @@ main .btn,.prods button,.ctl button{border-radius:999px!important;font:600 14px/
       <h2><span class="no">01</span>Choose</h2>
       <div class="row" id="presets"><button class="btn" data-preset="nocon" title="Laptop + screen 2 + Enttec: the wing is on screen 2">No console</button><button class="btn" data-preset="minimal">Minimal</button><button class="btn" data-preset="prototype">Prototype build</button></div>
       <div class="cg">
-        <label class="wide">Computer<select id="cPC"><option value="own">My own, beside the wing</option><option value="wing">Built into the wing</option><option value="both">Both: built in, and my own beside it</option></select></label>
         <label>Screen 1<select id="cS1"><option value="laptop">My touch laptop</option><option value="t156">15.6" touchscreen</option><option value="t101">10.1" touchscreen</option></select></label>
         <label>Screen 2<select id="cS2"><option value="t156">15.6" touchscreen</option><option value="t101">10.1" touchscreen</option><option value="own">My own monitor (no touch needed)</option><option value="none">None: switch at the top</option></select></label>
         <div class="lab">Fader modules<span class="step"><button data-s="n" data-d="-1" aria-label="Fewer fader modules">−</button><b id="v_n">0</b><button data-s="n" data-d="1" aria-label="More fader modules">+</button></span></div>
@@ -222,15 +220,15 @@ main .btn,.prods button,.ctl button{border-radius:999px!important;font:600 14px/
 <script>
 {
 const $=s=>document.querySelector(s);
-const{BED,D,HB,FW,PW,CW,KW,MW}=ZC.SIZE,HF=40,mm=v=>v/100,SLOPE=Math.atan((HB-HF)/D);
+const{BED,D,HB,FW,PW,CW,KW}=ZC.SIZE,HF=40,mm=v=>v/100,SLOPE=Math.atan((HB-HF)/D);
 /* the configuration lives in console.js; this page shows it and makes the order and print lists */
-const st={...ZC.PRESETS.minimal,...(ZC.fromQuery(location.search)||{}),exp:0,t:0,hl:null},SCR=ZC.SCR,ext=()=>ZC.ext(st),PARTS=()=>ZC.printed(st),KEYS=['pc','n','kb','xu','xt','s1','s2','eth','lap'];
+const st={...ZC.PRESETS.minimal,...(ZC.fromQuery(location.search)||{}),exp:0,t:0,hl:null},SCR=ZC.SCR,ext=()=>ZC.ext(st),PARTS=()=>ZC.printed(st),KEYS=['n','kb','xu','xt','s1','s2','eth','lap'];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 /* the price, the Buy list and ordering are on the next page (order.html), with this configuration in its address */
 const fmt=v=>'€ '+Math.round(v);
 function renderNext(){const P=ZC.price(st),K=ZC.price(st,{route:'diy'}),q=ZC.toQuery(st);$('#next').href='order.html?'+q;
   $('#from').innerHTML=P?`DIY parts kit <b>${fmt(K.total)}</b> · ready to play <b>${fmt(P.total)}</b> <span>incl. VAT</span>`:'No console: the parts list for the laptop setup is on the next page.'}
-function ui(){['n','kb','xu'].forEach(k=>$('#v_'+k).textContent=st[k]);$('#cPC').value=st.pc;$('#cPC').disabled=!st.n;$('#cS1 [value=laptop]').disabled=ZC.wingPc(st);$('#cS1').value=st.s1;$('#cS2').value=st.s2;$('#cXT').value=st.xt;$('#cXT').disabled=!st.xu;$('#cEth').checked=st.eth;$('#cCr').checked=st.lap;$('#cCr').disabled=ext()||!st.n;document.querySelectorAll('[data-s=kb]').forEach(b=>b.disabled=!st.n);$('#cS1 [value=laptop]').textContent=st.n?'My touch laptop':'My laptop (touch optional)';document.querySelectorAll('#cS2 [value=own],#cS2 [value=none]').forEach(o=>{o.disabled=!!st.n;o.hidden=!!st.n});$('#lxu').textContent=st.n?'Extra DMX universes':'DMX universes (USB)';$('#lxt').textContent=st.n?'Extra universes via':'Universes via';
+function ui(){['n','kb','xu'].forEach(k=>$('#v_'+k).textContent=st[k]);$('#cS1').value=st.s1;$('#cS2').value=st.s2;$('#cXT').value=st.xt;$('#cXT').disabled=!st.xu;$('#cEth').checked=st.eth;$('#cCr').checked=st.lap;$('#cCr').disabled=ext()||!st.n;document.querySelectorAll('[data-s=kb]').forEach(b=>b.disabled=!st.n);$('#cS1 [value=laptop]').textContent=st.n?'My touch laptop':'My laptop (touch optional)';document.querySelectorAll('#cS2 [value=own],#cS2 [value=none]').forEach(o=>{o.disabled=!!st.n;o.hidden=!!st.n});$('#lxu').textContent=st.n?'Extra DMX universes':'DMX universes (USB)';$('#lxt').textContent=st.n?'Extra universes via':'Universes via';
   document.querySelectorAll("[data-preset]").forEach(b=>b.classList.toggle('on',KEYS.every(k=>ZC.PRESETS[b.dataset.preset][k]===st[k])))}
 /* the build lives in the link (D197): every change updates the address, so Copy link or the browser's own share sends it */
 const link=()=>location.origin+location.pathname+'?'+ZC.toQuery(st);
@@ -240,10 +238,10 @@ $('#bLink').onclick=async()=>{const u=link();let ok=false;try{await navigator.cl
   $('#linkMsg').textContent=ok?'Link copied: whoever opens it sees this console and kit list.':'Copy this link: '+u};
 $('#cfg').addEventListener('click',e=>{const p=e.target.closest("[data-preset]");if(p){KEYS.forEach(k=>st[k]=ZC.PRESETS[p.dataset.preset][k]);return changed()}
   const b=e.target.closest('[data-s]');if(!b)return;const k=b.dataset.s,[lo,hi]=ZC.LIM[k];st[k]=Math.max(lo,Math.min(hi,st[k]+ +b.dataset.d));changed()});
-$('#cfg').addEventListener('change',e=>{const t=e.target,k={cPC:'pc',cS1:'s1',cS2:'s2',cXT:'xt',cEth:'eth',cCr:'lap'}[t.id];if(!k)return;st[k]=t.type=='checkbox'?t.checked:t.value;changed()});
+$('#cfg').addEventListener('change',e=>{const t=e.target,k={cS1:'s1',cS2:'s2',cXT:'xt',cEth:'eth',cCr:'lap'}[t.id];if(!k)return;st[k]=t.type=='checkbox'?t.checked:t.value;changed()});
 function table(){const P=PARTS();let total=0;
   $('#parts').innerHTML=P.filter(p=>p[2]>0).map(([k,n,q,s])=>{total+=q;const fit=Math.max(s[0],s[1])<=BED&&s[2]<=BED;return`<tr class="pt${st.hl==k?' on':''}" data-p="${k}"><td>${n}</td><td class="n">${q}</td><td class="n">${s.join(' × ')}</td><td class="${fit?'ok':'bad'}">${fit?'✓':'split'}</td></tr>`}).join('');
-  $('#sp').textContent=total;$('#sf').textContent=st.n*4;$('#sw').textContent=st.n?Math.round(ZC.width(st)/10)+' cm':'—'}
+  $('#sp').textContent=total;$('#sf').textContent=st.n*4;$('#sw').textContent=st.n?Math.round((CW+st.n*FW+st.kb*KW+PW)/10)+' cm':'—'}
 $('#parts').addEventListener('click',e=>{const r=e.target.closest('[data-p]');if(!r)return;st.hl=st.hl==r.dataset.p?null:r.dataset.p;table();paint()});
 let paint=()=>{};
 ui();renderNext();
@@ -254,7 +252,7 @@ ren.setPixelRatio(Math.min(devicePixelRatio,2));box.prepend(ren.domElement);
 scene.add(new T.HemisphereLight(0xcfe8ff,0x0a0d10,.75));const sun=new T.DirectionalLight(0xffffff,.9);sun.position.set(3,6,5);scene.add(sun);const rim=new T.DirectionalLight(0x38d4f2,.35);rim.position.set(-5,3,-6);scene.add(rim);
 const floor=new T.Mesh(new T.CircleGeometry(9,64),new T.MeshStandardMaterial({color:0x0b0f12,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.005;scene.add(floor);
 const M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.7,metalness:.05,...o});
-const C={print:0x262d33,plate:0x1d2328,key:0x2e373e,metal:0xb8c2c8,black:0x08090a,pcb:0x1f7a3d,lap:0x9aa3a8,pc:0x5b7f95};
+const C={print:0x262d33,plate:0x1d2328,key:0x2e373e,metal:0xb8c2c8,black:0x08090a,pcb:0x1f7a3d,lap:0x9aa3a8};
 const root=new T.Group();scene.add(root);let movers=[],picks=[];
 const mesh=(geo,col,part,o)=>{const m=new T.Mesh(geo,M(col,o));m.userData.part=part;picks.push(m);return m};
 const boxm=(w,h,d,col,part,o)=>mesh(new T.BoxGeometry(mm(w),mm(h),mm(d)),col,part,o);
@@ -269,22 +267,7 @@ const scrTex=(()=>{const c=document.createElement('canvas');c.width=712;c.height
   cols.forEach((c,i)=>{const cx=10+(i%6)*104,cy=68+Math.floor(i/6)*96;x.fillStyle='#1A2233';x.fillRect(cx,cy,96,86);x.fillStyle=c;x.fillRect(cx+6,cy+72,i%5==0?80:30,6);for(let j=0;j<6;j++){x.fillStyle=i<5?['#ffb347','#8fd3ff','#2d6cff','#c38cff','#e0e0e0'][i]:'#2A3448';x.fillRect(cx+10+j*12,cy+34,6,24)}});
   x.fillStyle='#121826';x.fillRect(10,268,620,122);x.strokeStyle='#45d98c';x.strokeRect(10,268,620,30);x.fillStyle='#E8ECF4';x.font='18px sans-serif';['1  Amber wash','2  Hot amber','3  Low glow'].forEach((t,i)=>x.fillText(t,24,290+i*34));
   return new T.CanvasTexture(c)})();
-function miniPc(){const g=new T.Group(),pc=boxm(114,42.5,106,C.pc,'pc',{metalness:.5,roughness:.4});pc.position.set(mm(MW/2),mm(26),-mm(D-66));g.add(pc);return g}
-function laptopModel(inCradle){const g=new T.Group();if(inCradle)[-1,1].forEach(s=>{const c=boxm(150,40,120,0x38d4f2,'cradle',{roughness:.6});c.position.set(mm(s*80),mm(20),0);g.add(c)});
-  const base=boxm(308,10,204,C.lap,'laptop',{metalness:.5,roughness:.4});base.position.set(0,mm(45),-mm(60));g.add(base);
-  const lid=new T.Group();lid.position.set(0,mm(50),mm(40));lid.rotation.x=-.3;const back=boxm(308,204,8,C.lap,'laptop',{metalness:.5,roughness:.4});back.position.set(0,mm(102),0);lid.add(back);
-  const scr=new T.Mesh(new T.PlaneGeometry(mm(290),mm(172)),new T.MeshBasicMaterial({color:0x0e2a36}));scr.position.set(0,mm(104),mm(4.2));lid.add(scr);g.add(lid);
-  return g}
-function computerModule(){const g=new T.Group();g.add(tray(MW,'mshell'));
-  const tg=topGroup();tg.position.set(0,mm(HF),0);
-  const front=boxm(MW-4,4,96,C.plate,'mtop');front.position.set(mm(MW/2),mm(2),-mm(50));tg.add(front);
-  for(let i=0;i<13;i++){const bar=boxm(MW-4,4,5,C.plate,'mtop');bar.position.set(mm(MW/2),mm(2),-mm(104+i*11.7));tg.add(bar)}
-  [-1,1].forEach(s=>{const rail=boxm(8,4,D-4,C.plate,'mtop');rail.position.set(mm(MW/2+s*(MW/2-6)),mm(2),-mm(D/2));tg.add(rail)});
-  g.add(tg);g.userData.top=tg;
-  [[34,15],[64,15],[94,14],[120,12]].forEach(([cx,w])=>{const c=boxm(w,8,4,C.black,'mshell');c.position.set(mm(cx),mm(30),-mm(D+1));g.add(c)});  // HDMI, HDMI, USB-A, RJ45
-  [30,D-30].forEach(z=>{const clip=boxm(20,8,40,0x38d4f2,'clip');clip.position.set(0,mm(10),-mm(z));g.add(clip)});
-  return g}
-function build(){movers.forEach(o=>root.remove(o));movers=[];picks=[];const n=st.n,nc=!n,W=nc?700:ZC.width(st),x0=-W/2,lift=mm(150);let x=x0;
+function build(){movers.forEach(o=>root.remove(o));movers=[];picks=[];const n=st.n,nc=!n,W=nc?700:CW+n*FW+st.kb*KW+PW,x0=-W/2,lift=mm(150);let x=x0;
   /* side cap: a plain end cover (D45); none of the console when there is no console (D52) */
   if(!nc){const g=new T.Group();g.add(tray(CW,'cap'));const tg=topGroup();tg.position.set(0,mm(HF),0);const p=boxm(CW-6,4,D-6,C.plate,'cap');p.position.set(mm(CW/2),mm(2),-mm(D/2));tg.add(p);g.add(tg);
     mover(g,new T.Vector3(mm(x),0,0),new T.Vector3(-.5,0,0));x+=CW}
@@ -303,8 +286,6 @@ function build(){movers.forEach(o=>root.remove(o));movers=[];picks=[];const n=st
   for(let m=0;m<st.kb;m++){const g=new T.Group();g.add(tray(KW,'kshell'));const tg=topGroup();tg.position.set(0,mm(HF),0);const p=boxm(KW-4,4,D-4,C.plate,'ktop');p.position.set(mm(KW/2),mm(2),-mm(D/2));tg.add(p);
     for(let r=0;r<6;r++)for(let c=0;c<2;c++)key(tg,KW/2-14+c*28,-26-r*24,null);g.add(tg);g.userData.top=tg;
     [30,D-30].forEach(z=>{const clip=boxm(20,8,40,0x38d4f2,'clip');clip.position.set(0,mm(10),-mm(z));g.add(clip)});mover(g,new T.Vector3(mm(x),0,0),new T.Vector3(.3,0,0));x+=KW}
-  /* computer module: a mini PC under a grille, beside the programmer */
-  if(ZC.wingPc(st)){mover(computerModule(),new T.Vector3(mm(x),0,0),new T.Vector3(.4,0,0));mover(miniPc(),new T.Vector3(mm(x),0,0),new T.Vector3(.4,.1,3.1));x+=MW}
   /* programmer */
   if(!nc){const g=new T.Group();g.add(tray(PW,'pshell'));const tg=topGroup();tg.position.set(0,mm(HF),0);const p=boxm(PW-4,4,D-4,C.plate,'ptop');p.position.set(mm(PW/2),mm(2),-mm(D/2));tg.add(p);
     for(let r=0;r<2;r++)for(let c=0;c<3;c++){const e=mesh(new T.CylinderGeometry(mm(12),mm(13),mm(16),24),0x3a444b,'ptop',{metalness:.3});e.position.set(mm(60+c*55),mm(12),-mm(222-r*42));tg.add(e);const d=boxm(2,1,7,0x38d4f2,'ptop',{emissive:0x38d4f2});d.position.set(mm(60+c*55),mm(20.5),-mm(228-r*42));tg.add(d)}
@@ -320,18 +301,16 @@ function build(){movers.forEach(o=>root.remove(o));movers=[];picks=[];const n=st
   const scrM=(t,part,leg,tex)=>{const S=SCR[t],[hw,hh,hd]=S.house,g=new T.Group(),h=boxm(hw,hh,hd,C.print,part);h.position.set(0,mm(hh/2),0);g.add(h);
     const face=new T.Mesh(new T.PlaneGeometry(mm(S.face[0]),mm(S.face[1])),new T.MeshBasicMaterial(tex?{map:tex}:{color:0x0e2a36}));face.position.set(0,mm(hh/2+2),mm(hd/2+.2));g.add(face);
     g.rotation.x=-.28;[-1,1].forEach(s=>{const l=boxm(30,140,20,C.print,leg);l.position.set(mm(s*(hw/2-45)),mm(-20),mm(-30));l.rotation.x=.28;g.add(l)});return g};
-  const scr2x=nc?-190:x0+CW+n*FW/2;
-  if(!SCR[st.s2].none)mover(scrM(st.s2,SCR[st.s2].own?'laptop':'scr',SCR[st.s2].own?'laptop':'stand',scrTex),new T.Vector3(mm(scr2x),mm(105),-mm(D+40)),new T.Vector3(0,.9,-.5));
-  const pcx=nc?220:x0+W-PW/2;
-  /* on a narrow console two touchscreens stand side by side instead of overlapping */
-  const beside2=SCR[st.s2].house?scr2x+(SCR[st.s2].house[0]+(ext()?SCR[st.s1].house[0]:0))/2+10:pcx;
-  if(ext())mover(scrM(st.s1,'scr1','stand1',null),new T.Vector3(mm(Math.max(pcx,beside2)),mm(105),-mm(D+40)),new T.Vector3(.4,.9,-.5));
+  if(!SCR[st.s2].none)mover(scrM(st.s2,SCR[st.s2].own?'laptop':'scr',SCR[st.s2].own?'laptop':'stand',scrTex),new T.Vector3(mm(nc?-190:x0+CW+n*FW/2),mm(105),-mm(D+40)),new T.Vector3(0,.9,-.5));
+  const pcx=nc?220:x0+CW+n*FW+st.kb*KW+PW/2;
+  if(ext())mover(scrM(st.s1,'scr1','stand1',null),new T.Vector3(mm(pcx),mm(105),-mm(D+40)),new T.Vector3(.4,.9,-.5));
   /* laptop in stand mode, in its printed cradle or on its own, above the programmer */
-  else mover(laptopModel(st.lap),new T.Vector3(mm(pcx),0,-mm(D+60)),new T.Vector3(.4,.7,-.4));
-  /* both computers: your own stands beside the wing */
-  root.position.x=st.pc==='both'?-mm(170):0;
-  if(st.pc==='both')mover(laptopModel(false),new T.Vector3(mm(x0+W+190),-mm(40),-mm(40)),new T.Vector3(.9,0,0));
-  movers.forEach(o=>{if(o.userData.top)o.userData.top.userData.base=o.userData.top.position.clone()});orb.r=orb.home=Math.max(11,11*W/750)*(st.pc==='both'?1.5:ext()?1.2:1);place();table();paint()}
+  else{const g=new T.Group(),cx=pcx;if(st.lap)[-1,1].forEach(s=>{const c=boxm(150,40,120,0x38d4f2,'cradle',{roughness:.6});c.position.set(mm(s*80),mm(20),0);g.add(c)});
+    const base=boxm(308,10,204,C.lap,'laptop',{metalness:.5,roughness:.4});base.position.set(0,mm(45),-mm(60));g.add(base);
+    const lid=new T.Group();lid.position.set(0,mm(50),mm(40));lid.rotation.x=-.3;const back=boxm(308,204,8,C.lap,'laptop',{metalness:.5,roughness:.4});back.position.set(0,mm(102),0);lid.add(back);
+    const scr=new T.Mesh(new T.PlaneGeometry(mm(290),mm(172)),new T.MeshBasicMaterial({color:0x0e2a36}));scr.position.set(0,mm(104),mm(4.2));lid.add(scr);g.add(lid);
+    mover(g,new T.Vector3(mm(cx),0,-mm(D+60)),new T.Vector3(.4,.7,-.4))}
+  movers.forEach(o=>{if(o.userData.top)o.userData.top.userData.base=o.userData.top.position.clone()});orb.r=Math.max(11,11*W/750);place();table();paint()}
 paint=()=>{picks.forEach(m=>{const on=st.hl&&m.userData.part==st.hl;if(!m.userData.e0)m.userData.e0=m.material.emissive.getHex();m.material.emissive.setHex(on?0x8a6d00:m.userData.e0)})};
 const orb={th:.42,ph:.55,r:11};const place=()=>{cam.position.set(Math.sin(orb.th)*Math.cos(orb.ph)*orb.r,.6+Math.sin(orb.ph)*orb.r,Math.cos(orb.th)*Math.cos(orb.ph)*orb.r);cam.lookAt(0,.6,-1.4)};place();
 const cv=ren.domElement,ray=new T.Raycaster();let down=null;
@@ -339,13 +318,13 @@ cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,m:0};cv.setP
 cv.addEventListener('pointermove',e=>{if(!down){hover(e);return}const dx=e.clientX-down.x,dy=e.clientY-down.y;down.m+=Math.abs(dx)+Math.abs(dy);orb.th-=dx*.006;orb.ph=Math.max(.05,Math.min(1.4,orb.ph+dy*.004));down.x=e.clientX;down.y=e.clientY;place()});
 cv.addEventListener('pointerup',e=>{if(down&&down.m<6){const p=pickAt(e);st.hl=p&&st.hl!=p?p:null;table();paint();$('#info').innerHTML=p?'<b>'+partName(p)+'</b>':'Tap a part to highlight it'}down=null});
 cv.addEventListener('wheel',e=>{e.preventDefault();orb.r=Math.max(4,Math.min(22,orb.r*(1+e.deltaY*.001)));place()},{passive:false});
-const partName=k=>k==='pc'?'Mini PC (not printed)':(PARTS().find(p=>p[0]==k)||[,k])[1];
+const partName=k=>(PARTS().find(p=>p[0]==k)||[,k])[1];
 function pickAt(e){const r=cv.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},cam);const h=ray.intersectObjects(picks)[0];return h?h.object.userData.part:null}
 function hover(e){const p=pickAt(e);if(p)$('#info').innerHTML='<b>'+partName(p)+'</b>'}
 new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(box);
 const setExp=v=>{st.exp=v;$('#bExp').classList.toggle('on',!!v);$('#bAss').classList.toggle('on',!v)};
 $('#bAss').onclick=()=>setExp(0);$('#bExp').onclick=()=>setExp(1);
-$('#bReset').onclick=()=>{Object.assign(orb,{th:.42,ph:.55,r:orb.home});place()};
+$('#bReset').onclick=()=>{Object.assign(orb,{th:.42,ph:.55,r:11});place()};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function loop(){st.t+=(st.exp-st.t)*(still?1:.08);movers.forEach(o=>{o.position.copy(o.userData.base).addScaledVector(o.userData.off,st.t);const tg=o.userData.top;if(tg)tg.position.set(tg.userData.base.x,tg.userData.base.y+st.t*.9,tg.userData.base.z)});ren.render(scene,cam);requestAnimationFrame(loop)})();
 build3=build;build();$('#info').textContent='Drag to orbit, scroll to zoom, tap a part to highlight it';
