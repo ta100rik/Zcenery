@@ -1,7 +1,8 @@
 //! The live 3D stage on screen 1, and the magic sheet (top view) on screen 2.
 //!
-//! Drawn with egui's painter and a small perspective camera, so it also runs on the software
-//! renderer (`VirtualBox`, D57). x runs across the stage, y up, z towards the audience.
+//! With a graphics card the 3D view is realistic (`lc-stage3d`, fed by `realistic`). Everything
+//! else is drawn with egui's painter and a small perspective camera, so the stage also runs on
+//! the software renderer (`VirtualBox`, D57). x runs across the stage, y up, z towards the audience.
 
 use eframe::egui::{
     self, Color32, Key, Mesh, Pos2, Rect, Response, Sense, Shape, Stroke, StrokeKind, Ui, Vec2,
@@ -25,6 +26,7 @@ mod magic;
 mod models;
 mod paint;
 mod pick;
+mod realistic;
 mod rig;
 mod room;
 mod toolbar;
@@ -72,13 +74,22 @@ impl Stage {
             Sense::click_and_drag(),
         );
         let painter = ui.painter_at(rect);
-        sky(&painter, rect);
         let cam = if view == View::Persp {
             Cam::new(self, rect)
         } else {
             Cam::fixed(view, &engine.show.room, rect)
         };
-        self.paint_rig(&painter, &cam, engine, view);
+        match self.viewer.as_ref().filter(|viewer| viewer.is_ready()) {
+            // The flat views stay plain drawings: they show where things are (D163).
+            Some(viewer) if view == View::Persp => {
+                let picture = realistic::frame(self, &cam, engine, rect);
+                viewer.paint(&painter, rect, resp.id.value(), picture);
+            }
+            _ => {
+                sky(&painter, rect);
+                self.paint_rig(&painter, &cam, engine, view);
+            }
+        }
         // Fixture numbers, in the 3D view; in the flat ones they would overlap.
         if view == View::Persp {
             fixture_numbers(&painter, &cam, engine);
@@ -299,6 +310,9 @@ enum Grab {
 }
 
 pub struct Stage {
+    /// Draws the 3D view realistically, on a computer with a graphics card that can. None: the
+    /// simple drawing, which runs everywhere.
+    pub viewer: Option<lc_stage3d::Viewer>,
     yaw: f64,
     pitch: f64,
     dist: f64,
@@ -340,6 +354,7 @@ pub struct Stage {
 impl Default for Stage {
     fn default() -> Self {
         Self {
+            viewer: None,
             yaw: 0.0,
             pitch: 0.32,
             dist: 19.0,

@@ -425,6 +425,14 @@ impl App {
             }
             self.logged.1.clone_from(&self.file_msg.0);
         }
+        for news in self
+            .stage
+            .viewer
+            .iter()
+            .flat_map(|viewer| viewer.take_news())
+        {
+            log::line(&news);
+        }
     }
 }
 

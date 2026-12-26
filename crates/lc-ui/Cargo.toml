@@ -21,6 +21,7 @@ lc-engine.workspace = true
 lc-io.workspace = true
 lc-core.workspace = true
 lc-wing.workspace = true
+lc-stage3d.workspace = true
 lc-store.workspace = true
 lc-widgets.workspace = true
 serde.workspace = true

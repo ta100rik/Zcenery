@@ -8,6 +8,7 @@ use lc_core::Shared;
 use lc_engine::Engine;
 use lc_io::lock;
 use lc_model::Show;
+use lc_stage3d::{Quality, Viewer};
 use lc_widgets::theme;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
@@ -192,9 +193,36 @@ fn open_windows(parts: &Parts, renderer: eframe::Renderer) -> eframe::Result {
             theme::fonts(&creation.egui_ctx);
             egui_extras::install_image_loaders(&creation.egui_ctx);
             theme::setup(&creation.egui_ctx);
-            Ok(Box::new(parts.into_app()))
+            let mut app = parts.into_app();
+            app.stage.viewer = creation.wgpu_render_state.as_ref().and_then(stage_viewer);
+            Ok(Box::new(app))
         }),
     )
+}
+
+/// The realistic 3D stage, when this window's graphics card is fast enough; without it the
+/// stage is drawn simply. `ZCENERY_STAGE=simple`, `light` or `full` picks one by hand.
+fn stage_viewer(window: &eframe::egui_wgpu::RenderState) -> Option<Viewer> {
+    let card = window.adapter.get_info();
+    let chosen = std::env::var("ZCENERY_STAGE").unwrap_or_default();
+    let viewer = match chosen.as_str() {
+        "simple" => None,
+        "light" => Some(Viewer::with_quality(window, Quality::Light)),
+        "full" => Some(Viewer::with_quality(window, Quality::Full)),
+        _ => Viewer::new(window),
+    };
+    log::line(&format!(
+        "graphics card {} ({:?}, {:?}): {} 3D stage",
+        card.name,
+        card.device_type,
+        card.backend,
+        if viewer.is_some() {
+            "realistic"
+        } else {
+            "simple"
+        }
+    ));
+    viewer
 }
 
 impl Parts {

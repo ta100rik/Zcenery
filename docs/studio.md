@@ -100,6 +100,26 @@ folder of Studio's storage. The start screen (File › New show or example…) l
 them under "New show in a venue": one click starts a new show with that rig and an
 empty line-up. The same dialog replaces or deletes a template.
 
+## The realistic 3D stage
+
+On a computer with a graphics card the 3D view shows detailed models with real materials,
+soft shadows and beams in the haze, in Studio and in Zcenery Live (Zyad, 26 Dec). The flat views
+stay plain drawings. There are two qualities; both show the same models:
+
+| Quality | Where it starts | Difference |
+|---|---|---|
+| Full | A separate graphics card, or a Mac with an Apple chip | Sharp, 13 lamps with shadows |
+| Light | Graphics inside the processor, Raspberry Pi | Fewer pixels, 5 lamps with shadows |
+
+When pictures come too slowly it steps down by itself: Full, Light, and then the simple
+drawing. Computers without a usable graphics card get the simple drawing at once. The log says
+which one runs. `ZCENERY_STAGE=full`, `light` or `simple` picks one by hand, to test or when
+the graphics driver gives trouble.
+
+The models are in `apps/web/models` (people and gear, shared with the website) and
+`crates/lc-stage3d/models` (lights and furniture; `python build_gear.py`, then
+`node apps/web/models/pack.mjs crates/lc-stage3d/assets/gear.glb`).
+
 ## Fixtures in 3D: models and turning them
 
 Every fixture kind has its own model on the 3D stage (Zyad picked built-in models,

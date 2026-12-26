@@ -170,6 +170,49 @@ impl Frame {
     }
 }
 
+/// Where a fixture's light goes: a moving head where pan and tilt point it (pan counts from
+/// the way the fixture is turned), a side light on a leg across the stage, a fixed light the
+/// way it is turned and aimed.
+pub(super) fn shines(
+    engine: &Engine,
+    fixture: &Fixture,
+    fixture_type: &lc_model::FixtureType,
+    out: &FixtureLook,
+) -> V3 {
+    let up = fixture.truss.is_none();
+    if !up && !fixture.side.is_under() && !fixture_type.pan_tilt {
+        let axis = engine
+            .show
+            .piece(fixture.truss.as_deref().unwrap_or(""))
+            .map_or([1.0, 0.0], lc_model::Piece::axis);
+        let sign = if fixture.side == lc_model::TrussSide::Left {
+            1.0
+        } else {
+            -1.0
+        };
+        return models::turn(norm([axis[0] * sign, -0.2, axis[1] * sign]), fixture.rot);
+    }
+    if up && fixture_type.haze && !fixture_type.pan_tilt {
+        return models::turn([0.0, 0.0, 1.0], fixture.rot);
+    }
+    let (pan, tilt) = if fixture_type.pan_tilt {
+        (out.pan + fixture.rot, out.tilt)
+    } else {
+        // A fixed light the way it is turned, tilted by hand in Scenery.
+        (fixture.rot, engine.show.fixed_tilt(fixture))
+    };
+    aim(&FixtureLook { pan, tilt, ..*out }, up)
+}
+
+/// The angle of a fixture's beam in degrees.
+pub(super) fn beam_angle(fixture_type: &lc_model::FixtureType, out: &FixtureLook) -> f64 {
+    if fixture_type.zoom {
+        out.zoom
+    } else {
+        fixture_type.ang.unwrap_or(20.0)
+    }
+}
+
 /// The fixtures: a body per kind, and when lit a beam, a pool on the floor and a lens.
 pub(super) fn fixtures(
     sc: &mut Scene,
@@ -198,42 +241,8 @@ pub(super) fn fixtures(
         );
         let body = shade(Color32::from_rgb(0x22, 0x28, 0x35), work.max(0.8));
         let up = fixture.truss.is_none();
-        // Where the light goes: a moving head where pan and tilt point it (pan counts from
-        // the way the fixture is turned), a side light on a leg across the stage, a fixed
-        // light the way it is turned and aimed.
         let pan = if fixture_type.pan_tilt { out.pan } else { 0.0 };
-        let dir = if !up && !fixture.side.is_under() && !fixture_type.pan_tilt {
-            let axis = engine
-                .show
-                .piece(fixture.truss.as_deref().unwrap_or(""))
-                .map_or([1.0, 0.0], lc_model::Piece::axis);
-            let sign = if fixture.side == lc_model::TrussSide::Left {
-                1.0
-            } else {
-                -1.0
-            };
-            models::turn(norm([axis[0] * sign, -0.2, axis[1] * sign]), fixture.rot)
-        } else if fixture_type.pan_tilt {
-            aim(
-                &FixtureLook {
-                    pan: out.pan + fixture.rot,
-                    ..out
-                },
-                up,
-            )
-        } else if up && fixture_type.haze {
-            models::turn([0.0, 0.0, 1.0], fixture.rot)
-        } else {
-            // A fixed light the way it is turned, tilted by hand in Scenery.
-            aim(
-                &FixtureLook {
-                    pan: fixture.rot,
-                    tilt: engine.show.fixed_tilt(fixture),
-                    ..out
-                },
-                up,
-            )
-        };
+        let dir = shines(engine, fixture, &fixture_type, &out);
         let lit = ((out.dim / 100.0) as f32).min(1.0);
         let lens = if out.dim > 0.5 && !fixture_type.haze {
             theme::light(&FixtureLook { dim: 100.0, ..out }, 1.0)
@@ -264,11 +273,7 @@ pub(super) fn fixtures(
             } else {
                 9.0
             };
-            let deg = if fixture_type.zoom {
-                out.zoom
-            } else {
-                fixture_type.ang.unwrap_or(20.0)
-            };
+            let deg = beam_angle(&fixture_type, &out);
             let half = (deg / 2.0).to_radians();
             let strength = ((out.dim / 100.0) as f32).min(1.0);
             let colour = theme::light(&FixtureLook { dim: 100.0, ..out }, 1.0);
