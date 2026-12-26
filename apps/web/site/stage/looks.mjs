@@ -19,6 +19,12 @@ export const LOOKS = {
 // The looks that Go steps through, in order.
 export const SHOW_ORDER = ['sunset', 'ocean', 'solo', 'drop'];
 
+// The scenes a visitor can play in each chapter. The stage has a realistic picture of each (assets/stage/photo-*.webp),
+// shown on slow devices when nothing moves.
+export const PHOTOS = [SHOW_ORDER, ['worklight'], SHOW_ORDER, ['backstage']];
+
+export const photoOf = (chapter, look) => (PHOTOS[chapter].includes(look) ? `photo-${chapter}-${look}.webp` : null);
+
 export function nextLook(name) {
   return SHOW_ORDER[(SHOW_ORDER.indexOf(name) + 1) % SHOW_ORDER.length];
 }
@@ -35,13 +41,15 @@ export const CAMERAS = [
 const mix = (a, b, t) => a * (1 - t) + b * t;   // exactly a at 0 and exactly b at 1
 const mixPoint = (p, q, t) => p.map((v, i) => mix(v, q[i], t));
 const curve = (p, pull, q, t) => mixPoint(mixPoint(p, pull, t), mixPoint(pull, q, t), t);
+const REST = 0.2;   // part of a chapter's scrolling, at its start and end, in which the camera stands still
+const afterRest = (t) => Math.min(1, Math.max(0, (t - REST) / (1 - 2 * REST)));
 const smooth = (t) => t * t * (3 - 2 * t);
 
 // The camera at a place in the page: 0 is the first chapter, 1.5 is halfway between the second and the third.
 export function cameraAt(progress) {
   const place = Math.min(CAMERAS.length - 1, Math.max(0, progress));
   const first = Math.min(CAMERAS.length - 2, Math.floor(place));
-  const t = smooth(place - first);
+  const t = smooth(afterRest(place - first));
   const a = CAMERAS[first], b = CAMERAS[first + 1];
   const from = b.via ? curve(a.from, b.via, b.from, t) : mixPoint(a.from, b.from, t);
   return { from, at: mixPoint(a.at, b.at, t) };

@@ -51,7 +51,7 @@ Our own code is copyright **Bites & Bytes** and uses the **Apache License 2.0** 
 
 The OS image contains other open-source software (for example the Debian base system, the Linux kernel and the sway compositor) under their own licences, such as the GNU GPL. Those licences apply to those parts, and the OS will list them with their source code. Fixture profiles from the Open Fixture Library stay under that library's own licence. Fixtures from the QLC+ fixture library (qlcplus.org) are under the Apache License 2.0; Studio downloads them when you use them and doesn't ship them.
 
-The website's server uses **busboy** (MIT) and **nodemailer** (MIT-0). The website uses the fonts **Inter**, **Space Grotesk** and **JetBrains Mono** (SIL Open Font License 1.1), served from our own site. The 3D wing on the configurator uses **three.js** (MIT), also served from our own site.
+The website's server uses **busboy** (MIT) and **nodemailer** (MIT-0). The website uses the fonts **Inter**, **Space Grotesk** and **JetBrains Mono** (SIL Open Font License 1.1), served from our own site. The 3D wing on the configurator and the 3D stage on the home page use **three.js** (MIT), also served from our own site. The people on that stage are made with **MakeHuman** (CC0 1.0).
 
 ## Safety-critical use
 
