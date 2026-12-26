@@ -43,7 +43,7 @@
     <h2><span class="no">01</span>How you want it</h2>
     <div class="pick" id="routes" role="radiogroup" aria-label="DIY parts kit or delivered">
       <label><input type="radio" name="kind" value="diy"><span><b>DIY parts kit</b><small>Every part of this configuration in one box. You solder and build it. 3 to 4 weeks.</small></span></label>
-      <label><input type="radio" name="kind" value="built"><span><b>Delivered, ready to play</b><small>Built and tested by us, ready to play. 4 to 6 weeks.</small></span></label>
+      <label><input type="radio" name="kind" value="built"><span><b>Delivered, ready to play</b><small>Built and tested by us. Plug in your laptop and play. 4 to 6 weeks.</small></span></label>
     </div>
     <label class="chk" id="printsRow"><input type="checkbox" name="prints"> Add the printed parts (we print them for you)</label>
     <p class="fine">Rather buy everything yourself? The parts list below has the shops, and the design and software are free.</p>
@@ -119,7 +119,7 @@ function quote(){return parts?ZC.storePrice(lines,{ship:open?val('ship'):''}):ZC
 function renderPrice(){const P=quote(),diy=!parts&&val('kind')==='diy';
   $('#printsRow').hidden=!diy;$('#kitnote').hidden=!diy&&!parts;
   if(!P){$('#rows').innerHTML=`<tr><td>${parts?'No parts picked yet.':'No console: there is nothing to build or buy from us. Buy the parts below yourself, or add a fader module.'}</td><td></td></tr>`;$('#ptot').textContent='';$('#pnote').textContent='';$('#go').disabled=true;return}
-  const p=(q,w)=>q+' '+w+(q===1?'':'s'),what=parts?'these parts':['the programmer',p(cfg.n,'fader module')].concat(cfg.kb?[p(cfg.kb,'key module')]:[],ZC.wingPc(cfg)?['the computer module']:[]).join(', ');
+  const p=(q,w)=>q+' '+w+(q===1?'':'s'),what=parts?'these parts':['the programmer',p(cfg.n,'fader module')].concat(cfg.kb?[p(cfg.kb,'key module')]:[]).join(', ');
   const L=[...(parts?P.items.map(x=>[x.q+' × '+x.name,x.eur/(1+ZC.VAT),fmt(x.unit)+' each incl. VAT, what we pay']):[['Parts',P.parts,'Everything in the parts list below except the screens, at the lowest prices we found (excl. VAT)']]),
     ...(P.prints?[['Printed parts',P.prints,'PLA and printer wear for '+what]]:[]),
     ['Work',P.work,(Math.round(P.hours*100)/100)+' h × €'+ZC.RATE+' per hour: '+(diy||parts?'picking, checking and packing the parts':'building and testing, paid to the builder')],['Box and fees',P.box,'Box, filling and the payment fee'],
@@ -128,7 +128,7 @@ function renderPrice(){const P=quote(),diy=!parts&&val('kind')==='diy';
   $('#rows').innerHTML=L.map(([n,v,w])=>`<tr><td>${esc(n)}<small>${esc(w)}</small></td><td class="n">${fmt(v)}</td></tr>`).join('')+
     `<tr class="m"><td>Margin<small>${parts?ZC.STORE_FEE.pct+' % of the parts, for warranty and support.':'€'+ZC.MARGIN.base+' per order plus '+ZC.MARGIN.pct+' % of the parts ('+fmt(ZC.MARGIN.base)+' + '+fmt(P.margin-ZC.MARGIN.base)+'), so a bigger console also pays for its warranty and support.'} This is where it goes:</small><div class="mbar" role="img" aria-label="${esc(P.split.map(x=>x.name+' '+fmt(x.eur)).join(', '))}">${P.split.map(x=>`<span style="width:${x.pct}%;background:${COL[x.k]}"></span>`).join('')}</div><ul class="slegend">${P.split.map(x=>`<li><i style="background:${COL[x.k]}"></i><b>${esc(x.name)} ${x.pct} %: ${fmt(x.eur)}</b> · ${esc(x.what)}</li>`).join('')}</ul></td><td class="n">${fmt(P.margin)}</td></tr>`+
     `<tr><td>Price excl. VAT</td><td class="n">${fmt(P.excl)}</td></tr><tr><td>VAT 21 %<small>Goes to the tax office</small></td><td class="n">${fmt(P.vat)}</td></tr>`+
-    `<tr class="t"><td>Price incl. VAT<small>${parts?'':diy?'Every part for '+esc(what)+(f.prints.checked?', with the printed parts':'; you print the parts yourself')+'. You solder and build it.':'Built and tested: '+esc(what)+(ZC.wingPc(cfg)?'. Switch it on and play.':'. Plug in your laptop and play.')}${open?'':' Shipping comes on top.'}</small></td><td class="n">${fmt(P.total)}</td></tr>`+
+    `<tr class="t"><td>Price incl. VAT<small>${parts?'':diy?'Every part for '+esc(what)+(f.prints.checked?', with the printed parts':'; you print the parts yourself')+'. You solder and build it.':'Built and tested: '+esc(what)+'. Plug in your laptop and play.'}${open?'':' Shipping comes on top.'}</small></td><td class="n">${fmt(P.total)}</td></tr>`+
     (open?`<tr class="now"><td>Pay now${val('pay')==='all'?'':'<small>The rest, '+fmt(P.total-now)+', before we ship</small>'}</td><td class="n">${fmt(now)}</td></tr>`:'');
   $('#ptot').textContent=fmt(P.total);$('#go').textContent='Pay '+fmt(now);$('#go').disabled=false;
   $('#pnote').textContent='Prices checked on '+ZC.PRICED+'. Part prices move, so the price follows them.'}
