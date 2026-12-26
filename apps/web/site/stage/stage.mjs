@@ -1,10 +1,10 @@
 // Draws the home page's 3D stage with three.js (global THREE). It draws only while something changes,
 // so a page that stands still costs nothing: an always-moving background made the old page lag.
 import { LampGroup, glow } from './lamps.mjs';
-import { GROUPS } from './looks.mjs';
+import { GROUPS, NARROW } from './looks.mjs';
 import { Materials } from './materials.mjs';
 import { loadModels } from './models.mjs';
-import { Quality, drawsWithoutGraphicsCard, firstStep } from './quality.mjs';
+import { Quality, ROOM_FOR_REALISM_MS, STEPS, TRIAL_STEP, drawsWithoutGraphicsCard, firstStep, realisticStep } from './quality.mjs';
 import { WALL, addScenery } from './scenery.mjs';
 import { useSoftShadows } from './soft-shadows.mjs';
 
@@ -12,7 +12,6 @@ const EASE_PER_SECOND = 5;      // how fast lamps and camera follow
 const SETTLE_MS = 1000;         // the first frames of a version say nothing about this device's speed
 const FIRST_FRAME = 16;         // milliseconds that a movement's first frame stands for
 const STILL = 0.002;            // smaller changes than this are not worth a frame
-const NARROW = 0.9;             // below this width/height the text stands under the stage, not beside it
 const NIGHT = 0x07090F;
 const REFLECTIONS_HELP = 0.12, NO_REFLECTIONS = 0.8;   // light from everywhere, with and without reflections
 
@@ -87,6 +86,7 @@ export class Stage {
     this.renderer.shadowMap.autoUpdate = false;   // only lamps move, and they throw no shadow themselves
     this.versions = {};
     this.judgeFrom = Infinity;      // from when on frame times count
+    this.mayTryRealism = !best && !drawsWithoutGraphicsCard(name);
     this.buildLights();
     this.ready = this.showVersion();   // the first models are there
     this.resize();
@@ -128,38 +128,67 @@ export class Stage {
     return things;
   }
 
+  versionNamed(name) {
+    this.versions[name] = this.versions[name] || this.buildVersion(name);
+    return this.versions[name];
+  }
+
   // Shows the version that fits this device's speed. The one before it stays until the new one is there.
   async showVersion() {
-    const name = this.quality.realistic ? 'realistic' : 'light';
-    this.versions[name] = this.versions[name] || this.buildVersion(name);
-    const things = await this.versions[name];
-    this.useLighting(name === 'realistic');
-    if (!this.shown) await this.prepare(things);
-    if (this.shown) this.shown.visible = false;
-    this.shown = things;
-    things.visible = true;
-    this.renderer.shadowMap.needsUpdate = this.realistic;   // once: nothing that throws a shadow moves
+    const { realistic } = this.quality;
+    this.swapTo(await this.versionNamed(realistic ? 'realistic' : 'light'), realistic);
     this.judgeFrom = performance.now() + SETTLE_MS;
     this.wake();
   }
 
-  useLighting(realistic) {
+  swapTo(things, realistic) {
+    if (this.shown) this.shown.visible = false;
+    this.shown = things;
+    things.visible = true;
     this.realistic = realistic;
     this.ambient.intensity = realistic ? REFLECTIONS_HELP : NO_REFLECTIONS;
     this.renderer.shadowMap.enabled = realistic;
+    this.renderer.shadowMap.needsUpdate = realistic;   // once: nothing that throws a shadow moves
     if (realistic && !this.scene.environment) this.scene.environment = reflections(this.renderer);
   }
 
-  // The first drawing with a material takes long. Drawing them one by one, before the stage is shown, keeps the
-  // page from freezing for seconds.
-  async prepare(things) {
-    const kinds = new Map(things.children.map((thing) => [`${thing.material.uuid} ${!!thing.isInstancedMesh} ${!!thing.instanceColor}`, thing]));
-    things.children.forEach((thing) => { thing.visible = false; });
-    things.visible = true;
-    for (const thing of kinds.values()) {
-      thing.visible = true;
+  // Tries once, while nothing moves, whether this device is fast enough for the realistic version.
+  async tryRealism() {
+    this.mayTryRealism = false;
+    if (this.timeOfFrame() > ROOM_FOR_REALISM_MS) return;
+    const light = this.shown, realistic = await this.versionNamed('realistic');
+    await this.prepare(realistic, light);
+    this.swapTo(realistic, true);
+    this.fit(STEPS[TRIAL_STEP].sharpness);
+    this.renderer.render(this.scene, this.camera);   // the shadows, which are drawn only once
+    const step = realisticStep(this.timeOfFrame());
+    if (step === null) this.swapTo(light, false);
+    else this.quality = new Quality(step);
+    this.wake();
+  }
+
+  // Milliseconds for one frame, the graphics card's work included: reading a pixel back waits for that.
+  timeOfFrame() {
+    const gl = this.renderer.getContext(), pixel = new Uint8Array(4);
+    const times = [1, 2, 3].map(() => {
+      const start = performance.now();
       this.renderer.render(this.scene, this.camera);
-      thing.visible = false;
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      return performance.now() - start;
+    });
+    return Math.min(...times);
+  }
+
+  // The first drawing with a material takes long. Drawing them one by one, each time covered by the light version,
+  // keeps the page from freezing for seconds.
+  async prepare(things, light) {
+    const kinds = new Map(things.children.map((thing) => [`${thing.material.uuid} ${!!thing.isInstancedMesh} ${!!thing.instanceColor}`, thing]));
+    for (const kind of kinds.values()) {
+      things.children.forEach((thing) => { thing.visible = thing === kind; });
+      this.swapTo(things, true);
+      this.renderer.render(this.scene, this.camera);
+      this.swapTo(light, false);
+      this.renderer.render(this.scene, this.camera);
       await new Promise(requestAnimationFrame);
     }
     things.children.forEach((thing) => { thing.visible = true; });
@@ -236,6 +265,7 @@ export class Stage {
     this.renderer.render(this.scene, this.camera);
     if (passed && time > this.judgeFrom && this.quality.frameTook(passed)) this.changeQuality();
     this.onDrawn(moves);
+    if (!moves && this.shown && this.mayTryRealism) this.tryRealism();
     if (!this.visible || !moves) return;
     this.wake();
     this.last = time;
