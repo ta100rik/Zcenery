@@ -37,16 +37,43 @@ test('diodes and LED strip follow the number of fader modules', () => {
   assert.equal(row({ ...ZC.PRESETS.nocon }, '1N4148'), undefined, 'no console, no diodes');
 });
 
+// Zyad, 26 Dec 2026: the buyer picks a computer beside the wing, one built in, or both.
+test('the computer is beside the wing, built in, or both', () => {
+  const build = pc => ({ ...ZC.PRESETS.minimal, pc });
+  const buys = (pc, word) => ZC.order(build(pc)).R.some(r => r.part.includes(word));
+  const prints = pc => ZC.printed(build(pc)).some(([id, , q]) => id === 'mshell' && q === 1);
+  for (const [pc, inWing, beside] of [['own', false, true], ['wing', true, false], ['both', true, true]]) {
+    assert.equal(buys(pc, 'Mini PC'), inWing, `${pc}: mini PC`);
+    assert.equal(prints(pc), inWing, `${pc}: computer module printed`);
+    assert.equal(buys(pc, 'cable to the laptop'), beside, `${pc}: laptop cable`);
+    assert.equal(buys(pc, 'PD source board'), beside, `${pc}: laptop charging`);
+    assert.equal(buys(pc, 'USB 3 switch'), inWing && beside, `${pc}: switch between two computers`);
+  }
+  assert.equal(ZC.width(build('wing')) - ZC.width(build('own')), ZC.SIZE.MW);
+  assert.ok(ZC.watts(build('both')) > ZC.watts(build('own')) && ZC.watts(build('own')) > ZC.watts(build('wing')));
+  assert.ok(ZC.price(build('both')).total > ZC.price(build('wing')).total && ZC.price(build('wing')).total > ZC.price(build('own')).total);
+});
+
+test('a built-in computer needs its own screen 1 and a console, and adds no bus module', () => {
+  const wing = { ...ZC.PRESETS.minimal, pc: 'wing' };
+  const count = (c, word) => ZC.order(c).R.find(r => r.part.includes(word)).q;
+  assert.equal(ZC.fix(wing).s1, 't156');
+  assert.equal(ZC.fix({ ...ZC.PRESETS.nocon, pc: 'wing' }).pc, 'own');
+  assert.equal(count(wing, 'RS485 chip'), count(ZC.PRESETS.minimal, 'RS485 chip'));
+  assert.equal(count(wing, 'Module link cable'), count(ZC.PRESETS.minimal, 'Module link cable') + 1);
+});
+
 // A build as a link (D197): the choices go into the query string and come back the same.
 test('a build survives the link, and a bad link falls back safely', () => {
-  for (const c of [...Object.values(ZC.PRESETS), { ...ZC.PRESETS.prototype, n: 6, kb: 4, xu: 7, xt: 'opendmx', s1: 't101', s2: 't101', eth: true, lap: false }]) {
+  for (const c of [...Object.values(ZC.PRESETS), { ...ZC.PRESETS.prototype, n: 6, kb: 4, xu: 7, xt: 'opendmx', s1: 't101', s2: 't101', eth: true, lap: false }, { ...ZC.PRESETS.minimal, pc: 'both' }]) {
     const back = ZC.fromQuery('?' + ZC.toQuery(c));
-    for (const k of ['n', 'kb', 'xu', 'xt', 's1', 's2', 'eth', 'lap']) assert.equal(back[k], ZC.fix(c)[k], k);
+    for (const k of ['pc', 'n', 'kb', 'xu', 'xt', 's1', 's2', 'eth', 'lap']) assert.equal(back[k], ZC.fix(c)[k], k);
     assert.deepEqual(ZC.order(back), ZC.order(c), 'same kit list');
   }
   assert.equal(ZC.fromQuery(''), null, 'no build in the link: the page keeps its own start');
-  const bad = ZC.fromQuery('?n=99&kb=-1&xu=abc&xt=<script>&s1=evil&s2=nope&eth=yes');
+  const bad = ZC.fromQuery('?pc=evil&n=99&kb=-1&xu=abc&xt=<script>&s1=evil&s2=nope&eth=yes');
   assert.equal(bad.n, ZC.PRESETS.minimal.n);
+  assert.equal(bad.pc, 'own');
   assert.equal(bad.kb, 0);
   assert.equal(bad.xt, 'enttec-own');
   assert.equal(bad.s1, 'laptop');
