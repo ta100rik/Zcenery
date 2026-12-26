@@ -37,7 +37,7 @@ What the owner decided, merged by subject and written as it stands now. The numb
 
 | Subject | Decision |
 |---|---|
-| Stack | Rust, egui; the 3D stage is drawn with egui's painter so it runs without a graphics card. The engine runs in its own thread at 44 Hz behind one lock; a frozen screen never stops DMX. (D10, D25, D58, D59, D92) |
+| Stack | Rust, egui; the 3D stage is realistic (`lc-stage3d`, wgpu) on a computer with a graphics card, and drawn with egui's painter without one or when the card is too slow. The engine runs in its own thread at 44 Hz behind one lock; a frozen screen never stops DMX. (D10, D25, D58, D59, D92) |
 | Show files | Plain JSON building blocks: `.zhow` (venue and night) > `.zinger` (artist) > `.zong` (song) > `.zcene` (scene). Versioned; a show from a newer Zcenery opens with a warning and keeps the parts this one doesn't know when saved, and the version is raised only for changes older code would play wrong (D239); everything set up is saved; auto-save keeps 20 versions. (D7, D34, D48, D89, D102–D104, D239) |
 | Fixtures | All of the Open Fixture Library (657 fixtures), with colour wheels; own types and swaps keep the scenes. (D8, D36, D51, D93, D98, D159) |
 | Modes | 1 Scenery (the stage), 2 Build (scenes), 3 Live. Screen 1 shows, screen 2 is touched. A show opens in Build. Live shows a show clock with song and set time left and what is next on screen 2, and colour and position palettes as big buttons on screen 1, all by touch: big group buttons above them (groups named in Studio first; tap again for every fixture) and + Store colour / + Store position, named for you. (D28, D37, D65, D77, D81, D111, D144, D213, D214, D235) |

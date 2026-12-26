@@ -17,4 +17,5 @@ eframe.workspace = true
 egui.workspace = true
 lc-model.workspace = true
 lc-engine.workspace = true
+lc-stage3d.workspace = true
 serde.workspace = true

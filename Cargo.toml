@@ -9,6 +9,7 @@ members = [
     "crates/lc-wing",
     "crates/lc-ui",
     "crates/lc-widgets",
+    "crates/lc-stage3d",
     "apps/console",
     "apps/studio",
 ]
@@ -28,6 +29,7 @@ lc-core = { path = "crates/lc-core" }
 lc-wing = { path = "crates/lc-wing" }
 lc-store = { path = "crates/lc-store" }
 lc-widgets = { path = "crates/lc-widgets" }
+lc-stage3d = { path = "crates/lc-stage3d" }
 lc-io = { path = "crates/lc-io" }
 lc-ui = { path = "crates/lc-ui" }
 serde = { version = "1.0.230", features = ["derive"] }
@@ -36,6 +38,14 @@ serde_json = { version = "1.0.157", features = ["float_roundtrip"] }
 serialport = { version = "4.10.1", default-features = false }
 eframe = { version = "0.38", default-features = false, features = ["wgpu", "glow", "wayland", "x11", "default_fonts"] }
 egui_extras = { version = "0.38", default-features = false, features = ["svg"] }
+# For the realistic 3D stage (lc-stage3d): vector maths, WebP textures, plain numbers for the
+# graphics card, and waiting for its answer while loading.
+glam = "0.34"
+image = { version = "0.25", default-features = false, features = ["webp"] }
+bytemuck = "1.25"
+pollster = "1.0"
+# Reads the shaders in the tests; the version wgpu uses.
+naga = { version = "30.0", features = ["wgsl-in"] }
 # Black-and-white symbols such as ✓ and ⚠ in the texts on screen.
 egui = { version = "0.38", default-features = false, features = ["monochrome_emoji_fonts"] }
 

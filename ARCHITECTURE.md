@@ -25,7 +25,7 @@ Layers (ports and adapters). Arrows point inwards, to the layer a crate depends 
 ```text
 apps                   apps/console  apps/studio
                                  └──┬──┘
-driving adapter                   lc-ui ──► lc-widgets
+driving adapter                   lc-ui ──► lc-widgets ──► lc-stage3d
                                      │
 adapters          lc-store ──┐       │       ┌── lc-io
                              ▼       ▼       ▼
@@ -44,6 +44,7 @@ domain                       lc-engine ──► lc-model
 | Shared | `lc-wing` | The wing's messages and board logic (`no_std`), used by the console and by the Pico firmware in `firmware/` | No I/O, no allocation |
 | Driving | `lc-ui` | `shell/`: the app, windows, saving, dialogs, keys, settings types. `shared/`: screens both apps show (screen 1, screen 2, line-up, Settings). `console/`: Live. `studio/`: Studio's menus, library, USB stick, import, profile | Talks to the disk only through `ShowStore` |
 | Driving | `lc-widgets` | Small reusable components, like React: look and buttons (`theme`), icons, colour picker, on-screen keyboard, 3D stage | Gets what it shows as arguments; never sees the app's state |
+| Driving | `lc-stage3d` | Draws the 3D stage realistically on the graphics card: detailed models, materials, soft shadows, beams. Its models and textures come from the website's stage (`apps/web/site/assets/stage`); the lights and furniture made for it are in `models/` | Knows nothing of shows: `lc-widgets` tells it which things stand where and which lamps burn |
 | Driving | `apps/console` (`lc-app`), `apps/studio` (`lc-studio`) | `main()`: starts `lc-ui` as the console or as Studio | Nothing else |
 
 The domain and `lc-core` run anywhere, without a screen, disk, clock or hardware; a test can plug in fake ports.

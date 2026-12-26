@@ -3,16 +3,17 @@
 use super::*;
 
 impl Stage {
-    /// The fixture nearest the finger on screen (within 18 px); of fixtures about as near,
-    /// the front one (D162).
+    /// The fixture nearest the finger on screen (within 18 px), anywhere from where it is
+    /// fixed to its lamp; of fixtures about as near, the front one (D162).
     pub(super) fn pick_fixture(cam: &Cam, engine: &Engine, at: Pos2) -> Option<u32> {
         engine
             .show
             .fixtures
             .iter()
             .filter_map(|fixture| {
-                cam.project(engine.show.position(fixture))
-                    .map(|(screen, z)| (fixture.id, screen.distance(at), z))
+                let (fixed, z) = cam.project(engine.show.position(fixture))?;
+                let (lamp, _) = cam.project(realistic::lamp_place(engine, fixture)?)?;
+                Some((fixture.id, distance_to_line(at, fixed, lamp), z))
             })
             .filter(|x| x.1 < 18.0)
             .min_by(|lhs, rhs| {
@@ -53,6 +54,13 @@ impl Stage {
     }
 }
 
+/// How far a point is from the line between two others.
+fn distance_to_line(point: Pos2, from: Pos2, to: Pos2) -> f32 {
+    let line = to - from;
+    let along = (point - from).dot(line) / line.length_sq().max(f32::EPSILON);
+    point.distance(from + line * along.clamp(0.0, 1.0))
+}
+
 /// A piece's corners on screen, turned with it, at each of these heights; None when one is
 /// out of view.
 fn body_corners(cam: &Cam, piece: &lc_model::Piece, heights: [f64; 2]) -> Option<Vec<(Pos2, f64)>> {
@@ -75,3 +83,7 @@ fn body_corners(cam: &Cam, piece: &lc_model::Piece, heights: [f64; 2]) -> Option
     }
     Some(corners)
 }
+
+#[cfg(test)]
+#[path = "../../tests/stage/pick.rs"]
+mod tests;
