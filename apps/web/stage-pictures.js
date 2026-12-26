@@ -29,7 +29,6 @@ async function drawStage({ textRoom, chapter, look, type }) {
   GROUPS.forEach((name) => stage.setGroup(name, LOOKS[look][name]));
   stage.setCamera(cameraAt(chapter));
   await stage.ready;
-  await stage.texturesArrived;
   stage.tick(performance.now());
   return canvas.toDataURL(type, 0.76);
 }

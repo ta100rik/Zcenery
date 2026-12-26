@@ -9,6 +9,7 @@ import { WALL, addScenery } from './scenery.mjs';
 import { useSoftShadows } from './soft-shadows.mjs';
 
 const EASE_PER_SECOND = 5;      // how fast lamps and camera follow
+const SETTLE_MS = 1000;         // the first frames of a version say nothing about this device's speed
 const FIRST_FRAME = 16;         // milliseconds that a movement's first frame stands for
 const STILL = 0.002;            // smaller changes than this are not worth a frame
 const NARROW = 0.9;             // below this width/height the text stands under the stage, not beside it
@@ -85,6 +86,7 @@ export class Stage {
     useSoftShadows();
     this.renderer.shadowMap.autoUpdate = false;   // only lamps move, and they throw no shadow themselves
     this.versions = {};
+    this.judgeFrom = Infinity;      // from when on frame times count
     this.buildLights();
     this.ready = this.showVersion();   // the first models are there
     this.resize();
@@ -122,7 +124,7 @@ export class Stage {
     for (const { lamps } of Object.values(this.groups)) lamps.addBodies(things, models, (material) => materials.get(material));
     things.visible = false;
     this.scene.add(things);
-    this.texturesArrived = materials.arrived;
+    await materials.arrived;
     return things;
   }
 
@@ -131,15 +133,36 @@ export class Stage {
     const name = this.quality.realistic ? 'realistic' : 'light';
     this.versions[name] = this.versions[name] || this.buildVersion(name);
     const things = await this.versions[name];
+    this.useLighting(name === 'realistic');
+    if (!this.shown) await this.prepare(things);
     if (this.shown) this.shown.visible = false;
     this.shown = things;
     things.visible = true;
-    const realistic = name === 'realistic';
+    this.renderer.shadowMap.needsUpdate = this.realistic;   // once: nothing that throws a shadow moves
+    this.judgeFrom = performance.now() + SETTLE_MS;
+    this.wake();
+  }
+
+  useLighting(realistic) {
     this.realistic = realistic;
     this.ambient.intensity = realistic ? REFLECTIONS_HELP : NO_REFLECTIONS;
-    this.renderer.shadowMap.enabled = this.renderer.shadowMap.needsUpdate = realistic;
+    this.renderer.shadowMap.enabled = realistic;
     if (realistic && !this.scene.environment) this.scene.environment = reflections(this.renderer);
-    this.wake();
+  }
+
+  // The first drawing with a material takes long. Drawing them one by one, before the stage is shown, keeps the
+  // page from freezing for seconds.
+  async prepare(things) {
+    const kinds = new Map(things.children.map((thing) => [`${thing.material.uuid} ${!!thing.isInstancedMesh} ${!!thing.instanceColor}`, thing]));
+    things.children.forEach((thing) => { thing.visible = false; });
+    things.visible = true;
+    for (const thing of kinds.values()) {
+      thing.visible = true;
+      this.renderer.render(this.scene, this.camera);
+      thing.visible = false;
+      await new Promise(requestAnimationFrame);
+    }
+    things.children.forEach((thing) => { thing.visible = true; });
   }
 
   setGroup(name, change) {
@@ -211,7 +234,7 @@ export class Stage {
     const moves = lampsMove || cameraMoves;
     if (!moves) this.fit(this.quality.sharpnessAtRest);   // blur shows in a picture that stands still
     this.renderer.render(this.scene, this.camera);
-    if (passed && this.quality.frameTook(passed)) this.changeQuality();
+    if (passed && time > this.judgeFrom && this.quality.frameTook(passed)) this.changeQuality();
     this.onDrawn(moves);
     if (!this.visible || !moves) return;
     this.wake();

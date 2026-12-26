@@ -7,7 +7,13 @@ export const NEAREST = 0.5, FURTHEST = 30;   // metres from the lamp; every shad
 const LOOKS = 10;        // samples to find what blocks the light
 const BLURS = 16;        // samples to blur the edge
 
+// Without `textureLod` Windows unrolls the loops below, and then preparing one material takes about half a second.
 const SOFT_SHADOW = `
+  #if __VERSION__ >= 300
+    #define SHADOW_AT(map, place) textureLod(map, place, 0.0)
+  #else
+    #define SHADOW_AT(map, place) texture2D(map, place)
+  #endif
   float metresAway(float depth) {
     return ${(2 * NEAREST * FURTHEST).toFixed(2)} / (${(FURTHEST + NEAREST).toFixed(2)} - (depth * 2.0 - 1.0) * ${(FURTHEST - NEAREST).toFixed(2)});
   }
@@ -24,7 +30,7 @@ const SOFT_SHADOW = `
     float blocked = 0.0, distance = 0.0;
     float search = 0.35 * lampSize / here;
     for (int i = 0; i < ${LOOKS}; i++) {
-      float depth = unpackRGBAToDepth(texture2D(shadowMap, place.xy + spiral(i, ${LOOKS}.0, turn) * search));
+      float depth = unpackRGBAToDepth(SHADOW_AT(shadowMap, place.xy + spiral(i, ${LOOKS}.0, turn) * search));
       if (depth < place.z) { blocked += 1.0; distance += metresAway(depth); }
     }
     if (blocked < 0.5) return 1.0;
@@ -32,7 +38,7 @@ const SOFT_SHADOW = `
     float blur = max(1.2 / shadowMapSize.x, lampSize * (here - blocker) / blocker / here);
     float lit = 0.0;
     for (int i = 0; i < ${BLURS}; i++) {
-      lit += step(place.z, unpackRGBAToDepth(texture2D(shadowMap, place.xy + spiral(i, ${BLURS}.0, turn) * min(blur, 0.06))));
+      lit += step(place.z, unpackRGBAToDepth(SHADOW_AT(shadowMap, place.xy + spiral(i, ${BLURS}.0, turn) * min(blur, 0.06))));
     }
     return lit / ${BLURS}.0;
   }`;
