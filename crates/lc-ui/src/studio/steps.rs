@@ -37,24 +37,6 @@ impl Step {
             Self::Check => tr("Check"),
         }
     }
-
-    /// Whether this step is done in `show`.
-    pub(crate) fn done(self, show: &Show) -> bool {
-        let songs = || show.lineup.artists.iter().flat_map(|artist| &artist.songs);
-        match self {
-            Self::Stage => !show.scenery.is_empty(),
-            Self::Fixtures => !show.fixtures.is_empty(),
-            Self::Patch => {
-                !show.fixtures.is_empty()
-                    && !problems(show).iter().any(|problem| {
-                        problem.error && matches!(problem.target, Target::Fixture(_))
-                    })
-            }
-            Self::Lineup => songs().next().is_some(),
-            Self::Scenes => songs().next().is_some() && songs().all(|song| !song.scenes.is_empty()),
-            Self::Check => problems(show).iter().all(|problem| !problem.error),
-        }
-    }
 }
 
 /// The steps, in order: the rig first, then the line-up and its scenes, then the check.
@@ -67,27 +49,56 @@ pub(crate) const STEPS: [Step; 6] = [
     Step::Check,
 ];
 
-/// The first step that is not done yet: the one to do next.
-pub(crate) fn next_step(show: &Show) -> Option<Step> {
-    STEPS.into_iter().find(|step| !step.done(show))
+/// How far a show is.
+pub(crate) struct Progress {
+    done: [bool; STEPS.len()],
 }
 
-/// Whether `step` is done: the check only once every step before it is.
-pub(crate) fn done_for(step: Step, show: &Show) -> bool {
-    if step == Step::Check {
-        next_step(show).is_none()
-    } else {
-        step.done(show)
+impl Progress {
+    /// Looks the show through once, for all steps together.
+    pub(crate) fn of(show: &Show) -> Self {
+        let songs = || show.lineup.artists.iter().flat_map(|artist| &artist.songs);
+        let errors: Vec<_> = problems(show).into_iter().filter(|it| it.error).collect();
+        let has_fixture_errors = errors
+            .iter()
+            .any(|problem| matches!(problem.target, Target::Fixture(_)));
+        let is_done = |step| match step {
+            Step::Stage => !show.scenery.is_empty(),
+            Step::Fixtures => !show.fixtures.is_empty(),
+            Step::Patch => !show.fixtures.is_empty() && !has_fixture_errors,
+            Step::Lineup => songs().next().is_some(),
+            Step::Scenes => songs().next().is_some() && songs().all(|song| !song.scenes.is_empty()),
+            Step::Check => errors.is_empty(),
+        };
+        Self {
+            done: STEPS.map(is_done),
+        }
+    }
+
+    /// The first step that is not done yet: the one to do next.
+    pub(crate) fn next(&self) -> Option<Step> {
+        let next = self.done.iter().position(|is_done| !is_done)?;
+        Some(STEPS[next])
+    }
+
+    /// Whether `step` is done: the check only once every step before it is.
+    pub(crate) fn is_done(&self, step: Step) -> bool {
+        if step == Step::Check {
+            self.next().is_none()
+        } else {
+            self.done[step as usize]
+        }
     }
 }
 
 impl App {
     /// The steps in the toolbar: done in green, the next one lit; a click goes there.
     pub(crate) fn steps_bar(&mut self, ui: &mut Ui, engine: &mut Engine) {
-        let next = next_step(&engine.show);
+        let progress = Progress::of(&engine.show);
+        let next = progress.next();
         let mut go = None;
         for (index, step) in STEPS.iter().enumerate() {
-            let done = done_for(*step, &engine.show);
+            let done = progress.is_done(*step);
             let text = format!(
                 "{} {} {}",
                 if done { "✓" } else { " " },

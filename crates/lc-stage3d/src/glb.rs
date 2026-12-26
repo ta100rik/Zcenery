@@ -81,13 +81,14 @@ struct View {
     stride: Option<usize>,
 }
 
-/// The models in a file by name, or None when it isn't a file we can read.
-pub(crate) fn read(file: &[u8]) -> Option<HashMap<String, Mesh>> {
+/// The models in a file whose name `is_wanted`, or None when it isn't a file we can read.
+pub(crate) fn read(file: &[u8], is_wanted: impl Fn(&str) -> bool) -> Option<HashMap<String, Mesh>> {
     let (text, numbers) = chunks(file)?;
     let document: Document = serde_json::from_slice(text).ok()?;
     document
         .nodes
         .iter()
+        .filter(|node| is_wanted(&node.name))
         .filter_map(|node| Some((node, node.mesh?)))
         .map(|(node, mesh)| Some((node.name.clone(), document.model(node, mesh, numbers)?)))
         .collect()

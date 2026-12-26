@@ -145,7 +145,7 @@ impl Engine {
             }
             let look = guess_look(&format!("{} {}", one.maker, one.model));
             let Some(base) = fixture_types::builtin()
-                .into_iter()
+                .iter()
                 .find(|(key, _)| *key == look)
                 .map(|(_, kind)| kind)
             else {
@@ -162,7 +162,7 @@ impl Engine {
                 mode: Some(format!("{} ch", one.footprint)),
                 channels: Some(one.footprint),
                 look: Some(look.to_owned()),
-                ..base
+                ..base.clone()
             });
             let Some(id) = self.add_fixture(&key, Place::Auto) else {
                 break;

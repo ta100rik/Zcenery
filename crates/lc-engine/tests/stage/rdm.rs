@@ -37,7 +37,11 @@ fn new_fixtures_are_patched_and_clashes_flagged() {
     let spot = &engine.show.fixtures[0];
     assert_eq!((spot.universe, spot.addr), (1, 1));
     assert_eq!(engine.show.footprint(spot), 16, "the real footprint");
-    let kind = engine.show.fixture_type(&spot.kind).unwrap_or_default();
+    let kind = engine
+        .show
+        .fixture_type(&spot.kind)
+        .cloned()
+        .unwrap_or_default();
     assert!(kind.pan_tilt, "a spot moves");
     // Scanned again: the spot is in the show now, with its RDM id for the health watch.
     assert_eq!(engine.rdm_states(&line, 1)[0], State::InShow(spot.id));

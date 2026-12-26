@@ -77,7 +77,7 @@ pub(super) fn patch_sheet(show: &Show) -> Vec<Page> {
         let footprint = show.footprint(fixture);
         let kind = show
             .fixture_type(&fixture.kind)
-            .map_or_else(|| fixture.kind.clone(), |kind| kind.name);
+            .map_or_else(|| fixture.kind.clone(), |kind| kind.name.clone());
         let last = fixture.addr + footprint.max(1) - 1;
         let cells = [
             fixture.id.to_string(),

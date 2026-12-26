@@ -13,11 +13,11 @@ fn turning_goes_clockwise_from_the_audience() {
 fn every_built_in_kind_has_its_own_model() {
     let get = |kind: &str| {
         let fixture_type = lc_model::fixture_types::builtin()
-            .into_iter()
+            .iter()
             .find(|(name, _)| *name == kind)
             .map(|(_, fixture_type)| fixture_type)
             .unwrap();
-        Body::of(kind, &fixture_type)
+        Body::of(kind, fixture_type)
     };
     assert_eq!(
         get("spot"),

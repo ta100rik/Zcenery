@@ -201,13 +201,14 @@ fn open_windows(parts: &Parts, renderer: eframe::Renderer) -> eframe::Result {
 }
 
 /// The realistic 3D stage, when this window's graphics card is fast enough; without it the
-/// stage is drawn simply. `ZCENERY_STAGE=simple`, `light` or `full` picks one by hand.
+/// stage is drawn simply. `ZCENERY_STAGE=simple`, `light`, `middle` or `full` picks one by hand.
 fn stage_viewer(window: &eframe::egui_wgpu::RenderState) -> Option<Viewer> {
     let card = window.adapter.get_info();
     let chosen = std::env::var("ZCENERY_STAGE").unwrap_or_default();
     let viewer = match chosen.as_str() {
         "simple" => None,
         "light" => Some(Viewer::with_quality(window, Quality::Light)),
+        "middle" => Some(Viewer::with_quality(window, Quality::Middle)),
         "full" => Some(Viewer::with_quality(window, Quality::Full)),
         _ => Viewer::new(window),
     };

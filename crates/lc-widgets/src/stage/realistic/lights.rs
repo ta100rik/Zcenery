@@ -18,7 +18,7 @@ const LENS: f32 = 6.0;
 pub(super) fn add(frame: &mut Frame, engine: &Engine) {
     for fixture in &engine.show.fixtures {
         if let Some(fixture_type) = engine.show.fixture_type(&fixture.kind) {
-            Light::new(engine, fixture, &fixture_type).add(frame);
+            Light::new(engine, fixture, fixture_type).add(frame);
         }
     }
 }

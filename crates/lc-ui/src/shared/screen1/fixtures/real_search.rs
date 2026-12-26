@@ -136,7 +136,7 @@ fn found_line(ui: &mut Ui, engine: &Engine, real: &CatalogueFixture) -> Option<u
     let kind = engine
         .show
         .fixture_type(&real.look)
-        .map_or(String::new(), |fixture_type| fixture_type.name);
+        .map_or(String::new(), |fixture_type| fixture_type.name.clone());
     ui.label(RichText::new(format!("{} {}", real.brand, real.model)).color(INK));
     ui.label(dim(kind));
     if !real.wheel.is_empty() {
