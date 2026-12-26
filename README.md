@@ -9,7 +9,7 @@ A free lighting console you build yourself: a modular, 3D-printable "wing", a bo
 - **Outputs:** 1 DMX port on the console (universe 1), more universes with USB DMX interfaces (Enttec DMX USB Pro, Open DMX USB) in the laptop, Art-Net, sACN
 - **Inputs:** motorized faders (1–6 modules of 4, clip-on), key modules, 6 encoders, keys, two touchscreens, keyboard and mouse (every screen; F1 shows the keys)
 - **Prepare:** Zcenery Studio on Windows, Mac, Linux or a Raspberry Pi: the stage, the fixtures, the line-up and the scenes; it also writes the console's USB stick ([`docs/studio.md`](docs/studio.md))
-- **Play:** your own x86_64 laptop, booting this project's OS from USB; one USB-C data cable to the console. A Raspberry Pi 5 image is built too, not yet tried on a real Pi (D182)
+- **Play:** your own x86_64 laptop, booting this project's OS from USB, or Zcenery Live as a normal Windows program; one USB-C data cable to the console. A Raspberry Pi 5 image is built too, not yet tried on a real Pi (D182)
 - **What you need:** a PC (x86_64) booting the Zcenery USB stick, plus the console (wing), a Behringer X-Touch as faders (D238) **or** just a USB DMX interface (D52). Shows and logs stay on the stick, in its Zcenery drive (D63, D79)
 - **Software:** Rust
 - **Built with AI:** developed with Claude (Anthropic's AI assistant) working as an agent; development keeps using agentic AI, the owner decides what gets built and checks the results, and a change is merged only once its tests pass
@@ -20,7 +20,7 @@ See [`docs/product.md`](docs/product.md) for the whole product on one page, [`AR
 
 | What | For |
 |---|---|
-| **[Zcenery Studio for Windows](https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe)** | Preparing shows and making the USB stick. Not signed yet, so Windows warns the first time |
+| **[Zcenery Studio for Windows](https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-studio-setup.exe)** | Preparing shows and making the USB stick; from the version after 0.2.7 also Zcenery Live as a Windows program ([`docs/studio.md`](docs/studio.md#zcenery-live-on-windows)). Not signed yet, so Windows warns the first time |
 | **[Zcenery Live (zcenery-live-amd64.iso)](https://github.com/ta100rik/zcenery-releases/releases/latest/download/zcenery-live-amd64.iso)** | The console, for a 64-bit Intel or AMD laptop |
 | [start-zcenery.command](https://github.com/ta100rik/zcenery-releases/releases/latest/download/start-zcenery.command) | Runs Zcenery Live in VirtualBox on a Mac |
 

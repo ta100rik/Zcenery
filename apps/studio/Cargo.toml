@@ -74,13 +74,13 @@ preinstall-section = """
 Section ZceneryLive
   !insertmacro StopWhenLiveRuns
   SetOutPath $INSTDIR
-  CreateDirectory "$SMPROGRAMS\\$AppStartMenuFolder"
-  CreateShortcut "$SMPROGRAMS\\$AppStartMenuFolder\\Zcenery Live.lnk" "$INSTDIR\\zcenery.exe"
+  CreateDirectory "$SMPROGRAMS\\${PRODUCTNAME}"
+  CreateShortcut "$SMPROGRAMS\\${PRODUCTNAME}\\Zcenery Live.lnk" "$INSTDIR\\zcenery.exe"
 SectionEnd
 
 Section un.ZceneryLive
   !insertmacro StopWhenLiveRuns
-  !insertmacro MUI_STARTMENU_GETFOLDER Application $AppStartMenuFolder
-  Delete "$SMPROGRAMS\\$AppStartMenuFolder\\Zcenery Live.lnk"
+  Delete "$SMPROGRAMS\\${PRODUCTNAME}\\Zcenery Live.lnk"
+  RMDir "$SMPROGRAMS\\${PRODUCTNAME}"
 SectionEnd
 """

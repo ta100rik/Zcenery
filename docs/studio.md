@@ -7,8 +7,8 @@ the console on a USB stick.
 
 ## The Studio window (D181)
 
-Studio is for preparing a show, so it has **Scenery and Build only**. There is no Live
-mode and the line-up doesn't play: the show runs on the console.
+Studio is for preparing a show, so it has **Scenery and Build only**. The show plays in
+Zcenery Live: from the console's USB stick, or on the same computer with **Play live**.
 
 - **Menu bar:** File, Edit, View, Show and Help.
 - **Toolbar:** the show (click it for the show files), Scenery or Build, Undo and settings.
@@ -27,6 +27,9 @@ mode and the line-up doesn't play: the show runs on the console.
   side by side (Ctrl+Shift+3), only the 3D stage (Ctrl+Shift+4), console preview, exactly
   what the stick shows (Ctrl+Shift+5), full screen (F11), each panel on or off, bigger text
   for a touch screen, saved layouts and reset.
+
+**Play live on this computer (Zyad, 26 Dec 2026):** the red *Play live* button, or Zcenery Live ›
+Play live on this computer. See [Zcenery Live on Windows](#zcenery-live-on-windows).
 
 **Set up Zcenery Live (D186):** Zcenery Live › Make a USB stick, or *Set up Zcenery Live…*
 in the toolbar. Studio checks the show (errors in Problems stop it), gets Zcenery Live, the console
@@ -61,6 +64,33 @@ steps; Zyad had that taken out. Old settings files with a role still load.)
 Studio and the console are two programs (D178): `zcenery-studio` from
 [`apps/studio`](../apps/studio) (`make run-studio`) and `zcenery` from
 [`apps/console`](../apps/console) (`make run`). Both use the same screens in `crates/lc-ui`.
+
+## Zcenery Live on Windows
+
+Zcenery Live is also a normal Windows program (`zcenery.exe`), next to the USB stick, which stays
+(Zyad, 26 Dec 2026). Studio's installer brings it along with its own line in the Start menu. It is a
+program of its own, so the lights keep playing when Studio closes or crashes.
+
+- **Play live** saves the show and opens it in Zcenery Live. Both programs use the same data
+  folder, so while Live runs Studio waits: it saves nothing and sends no DMX. When Live closes,
+  Studio opens the show again with what changed in Live. `live.lock` in the data folder is how
+  they know (`lc_store::live_lock`); Windows lets go of it when Live crashes. A second Live ends at
+  once.
+- **After a crash** or a restart of the computer, start Live again: it comes back at the same song
+  and scene for 30 minutes, as the console does (D200).
+- **Two monitors:** screen 2 fills the second monitor; with one monitor there is the Screen 1/2
+  switch. Settings › Screens & wing changes it. F11 makes the main window full screen.
+- **USB DMX:** Settings › DMX outputs › Find USB interfaces. Windows doesn't always say which kind
+  it is; click the kind to change it. FTDI's driver comes with Windows Update.
+- **Faders:** the Zcenery wing and the X-Touch work through Windows' own MIDI (`midi/port.rs`).
+- **Closing** during a song asks first. Live keeps the computer and the monitors awake.
+- **Log:** `logs/live-log.txt` and `logs/studio-log.txt` in the data folder, of the last start.
+
+Before a show on Windows: pause Windows Update, switch on Do not disturb, close other programs and
+plug in the charger. The USB stick has none of these to think about, so it stays the safest way to
+play a show.
+
+The code also runs on a Mac and a Linux desktop; those are not tested.
 
 ## The library in Studio (D187)
 
@@ -210,6 +240,7 @@ the console stops the hazers above it.
 
 ## How it differs from the console
 
+- **No Live.** The show plays in Zcenery Live, a program of its own.
 - **One window.** Screen 1 and screen 2 are tabs at the top (or Tab on the keyboard).
 - **Keyboard and mouse first.** A text field clicked with the mouse gets no on-screen
   keyboard: the real one types. A finger on a touch screen still gets it.
