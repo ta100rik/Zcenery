@@ -83,7 +83,7 @@ impl Quality {
                 detailed_from: 40.0,
             },
             Self::Middle => Effort {
-                scale: 0.8,
+                scale: 0.75,
                 shadow_pixels: 1024,
                 shadows: 7,
                 lamps: 64,
@@ -92,7 +92,7 @@ impl Quality {
                 detailed_from: 70.0,
             },
             Self::Light => Effort {
-                scale: 0.75,
+                scale: 0.7,
                 shadow_pixels: 512,
                 shadows: 5,
                 lamps: 32,
