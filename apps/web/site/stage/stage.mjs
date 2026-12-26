@@ -1,41 +1,20 @@
 // Draws the home page's 3D stage with three.js (global THREE). It draws only while something changes,
 // so a page that stands still costs nothing: an always-moving background made the old page lag.
+import { LampGroup, glow } from './lamps.mjs';
 import { GROUPS } from './looks.mjs';
-import { addBackstage } from './backstage.mjs';
+import { Materials } from './materials.mjs';
+import { loadModels } from './models.mjs';
 import { Quality, drawsWithoutGraphicsCard, firstStep } from './quality.mjs';
+import { WALL, addScenery } from './scenery.mjs';
+import { useSoftShadows } from './soft-shadows.mjs';
 
-const DECK = { width: 13, height: 1, depth: 7 };
 const EASE_PER_SECOND = 5;      // how fast lamps and camera follow
 const FIRST_FRAME = 16;         // milliseconds that a movement's first frame stands for
 const STILL = 0.002;            // smaller changes than this are not worth a frame
 const NARROW = 0.9;             // below this width/height the text stands under the stage, not beside it
+const NIGHT = 0x07090F;
+const REFLECTIONS_HELP = 0.12, NO_REFLECTIONS = 0.8;   // light from everywhere, with and without reflections
 
-const spread = (count, width) => Array.from({ length: count }, (_, i) => (i / (count - 1) - 0.5) * width);
-
-// Where each group's lamps hang, how wide and long their beams are, and where they point for a fan of -1 to 1.
-const RIG = {
-  wash: { xs: spread(6, 10), y: 7.4, z: 3, radius: 1.5, length: 8, aim: (x) => [-x * 0.05, -1, -0.42] },
-  spots: { xs: spread(5, 9), y: 7.6, z: 0, radius: 0.75, length: 9, aim: (x, fan) => (fan < -0.9 ? [-x, -5, 1.2] : [x * fan * 0.25, -1, 0.25]) },
-  beams: { xs: spread(8, 11), y: 7.2, z: -3, radius: 0.42, length: 15, aim: (x, fan) => [x * fan * 0.2, -0.42, 1] },
-  floor: { xs: spread(6, 10.5), y: 1.15, z: -2.6, radius: 0.5, length: 12, aim: (x, fan) => [x * fan * 0.16, 1, 0.12] },
-};
-
-const BEAM_VERTEX = `
-  varying float along; varying vec3 normalToEye; varying vec3 toEye;
-  void main() {
-    along = 1.0 - uv.y;
-    vec4 place = modelViewMatrix * vec4(position, 1.0);
-    normalToEye = normalize(normalMatrix * normal);
-    toEye = normalize(-place.xyz);
-    gl_Position = projectionMatrix * place;
-  }`;
-const BEAM_FRAGMENT = `
-  uniform vec3 color; uniform float level;
-  varying float along; varying vec3 normalToEye; varying vec3 toEye;
-  void main() {
-    float softEdge = pow(abs(dot(normalize(normalToEye), normalize(toEye))), 1.6);
-    gl_FragColor = vec4(color, level * 1.1 * softEdge * pow(1.0 - along, 1.5));
-  }`;
 const WALL_FRAGMENT = `
   uniform vec3 color; uniform float level; uniform float beat;
   varying vec2 place;
@@ -50,144 +29,21 @@ const WALL_FRAGMENT = `
   }`;
 const WALL_VERTEX = `varying vec2 place; void main() { place = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 
-const glow = (uniforms, vertexShader, fragmentShader) => new THREE.ShaderMaterial({
-  uniforms, vertexShader, fragmentShader, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-});
-
-export function box(scene, material, [w, h, d], [x, y, z]) {
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
-  mesh.position.set(x, y, z);
-  scene.add(mesh);
-  return mesh;
-}
-
-// A square truss along the x axis: four tubes with zigzag braces between them.
-function trussLines(length, half = 0.17, bay = 0.5) {
-  const points = [];
-  const line = (a, b) => points.push(...a, ...b);
-  const corners = [[half, half], [half, -half], [-half, -half], [-half, half]];
-  corners.forEach(([y, z], i) => {
-    const [nextY, nextZ] = corners[(i + 1) % 4];
-    line([-length / 2, y, z], [length / 2, y, z]);
-    for (let x = -length / 2; x < length / 2 - 0.01; x += bay) {
-      line([x, y, z], [x + bay / 2, nextY, nextZ]);
-      line([x + bay / 2, nextY, nextZ], [x + bay, y, z]);
-    }
-  });
-  return new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
-}
-
-function addTrusses(scene) {
-  const metal = new THREE.LineBasicMaterial({ color: 0x6B7890 });
-  const across = trussLines(14), upright = trussLines(8);
-  for (const z of [3, 0, -3]) {
-    const truss = new THREE.LineSegments(across, metal);
-    truss.position.set(0, 7.9, z);
-    scene.add(truss);
+// What shiny things reflect: a dark hall with a few soft lights in it.
+function reflections(renderer) {
+  const hall = new THREE.Scene();
+  hall.background = new THREE.Color(0x05070C);
+  const lights = [[0x9FB4E8, 5, [0, 12, 4], [14, 2]], [0xFFD9A8, 4, [-12, 6, 8], [3, 6]], [0x8FA3FF, 4, [12, 6, 8], [3, 6]], [0x5C78C8, 3, [0, 5, -14], [16, 3]]];
+  for (const [color, strength, place, size] of lights) {
+    const panel = new THREE.Mesh(new THREE.PlaneGeometry(...size), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(strength), side: THREE.DoubleSide }));
+    panel.position.set(...place);
+    panel.lookAt(0, 0, 0);
+    hall.add(panel);
   }
-  for (const x of [-7, 7]) for (const z of [3, -3]) {
-    const tower = new THREE.LineSegments(upright, metal);
-    tower.rotation.z = Math.PI / 2;
-    tower.position.set(x, 4, z);
-    scene.add(tower);
-  }
-}
-
-export function addPerson(scene, material, x, y, z) {
-  const person = new THREE.Group();
-  const limb = (top, bottom, length, [px, py], lean = 0) => {
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(top, bottom, length, 10), material);
-    mesh.position.set(px, py, 0);
-    mesh.rotation.z = lean;
-    person.add(mesh);
-  };
-  for (const side of [-1, 1]) {
-    limb(0.085, 0.06, 0.85, [side * 0.12, 0.42], side * 0.08);   // legs
-    limb(0.055, 0.045, 0.62, [side * 0.29, 1.14], side * 0.28);  // arms
-  }
-  limb(0.23, 0.15, 0.62, [0, 1.14]);                             // body
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 12), material);
-  head.position.y = 1.63;
-  person.add(head);
-  person.position.set(x, y, z);
-  scene.add(person);
-}
-
-function addBand(scene, dark) {
-  addPerson(scene, dark, 0, DECK.height, 1.6);
-  addPerson(scene, dark, -3.2, DECK.height, 0.4);
-  addPerson(scene, dark, 3.2, DECK.height, 0.4);
-  box(scene, dark, [2.8, 0.45, 1.8], [0, DECK.height + 0.22, -1.4]);
-  box(scene, dark, [1.9, 0.95, 0.6], [0, DECK.height + 0.9, -1]);
-  addPerson(scene, dark, 0, DECK.height + 0.45, -1.6);
-  for (const x of [-5.4, 5.4]) box(scene, dark, [1.1, 1.9, 0.8], [x, DECK.height + 0.95, 1.8]);
-}
-
-function addCrowd(scene) {
-  const black = new THREE.MeshLambertMaterial({ color: 0x10151F });
-  const count = 110;
-  const heads = new THREE.InstancedMesh(new THREE.SphereGeometry(0.17, 8, 6), black, count);
-  const bodies = new THREE.InstancedMesh(new THREE.SphereGeometry(0.28, 10, 8).scale(1, 2.4, 0.7), black, count);
-  const place = new THREE.Matrix4();
-  const jitter = (i, step) => (Math.sin(i * step) * 43758.5) % 1;   // the same crowd on every visit
-  for (let i = 0; i < count; i++) {
-    const row = Math.floor(i / 22);
-    const x = ((i % 22) - 10.5) * 0.72 + jitter(i, 12.9) * 0.3, z = 5.4 + row * 0.85 + jitter(i, 78.2) * 0.3;
-    const tall = 1.5 + jitter(i, 37.7) * 0.14;
-    heads.setMatrixAt(i, place.makeTranslation(x, tall, z));
-    bodies.setMatrixAt(i, place.makeTranslation(x, tall - 0.82, z));
-  }
-  scene.add(heads, bodies);
-}
-
-function poolTexture() {
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 64;
-  const pen = canvas.getContext('2d');
-  const fade = pen.createRadialGradient(32, 32, 0, 32, 32, 32);
-  fade.addColorStop(0, 'rgba(255,255,255,1)');
-  fade.addColorStop(0.55, 'rgba(255,255,255,.55)');
-  fade.addColorStop(1, 'rgba(255,255,255,0)');
-  pen.fillStyle = fade;
-  pen.fillRect(0, 0, 64, 64);
-  return new THREE.CanvasTexture(canvas);
-}
-
-const DOWN = () => new THREE.Vector3(0, -1, 0);
-
-class Lamp {
-  constructor(scene, rig, x, uniforms, texture, metal) {
-    this.rig = rig;
-    this.x = x;
-    this.head = new THREE.Group();
-    this.head.position.set(x, rig.y, rig.z);
-    const cone = new THREE.CylinderGeometry(0.07, rig.radius, rig.length, 28, 1, true).translate(0, -rig.length / 2, 0);
-    this.head.add(new THREE.Mesh(cone, glow(uniforms, BEAM_VERTEX, BEAM_FRAGMENT)));
-    this.head.add(new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.16, 0.36, 10).translate(0, 0.12, 0), metal));
-    this.lens = new THREE.MeshBasicMaterial({ color: 0 });
-    this.head.add(new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), this.lens));
-    const patch = new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
-    this.pool = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), patch);
-    scene.add(this.head, this.pool);
-  }
-
-  update({ color, level, fan }) {
-    const direction = new THREE.Vector3(...this.rig.aim(this.x, fan)).normalize();
-    this.head.quaternion.setFromUnitVectors(DOWN(), direction);
-    this.lens.color.copy(color).multiplyScalar(level);
-    this.updatePool(direction, color, level);
-  }
-
-  // The round patch of light where the beam meets the deck, or the ground in front of it.
-  updatePool(direction, color, level) {
-    const reach = (this.rig.y - DECK.height) / -direction.y;
-    const far = reach / this.rig.length;
-    this.pool.visible = direction.y < -0.5 && level > STILL;
-    if (!this.pool.visible) return;
-    this.pool.position.copy(this.head.position).addScaledVector(direction, reach - 0.02);
-    this.pool.scale.setScalar(this.rig.radius * far * 2.3);
-    this.pool.material.color.copy(color).multiplyScalar(level * 0.55);
-  }
+  const maker = new THREE.PMREMGenerator(renderer);
+  const { texture } = maker.fromScene(hall, 0.04);
+  maker.dispose();
+  return texture;
 }
 
 // What draws the 3D: the graphics card or, without one, a program on the processor. Asked on a canvas of its own,
@@ -202,66 +58,88 @@ function rendererName() {
 }
 
 export class Stage {
-  constructor(canvas, { calm = false, textRoom = { beside: 0.17, under: 0.2 }, onGiveUp = () => {} } = {}) {
+  constructor(canvas, { calm = false, textRoom = { beside: 0.17, under: 0.2 }, onGiveUp = () => {}, onDrawn = () => {}, best = false } = {}) {
     this.canvas = canvas;
     this.textRoom = textRoom;       // part of the picture kept free for the text, beside or under the stage
     this.onGiveUp = onGiveUp;       // called when this device is better off with the still picture
+    this.onDrawn = onDrawn;         // called after each frame, with whether the stage is still moving
+    // With `best` it draws as well as it can, however long that takes: for making pictures of the stage.
     const name = rendererName();
-    const sharpScreen = window.devicePixelRatio >= 2;                      // smooths thin lines by itself
-    const antialias = !sharpScreen && !drawsWithoutGraphicsCard(name);     // a processor takes three times as long with it
+    const sharpScreen = window.devicePixelRatio >= 2;                     // smooths thin lines by itself
+    const antialias = best || (!sharpScreen && !drawsWithoutGraphicsCard(name));   // a processor takes three times as long with it
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias, powerPreference: 'low-power' });
-    this.renderer.setClearColor(0x07090F);
-    this.quality = new Quality(firstStep({ calm, rendererName: name }));
+    this.renderer.setClearColor(NIGHT);
+    this.calm = calm;
+    this.quality = new Quality(best ? 0 : firstStep(name));
     this.scene = new THREE.Scene();
-    this.scene.fog = new THREE.Fog(0x07090F, 22, 48);
+    this.scene.fog = new THREE.Fog(NIGHT, 22, 48);
     this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
     this.eye = null;
     this.beat = { value: 0 };
     this.movingUntil = 0;
     this.visible = true;
     canvas.addEventListener('webglcontextlost', () => this.giveUp());
-    this.buildScene();
+    this.renderer.outputEncoding = THREE.sRGBEncoding;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.15;
+    useSoftShadows();
+    this.renderer.shadowMap.autoUpdate = false;   // only lamps move, and they throw no shadow themselves
+    this.versions = {};
+    this.buildLights();
+    this.ready = this.showVersion();   // the first models are there
     this.resize();
   }
 
   // False on slow devices and for visitors who asked for less motion: then every change is one jump.
-  get glides() { return this.quality.glides; }
+  get glides() { return !this.calm && this.quality.glides; }
 
   giveUp() {
     this.setVisible(false);
     this.onGiveUp();
   }
 
-  buildScene() {
-    const dark = new THREE.MeshLambertMaterial({ color: 0x2A3448 });
-    const deck = new THREE.MeshLambertMaterial({ color: 0x323B50 });
-    this.scene.add(new THREE.HemisphereLight(0x8FA3C8, 0x0A0D14, 0.6));
-    box(this.scene, deck, [DECK.width, DECK.height, DECK.depth], [0, DECK.height / 2, 0]);
-    box(this.scene, new THREE.MeshLambertMaterial({ color: 0x161C29 }), [80, 0.1, 80], [0, -0.05, 0]);
-    addTrusses(this.scene);
-    addBand(this.scene, dark);
-    addCrowd(this.scene);
-    addBackstage(this.scene);
-    this.buildLamps(dark);
-  }
-
-  buildLamps(metal) {
-    const texture = poolTexture();
-    this.groups = Object.fromEntries(GROUPS.map((name) => [name, this.buildGroup(name, texture, metal)]));
-    const wall = new THREE.Mesh(new THREE.PlaneGeometry(10.4, 4), glow({ ...this.groups.wall.uniforms, beat: this.beat }, WALL_VERTEX, WALL_FRAGMENT));
-    wall.position.set(0, 3.9, -3.4);
+  buildLights() {
+    this.ambient = new THREE.HemisphereLight(0x8FA3C8, 0x0A0D14);
+    const work = new THREE.PointLight(0x4A7BFF, 1.3, 11, 1.2);   // backstage is lit blue, so the audience doesn't see it
+    work.position.set(2.5, 5, -9);
+    this.scene.add(this.ambient, work);
+    this.groups = Object.fromEntries(GROUPS.map((name) => [name, {
+      now: { color: new THREE.Color(0), level: 0, fan: 0 },
+      goal: { color: new THREE.Color(0), level: 0, fan: 0 },
+      lamps: new LampGroup(this.scene, name),
+    }]));
+    const wall = new THREE.Mesh(new THREE.PlaneGeometry(WALL.width, WALL.height), glow({ ...this.groups.wall.lamps.uniforms, beat: this.beat }, WALL_VERTEX, WALL_FRAGMENT));
+    wall.position.set(0, WALL.y, WALL.z);
     this.scene.add(wall);
   }
 
-  buildGroup(name, texture, metal) {
-    const now = { color: new THREE.Color(0), level: 0, fan: 0 };
-    const uniforms = { color: { value: now.color }, level: { value: 0 } };
-    const rig = RIG[name];
-    const lamps = rig ? rig.xs.map((x) => new Lamp(this.scene, rig, x, uniforms, texture, metal)) : [];
-    const bounce = new THREE.PointLight(0xFFFFFF, 0, 22, 1.4);   // the colour the group gives to the band and the crowd
-    bounce.position.set(0, name === 'floor' ? 2 : 5.5, name === 'wall' ? -2.5 : 3.5);
-    this.scene.add(bounce);
-    return { now, goal: { color: new THREE.Color(0), level: 0, fan: 0 }, uniforms, lamps, bounce };
+  // Everything that light falls on: detailed models with realistic materials, or the light version of both.
+  async buildVersion(name) {
+    const models = await loadModels(name);
+    const things = new THREE.Group();
+    const materials = new Materials({ realistic: name === 'realistic', sharpest: this.renderer.capabilities.getMaxAnisotropy(), redraw: () => this.wake() });
+    addScenery(things, models, materials);
+    for (const { lamps } of Object.values(this.groups)) lamps.addBodies(things, models, (material) => materials.get(material));
+    things.visible = false;
+    this.scene.add(things);
+    this.texturesArrived = materials.arrived;
+    return things;
+  }
+
+  // Shows the version that fits this device's speed. The one before it stays until the new one is there.
+  async showVersion() {
+    const name = this.quality.realistic ? 'realistic' : 'light';
+    this.versions[name] = this.versions[name] || this.buildVersion(name);
+    const things = await this.versions[name];
+    if (this.shown) this.shown.visible = false;
+    this.shown = things;
+    things.visible = true;
+    const realistic = name === 'realistic';
+    this.realistic = realistic;
+    this.ambient.intensity = realistic ? REFLECTIONS_HELP : NO_REFLECTIONS;
+    this.renderer.shadowMap.enabled = this.renderer.shadowMap.needsUpdate = realistic;
+    if (realistic && !this.scene.environment) this.scene.environment = reflections(this.renderer);
+    this.wake();
   }
 
   setGroup(name, change) {
@@ -334,6 +212,7 @@ export class Stage {
     if (!moves) this.fit(this.quality.sharpnessAtRest);   // blur shows in a picture that stands still
     this.renderer.render(this.scene, this.camera);
     if (passed && this.quality.frameTook(passed)) this.changeQuality();
+    this.onDrawn(moves);
     if (!this.visible || !moves) return;
     this.wake();
     this.last = time;
@@ -341,6 +220,7 @@ export class Stage {
 
   changeQuality() {
     if (this.quality.pictureOnly) { this.giveUp(); return; }
+    if (this.quality.realistic !== this.realistic) this.showVersion();
     if (!this.glides) this.movingUntil = 0;
   }
 
@@ -350,17 +230,14 @@ export class Stage {
     const sway = left ? Math.sin(passed * 2.4) * Math.min(1, left) * 0.45 : 0;
     if (left) this.beat.value += step * 0.9;
     let moving = left > 0;
-    for (const { now, goal, uniforms, lamps, bounce } of Object.values(this.groups)) {
+    for (const { now, goal, lamps } of Object.values(this.groups)) {
       const change = Math.abs(goal.level - now.level) + Math.abs(goal.fan - now.fan) + colorDistance(goal.color, now.color);
       const part = change < STILL ? 1 : step;
       moving = moving || part < 1;
       now.level += (goal.level - now.level) * part;
       now.fan += (goal.fan - now.fan) * part;
       now.color.lerp(goal.color, part);
-      uniforms.level.value = now.level;
-      bounce.color.copy(now.color);
-      bounce.intensity = now.level * 0.75;
-      lamps.forEach((lamp) => lamp.update({ ...now, fan: now.fan + sway }));
+      lamps.show({ ...now, fan: now.fan + sway });
     }
     return moving;
   }
