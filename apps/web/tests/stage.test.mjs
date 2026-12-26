@@ -54,7 +54,10 @@ test('walking around keeps the distance to what the camera looks at', () => {
 
 test('there is a realistic picture of every scene that a chapter can show', () => {
   assert.equal(PHOTOS.length, CAMERAS.length);
-  PHOTOS.forEach((looks, chapter) => looks.forEach((look) => assert.ok(existsSync(new URL(`../site/assets/stage/${photoOf(chapter, look)}`, import.meta.url)), `${chapter} ${look}`)));
+  PHOTOS.forEach((looks, chapter) => looks.forEach((look) => [false, true].forEach((narrow) => {
+    const file = photoOf(chapter, look, narrow);
+    assert.ok(existsSync(new URL(`../site/assets/stage/${file}`, import.meta.url)), file);
+  })));
   valuesOf(pages[0], 'data-start').forEach((look, chapter) => assert.ok(photoOf(chapter, look), look));
   assert.equal(photoOf(0, 'worklight'), null);
 });

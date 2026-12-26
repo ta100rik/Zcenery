@@ -2,7 +2,7 @@
 // step down whenever they are too slow: fewer pixels while moving, then no gliding, and at last only the still picture.
 
 const SMOOTH_MS = 28;            // a frame that takes longer than this looks jerky (under about 36 a second)
-const TOO_SLOW_TO_GLIDE_MS = 50; // twenty frames a second still looks like movement
+export const TOO_SLOW_TO_GLIDE_MS = 50; // twenty frames a second still looks like movement
 const VERY_SLOW_MS = 65;         // so slow that a small step won't help: at least the light version
 const HOPELESS_MS = 250;         // even one single frame would hold up the page
 const FRAMES_TO_JUDGE = 10;      // enough to look past the hiccups of a page that is still loading
@@ -12,8 +12,9 @@ const FRAMES_TO_JUDGE = 10;      // enough to look past the hiccups of a page th
 export const STEPS = [
   { sharpness: 1.5, atRest: 1.5, realistic: true, glides: true },
   { sharpness: 1, atRest: 1.5, realistic: true, glides: true },
-  { sharpness: 0.7, atRest: 1.25, realistic: true, glides: true },
-  { sharpness: 0.7, atRest: 1, realistic: false, glides: true },
+  { sharpness: 1.25, atRest: 1.25, realistic: false, glides: true },
+  { sharpness: 0.85, atRest: 1.25, realistic: false, glides: true },
+  { sharpness: 0.6, atRest: 1, realistic: false, glides: true },
   { sharpness: 0.4, atRest: 1, realistic: false, glides: true },
   { sharpness: 0.85, atRest: 0.85, realistic: false, glides: false },
 ];
@@ -21,6 +22,12 @@ export const FIRST_STILL_STEP = STEPS.findIndex((step) => !step.glides);
 export const LIGHTEST_GLIDING_STEP = FIRST_STILL_STEP - 1;
 export const FIRST_LIGHT_STEP = STEPS.findIndex((step) => !step.realistic);
 export const PICTURE_ONLY = STEPS.length;
+const FIRST_STEP_WITHOUT_CARD = 4;
+
+// Realism is tried only where the light version leaves a lot of room, and at the sharpness of TRIAL_STEP.
+export const ROOM_FOR_REALISM_MS = 3;
+export const TRIAL_STEP = 1;
+const FAST_ENOUGH_MS = 13, FAST_ENOUGH_FOR_SHARPEST_MS = 6;
 
 const middle = (numbers) => [...numbers].sort((a, b) => a - b)[Math.floor(numbers.length / 2)];
 
@@ -49,7 +56,7 @@ export class Quality {
   }
 
   stepAfter(typical) {
-    if (typical > HOPELESS_MS) return PICTURE_ONLY;
+    if (typical > HOPELESS_MS) return this.realistic ? FIRST_LIGHT_STEP : PICTURE_ONLY;
     if (typical <= SMOOTH_MS) return this.step;
     const next = typical > VERY_SLOW_MS ? Math.max(FIRST_LIGHT_STEP, this.step + 2) : this.step + 1;
     const lowest = typical > TOO_SLOW_TO_GLIDE_MS ? FIRST_STILL_STEP : LIGHTEST_GLIDING_STEP;
@@ -57,9 +64,14 @@ export class Quality {
   }
 }
 
-// Without a graphics card the stage starts light, and the frame times decide the rest: a quick processor
-// glides well too.
-export const firstStep = (rendererName) => (drawsWithoutGraphicsCard(rendererName) ? FIRST_LIGHT_STEP : 0);
+// Every device starts with the light version, because it is there soonest. The frame times decide the rest.
+export const firstStep = (rendererName) => (drawsWithoutGraphicsCard(rendererName) ? FIRST_STEP_WITHOUT_CARD : FIRST_LIGHT_STEP);
+
+// The step for a device that needs this long for one realistic frame, or null when it is too slow for realism.
+export function realisticStep(milliseconds) {
+  if (milliseconds > FAST_ENOUGH_MS) return null;
+  return milliseconds > FAST_ENOUGH_FOR_SHARPEST_MS ? TRIAL_STEP : 0;
+}
 
 // Computers that draw 3D without a graphics card say so in the name of their renderer.
 export const drawsWithoutGraphicsCard = (rendererName) => /swiftshader|llvmpipe|softpipe|software|basic render/i.test(rendererName);
