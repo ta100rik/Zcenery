@@ -35,5 +35,9 @@ sha2 = "0.10"
 # The Raspberry Pi image comes gzipped (mostly empty room, so a fifth of its size).
 flate2 = "1"
 
+# The fader wing and the X-Touch on Windows and macOS; Linux reads them as a file.
+[target.'cfg(not(target_os = "linux"))'.dependencies]
+midir = "0.11"
+
 [dev-dependencies]
 lc-model.workspace = true

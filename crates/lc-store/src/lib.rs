@@ -8,6 +8,7 @@
 //! on the first mounted stick under /media or /run/media.
 
 pub mod history;
+pub mod live_lock;
 
 use std::path::{Path, PathBuf};
 

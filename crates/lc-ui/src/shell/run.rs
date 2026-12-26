@@ -1,14 +1,17 @@
 //! Starting the program: which app it is (console or Studio), its windows and its icon.
 
 use super::app::{App, TITLE_1, sway_outputs};
+use super::desktop::{Awake, Monitors, is_desktop};
 use super::views::{Mode, View};
 use crate::shell::{log, resume, store};
+use crate::studio::play_live::outputs_at_start;
 use eframe::egui::{self, ViewportBuilder};
 use lc_core::Shared;
 use lc_engine::Engine;
 use lc_io::lock;
 use lc_model::Show;
 use lc_stage3d::{Quality, Viewer};
+use lc_store::live_lock::LiveLock;
 use lc_widgets::theme;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
@@ -42,6 +45,10 @@ pub enum Program {
     Studio,
 }
 
+/// Zcenery Live opens the last show in Live at once, without the start screen: Studio's
+/// Play live button.
+pub(crate) const PLAY: &str = "--play";
+
 /// The running parts an [`App`] is made of; each renderer that is tried gets its own copy.
 #[derive(Clone)]
 struct Parts {
@@ -64,14 +71,24 @@ type Wing = (Arc<Mutex<lc_core::WingLink>>, lc_io::MidiWing);
 /// When no graphics device can be set up.
 pub fn run(program: Program) -> eframe::Result {
     let store = Store::new();
+    let is_live = program == Program::Console;
+    let live_lock = is_live.then(|| LiveLock::take(store.root()));
+    if matches!(live_lock, Some(Ok(None))) {
+        log::line("Zcenery Live runs already");
+        return Ok(());
+    }
+    let _awake = is_live.then(Awake::start);
     let settings = store.settings();
-    prepare(&store, &settings);
+    prepare(program, &store, &settings);
     let engine: Shared = Arc::new(Mutex::new(Engine::new(last_show(&store, &settings))));
     // After a power cut or crash the console comes back where the show was (D200).
     let resumed = (program == Program::Console)
         .then(|| resume::bring_back(store.root(), &mut lock(&engine)))
         .flatten();
-    let io = lc_io::start(settings.outputs.clone());
+    let io = lc_io::start(match program {
+        Program::Studio => outputs_at_start(store.root(), &settings),
+        Program::Console => settings.outputs.clone(),
+    });
     lc_core::spawn_engine(Arc::clone(&engine), lc_io::DmxPort(Arc::clone(&io)));
     let wing = (program == Program::Console).then(|| start_wing(&engine, &settings));
     log::line(match program {
@@ -99,9 +116,12 @@ pub fn run(program: Program) -> eframe::Result {
 }
 
 /// The language and the crash log, and a first line in the log.
-fn prepare(store: &Store, settings: &Settings) {
+fn prepare(program: Program, store: &Store, settings: &Settings) {
     lc_engine::set_lang(&settings.lang);
     log::on_crash(store.root());
+    if is_desktop() {
+        log::keep(store.root(), program);
+    }
     log::line(&format!(
         "Zcenery {} starts: data {}, screens setting {:?}, swap {}, sway screens {:?}",
         version(),
@@ -162,11 +182,13 @@ fn xtouch() -> lc_io::XTouch {
     lc_io::XTouch::with(opener, Duration::from_secs(2))
 }
 
-/// Studio opens big, as a desktop program (D181); the console fills its screen.
+/// Studio and Live on a desktop open big (D181); the console fills its screen.
 fn viewport(program: Program) -> ViewportBuilder {
     let is_studio = program == Program::Studio;
     let (title, size) = if is_studio {
         ("Zcenery Studio", [1600.0, 1000.0])
+    } else if is_desktop() {
+        ("Zcenery Live", [1280.0, 800.0])
     } else {
         (TITLE_1, [1280.0, 800.0])
     };
@@ -175,7 +197,7 @@ fn viewport(program: Program) -> ViewportBuilder {
         .with_app_id("zcenery")
         .with_icon(icon())
         .with_inner_size(size)
-        .with_maximized(is_studio)
+        .with_maximized(is_desktop())
 }
 
 /// Runs the app with one renderer until its windows are closed.
@@ -193,7 +215,7 @@ fn open_windows(parts: &Parts, renderer: eframe::Renderer) -> eframe::Result {
             theme::fonts(&creation.egui_ctx);
             egui_extras::install_image_loaders(&creation.egui_ctx);
             theme::setup(&creation.egui_ctx);
-            let mut app = parts.into_app();
+            let mut app = parts.into_app(Monitors::find(creation));
             app.stage.viewer = creation.wgpu_render_state.as_ref().and_then(stage_viewer);
             Ok(Box::new(app))
         }),
@@ -227,19 +249,27 @@ fn stage_viewer(window: &eframe::egui_wgpu::RenderState) -> Option<Viewer> {
 }
 
 impl Parts {
-    fn into_app(self) -> App {
+    fn into_app(self, monitors: Option<Monitors>) -> App {
         let is_studio = self.program == Program::Studio;
-        let mut app = App::new(self.engine, self.io, self.store, self.settings, is_studio);
+        let mut app = App::new(
+            self.engine,
+            self.io,
+            self.store,
+            self.settings,
+            is_studio,
+            monitors,
+        );
         if let Some((link, port)) = self.wing {
             app.wing = Some(link);
             app.wing_port = Some(port);
         }
-        if let Some(was_playing) = self.resumed {
+        let from_studio = !is_studio && std::env::args().any(|arg| arg == PLAY);
+        if from_studio || self.resumed.is_some() {
             app.dialog = None;
-            if was_playing {
-                app.mode = Mode::Live;
-                app.view = View::Lineup;
-            }
+        }
+        if from_studio || self.resumed == Some(true) {
+            app.mode = Mode::Live;
+            app.view = View::Lineup;
         }
         app
     }

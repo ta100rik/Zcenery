@@ -8,6 +8,16 @@ fn pro_message_layout() {
     assert_eq!((message[5], message[517]), (1, 0xe7));
 }
 
+#[test]
+fn a_dmx_interface_is_recognised_by_its_usb_name_or_serial_number() {
+    assert_eq!(kind_of(FTDI, "DMX USB PRO", ""), Some(UsbKind::Pro));
+    let on_windows = "USB Serial Port (COM3)";
+    assert_eq!(kind_of(FTDI, on_windows, "EN172589A"), Some(UsbKind::Pro));
+    assert_eq!(kind_of(FTDI, on_windows, "A50285BIA"), Some(UsbKind::Open));
+    assert_eq!(kind_of(RASPBERRY_PI, "Pico", ""), Some(UsbKind::Pro));
+    assert_eq!(kind_of(0x1a86, "USB Serial", ""), None, "an Arduino clone");
+}
+
 /// What an Enttec DMX USB Pro does with the bytes it gets: finds each message
 /// (0x7E, label, length LSB-first, data, 0xE7) and returns the DMX frames of label 6.
 fn as_a_pro_reads(bytes: &[u8]) -> Vec<Vec<u8>> {

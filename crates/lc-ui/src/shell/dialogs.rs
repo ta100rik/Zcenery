@@ -115,6 +115,7 @@ impl App {
                 Dialog::Online => self.online_ui(ui, engine),
                 Dialog::WingTest => self.wing_test_ui(ui),
                 Dialog::Rdm => self.rdm_ui(ui, engine),
+                Dialog::CloseLive => self.close_live_ui(ui),
                 Dialog::Health => self.health_ui(ui, engine),
             });
         });

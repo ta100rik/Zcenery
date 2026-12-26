@@ -6,7 +6,7 @@ behind each part are in [`docs/decisions.md`](docs/decisions.md) (D-numbers).
 
 | Folder | What it is | Built or run with |
 |---|---|---|
-| [`apps/console/`](apps/console) | The `zcenery` program the console boots into | `make run` |
+| [`apps/console/`](apps/console) | Zcenery Live: the `zcenery` program the console boots into, and a Windows program in Studio's installer | `make run` |
 | [`apps/studio/`](apps/studio) | `zcenery-studio`: Zcenery Studio for Mac, Windows, Linux and Pi | `make run-studio`, `make studio` |
 | [`apps/web/`](apps/web) | The website (`site/`), its tests and build script | `make site`, `python3 apps/web/build.py` |
 | [`apps/server/`](apps/server/README.md) | Node/TS server for the website: library, accounts | `make site`, `apps/server/Dockerfile` |
@@ -40,7 +40,7 @@ domain                       lc-engine ──► lc-model
 | Domain | `lc-engine` | Programmer, line-up of scenes, specials, effects, tap tempo; merges everything into DMX universes | No I/O: time is passed in, so all of it is unit-tested |
 | Application | `lc-core` | The ports (`ShowStore`, `DmxOut`, `WingPort`), the 44 Hz engine loop that uses them, and `WingLink` (what the fader wing's faders and keys do) | Only traits and the loop; no files, network or screen |
 | Adapter | `lc-store` | `FileStore`: shows, versions, blocks and settings on disk (internal or USB stick) | Implements `ShowStore` |
-| Adapter | `lc-io` | DMX out (Art-Net, sACN, Enttec DMX USB Pro, Open DMX USB), the fader wing over USB MIDI (and a simulated wing) | Implements `DmxOut`, `WingPort`; knows nothing of shows |
+| Adapter | `lc-io` | DMX out (Art-Net, sACN, Enttec DMX USB Pro, Open DMX USB), the fader wing over USB MIDI (and a simulated wing): as files on Linux, through the system on Windows and macOS | Implements `DmxOut`, `WingPort`; knows nothing of shows |
 | Shared | `lc-wing` | The wing's messages and board logic (`no_std`), used by the console and by the Pico firmware in `firmware/` | No I/O, no allocation |
 | Driving | `lc-ui` | `shell/`: the app, windows, saving, dialogs, keys, settings types. `shared/`: screens both apps show (screen 1, screen 2, line-up, Settings). `console/`: Live. `studio/`: Studio's menus, library, USB stick, import, profile | Talks to the disk only through `ShowStore` |
 | Driving | `lc-widgets` | Small reusable components, like React: look and buttons (`theme`), icons, colour picker, on-screen keyboard, 3D stage | Gets what it shows as arguments; never sees the app's state |

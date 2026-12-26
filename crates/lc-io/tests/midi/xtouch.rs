@@ -9,18 +9,6 @@ fn events(bytes: &[u8]) -> Vec<Event> {
 }
 
 #[test]
-fn finds_both_models_in_the_sound_cards() {
-    let cards = " 0 [PCH            ]: HDA-Intel - HDA Intel PCH\n \
-                 1 [XTouch         ]: USB-Audio - X-Touch\n";
-    assert_eq!(card(cards), Some(1));
-    assert_eq!(
-        card(" 2 [COMPACT ]: USB-Audio - X-TOUCH COMPACT\n"),
-        Some(2)
-    );
-    assert_eq!(card(" 0 [Zcenery ]: USB-Audio - Zcenery\n"), None);
-}
-
-#[test]
 fn mackie_control_in_becomes_the_wings_events() {
     // Fader 3 at the top, then (running status) at the bottom; the main fader halfway.
     assert_eq!(

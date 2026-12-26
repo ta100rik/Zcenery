@@ -1,4 +1,8 @@
-//! The `zcenery` program the console boots into (Zcenery Studio is `apps/studio`).
+//! `zcenery`: Zcenery Live. The console boots into it, and on Windows it is a program of its
+//! own that comes with Zcenery Studio (`apps/studio`).
+
+// No extra console window next to Live on Windows (release builds; debug keeps the log window).
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
 fn main() -> std::process::ExitCode {
     // Makes a signed update for USB sticks, on the owner's computer (`make update`, D208).

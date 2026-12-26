@@ -32,9 +32,10 @@ authors = ["Bites & Bytes"]
 category = "Music"
 # The .ico is for the Windows installer and its shortcuts; the .png for Linux and macOS.
 icons = ["../../crates/lc-ui/assets/png/icon-256.png", "icon.ico"]
-before-packaging-command = "cargo build --release --locked -p lc-studio"
+before-packaging-command = "cargo build --release --locked -p lc-studio -p lc-app"
 out-dir = "../../target/studio"
-binaries = [{ path = "zcenery-studio", main = true }]
+# Zcenery Live comes along (Zyad, 26 Dec 2026): Studio's Play live button starts it.
+binaries = [{ path = "zcenery-studio", main = true }, { path = "zcenery" }]
 
 [package.metadata.packager.deb]
 # What the window and the 3D stage need on a desktop (the OS image has them, D22).
@@ -58,3 +59,28 @@ depends = [
 [package.metadata.packager.nsis]
 # The setup .exe's own icon (without this it shows NSIS's standard disc icon). Relative to this folder.
 installer-icon = "icon.ico"
+# Zcenery Live's own line in the Start menu, taken away again with Studio. Never installs over a
+# Live that is playing: that would stop the lights.
+preinstall-section = """
+!macro StopWhenLiveRuns
+  nsis_tauri_utils::FindProcess "zcenery.exe"
+  Pop $R0
+  ${If} $R0 = 0
+    MessageBox MB_OK|MB_ICONSTOP "Zcenery Live is running. Close it first, then try again." /SD IDOK
+    Abort
+  ${EndIf}
+!macroend
+
+Section ZceneryLive
+  !insertmacro StopWhenLiveRuns
+  SetOutPath $INSTDIR
+  CreateDirectory "$SMPROGRAMS\\${PRODUCTNAME}"
+  CreateShortcut "$SMPROGRAMS\\${PRODUCTNAME}\\Zcenery Live.lnk" "$INSTDIR\\zcenery.exe"
+SectionEnd
+
+Section un.ZceneryLive
+  !insertmacro StopWhenLiveRuns
+  Delete "$SMPROGRAMS\\${PRODUCTNAME}\\Zcenery Live.lnk"
+  RMDir "$SMPROGRAMS\\${PRODUCTNAME}"
+SectionEnd
+"""

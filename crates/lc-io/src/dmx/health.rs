@@ -224,7 +224,7 @@ impl Health {
                 }
             }
             Ask::Status => {
-                for message in data.chunks_exact(9) {
+                for message in data.as_chunks::<9>().0 {
                     let kind = message[2];
                     let id = u16::from_be_bytes([message[3], message[4]]);
                     let (one, two) = (be16(message, 5), be16(message, 7));

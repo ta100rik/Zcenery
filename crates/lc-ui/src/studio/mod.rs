@@ -1,6 +1,6 @@
 //! Zcenery Studio's own window (D181): the tool for preparing a show before the event,
 //! laid out like a programming tool such as Android Studio. A menu bar with a View menu,
-//! a toolbar with Scenery and Build (Studio has no Live: the show runs on the console),
+//! a toolbar with Scenery and Build (the show runs in Zcenery Live, its own program),
 //! the project tree on the left, the 3D stage in the middle, the tools on the right and
 //! the problems below. The View menu switches to two windows, side by side, the stage
 //! alone, full screen or the console's own two screens.
@@ -11,6 +11,7 @@ pub(crate) mod history;
 pub(crate) mod library;
 mod menu;
 pub(crate) mod online;
+pub(crate) mod play_live;
 pub(crate) mod problems;
 pub mod profile;
 pub(crate) mod start;
@@ -33,14 +34,14 @@ use lc_widgets::theme::{self, BRAND, CUE, DIM, GRP, LINE, PROG};
 /// Studio's state that is not saved.
 #[derive(Default)]
 pub(crate) struct StudioUi {
-    /// The window covers the whole screen (F11).
-    pub fullscreen: bool,
     /// The name typed for View › Save this layout.
     pub layout_name: String,
     /// Ctrl+K, Find anything (D189): what is typed, while the box is open.
     pub find: Option<String>,
     /// Zcenery Live › Make a USB stick (D186) or Set up a Raspberry Pi.
     pub stick: stick::StickUi,
+    /// Zcenery Live on this computer.
+    pub live: play_live::LiveWatch,
     pub library: library::LibraryUi,
     pub history: history::HistoryUi,
     /// File › Save as venue template (D196).
@@ -86,11 +87,6 @@ impl App {
         self.store.save_settings(&self.settings);
     }
 
-    pub(crate) fn set_fullscreen(&mut self, ctx: &egui::Context, on: bool) {
-        self.sui.fullscreen = on;
-        ctx.send_viewport_cmd(egui::ViewportCommand::Fullscreen(on));
-    }
-
     /// Studio's keys: Ctrl+K find, F11 full screen, Ctrl+Shift+1…5 the layouts.
     pub(crate) fn studio_keys(&mut self, ctx: &egui::Context) {
         // Ctrl+K: Find anything (D189), opens and closes.
@@ -100,9 +96,7 @@ impl App {
                 None => Some(String::new()),
             };
         }
-        if ctx.input(|i| i.key_pressed(egui::Key::F11)) {
-            self.set_fullscreen(ctx, !self.sui.fullscreen);
-        }
+        self.full_screen_key(ctx);
         let pick = ctx.input(|i| {
             if !(i.modifiers.command && i.modifiers.shift) {
                 return None;
@@ -260,6 +254,12 @@ impl App {
                         // The step after the show is ready: the stick (D186).
                         if theme::btn(ui, tr("Set up Zcenery Live…"), true, BRAND).clicked() {
                             self.open_stick_maker();
+                        }
+                        if theme::btn(ui, tr("Play live"), true, PROG)
+                            .on_hover_text(tr("Plays this show on this computer, in Zcenery Live"))
+                            .clicked()
+                        {
+                            self.play_live(engine);
                         }
                         if icons::button(ui, Icon::Rotate, tr("Undo"), false, DIM)
                             .on_hover_text(tr("Undo (Ctrl+Z)"))

@@ -23,6 +23,7 @@ pub(crate) enum Jump {
     FullScreen,
     Stick,
     Pi,
+    PlayLive,
     Library(super::library::LibTab),
 }
 
@@ -49,6 +50,7 @@ fn actions() -> Vec<Hit> {
         action(tr("Settings…"), Jump::Dialog(Dialog::Settings)),
         action(tr("Keyboard and mouse"), Jump::Dialog(Dialog::Keys)),
         action(tr("Full screen"), Jump::FullScreen),
+        action(tr("Play live on this computer"), Jump::PlayLive),
         action(tr("Make a USB stick…"), Jump::Stick),
         action(tr("Set up a Raspberry Pi…"), Jump::Pi),
         action(tr("Save as venue template…"), Jump::Dialog(Dialog::Venue)),
@@ -211,8 +213,9 @@ impl App {
                 ..self.settings.studio
             }),
             Jump::Dialog(dialog) => self.open_dialog(dialog),
-            Jump::FullScreen => self.set_fullscreen(ctx, !self.sui.fullscreen),
+            Jump::FullScreen => self.set_full_screen(ctx, !self.full_screen),
             Jump::Stick => self.open_live_maker(lc_io::live::Kind::Pc),
+            Jump::PlayLive => self.play_live(engine),
             Jump::Pi => self.open_live_maker(lc_io::live::Kind::Pi5),
             Jump::Library(tab) => self.open_library(tab),
         }

@@ -1,7 +1,6 @@
 //! USB DMX interfaces: Enttec DMX USB Pro and Open DMX USB (both FTDI serial chips).
 
 use std::io::Write;
-use std::path::Path;
 use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
@@ -19,6 +18,15 @@ pub enum UsbKind {
 }
 
 impl UsbKind {
+    /// The other kind, for when the guess from the USB name was wrong.
+    #[must_use]
+    pub const fn other(self) -> Self {
+        match self {
+            Self::Pro => Self::Open,
+            Self::Open => Self::Pro,
+        }
+    }
+
     #[must_use]
     pub const fn name(self) -> &'static str {
         match self {
@@ -37,47 +45,105 @@ pub struct UsbPort {
     pub kind: UsbKind,
 }
 
-fn read(path: &Path) -> String {
-    std::fs::read_to_string(path)
-        .map(|text| text.trim().to_owned())
-        .unwrap_or_default()
+const FTDI: u16 = 0x0403;
+const RASPBERRY_PI: u16 = 0x2e8a;
+
+/// What a USB serial device most likely is; None when it can't be a DMX interface. Windows
+/// says "USB Serial Port" for every FTDI chip, but Enttec's serial numbers start with "EN".
+fn kind_of(vendor: u16, product: &str, serial: &str) -> Option<UsbKind> {
+    match vendor {
+        RASPBERRY_PI => Some(UsbKind::Pro),
+        FTDI if product.to_uppercase().contains("PRO") || serial.starts_with("EN") => {
+            Some(UsbKind::Pro)
+        }
+        FTDI => Some(UsbKind::Open),
+        _ => None,
+    }
 }
 
-/// Finds FTDI (0403) and Raspberry Pi Pico (2e8a) serial ports through sysfs.
+/// Finds the serial ports that may be a DMX interface: FTDI chips and Raspberry Pi Picos.
 #[must_use]
 pub fn find_ports() -> Vec<UsbPort> {
-    let Ok(dir) = std::fs::read_dir("/sys/class/tty") else {
-        return vec![];
-    };
-    let mut ports: Vec<UsbPort> = dir
-        .flatten()
-        .filter_map(|entry| {
-            let name = entry.file_name().to_string_lossy().into_owned();
-            if !(name.starts_with("ttyUSB") || name.starts_with("ttyACM")) {
-                return None;
-            }
-            // tty -> interface -> USB device: the first parent with idVendor.
-            let dev = std::fs::canonicalize(entry.path().join("device")).ok()?;
-            let usb = dev
-                .ancestors()
-                .find(|ancestor| ancestor.join("idVendor").exists())?;
-            let vendor = read(&usb.join("idVendor"));
-            let product = read(&usb.join("product"));
-            let kind = match vendor.as_str() {
-                "2e8a" => UsbKind::Pro,
-                "0403" if product.to_uppercase().contains("PRO") => UsbKind::Pro,
-                "0403" => UsbKind::Open,
-                _ => return None,
-            };
-            Some(UsbPort {
-                port: format!("/dev/{name}"),
-                product,
-                kind,
-            })
-        })
-        .collect();
+    let mut ports = system::usb_ports();
     ports.sort_by(|first, second| first.port.cmp(&second.port));
     ports
+}
+
+/// Linux: through sysfs, so the console image needs no libudev.
+#[cfg(target_os = "linux")]
+mod system {
+    use std::path::Path;
+
+    use super::{UsbPort, kind_of};
+
+    pub fn usb_ports() -> Vec<UsbPort> {
+        let Ok(dir) = std::fs::read_dir("/sys/class/tty") else {
+            return vec![];
+        };
+        dir.flatten()
+            .filter_map(|entry| usb_port(&entry.path()))
+            .collect()
+    }
+
+    fn usb_port(tty: &Path) -> Option<UsbPort> {
+        let name = tty.file_name()?.to_string_lossy().into_owned();
+        if !(name.starts_with("ttyUSB") || name.starts_with("ttyACM")) {
+            return None;
+        }
+        // tty -> interface -> USB device: the first parent with idVendor.
+        let device = std::fs::canonicalize(tty.join("device")).ok()?;
+        let usb = device
+            .ancestors()
+            .find(|ancestor| ancestor.join("idVendor").exists())?;
+        let vendor = u16::from_str_radix(&read(&usb.join("idVendor")), 16).ok()?;
+        let product = read(&usb.join("product"));
+        let kind = kind_of(vendor, &product, &read(&usb.join("serial")))?;
+        Some(UsbPort {
+            port: format!("/dev/{name}"),
+            product,
+            kind,
+        })
+    }
+
+    fn read(path: &Path) -> String {
+        std::fs::read_to_string(path)
+            .map(|text| text.trim().to_owned())
+            .unwrap_or_default()
+    }
+}
+
+/// Windows and macOS: the system's own list of serial ports.
+#[cfg(not(target_os = "linux"))]
+mod system {
+    use serialport::{SerialPortInfo, SerialPortType};
+
+    use super::{UsbPort, kind_of};
+
+    pub fn usb_ports() -> Vec<UsbPort> {
+        serialport::available_ports()
+            .unwrap_or_default()
+            .into_iter()
+            .filter_map(usb_port)
+            .collect()
+    }
+
+    fn usb_port(found: SerialPortInfo) -> Option<UsbPort> {
+        // A Mac lists each port twice; the tty one waits for a modem signal DMX doesn't give.
+        if found.port_name.starts_with("/dev/tty.") {
+            return None;
+        }
+        let SerialPortType::UsbPort(usb) = found.port_type else {
+            return None;
+        };
+        let product = usb.product.unwrap_or_default();
+        let serial = usb.serial_number.unwrap_or_default();
+        let kind = kind_of(usb.vid, &product, &serial)?;
+        Some(UsbPort {
+            port: found.port_name,
+            product,
+            kind,
+        })
+    }
 }
 
 /// The Enttec Pro "send DMX" message (label 6) with start code 0.

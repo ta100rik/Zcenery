@@ -66,7 +66,7 @@ function Save-IndexConfig([string]$Path) {
 function Save-Layout([string]$StudioVersion) {
     if (Test-Path $Layout) { Remove-Item -Recurse -Force $Layout }
     New-Item -ItemType Directory $Layout | Out-Null
-    Copy-Item "$Repo/target/release/zcenery-studio.exe" $Layout
+    Copy-Item "$Repo/target/release/zcenery-studio.exe", "$Repo/target/release/zcenery.exe" $Layout
     Save-Icons
     # The picture index is made before the manifest is there: it must not list the manifest.
     $config = "$Repo/target/msix-priconfig.xml"
@@ -79,7 +79,7 @@ function Save-Layout([string]$StudioVersion) {
 
 Push-Location $Repo
 try {
-    Invoke-Tool 'cargo' @('build', '--release', '--locked', '-p', 'lc-studio')
+    Invoke-Tool 'cargo' @('build', '--release', '--locked', '-p', 'lc-studio', '-p', 'lc-app')
     $version = (Select-String -Path 'Cargo.toml' -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
     Save-Layout $version
     New-Item -ItemType Directory -Force 'target/studio' | Out-Null

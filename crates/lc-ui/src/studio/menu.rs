@@ -175,6 +175,10 @@ impl App {
                     ui.menu_button(tr("View"), |ui| self.view_menu(ui));
                     ui.menu_button(tr("Show"), |ui| self.show_menu(ui, engine));
                     ui.menu_button(tr("Zcenery Live"), |ui| {
+                        if item(ui, tr("Play live on this computer"), "") {
+                            self.play_live(engine);
+                        }
+                        ui.separator();
                         if item(ui, tr("Make a USB stick…"), "") {
                             self.open_live_maker(lc_io::live::Kind::Pc);
                         }
@@ -277,14 +281,14 @@ impl App {
     }
 
     fn full_screen_item(&mut self, ui: &mut Ui) {
-        let is_full_screen = self.sui.fullscreen;
+        let is_full_screen = self.full_screen;
         let name = if is_full_screen {
             tr("Leave full screen")
         } else {
             tr("Full screen")
         };
         if item(ui, name, "F11") {
-            self.set_fullscreen(ui.ctx(), !is_full_screen);
+            self.set_full_screen(ui.ctx(), !is_full_screen);
         }
     }
 
