@@ -45,6 +45,7 @@ fn the_check_opens_the_problems_in_the_calm_workspace() {
         crate::shell::store::Store::with(lc_store::FileStore::at(data)),
         crate::shell::store::Settings::default(),
         true,
+        None,
     );
     assert!(app.calm_on(), "a new Studio is calm");
     for _ in 0..2 {

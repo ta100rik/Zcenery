@@ -23,7 +23,7 @@
 //! with velocity 127 (on), 1 (blinking) or 0 (off).
 
 use std::collections::VecDeque;
-use std::io::{self, Read, Write};
+use std::io::{Read, Write};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
@@ -33,7 +33,8 @@ use lc_wing::midi::{Command, Event, Modules, PAGE_DOWN, PAGE_UP};
 use lc_wing::{StripKey, TOP};
 
 use crate::lock;
-use crate::midi::wing::{Opener, Pipe};
+use crate::midi::port;
+use crate::midi::wing::Opener;
 
 /// Faders on an X-Touch (and an X-Touch Compact): 8 and the main fader.
 pub const FADERS: u8 = 9;
@@ -50,17 +51,12 @@ const REWIND: u8 = 91;
 const FORWARD: u8 = 92;
 const TOUCH: u8 = 104;
 
-/// Which ALSA card is an X-Touch, from `/proc/asound/cards` (both models have "X-Touch"
-/// in their USB name, in any case).
+/// Whether a MIDI device with this name is an X-Touch (both models have "X-Touch" in their
+/// USB name, in any case).
 #[must_use]
-pub fn card(cards: &str) -> Option<u32> {
-    cards
-        .lines()
-        .filter(|line| {
-            let line = line.to_lowercase();
-            line.contains("x-touch") || line.contains("xtouch")
-        })
-        .find_map(|line| line.split_whitespace().next()?.parse().ok())
+pub fn is_xtouch(name: &str) -> bool {
+    let name = name.to_lowercase();
+    name.contains("x-touch") || name.contains("xtouch")
 }
 
 /// Reads Mackie Control, one byte at a time, into the wing's events.
@@ -186,7 +182,7 @@ impl XTouch {
     /// Looks for an X-Touch on USB and keeps looking while it is not there.
     #[must_use]
     pub fn start() -> Self {
-        Self::with(Box::new(open_alsa), Duration::from_secs(2))
+        Self::with(Box::new(|| port::open(is_xtouch)), Duration::from_secs(2))
     }
 
     /// The X-Touch behind `open`, tried again `every` while it fails.
@@ -249,16 +245,6 @@ impl WingPort for XTouch {
     fn faders(&self) -> Option<u8> {
         self.connected().then_some(FADERS)
     }
-}
-
-fn open_alsa() -> io::Result<Pipe> {
-    let cards = std::fs::read_to_string("/proc/asound/cards")?;
-    let card = card(&cards).ok_or_else(|| io::Error::new(io::ErrorKind::NotFound, "no X-Touch"))?;
-    let file = std::fs::OpenOptions::new()
-        .read(true)
-        .write(true)
-        .open(format!("/dev/snd/midiC{card}D0"))?;
-    Ok((Box::new(file.try_clone()?), Box::new(file)))
 }
 
 /// The faders the console uses: the Zcenery wing when it is plugged in, else an X-Touch.
@@ -331,8 +317,9 @@ pub mod sim {
     use std::sync::mpsc::{Receiver, Sender, channel};
     use std::sync::{Arc, Mutex};
 
-    use super::{Opener, Pipe};
+    use super::Opener;
     use crate::lock;
+    use crate::midi::wing::Pipe;
 
     /// What the simulated X-Touch got from the console, for the tests.
     pub type Heard = Arc<Mutex<Vec<u8>>>;
@@ -373,7 +360,6 @@ pub mod sim {
 
     /// A simulated X-Touch: the opener for [`super::XTouch::with`], a way to press its keys
     /// and move its faders (send Mackie Control bytes), and what it heard.
-    #[must_use]
     pub fn xtouch() -> (Opener, Sender<Vec<u8>>, Heard) {
         let (hand, from_hand) = channel();
         let heard = Heard::default();

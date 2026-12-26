@@ -19,6 +19,7 @@ use store::{Settings, Store};
 pub const TITLE_1: &str = "Zcenery";
 pub const TITLE_2: &str = "Zcenery screen 2";
 
+use super::desktop::Monitors;
 use super::run::{icon, start_mode};
 use super::views::{BTab, Dialog, FxTab, Mode, S2Tab, View};
 use lc_core::Shared;
@@ -79,6 +80,12 @@ pub(crate) struct App {
     pub(crate) saved_faders: Option<lc_model::SavedState>,
     pub(crate) saved_at: String,
     pub(crate) last_save: Instant,
+    /// The monitors of a desktop (Live on Windows).
+    pub(crate) monitors: Option<Monitors>,
+    /// The main window covers its whole monitor (F11).
+    pub(crate) full_screen: bool,
+    /// The operator said yes to closing Live while a song plays.
+    pub(crate) close_is_sure: bool,
     /// The last app message and file message written to the log.
     pub(crate) logged: (String, String),
     /// The on-screen keyboard of each window (D164).
@@ -141,13 +148,16 @@ impl App {
         store: Store,
         settings: Settings,
         studio: bool,
+        monitors: Option<Monitors>,
     ) -> Self {
-        // Outside sway (a Mac or a desktop) one window with the Screen 1/2 switch.
+        // One monitor: one window with the Screen 1/2 switch.
         // Studio's console preview is always one window (D181).
         let one = studio
             || match settings.screens {
                 Some(n) => n == 1,
-                None => sway_outputs().is_none_or(|n| n < 2),
+                None => sway_outputs()
+                    .or(monitors.map(|found| found.count))
+                    .is_none_or(|n| n < 2),
             };
         let name = lock(&eng).show.name.clone();
         let edits = lock(&eng).edit_count;
@@ -155,6 +165,9 @@ impl App {
         let keyboards = [0, 1].map(|_| keyboard::OnScreenKeyboard::new(settings.keyboard));
         Self {
             studio,
+            monitors,
+            full_screen: false,
+            close_is_sure: false,
             wing: None,
             wing_port: None,
             wing_update: None,
@@ -293,11 +306,23 @@ impl eframe::App for App {
         let eng = Arc::clone(&self.eng);
         let ctx = ui.ctx().clone();
         let mut engine = lock(&eng);
+        if self.studio {
+            self.watch_live(&mut engine);
+            if self.sui.live.is_running() {
+                self.waiting_for_live(ui, &engine);
+                ctx.request_repaint_after(Duration::from_secs(1));
+                return;
+            }
+        }
         // Studio's own keys first, so Ctrl+K is its own (D189).
         if self.studio {
             self.studio_keys(&ctx);
             self.copy_paste_keys(&ctx, &mut engine);
             self.fixtures_dropped(&ctx, &mut engine);
+        }
+        if self.is_desktop_live() {
+            self.full_screen_key(&ctx);
+            self.ask_before_closing(&ctx, &engine);
         }
         self.keys(&ctx, &mut engine);
         self.keep_wing_order();
@@ -336,11 +361,13 @@ impl eframe::App for App {
         if second != 0 {
             ctx.show_viewport_immediate(
                 ViewportId::from_hash_of(TITLE_2),
-                ViewportBuilder::default()
-                    .with_title(TITLE_2)
-                    .with_app_id("zcenery")
-                    .with_icon(icon())
-                    .with_inner_size([1280.0, 800.0]),
+                self.on_second_monitor(
+                    ViewportBuilder::default()
+                        .with_title(TITLE_2)
+                        .with_app_id("zcenery")
+                        .with_icon(icon())
+                        .with_inner_size([1280.0, 800.0]),
+                ),
                 |ui, _| {
                     theme::setup(ui.ctx());
                     self.fit[1] = fit(ui.ctx());
@@ -386,6 +413,9 @@ impl eframe::App for App {
     }
 
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
+        if self.sui.live.is_running() {
+            return; // Live has the show and saves it.
+        }
         let eng = Arc::clone(&self.eng);
         self.save_now(&mut lock(&eng));
         self.forget_resume();

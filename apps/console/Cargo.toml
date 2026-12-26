@@ -13,7 +13,12 @@ workspace = true
 lc-io.workspace = true
 lc-ui.workspace = true
 
-# The console app (D178): booted from the USB stick, Live included. Zcenery Studio is apps/studio.
+[build-dependencies]
+# The logo inside the Windows .exe (build.rs).
+winresource = "0.1"
+
+# Zcenery Live (D178): booted from the USB stick, or a Windows program that Studio's installer
+# brings along. Zcenery Studio is apps/studio.
 [[bin]]
 name = "zcenery"
 path = "src/main.rs"

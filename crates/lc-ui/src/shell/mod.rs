@@ -2,7 +2,8 @@
 //! keyboard and mouse, the log, and show files and settings.
 
 pub mod app;
-pub mod dialogs;
+pub mod desktop;
+mod dialogs;
 pub mod history;
 pub mod keys;
 pub mod log;

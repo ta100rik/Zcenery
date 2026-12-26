@@ -7,6 +7,7 @@ use eframe::egui::{self, RichText, Ui};
 use lc_engine::{Engine, tr, trf};
 
 use crate::App;
+use crate::shell::desktop::is_desktop;
 use lc_widgets::theme::{self, BRAND, CUE, DIM, LINE, PROG, btn, dim, mono};
 
 /// A section of Settings.
@@ -37,7 +38,7 @@ impl Section {
             Self::Screens => tr("One or two screens, the fader wing"),
             Self::Outputs => tr("Art-Net, sACN and USB DMX"),
             Self::Profile => tr("Library and updates"),
-            Self::System if studio => tr("Version"),
+            Self::System if studio || is_desktop() => tr("Version"),
             Self::System => tr("Version, update, restart, shut down"),
         }
     }
@@ -260,7 +261,15 @@ impl App {
         egui::Grid::new("usb").spacing([14.0, 4.0]).show(ui, |ui| {
             for (index, output) in self.settings.outputs.usb.iter_mut().enumerate() {
                 ui.label(mono(&output.port, 13.0));
-                ui.label(output.kind.name());
+                // Windows can't always tell the two kinds apart: a click corrects the guess.
+                if ui
+                    .button(output.kind.name())
+                    .on_hover_text(tr("Not this kind of interface? Click to change it"))
+                    .clicked()
+                {
+                    output.kind = output.kind.other();
+                    changed = true;
+                }
                 ui.horizontal(|ui| {
                     if ui.button("−").clicked() && output.universe > 1 {
                         output.universe -= 1;
@@ -348,9 +357,17 @@ impl App {
         row(ui, tr("Version"), "", |ui| {
             ui.label(mono(crate::version(), 15.0));
         });
-        if self.studio {
-            return;
+        if self.is_desktop_live() {
+            row(ui, tr("Update"), "", |ui| {
+                ui.label(tr("Comes with Zcenery Studio: Help › Check for updates…"));
+            });
+        } else if !self.studio {
+            self.settings_console_system(ui, engine);
         }
+    }
+
+    /// Only on the console's own system: updates from a stick, and the computer's power.
+    fn settings_console_system(&mut self, ui: &mut Ui, engine: &mut Engine) {
         row(
             ui,
             tr("Update"),

@@ -22,6 +22,7 @@ pub(crate) const MAP: [(&str, &[(&str, &str)]); 6] = [
             ("Ctrl S", tx("Save now")),
             ("Ctrl Z", tx("Undo")),
             ("Tab", tx("Screen 1 or 2, with one screen")),
+            ("F11", tx("Full screen")),
             ("F1 · ?", tx("These keys")),
         ],
     ),

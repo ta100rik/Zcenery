@@ -2,8 +2,7 @@
 //! the engine loop's [`WingPort`].
 //!
 //! The wing's programmer shows up as a class-compliant USB MIDI device named "Zcenery", so
-//! no driver is needed: the port is read and written as a file (`/dev/snd/midiC*D0`).
-//! A thread reads it; when the wing is unplugged it looks again every
+//! no driver is needed (`port.rs` opens it). A thread reads it; when the wing is unplugged it looks again every
 //! two seconds. [`sim`] is a whole wing in software, running the very code of the
 //! firmware, for the tests and for trying the console without the hardware.
 
@@ -18,6 +17,7 @@ use lc_wing::midi::{Command, Event, Reader};
 use lc_wing::update::{CHUNK, Fail, Reply, Step, Target, crc32};
 
 use crate::lock;
+use crate::midi::port;
 
 /// What the wing's USB name contains.
 pub const NAME: &str = "Zcenery";
@@ -79,7 +79,7 @@ impl MidiWing {
     /// Looks for the real wing (USB MIDI "Zcenery") and keeps looking while it is not there.
     #[must_use]
     pub fn start() -> Self {
-        Self::with(Box::new(open_alsa), Duration::from_secs(2))
+        Self::with(Box::new(|| port::open(is_wing)), Duration::from_secs(2))
     }
 
     /// The wing behind `open`, tried again `every` while it fails.
@@ -291,24 +291,10 @@ impl WingPort for MidiWing {
     }
 }
 
-/// The card number of the first sound card whose name has [`NAME`] in it, from the text
-/// of `/proc/asound/cards` (lines like ` 1 [Zcenery ]: USB-Audio - Zcenery Wing`).
+/// Whether a MIDI device with this name is the wing.
 #[must_use]
-pub fn card(cards: &str) -> Option<u32> {
-    cards
-        .lines()
-        .filter(|line| line.contains(NAME))
-        .find_map(|line| line.split_whitespace().next()?.parse().ok())
-}
-
-fn open_alsa() -> io::Result<Pipe> {
-    let cards = std::fs::read_to_string("/proc/asound/cards")?;
-    let card = card(&cards).ok_or_else(|| io::Error::new(io::ErrorKind::NotFound, "no wing"))?;
-    let file = std::fs::OpenOptions::new()
-        .read(true)
-        .write(true)
-        .open(format!("/dev/snd/midiC{card}D0"))?;
-    Ok((Box::new(file.try_clone()?), Box::new(file)))
+pub fn is_wing(name: &str) -> bool {
+    name.contains(NAME)
 }
 
 pub mod sim;

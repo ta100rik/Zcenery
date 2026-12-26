@@ -9,13 +9,6 @@ use super::sim::SimWing;
 use super::*;
 use lc_wing::update::{Fail, Target};
 
-#[test]
-fn the_wing_is_found_by_its_usb_name() {
-    let cards = " 0 [PCH            ]: HDA-Intel - HDA Intel PCH\n                      HDA Intel PCH at 0xf\n 2 [Zcenery        ]: USB-Audio - Zcenery Wing\n                      Bites and Bytes Zcenery Wing at usb-0000";
-    assert_eq!(card(cards), Some(2));
-    assert_eq!(card(" 0 [PCH ]: HDA-Intel - HDA Intel PCH"), None);
-}
-
 /// Runs the console's side until `done` or a few seconds pass.
 fn until(
     wing: &mut MidiWing,

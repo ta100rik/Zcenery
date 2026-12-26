@@ -99,7 +99,6 @@ impl SimWing {
 
     /// Plugs it into the console: an opener for [`super::MidiWing::with`]. The wing
     /// runs a bus turn every millisecond while plugged in.
-    #[must_use]
     pub fn opener(&self) -> Opener {
         let state = Arc::clone(&self.state);
         Box::new(move || {

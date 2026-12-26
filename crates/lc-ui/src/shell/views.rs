@@ -75,6 +75,8 @@ pub(crate) enum Dialog {
     WingTest,
     /// Console: fixtures found on a DMX line with RDM (D211).
     Rdm,
+    /// Live on a desktop: closing it while a song plays.
+    CloseLive,
     /// Console: how the watched fixtures are doing (D226).
     Health,
 }

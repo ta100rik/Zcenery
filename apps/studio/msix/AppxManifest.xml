@@ -34,6 +34,15 @@
         Square150x150Logo="Images\Square150x150Logo.png"
         Square44x44Logo="Images\Square44x44Logo.png" />
     </Application>
+    <!-- Started from its own Start menu line, or with Studio's Play live button. -->
+    <Application Id="ZceneryLive" Executable="zcenery.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="Zcenery Live"
+        Description="Plays a light show made in Zcenery Studio"
+        BackgroundColor="transparent"
+        Square150x150Logo="Images\Square150x150Logo.png"
+        Square44x44Logo="Images\Square44x44Logo.png" />
+    </Application>
   </Applications>
   <Capabilities>
     <!-- A normal desktop program. -->

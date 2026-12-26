@@ -28,3 +28,7 @@ serde.workspace = true
 serde_json.workspace = true
 egui_extras.workspace = true
 egui.workspace = true
+
+# Zcenery Live on Windows and macOS keeps the computer awake; the console image never sleeps.
+[target.'cfg(any(windows, target_os = "macos"))'.dependencies]
+keepawake = "0.6"
