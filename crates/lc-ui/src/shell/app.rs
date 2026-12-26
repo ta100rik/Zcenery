@@ -119,10 +119,9 @@ pub(crate) struct App {
     pub(crate) rdm: Option<(lc_io::UsbOut, Arc<Mutex<lc_io::rdm::Scan>>)>,
 }
 
-/// Local time as hh:mm for the status bar.
+/// The time as hh:mm, in the time zone of this computer.
 pub(crate) fn clock_text() -> String {
-    let stamp = lc_model::iso_now();
-    stamp.get(11..16).unwrap_or("").to_owned()
+    chrono::Local::now().format("%H:%M").to_string()
 }
 
 /// How many screens sway has turned on; None when not running under sway.
