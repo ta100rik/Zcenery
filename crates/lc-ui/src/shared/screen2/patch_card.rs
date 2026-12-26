@@ -44,7 +44,7 @@ fn heading(ui: &mut Ui, engine: &Engine, fixture: &Fixture) {
     let type_name = engine
         .show
         .fixture_type(&fixture.kind)
-        .map(|fixture_type| fixture_type.name)
+        .map(|fixture_type| fixture_type.name.clone())
         .unwrap_or_default();
     ui.horizontal(|ui| {
         if let Some([r, g, b]) = fixture.tag {

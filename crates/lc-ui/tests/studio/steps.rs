@@ -9,23 +9,25 @@ fn the_steps_end_with_the_check_d185() {
 
 #[test]
 fn a_new_show_starts_at_the_stage_and_the_example_is_done_d185() {
-    assert_eq!(next_step(&Show::new("New")), Some(Step::Stage));
-    assert_eq!(next_step(&Show::example()), None);
+    assert_eq!(Progress::of(&Show::new("New")).next(), Some(Step::Stage));
+    assert_eq!(Progress::of(&Show::example()).next(), None);
 }
 
 #[test]
 fn the_check_waits_for_the_steps_before_it_d185() {
     let new = Show::new("New");
-    assert!(Step::Check.done(&new), "no errors in an empty show");
-    assert!(!done_for(Step::Check, &new), "but the stage is still empty");
-    assert!(done_for(Step::Check, &Show::example()));
+    let has_errors = problems(&new).iter().any(|problem| problem.error);
+    assert!(!has_errors, "no errors in an empty show");
+    let is_checked = |show| Progress::of(show).is_done(Step::Check);
+    assert!(!is_checked(&new), "but the stage is still empty");
+    assert!(is_checked(&Show::example()));
 }
 
 #[test]
 fn a_song_without_scenes_is_the_next_step_d185() {
     let mut show = Show::example();
     show.lineup.artists[0].songs[0].scenes.clear();
-    assert_eq!(next_step(&show), Some(Step::Scenes));
+    assert_eq!(Progress::of(&show).next(), Some(Step::Scenes));
 }
 
 #[test]

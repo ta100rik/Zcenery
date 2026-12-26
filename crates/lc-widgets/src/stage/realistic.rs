@@ -38,7 +38,7 @@ pub(super) fn frame(stage: &Stage, cam: &Cam, engine: &Engine, rect: Rect) -> Fr
 /// the floor it stands on. None for a fixture of an unknown type.
 pub(super) fn lamp_place(engine: &Engine, fixture: &Fixture) -> Option<V3> {
     let fixture_type = engine.show.fixture_type(&fixture.kind)?;
-    Some(lights::pivot(engine, fixture, &fixture_type))
+    Some(lights::pivot(engine, fixture, fixture_type))
 }
 
 fn point(place: V3) -> Vec3 {

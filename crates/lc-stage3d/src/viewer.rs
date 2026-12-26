@@ -114,7 +114,8 @@ impl State {
             return None;
         };
         let is_busy = running.studio.has_drawn_since_last_asked();
-        let is_too_slow = |pace: &mut Pace| pace.is_too_slow(now, is_busy);
+        let slowest = running.studio.quality().slowest();
+        let is_too_slow = |pace: &mut Pace| pace.is_too_slow(now, is_busy, slowest);
         if !running.pace.as_mut().is_some_and(is_too_slow) {
             return None;
         }

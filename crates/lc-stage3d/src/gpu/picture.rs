@@ -1,6 +1,6 @@
 //! One view's own picture: where it is drawn before it goes to the window.
 
-use super::meshes::{Group, THING_NUMBERS};
+use super::meshes::THING_NUMBERS;
 use super::pipelines::Layouts;
 use crate::frame::Frame;
 use crate::wgpu;
@@ -17,8 +17,6 @@ pub(super) struct Picture {
     pub things: wgpu::Buffer,
     /// What it shows now; the same frame isn't drawn twice.
     pub shown: Option<Frame>,
-    /// The things as they were when the shadows were drawn.
-    pub groups: Vec<Group>,
 }
 
 /// The surfaces a picture is drawn on, all made for one size.
@@ -39,7 +37,6 @@ impl Picture {
             canvas: Canvas::new(device, layouts, size),
             things: things_buffer(device, 256),
             shown: None,
-            groups: vec![],
         }
     }
 

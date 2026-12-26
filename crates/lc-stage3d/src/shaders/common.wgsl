@@ -93,10 +93,14 @@ fn soft_shadow(lamp: Lamp, place: vec3<f32>, turn: f32) -> f32 {
     // Wide enough for things from halfway the lamp to here.
     let search = clamp(lamp.size * metre / here, 2.0 / side, 0.06);
     let samples = view.shadow_samples;
+    // Finding what blocks the light needs fewer looks than a smooth edge.
+    let looks = ceil(samples * 0.5);
     var blockers = 0.0;
     var distance = 0.0;
-    for (var i = 0u; i < u32(samples); i++) {
-        let spot = clamp(at.xy + spiral(i, samples, turn) * search, vec2(0.0), vec2(0.9999));
+    for (var i = 0u; i < u32(looks); i++) {
+        // The first look is straight at the lamp, so a thin thing is never missed.
+        let aside = select(spiral(i, looks, turn) * search, vec2(0.0), i == 0u);
+        let spot = clamp(at.xy + aside, vec2(0.0), vec2(0.9999));
         let depth = textureLoad(shadow_pictures, vec2<i32>(spot * side), layer, 0);
         if depth < at.z {
             blockers += 1.0;
@@ -104,7 +108,7 @@ fn soft_shadow(lamp: Lamp, place: vec3<f32>, turn: f32) -> f32 {
         }
     }
     if blockers < 0.5 {
-        return textureSampleCompareLevel(shadow_pictures, shadow_sampler, at.xy, layer, at.z);
+        return 1.0;
     }
     let blocker = distance / blockers;
     let blur = clamp(lamp.size * (here - blocker) / blocker / here * metre, 1.2 / side, 0.06);

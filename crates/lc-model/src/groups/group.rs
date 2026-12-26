@@ -171,7 +171,7 @@ impl Show {
                 for key in kinds {
                     let label = self
                         .fixture_type(key)
-                        .map_or_else(|| key.to_owned(), |kind_type| kind_type.name);
+                        .map_or_else(|| key.to_owned(), |kind_type| kind_type.name.clone());
                     let ids = on
                         .iter()
                         .filter(|fixture| fixture.kind == key)

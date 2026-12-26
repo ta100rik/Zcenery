@@ -6,6 +6,7 @@ mod meshes;
 mod picture;
 mod pipelines;
 mod shadows;
+mod sight;
 mod textures;
 
 use std::collections::HashMap;
@@ -13,10 +14,11 @@ use std::collections::HashMap;
 use glam::{Mat4, Vec3};
 
 use self::lights::{LAMP_NUMBERS, Lights, MAX_LAMPS, VIEW_NUMBERS};
-use self::meshes::{Meshes, Placed};
+use self::meshes::{Eye, Meshes, Placed};
 use self::picture::Picture;
 use self::pipelines::{Layouts, Pipelines};
 use self::shadows::{ShadowDrawing, Shadows};
+use self::sight::Sight;
 use self::textures::Textures;
 use crate::frame::{Shape, Thing};
 use crate::quality::{Effort, Quality};
@@ -111,15 +113,20 @@ impl Studio {
         self.meshes.keep_only_used(&self.device, &frame.things);
         self.meshes
             .keep_only_used(&self.device, std::slice::from_ref(&room));
-        let placed = Placed::new(&self.meshes, &frame.things, &room);
-        if self.shadows_of != Some(view) || !is_standing_still(picture, &placed, frame) {
+        let pixels = picture.canvas.size.map(|side| side as f32);
+        let eye = Eye {
+            place: frame.camera.eye,
+            pixels_at_one_metre: pixels[1] / frame.camera.height_at_one_metre,
+            detailed_from: effort.detailed_from,
+        };
+        let placed = Placed::new(&self.meshes, &frame.things, &room, &eye);
+        if self.shadows_of != Some(view) || !is_standing_still(picture, frame) {
             self.shadows.forget();
             self.shadows_of = Some(view);
         }
         picture.make_room(&self.device, placed.numbers.len());
         self.queue
             .write_buffer(&picture.things, 0, bytemuck::cast_slice(&placed.numbers));
-        let pixels = picture.canvas.size.map(|side| side as f32);
         let numbers = lights::view_numbers(frame, &lights, effort, pixels);
         self.stage
             .write(&self.queue, &numbers, &lights.numbers(&lamps));
@@ -136,14 +143,21 @@ impl Studio {
             things: &picture.things,
         };
         self.shadows.draw(&mut drawing, &lamps);
-        self.draw_things(&mut encoder, picture, &placed);
+        let sight = Sight::of_camera(&lights::to_screen(&frame.camera, pixels));
+        self.draw_things(&mut encoder, picture, &placed, &sight);
         self.draw_beams(&mut encoder, picture, lights.lamps.len() as u32);
         // On its own, so another view can use the same memory after it.
         self.queue.submit([encoder.finish()]);
-        picture.groups = placed.groups;
     }
 
-    fn draw_things(&self, encoder: &mut wgpu::CommandEncoder, picture: &Picture, placed: &Placed) {
+    /// Draws the things that are in `sight`.
+    fn draw_things(
+        &self,
+        encoder: &mut wgpu::CommandEncoder,
+        picture: &Picture,
+        placed: &Placed,
+        sight: &Sight,
+    ) {
         let canvas = &picture.canvas;
         let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
             label: Some("stage things"),
@@ -170,11 +184,13 @@ impl Studio {
         pass.set_vertex_buffer(1, picture.things.slice(..));
         pass.set_pipeline(&self.pipelines.things);
         for group in &placed.groups {
-            self.meshes.draw(&mut pass, group.shape, group.all());
+            for range in group.seen(sight) {
+                self.meshes.draw(&mut pass, group.kind(), range);
+            }
         }
         pass.set_pipeline(&self.pipelines.outlines);
-        for (shape, thing) in &placed.outlined {
-            self.meshes.draw(&mut pass, *shape, *thing..*thing + 1);
+        for (kind, thing) in &placed.outlined {
+            self.meshes.draw(&mut pass, *kind, *thing..*thing + 1);
         }
     }
 
@@ -230,17 +246,16 @@ fn room(frame: &Frame) -> Thing {
 }
 
 /// Whether everything that throws a shadow is where it was in this picture before.
-fn is_standing_still(picture: &Picture, placed: &Placed, frame: &Frame) -> bool {
+fn is_standing_still(picture: &Picture, frame: &Frame) -> bool {
     let Some(shown) = &picture.shown else {
         return false;
     };
-    picture.groups == placed.groups
-        && shown.things.len() == frame.things.len()
+    shown.things.len() == frame.things.len()
         && shown
             .things
             .iter()
             .zip(&frame.things)
-            .all(|(before, now)| before.place == now.place)
+            .all(|(before, now)| before.shape == now.shape && before.place == now.place)
 }
 
 /// What is read from files, once.

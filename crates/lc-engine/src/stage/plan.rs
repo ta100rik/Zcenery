@@ -152,7 +152,7 @@ pub fn power_plan(show: &Show) -> PowerPlan {
         if guess {
             let name = show
                 .fixture_type(&fixture.kind)
-                .map_or_else(|| fixture.kind.clone(), |kind| kind.name);
+                .map_or_else(|| fixture.kind.clone(), |kind| kind.name.clone());
             if !estimated.contains(&name) {
                 estimated.push(name);
             }

@@ -20,7 +20,7 @@ pub(super) fn own_fixtures(ui: &mut Ui, engine: &mut Engine, artist_index: usize
             let type_name = engine
                 .show
                 .fixture_type(&own.kind)
-                .map_or(own.kind.clone(), |fixture_type| fixture_type.name);
+                .map_or(own.kind.clone(), |fixture_type| fixture_type.name.clone());
             ui.label(dim(type_name));
             ui.label(dim(&own.group));
             match own.id.and_then(|id| engine.show.fixture(id)) {

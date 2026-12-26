@@ -172,14 +172,14 @@ fn lamp_light(look: Look, place: vec3<f32>, flat_normal: vec3<f32>, turn: f32) -
         }
         let far = length(from_lamp);
         let to_lamp = -from_lamp / far;
-        let shone = shine(look, to_lamp);
-        if max(shone.r, max(shone.g, shone.b)) <= 0.0 {
+        let shone = lamps[i].colour * shine(look, to_lamp) * cone / (1.0 + far * far * 0.045);
+        // Too little to see, so its shadow doesn't matter either.
+        if max(shone.r, max(shone.g, shone.b)) <= 0.0005 {
             continue;
         }
         // A step off the surface, so it doesn't shade itself.
         let off = place + flat_normal * (0.012 + 0.0015 * far);
-        let lit = soft_shadow(lamps[i], off, turn);
-        light += lamps[i].colour * shone * cone * lit / (1.0 + far * far * 0.045);
+        light += shone * soft_shadow(lamps[i], off, turn);
     }
     return light;
 }

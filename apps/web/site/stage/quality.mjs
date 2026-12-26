@@ -2,7 +2,7 @@
 // step down whenever they are too slow: fewer pixels while moving, then no gliding, and at last only the still picture.
 
 const SMOOTH_MS = 28;            // a frame that takes longer than this looks jerky (under about 36 a second)
-const TOO_SLOW_TO_GLIDE_MS = 50; // twenty frames a second still looks like movement
+export const TOO_SLOW_TO_GLIDE_MS = 50; // twenty frames a second still looks like movement
 const VERY_SLOW_MS = 65;         // so slow that a small step won't help: at least the light version
 const HOPELESS_MS = 250;         // even one single frame would hold up the page
 const FRAMES_TO_JUDGE = 10;      // enough to look past the hiccups of a page that is still loading
