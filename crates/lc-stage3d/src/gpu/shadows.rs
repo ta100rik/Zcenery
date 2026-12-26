@@ -2,7 +2,8 @@
 
 use glam::{Mat4, Vec3};
 
-use super::meshes::{Ball, Meshes, Placed};
+use super::meshes::{Detail, Meshes, Placed};
+use super::sight::Sight;
 use crate::frame::Lamp;
 use crate::quality::Effort;
 use crate::wgpu;
@@ -119,15 +120,17 @@ impl Shadows {
         pass.set_pipeline(drawing.pipeline);
         pass.set_bind_group(0, &self.binding, &[(STRIDE * number as u64) as u32]);
         pass.set_vertex_buffer(1, drawing.things.slice(..));
-        let sight = Sight::new(lamp);
+        let sight = Sight::of_lamp(lamp);
         for group in drawing
             .placed
             .groups
             .iter()
             .filter(|group| group.has_shadow)
         {
-            for range in group.ranges(|ball| sight.reaches(ball)) {
-                drawing.meshes.draw(&mut pass, group.shape, range);
+            for range in group.seen(&sight) {
+                drawing
+                    .meshes
+                    .draw(&mut pass, (group.shape, Detail::Plain), range);
             }
         }
     }
@@ -155,37 +158,6 @@ pub(super) fn seen_from(lamp: &Lamp) -> Mat4 {
         Vec3::Y
     };
     lens * glam::camera::rh::view::look_to_mat4(lamp.at, lamp.aim, up)
-}
-
-/// The five sides of what a lamp sees; behind its far side nothing matters.
-struct Sight {
-    /// Each side as its direction inwards and its distance.
-    sides: [(Vec3, f32); 5],
-}
-
-impl Sight {
-    fn new(lamp: &Mat4) -> Self {
-        let rows = lamp.transpose();
-        let sides = [
-            rows.w_axis + rows.x_axis,
-            rows.w_axis - rows.x_axis,
-            rows.w_axis + rows.y_axis,
-            rows.w_axis - rows.y_axis,
-            rows.z_axis,
-        ];
-        Self {
-            sides: sides.map(|side| {
-                let length = side.truncate().length();
-                (side.truncate() / length, side.w / length)
-            }),
-        }
-    }
-
-    fn reaches(&self, ball: &Ball) -> bool {
-        self.sides
-            .iter()
-            .all(|(inwards, distance)| inwards.dot(ball.middle) + distance > -ball.radius)
-    }
 }
 
 #[cfg(test)]

@@ -240,7 +240,7 @@ fn ids_per_type(show: &Show) -> Vec<(String, Vec<u32>)> {
     for fixture in &show.fixtures {
         let name = show
             .fixture_type(&fixture.kind)
-            .map_or_else(|| fixture.kind.clone(), |kind| kind.name);
+            .map_or_else(|| fixture.kind.clone(), |kind| kind.name.clone());
         match types.iter_mut().find(|(known, _)| *known == name) {
             Some((_, ids)) => ids.push(fixture.id),
             None => types.push((name, vec![fixture.id])),

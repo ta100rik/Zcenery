@@ -74,7 +74,7 @@ impl Engine {
         count: usize,
         group: bool,
     ) -> Vec<u32> {
-        let Some(kind_type) = self.show.fixture_type(kind) else {
+        let Some(kind_type) = self.show.fixture_type(kind).cloned() else {
             return Vec::new();
         };
         let count = count.clamp(1, MAX_FIXTURES);

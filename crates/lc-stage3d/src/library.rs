@@ -100,18 +100,42 @@ impl Model {
     }
 }
 
-/// The model files: the website's people and gear, and the lights and furniture made for here.
-const FILES: [&[u8]; 3] = [
+/// The model files in full detail: the website's people and gear, and the lights and furniture
+/// made for here.
+const DETAILED: [&[u8]; 3] = [
     stage_file!("people.glb"),
     stage_file!("parts.glb"),
     include_bytes!("../assets/gear.glb"),
 ];
 
-/// Every model as triangles, or None when a file misses one.
-pub(crate) fn read_all() -> Option<HashMap<Model, Mesh>> {
+/// The same models with about a tenth of the triangles, for things far away and for shadows.
+const PLAIN: [&[u8]; 3] = [
+    stage_file!("people-light.glb"),
+    stage_file!("parts-light.glb"),
+    include_bytes!("../assets/gear-light.glb"),
+];
+
+/// Every model as triangles, twice.
+pub(crate) struct Library {
+    pub detailed: HashMap<Model, Mesh>,
+    pub plain: HashMap<Model, Mesh>,
+}
+
+impl Library {
+    /// None when a file misses a model.
+    pub fn read() -> Option<Self> {
+        Some(Self {
+            detailed: read_all(DETAILED)?,
+            plain: read_all(PLAIN)?,
+        })
+    }
+}
+
+fn read_all(files: [&[u8]; 3]) -> Option<HashMap<Model, Mesh>> {
     let mut found = HashMap::new();
-    for file in FILES {
-        found.extend(glb::read(file)?);
+    let is_wanted = |name: &str| Model::ALL.iter().any(|model| model.name() == name);
+    for file in files {
+        found.extend(glb::read(file, is_wanted)?);
     }
     Model::ALL
         .into_iter()

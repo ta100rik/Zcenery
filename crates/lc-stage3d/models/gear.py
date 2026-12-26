@@ -67,6 +67,8 @@ def par():
             place = (ring * math.cos(angle), ring * math.sin(angle), -0.122)
             model.cylinder(0.0205, 0.012, place, 'dark', 20, bevel=0.002)
             lens(model, 0.0175, (place[0], place[1], -0.128), 14)
+    if Model.plain:   # one glass for the small lenses it does without
+        model.cylinder(0.1, 0.012, (0, 0, -0.126), 'lens')
     model.box((0.1, 0.02, 0.05), Matrix.Translation((0, 0.03, 0.105)), 'screen', 0.003)
     model.bent_tube([(0.05, -0.04, 0.09), (0.05, -0.05, 0.16), (0.03, 0.02, 0.24), (0.0, 0.03, 0.31)], 0.006, 'rubber')
     return model.finish()
@@ -124,6 +126,8 @@ def led_bar():
         x = -0.459 + i * 0.054
         model.cylinder(0.024, 0.01, (x, 0, -0.046), 'dark', 24, bevel=0.002)
         lens(model, 0.02, (x, 0, -0.05), 16)
+    if Model.plain:   # one glass for the small lenses it does without
+        model.box((0.95, 0.04, 0.008), (0, 0, -0.05), 'lens')
     for x in (-0.505, 0.505):
         model.box((0.012, 0.08, 0.085), (x, 0, 0), 'dark', 0.004)
         model.cylinder(0.01, 0.03, Matrix.Translation((x * 1.03, 0, 0.01)) @ SIDEWAYS, 'rubber', 14, bevel=0.002)

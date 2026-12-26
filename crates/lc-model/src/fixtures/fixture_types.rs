@@ -1,5 +1,7 @@
 //! Fixture types: the built-in library and types imported from the Open Fixture Library (D8, D51).
 
+use std::sync::LazyLock;
+
 use crate::{Attribute, Channel, Show};
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
@@ -163,7 +165,12 @@ const fn entry(
 /// The built-in fixture library, in library order. Watts are typical for each kind at full
 /// (D183): LED for the moving heads and pars, tungsten for profile, fresnel and blinder.
 #[must_use]
-pub fn builtin() -> Vec<(&'static str, FixtureType)> {
+pub fn builtin() -> &'static [(&'static str, FixtureType)] {
+    static BUILTIN: LazyLock<Vec<(&'static str, FixtureType)>> = LazyLock::new(make_builtin);
+    &BUILTIN
+}
+
+fn make_builtin() -> Vec<(&'static str, FixtureType)> {
     let mk = |(n, category, base): (&str, &str, u32)| FixtureType {
         name: n.into(),
         category: category.into(),
@@ -333,10 +340,10 @@ pub(crate) mod flag {
 impl Show {
     /// A built-in or imported fixture type by key.
     #[must_use]
-    pub fn fixture_type(&self, key: &str) -> Option<FixtureType> {
-        self.types.get(key).cloned().or_else(|| {
+    pub fn fixture_type(&self, key: &str) -> Option<&FixtureType> {
+        self.types.get(key).or_else(|| {
             builtin()
-                .into_iter()
+                .iter()
                 .find(|(entry_key, _)| *entry_key == key)
                 .map(|(_, kind_type)| kind_type)
         })
@@ -346,8 +353,8 @@ impl Show {
     #[must_use]
     pub fn all_types(&self) -> Vec<(String, FixtureType)> {
         let mut types: Vec<(String, FixtureType)> = builtin()
-            .into_iter()
-            .map(|(key, kind_type)| (key.to_owned(), kind_type))
+            .iter()
+            .map(|(key, kind_type)| ((*key).to_owned(), kind_type.clone()))
             .collect();
         types.extend(
             self.types

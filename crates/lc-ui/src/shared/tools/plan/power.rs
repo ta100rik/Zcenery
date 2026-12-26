@@ -199,7 +199,7 @@ fn watts_cells(ui: &mut Ui, engine: &mut Engine, key: &str) {
     let name = engine
         .show
         .fixture_type(key)
-        .map_or_else(|| key.to_owned(), |kind| kind.name);
+        .map_or_else(|| key.to_owned(), |kind| kind.name.clone());
     let (mut watts, is_typical) = engine.type_watts(key);
     let is_typed_in = engine.show.power.watts.contains_key(key);
     ui.label(name);

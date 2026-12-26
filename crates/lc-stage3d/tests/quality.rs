@@ -39,7 +39,8 @@ fn drawing_on_the_processor_or_with_opengl_stays_simple() {
 fn is_found_slow(apart: Duration, is_busy: bool) -> bool {
     let (mut pace, start) = (Pace::default(), Instant::now());
     let pictures = 4000 / apart.as_millis() as u32;
-    (0..pictures).any(|picture| pace.is_too_slow(start + apart * picture, is_busy))
+    (0..pictures)
+        .any(|picture| pace.is_too_slow(start + apart * picture, is_busy, Quality::Full.slowest()))
 }
 
 #[test]
@@ -57,5 +58,21 @@ fn a_stage_that_stands_still_is_not_slow() {
 fn a_hidden_window_is_not_slow() {
     let (mut pace, start) = (Pace::default(), Instant::now());
     let minute = Duration::from_secs(60);
-    assert!(!(0..100).any(|picture| pace.is_too_slow(start + minute * picture, true)));
+    assert!(!(0..100).any(|picture| pace.is_too_slow(
+        start + minute * picture,
+        true,
+        Quality::Full.slowest()
+    )));
+}
+
+#[test]
+fn every_lighter_quality_is_less_work_and_the_last_is_light() {
+    let mut quality = Quality::Full;
+    while let Some(lighter) = quality.lighter() {
+        let (more, less) = (quality.effort(), lighter.effort());
+        assert!(less.scale < more.scale && less.lamps < more.lamps);
+        assert!(less.shadows < more.shadows && less.detailed_from > more.detailed_from);
+        quality = lighter;
+    }
+    assert_eq!(quality, Quality::Light);
 }

@@ -305,7 +305,7 @@ impl Engine {
                         &mut lab,
                         usize::from(fixture.addr) - 1,
                         map,
-                        &kind,
+                        kind,
                         &look,
                     );
                     break 'one;

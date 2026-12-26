@@ -47,7 +47,7 @@ impl Engine {
     /// left out of its output. A fixture keeps its address when the new type still fits there,
     /// else it moves to the next free one. Names that were the type's own follow the new type.
     pub fn swap_type(&mut self, ids: &[u32], kind: &str) {
-        let Some(to) = self.show.fixture_type(kind) else {
+        let Some(to) = self.show.fixture_type(kind).cloned() else {
             return self.warn(tr("Pick a fixture type first"));
         };
         let ids: Vec<u32> = ids
@@ -293,5 +293,6 @@ impl Engine {
 
 /// The name of a fixture type, if the show knows it.
 fn fixture_type_name(show: &lc_model::Show, kind: &str) -> Option<String> {
-    show.fixture_type(kind).map(|kind_type| kind_type.name)
+    show.fixture_type(kind)
+        .map(|kind_type| kind_type.name.clone())
 }

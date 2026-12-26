@@ -242,7 +242,7 @@ pub(super) fn fixtures(
         let body = shade(Color32::from_rgb(0x22, 0x28, 0x35), work.max(0.8));
         let up = fixture.truss.is_none();
         let pan = if fixture_type.pan_tilt { out.pan } else { 0.0 };
-        let dir = shines(engine, fixture, &fixture_type, &out);
+        let dir = shines(engine, fixture, fixture_type, &out);
         let lit = ((out.dim / 100.0) as f32).min(1.0);
         let lens = if out.dim > 0.5 && !fixture_type.haze {
             theme::light(&FixtureLook { dim: 100.0, ..out }, 1.0)
@@ -256,7 +256,7 @@ pub(super) fn fixtures(
         };
         sc.model(
             cam,
-            models::Body::of(&fixture.kind, &fixture_type),
+            models::Body::of(&fixture.kind, fixture_type),
             pos,
             dir,
             fixture.rot,
@@ -273,7 +273,7 @@ pub(super) fn fixtures(
             } else {
                 9.0
             };
-            let deg = beam_angle(&fixture_type, &out);
+            let deg = beam_angle(fixture_type, &out);
             let half = (deg / 2.0).to_radians();
             let strength = ((out.dim / 100.0) as f32).min(1.0);
             let colour = theme::light(&FixtureLook { dim: 100.0, ..out }, 1.0);

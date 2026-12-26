@@ -81,6 +81,8 @@ pub(crate) struct App {
     pub(crate) last_save: Instant,
     /// The last app message and file message written to the log.
     pub(crate) logged: (String, String),
+    /// When the picture on screen was due, to keep an even pace.
+    pub(crate) picture_due: Instant,
     /// The on-screen keyboard of each window (D164).
     pub(crate) keyboards: [keyboard::OnScreenKeyboard; 2],
     /// Zcenery Studio on a computer, not the console (D181): its own layouts, no Live.
@@ -155,6 +157,7 @@ impl App {
         let keyboards = [0, 1].map(|_| keyboard::OnScreenKeyboard::new(settings.keyboard));
         Self {
             studio,
+            picture_due: Instant::now(),
             wing: None,
             wing_port: None,
             wing_update: None,
@@ -382,7 +385,9 @@ impl eframe::App for App {
             ctx.set_zoom_factor(z);
         }
         self.log_messages();
-        ctx.request_repaint_after(Duration::from_millis(33));
+        let wait;
+        (self.picture_due, wait) = next_picture(self.picture_due, Instant::now());
+        ctx.request_repaint_after(wait);
     }
 
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
@@ -390,6 +395,15 @@ impl eframe::App for App {
         self.save_now(&mut lock(&eng));
         self.forget_resume();
     }
+}
+
+/// When the next picture is due and how long to wait for it. The pace counts from when the last
+/// one was due, not from when it was finished, so work on a picture doesn't slow the next down.
+/// After a slow picture it starts counting again instead of catching up.
+fn next_picture(last_due: Instant, now: Instant) -> (Instant, Duration) {
+    const PACE: Duration = Duration::from_millis(33);
+    let due = (last_due + PACE).clamp(now, now + PACE);
+    (due, due - now)
 }
 
 impl App {
@@ -441,3 +455,7 @@ pub(crate) fn fit(ctx: &egui::Context) -> f32 {
     let size = ctx.content_rect().size() * ctx.zoom_factor();
     ((size.x / 1280.0).min(size.y / 800.0).clamp(0.5, 3.0) * 20.0).floor() / 20.0
 }
+
+#[cfg(test)]
+#[path = "../../tests/shell/app.rs"]
+mod tests;
