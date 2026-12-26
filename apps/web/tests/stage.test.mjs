@@ -1,8 +1,8 @@
 // The home page's 3D stage: its looks, its camera path and the parts of the page it needs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { CAMERAS, GROUPS, LOOKS, SHOW_ORDER, cameraAt, nextLook, walkAround } from '../site/stage/looks.mjs';
+import { existsSync, readFileSync } from 'node:fs';
+import { CAMERAS, GROUPS, LOOKS, PHOTOS, SHOW_ORDER, cameraAt, nextLook, photoOf, walkAround } from '../site/stage/looks.mjs';
 
 const pages = ['index.html', 'nl/index.html'].map((page) => readFileSync(new URL(`../site/${page}`, import.meta.url), 'utf8'));
 const valuesOf = (html, attribute) => [...html.matchAll(new RegExp(`${attribute}="([^"]+)"`, 'g'))].map(([, value]) => value);
@@ -50,4 +50,25 @@ test('walking around keeps the distance to what the camera looks at', () => {
   assert.ok(Math.abs(distance(walkAround(view, 0.7, 0)) - distance(view)) < 1e-9);
   assert.deepEqual(walkAround(view, 0, 0).from, view.from);
   assert.equal(walkAround(view, 0, 2).from[1], view.from[1] + 2);
+});
+
+test('there is a realistic picture of every scene that a chapter can show', () => {
+  assert.equal(PHOTOS.length, CAMERAS.length);
+  PHOTOS.forEach((looks, chapter) => looks.forEach((look) => assert.ok(existsSync(new URL(`../site/assets/stage/${photoOf(chapter, look)}`, import.meta.url)), `${chapter} ${look}`)));
+  valuesOf(pages[0], 'data-start').forEach((look, chapter) => assert.ok(photoOf(chapter, look), look));
+  assert.equal(photoOf(0, 'worklight'), null);
+});
+
+test('the camera stands still around the middle of a chapter', () => {
+  assert.deepEqual(cameraAt(1.15).from, CAMERAS[1].from);
+  assert.deepEqual(cameraAt(0.85).from, CAMERAS[1].from);
+});
+
+// The gear and the people that the stage places must be in both versions of the model files.
+test('both versions of the models have the same names', () => {
+  const namesIn = (file) => {
+    const glb = readFileSync(new URL(`../site/assets/stage/${file}.glb`, import.meta.url));
+    return JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString()).nodes.map((node) => node.name).sort();
+  };
+  for (const file of ['people', 'parts']) assert.deepEqual(namesIn(file), namesIn(`${file}-light`));
 });

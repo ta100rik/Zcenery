@@ -1,8 +1,8 @@
 // The home page's stage: loads three.js after the page is shown, then lets the faders, the scene buttons,
 // Go and scrolling play it. Without WebGL or JavaScript the still picture stays and the faders stay hidden.
-import { GROUPS, LOOKS, cameraAt, nextLook, walkAround } from './looks.mjs';
+import { CAMERAS, GROUPS, LOOKS, cameraAt, nextLook, walkAround } from './looks.mjs';
 import { onDrag } from './drag.mjs';
-import { Stage } from './stage.mjs';
+import { Photos } from './photos.mjs';
 
 const SWEEP_SECONDS = 5;
 const show = document.querySelector('.show');
@@ -16,11 +16,13 @@ const MOST_UP = 4, MOST_DOWN = -3;   // metres
 
 let stage, look, chapter = 0, chapterHeight = 1;
 let walk = { angle: 0, lift: 0 };
+let fadersMoved = false;
+const photos = new Photos(show);
 
-function loadThree() {
+function loadScript(file) {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = new URL('../assets/vendor/three.min.js', import.meta.url);
+    script.src = new URL(`../assets/vendor/${file}`, import.meta.url);
     script.onload = resolve;
     script.onerror = reject;
     document.head.append(script);
@@ -33,6 +35,7 @@ function paintFader(name) {
 
 function setLook(name) {
   look = name;
+  fadersMoved = false;
   for (const group of GROUPS) {
     const lamp = LOOKS[name][group];
     stage.setGroup(group, lamp);
@@ -46,6 +49,13 @@ function setLook(name) {
 function play(name) {
   setLook(name);
   stage.sweep(SWEEP_SECONDS);
+}
+
+// On slow devices a realistic picture takes over while the stage stands still, if there is one of this moment.
+function onDrawn(moving) {
+  const asPlanned = !fadersMoved && String(stage.view?.from) === String(CAMERAS[chapter].from);
+  if (moving || stage.realistic || !asPlanned) photos.hide();
+  else photos.reveal(chapter, look);
 }
 
 function followScroll() {
@@ -75,6 +85,7 @@ function connectControls() {
   onDrag(backstage, lookAround);
   for (const group of GROUPS) {
     faders[group].addEventListener('input', () => {
+      fadersMoved = true;
       stage.setGroup(group, { level: faders[group].value / 100 });
       paintFader(group);
     });
@@ -92,14 +103,17 @@ function fitWindow() {
 
 async function start() {
   if (navigator.connection?.saveData) return;   // the visitor asked for small pages: the picture is enough
-  await loadThree();
+  await loadScript('three.min.js');
+  await loadScript('GLTFLoader.min.js');
+  const { Stage } = await import('./stage.mjs');   // needs three.js
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  stage = new Stage(show.querySelector('canvas'), { calm, onGiveUp: () => show.classList.remove('live') });
+  stage = new Stage(show.querySelector('canvas'), { calm, onDrawn, onGiveUp: () => show.classList.remove('live') });
   play(chapters[0].dataset.start);
   fitWindow();
   connectControls();
   addEventListener('scroll', followScroll, { passive: true });
   addEventListener('resize', fitWindow);
+  await stage.ready;
   show.classList.add('live');
   new IntersectionObserver(([entry]) => show.classList.contains('live') && stage.setVisible(entry.isIntersecting)).observe(show);
 }
