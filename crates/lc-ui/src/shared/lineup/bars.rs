@@ -1,13 +1,10 @@
-//! The bars above the line-up: play and edit buttons, find, and the bar a
-//! dragged file is dropped on.
+//! The buttons above the line-up: play, zoom, store a scene, and find.
 
 use super::*;
 use crate::App;
 use eframe::egui::{self, RichText, Ui};
+use lc_engine::Engine;
 use lc_engine::tr;
-use lc_engine::{Engine, Phase};
-use lc_model::Trigger;
-use lc_model::lineup::clock_text;
 use lc_widgets::icons::{self, Icon};
 use lc_widgets::theme::{self, BRAND, CUE, INK};
 
@@ -19,56 +16,7 @@ impl App {
             ui.horizontal_wrapped(|ui| self.lineup_edit_bar(ui, engine));
             return;
         }
-        let lineup = &engine.show.lineup;
-        let text = match &engine.lineup.play {
-            None => {
-                tr("Nothing plays · pick a song and tap Go, or tap Next song to start the night")
-                    .to_owned()
-            }
-            Some(play) => match &play.phase {
-                Phase::Interlude {
-                    interlude, next, ..
-                } => format!(
-                    "Transition: {} → {}",
-                    interlude.name,
-                    lineup
-                        .artists
-                        .get(next.0)
-                        .and_then(|z| z.songs.get(next.1))
-                        .map_or("", |song| &song.name)
-                ),
-                Phase::Song => {
-                    let z = &lineup.artists[play.artist];
-                    let song = &z.songs[play.song];
-                    let bpm = if song.live && engine.tempo.tap_bpm > 0.0 {
-                        format!("{} BPM tapped", engine.tempo.tap_bpm)
-                    } else {
-                        format!("{} BPM", song.bpm)
-                    };
-                    let next = play.scene.map_or(0, |index| index + 1);
-                    format!(
-                        "{} · {} {} · {} / {} · bar {} · {bpm} · scene {} of {}{}",
-                        z.name,
-                        play.song + 1,
-                        song.name,
-                        mss(play.sec),
-                        mss(song.len),
-                        play.bar,
-                        play.scene.map_or(0, |index| index + 1),
-                        song.scenes.len(),
-                        song.scenes.get(next).map_or(String::new(), |scene| format!(
-                            " · next {}",
-                            trig_text(scene)
-                        ))
-                    )
-                }
-            },
-        };
-        ui.label(RichText::new(text).color(if engine.lineup.play.is_some() {
-            CUE
-        } else {
-            theme::DIM
-        }));
+        status::show(ui, engine);
         ui.horizontal_wrapped(|ui| {
             if icons::button(
                 ui,
@@ -116,6 +64,10 @@ impl App {
         if icons::button(ui, Icon::ZoomOut, tr("Zoom out"), false, INK).clicked() {
             self.act(engine, Act::Zoom(false));
         }
+        let fit = tr("Fit: what you picked fills the time line");
+        if icons::button(ui, Icon::ZoomFit, fit, false, INK).clicked() {
+            self.act(engine, Act::Fit);
+        }
         if icons::button(ui, Icon::ZoomIn, tr("Zoom in"), false, INK).clicked() {
             self.act(engine, Act::Zoom(true));
         }
@@ -140,7 +92,7 @@ impl App {
     fn find_bar(&mut self, ui: &mut Ui, engine: &Engine) {
         icons::show(ui, Icon::Find, INK);
         let search = ui.add(
-            egui::TextEdit::singleline(&mut self.lineup.find)
+            theme::text_field(&mut self.lineup.find)
                 .hint_text(tr("Find"))
                 .desired_width(140.0),
         );
@@ -179,51 +131,4 @@ impl App {
             };
         }
     }
-}
-
-/// A bar was dragged `dt` seconds: an artist's start time (on 5 minutes), or a scene's time
-/// or bar in its song.
-pub(super) fn drop_bar(engine: &mut Engine, drag: Drag, dt: f64) {
-    if dt.abs() < 1.0 {
-        return;
-    }
-    match drag {
-        Drag::Artist(artist) => {
-            let Some(z) = engine.show.lineup.artists.get_mut(artist) else {
-                return;
-            };
-            let time = ((z.start() + dt) / 300.0).round() * 300.0;
-            z.slot = clock_text(time);
-            let message = format!("{} starts at {}", z.name, z.slot);
-            engine.say(&message);
-        }
-        Drag::Scene(artist, song_index, scene) => {
-            let Some(song) = engine
-                .show
-                .lineup
-                .artists
-                .get(artist)
-                .and_then(|z| z.songs.get(song_index))
-            else {
-                return;
-            };
-            let start = Engine::cue_times(song).get(scene).map_or(0.0, |x| x.0);
-            let sec = (start + dt).clamp(0.0, song.len);
-            let bpm = song.bpm;
-            let Some(sc) = engine.show.lineup.artists[artist].songs[song_index]
-                .scenes
-                .get_mut(scene)
-            else {
-                return;
-            };
-            sc.at = if sc.trig == Trigger::Time {
-                sec.round()
-            } else {
-                ((sec * bpm / 240.0).round() + 1.0).max(1.0)
-            };
-            let message = format!("{} {}", sc.name, trig_text(sc));
-            engine.say(&message);
-        }
-    }
-    engine.changed();
 }

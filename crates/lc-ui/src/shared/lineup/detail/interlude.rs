@@ -29,7 +29,7 @@ impl App {
                 if let Some(interlude) = engine.interlude_mut(at) {
                     ch |= ui
                         .add(
-                            egui::TextEdit::singleline(&mut interlude.name)
+                            theme::text_field(&mut interlude.name)
                                 .desired_width(170.0)
                                 .char_limit(30),
                         )

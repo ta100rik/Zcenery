@@ -26,7 +26,12 @@ impl App {
         let Some(song) = place.song(engine) else {
             return false;
         };
-        ui.label(head(&format!("{}: everything this song needs", song.name)));
+        title(
+            ui,
+            Some((Icon::Song, GRP)),
+            &song.name,
+            tr("Everything this song needs"),
+        );
         let mut changed = settings::settings_row(ui, engine, place);
         if self.studio {
             changed |= notes_for_the_operator(ui, engine, place);

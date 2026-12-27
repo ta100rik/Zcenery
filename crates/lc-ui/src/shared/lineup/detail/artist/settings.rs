@@ -18,7 +18,7 @@ pub(super) fn settings_row(ui: &mut Ui, engine: &mut Engine, artist_index: usize
 
 fn name_field(ui: &mut Ui, artist: &mut Artist) -> bool {
     ui.add(
-        egui::TextEdit::singleline(&mut artist.name)
+        theme::text_field(&mut artist.name)
             .desired_width(170.0)
             .char_limit(30),
     )
@@ -30,8 +30,8 @@ fn start_time_field(ui: &mut Ui, artist: &mut Artist) -> bool {
     ui.label(dim(tr("starts")));
     let changed = ui
         .add(
-            egui::TextEdit::singleline(&mut artist.slot)
-                .desired_width(54.0)
+            theme::text_field(&mut artist.slot)
+                .desired_width(64.0)
                 .hint_text(tr("21:30")),
         )
         .changed();

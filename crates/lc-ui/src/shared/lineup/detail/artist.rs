@@ -19,10 +19,12 @@ impl App {
         let Some(artist) = engine.show.lineup.artists.get(artist_index) else {
             return false;
         };
-        ui.label(head(&format!(
-            "{}: their own fixtures and songs",
-            artist.name
-        )));
+        title(
+            ui,
+            Some((Icon::Artist, BRAND)),
+            &artist.name,
+            tr("Their own fixtures and songs"),
+        );
         let mut changed = settings::settings_row(ui, engine, artist_index);
         let taps = self.artist_buttons(ui, engine, artist_index);
         changed |= taps.taken_off;

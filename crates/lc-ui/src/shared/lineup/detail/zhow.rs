@@ -4,9 +4,12 @@ use super::*;
 
 impl App {
     pub(crate) fn zhow_detail(&mut self, ui: &mut Ui, engine: &mut Engine) -> bool {
-        ui.label(head(tr(
-            "The event: the stage of Scenery, the artists below, and the transitions to copy from",
-        )));
+        title(
+            ui,
+            None,
+            tr("The event"),
+            tr("The stage of Scenery, the artists below, and the transitions to copy from"),
+        );
         let mut changed = false;
         let mut add_artist = false;
         ui.horizontal_wrapped(|ui| {
@@ -42,7 +45,7 @@ fn event_name_field(ui: &mut Ui, engine: &mut Engine) -> bool {
         lineup.name.clone_from(&engine.show.name);
     }
     ui.add(
-        egui::TextEdit::singleline(&mut lineup.name)
+        theme::text_field(&mut lineup.name)
             .desired_width(180.0)
             .char_limit(40),
     )
@@ -122,7 +125,7 @@ fn transition_line(ui: &mut Ui, engine: &mut Engine, id: u32) -> bool {
     if let Some(interlude) = engine.interlude_mut(InterludeAt::Lib(id)) {
         changed |= ui
             .add(
-                egui::TextEdit::singleline(&mut interlude.name)
+                theme::text_field(&mut interlude.name)
                     .desired_width(170.0)
                     .char_limit(30),
             )

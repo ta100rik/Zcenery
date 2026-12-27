@@ -4,7 +4,8 @@ use std::collections::HashSet;
 
 use lc_engine::{Engine, LineupPlay, Phase, Plan, tr};
 use lc_model::{Artist, Interlude, Song, Trigger};
-use lc_widgets::theme::{self, BRAND, CUE, FX, GRP};
+use lc_widgets::icons;
+use lc_widgets::theme::{self, BRAND, FX, GRP};
 
 use super::*;
 use crate::App;
@@ -123,9 +124,10 @@ impl Rows<'_> {
         let mut bars = vec![Bar {
             t0: plan.t0,
             t1: plan.t1,
-            fill: BRAND,
+            fill: BRAND.gamma_multiply(0.85),
             // Hours into the night, like the axis (D119).
             text: hours_in(plan.t0 - self.night_start),
+            more: format!(" · {}", mss(plan.t1 - plan.t0)),
             drag: Some(Drag::Artist(artist_index)),
             now: self.playing.is_some_and(|play| play.artist == artist_index),
         }];
@@ -152,8 +154,9 @@ impl Rows<'_> {
             bars: vec![Bar {
                 t0: times.start,
                 t1: times.end,
-                fill: GRP,
+                fill: GRP.gamma_multiply(0.85),
                 text: format!("{} BPM{live}", song.bpm),
+                more: format!(" · {}", mss(times.end - times.start)),
                 drag: None,
                 now: self
                     .playing_in(place)
@@ -174,6 +177,7 @@ impl Rows<'_> {
         let playing_scene = self.playing_in(place).and_then(|play| play.scene);
         for (scene_index, (start, end)) in Engine::cue_times(song).into_iter().enumerate() {
             let scene = &song.scenes[scene_index];
+            let summary = self.engine.scene_summary(place.artist, scene);
             let movable = matches!(scene.trig, Trigger::Time | Trigger::Bar);
             self.rows.push(Row {
                 lvl: 3,
@@ -181,20 +185,21 @@ impl Rows<'_> {
                 label: scene.name.clone(),
                 // Icons say what is in it, so no file word (D123).
                 warn: false,
-                sum: Some(self.engine.scene_summary(place.artist, scene)),
                 sel: place.picked(Lv::Scene, scene_index),
                 bars: vec![Bar {
                     t0: song_start + start,
                     t1: song_start + end,
-                    fill: if movable { CUE } else { theme::DIM },
+                    fill: scene_colour(&summary),
                     text: match scene.trig {
                         Trigger::Bar => format!("bar {}", scene.at),
                         Trigger::Time => mss(scene.at),
                         trigger => trigger.name().into(),
                     },
+                    more: String::new(),
                     drag: movable.then_some(Drag::Scene(place.artist, place.song, scene_index)),
                     now: playing_scene == Some(scene_index),
                 }],
+                sum: Some(summary),
             });
         }
     }
@@ -222,6 +227,16 @@ impl Rows<'_> {
     }
 }
 
+/// A scene's bar has the colour the scene uses most; grey when it sets none.
+fn scene_colour(summary: &lc_engine::SceneSummary) -> Color32 {
+    summary
+        .colours
+        .first()
+        .map_or(theme::DIM, |&(hue, saturation)| {
+            icons::beam(hue, saturation)
+        })
+}
+
 /// The artist brings fixtures that are not on the stage yet.
 fn has_unplaced_fixtures(artist: &Artist) -> bool {
     artist.fixtures.iter().any(|own| own.id.is_none())
@@ -235,6 +250,7 @@ impl Bar {
             t1,
             fill,
             text: String::new(),
+            more: String::new(),
             drag: None,
             now: false,
         }

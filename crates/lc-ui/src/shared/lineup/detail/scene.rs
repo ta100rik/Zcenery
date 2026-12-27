@@ -13,10 +13,12 @@ impl App {
         let Some(sc) = engine.scene(artist_index, song_index, scene_index).cloned() else {
             return false;
         };
-        ui.label(head(&format!(
-            "{}: stored per group, so it works on any venue",
-            sc.name
-        )));
+        title(
+            ui,
+            Some((Icon::Scene, CUE)),
+            &sc.name,
+            tr("Stored per group, so it works on any venue"),
+        );
         let ch = ui
             .horizontal_wrapped(|ui| self.scene_row(ui, engine, scene_index))
             .inner;

@@ -1,57 +1,43 @@
-//! The line-up chart: the Gantt chart that draws the rows and drags their bars.
+//! The line-up chart: the Gantt chart its rows of names, and what a tap on them does.
 
 use lc_engine::tr;
 
 use eframe::egui::{self, Color32, Rect, Sense, Stroke, Ui, Vec2};
-use lc_engine::{Engine, Phase};
-use std::ops::RangeInclusive;
+use lc_engine::Engine;
 
 use crate::App;
 use lc_widgets::icons::{self, Icon};
-use lc_widgets::theme::{self, AMBER, BRAND, CUE, GRP, INK, LINE, PROG};
+use lc_widgets::theme::{self, AMBER, BRAND, CUE, GRP, INK, KEYHI, LINE, PANEL2, PROG};
 
+use super::timeline::keep_in_view;
 use super::*;
+
+/// How much of a row opens or closes it, and how much of its end is the +.
+const ARROW_WIDTH: f32 = 24.0;
+const PLUS_WIDTH: f32 = 36.0;
+/// Rows are a bit lower for the mouse of Studio than for fingers on the console.
+const STUDIO_ROW: f32 = 30.0;
+const TOUCH_ROW: f32 = 34.0;
 
 impl App {
     pub(super) fn gantt(&mut self, ui: &mut Ui, engine: &mut Engine, rows: &[Row]) {
         let plan = engine.plan();
         let (start, end) = span(&plan);
-        let axis = TimeAxis {
-            start,
-            end,
-            zoom: self.lineup.zoom,
-        };
+        let pointer = ui.input(|input| input.pointer.hover_pos());
         let mut chart = Chart {
+            row_height: if self.studio { STUDIO_ROW } else { TOUCH_ROW },
             app: self,
             engine,
-            axis,
+            night_start: start,
+            night: end - start,
+            pointer: pointer.filter(|pointer| ui.clip_rect().contains(*pointer)),
             taps: ChartTaps::default(),
         };
         ui.horizontal_top(|ui| {
             ui.spacing_mut().item_spacing = Vec2::ZERO;
             // Names, always in view.
-            ui.vertical(|ui| {
-                ui.spacing_mut().item_spacing = Vec2::ZERO;
-                names_heading(ui);
-                for row in rows {
-                    chart.name_row(ui, row);
-                }
-            });
-            // Bars, along the time line.
-            egui::ScrollArea::horizontal()
-                .id_salt("gtime")
-                .show(ui, |ui| {
-                    ui.vertical(|ui| {
-                        ui.spacing_mut().item_spacing = Vec2::ZERO;
-                        let heading = chart.time_heading(ui);
-                        let mut bottom = heading.bottom();
-                        for (row_index, row) in rows.iter().enumerate() {
-                            bottom = chart.bar_row(ui, row_index, row);
-                        }
-                        let height = heading.top()..=bottom;
-                        chart.song_playhead(ui, &plan, height);
-                    });
-                });
+            ui.vertical(|ui| chart.names(ui, rows));
+            chart.time_line(ui, rows, &plan);
         });
         let Chart {
             app, engine, taps, ..
@@ -80,69 +66,26 @@ impl App {
 
 /// What the taps on the chart ask for; done after the chart is drawn.
 #[derive(Default)]
-struct ChartTaps {
+pub(super) struct ChartTaps {
     /// Open or close this row.
     toggle: Option<String>,
-    select: Option<FSel>,
+    pub select: Option<FSel>,
     action: Option<Act>,
     /// A block was double-clicked in Studio: rename it.
     rename: Option<FSel>,
 }
 
-/// Where a time is on the chart: the night from `start` to `end`, in seconds.
-#[derive(Clone, Copy)]
-struct TimeAxis {
-    start: f64,
-    end: f64,
-    /// Points on screen per minute.
-    zoom: f32,
-}
-
-impl TimeAxis {
-    /// The distance of a time from the left edge of the chart.
-    fn x(self, time: f64) -> f32 {
-        ((time - self.start) as f32).mul_add(self.points_per_second(), 10.0)
-    }
-
-    fn width(self) -> f32 {
-        ((self.end - self.start) as f32).mul_add(self.points_per_second(), 40.0)
-    }
-
-    fn points_per_second(self) -> f32 {
-        self.zoom / 60.0
-    }
-
-    /// The seconds between two labels of the heading: fewer labels when zoomed out.
-    fn label_step(self) -> f64 {
-        if self.zoom >= 40.0 {
-            120.0
-        } else if self.zoom >= 16.0 {
-            300.0
-        } else if self.zoom >= 8.0 {
-            900.0
-        } else {
-            1800.0
-        }
-    }
-}
-
 /// The Gantt chart while it is drawn: one row of names and one row of bars per line.
-struct Chart<'a> {
-    app: &'a mut App,
-    engine: &'a mut Engine,
-    axis: TimeAxis,
-    taps: ChartTaps,
-}
-
-fn names_heading(ui: &mut Ui) {
-    let (rect, _) = ui.allocate_exact_size(Vec2::new(NAME_W, ROW_H), Sense::hover());
-    ui.painter().text(
-        rect.left_center() + Vec2::new(8.0, 0.0),
-        egui::Align2::LEFT_CENTER,
-        tr("Event"),
-        theme::head(14.0),
-        INK,
-    );
+pub(super) struct Chart<'a> {
+    pub app: &'a mut App,
+    pub engine: &'a mut Engine,
+    /// When the night starts (seconds after midnight), and how long it is.
+    pub night_start: f64,
+    pub night: f64,
+    pub row_height: f32,
+    /// Where the mouse is, when it is over the chart.
+    pointer: Option<egui::Pos2>,
+    pub taps: ChartTaps,
 }
 
 /// The + on the right of the event, an artist and a song: add an artist, a song, or
@@ -156,23 +99,69 @@ fn plus_of(row: &Row) -> Option<(Act, &'static str)> {
     }
 }
 
+fn paint_names_heading(ui: &Ui, heading: Rect) {
+    ui.interact(heading, ui.scope_id().with("names"), Sense::click());
+    let painter = ui.painter();
+    painter.rect_filled(heading, 0.0, theme::PANEL);
+    painter.text(
+        heading.left_center() + Vec2::new(8.0, 0.0),
+        egui::Align2::LEFT_CENTER,
+        tr("Line-up"),
+        theme::head(13.0),
+        theme::DIM,
+    );
+    painter.hline(heading.x_range(), heading.bottom(), Stroke::new(1.0, LINE));
+}
+
 /// How far a row's name is indented, by its level.
 fn indent(row: &Row) -> f32 {
     6.0 + f32::from(row.lvl) * 14.0
 }
 
 impl Chart<'_> {
+    /// The names column, under a heading that stays in view.
+    fn names(&mut self, ui: &mut Ui, rows: &[Row]) {
+        ui.spacing_mut().item_spacing = Vec2::ZERO;
+        let size = Vec2::new(NAME_W, self.row_height);
+        let (heading, _) = ui.allocate_exact_size(size, Sense::hover());
+        for row in rows {
+            self.name_row(ui, row);
+        }
+        paint_names_heading(ui, keep_in_view(ui, heading));
+    }
+
+    /// Amber for what plays now, a tint for the picked row, lighter under the pointer,
+    /// and artists a bit lighter than their songs.
+    pub(super) fn row_colour(&self, row: &Row, rect: Rect) -> Color32 {
+        let under_pointer = self
+            .pointer
+            .is_some_and(|pointer| rect.y_range().contains(pointer.y));
+        if row.now() {
+            AMBER.gamma_multiply(0.18)
+        } else if row.sel == self.app.lineup.sel {
+            BRAND.gamma_multiply(0.18)
+        } else if under_pointer {
+            KEYHI
+        } else if row.sel.level == Lv::Artist {
+            PANEL2
+        } else {
+            Color32::TRANSPARENT
+        }
+    }
+
     /// One row of the names column: what it is, its name, and what a tap on it does.
     fn name_row(&mut self, ui: &mut Ui, row: &Row) {
-        let (rect, resp) = ui.allocate_exact_size(Vec2::new(NAME_W, ROW_H), Sense::click());
+        let (rect, resp) =
+            ui.allocate_exact_size(Vec2::new(NAME_W, self.row_height), Sense::click());
         self.follow_the_playing_scene(ui, row, rect);
+        self.follow_the_picked_row(ui, row, rect);
         self.paint_name_background(ui, row, rect);
         let text_left = self.paint_name_icons(ui, row, rect);
         let name = ui.painter().with_clip_rect(rect).text(
             rect.left_center() + Vec2::new(text_left, 0.0),
             egui::Align2::LEFT_CENTER,
             &row.label,
-            egui::FontId::proportional(if row.lvl < 2 { 15.0 } else { 13.0 }),
+            egui::FontId::proportional(if row.lvl < 2 { 15.0 } else { 14.0 }),
             if row.now() { AMBER } else { INK },
         );
         paint_after_name(ui, row, rect, name);
@@ -180,7 +169,7 @@ impl Chart<'_> {
         if plus.is_some() {
             icons::paint(
                 ui,
-                egui::pos2(rect.right() - 14.0, rect.center().y),
+                egui::pos2(rect.right() - 18.0, rect.center().y),
                 6.0,
                 Icon::Add,
                 if resp.hovered() { BRAND } else { theme::DIM },
@@ -211,20 +200,29 @@ impl Chart<'_> {
         }
     }
 
-    /// Amber with a stripe for what plays now, a tint for the selected row, a line below.
-    fn paint_name_background(&self, ui: &Ui, row: &Row, rect: Rect) {
-        let painter = ui.painter().with_clip_rect(rect);
-        if row.now() {
-            painter.rect_filled(rect, 0.0, AMBER.gamma_multiply(0.22));
-            painter.rect_filled(
-                Rect::from_min_size(rect.min, Vec2::new(4.0, rect.height())),
-                0.0,
-                AMBER,
-            );
-        } else if row.sel == self.app.lineup.sel {
-            painter.rect_filled(rect, 0.0, BRAND.gamma_multiply(0.18));
+    /// A row picked elsewhere (the project tree, Find) scrolls into view, once.
+    fn follow_the_picked_row(&self, ui: &Ui, row: &Row, rect: Rect) {
+        let picked = self.app.lineup.sel;
+        if row.sel == picked
+            && theme::follow(
+                ui,
+                "lineup-picked",
+                (picked.level as u8, picked.artist, picked.song, picked.scene),
+                ui.clip_rect().contains(rect.center()),
+            )
+        {
+            ui.scroll_to_rect(rect, Some(egui::Align::Center));
         }
-        painter.hline(rect.x_range(), rect.bottom(), Stroke::new(1.0, LINE));
+    }
+
+    /// The row's colour, with an amber stripe for what plays now.
+    fn paint_name_background(&self, ui: &Ui, row: &Row, rect: Rect) {
+        let painter = ui.painter();
+        painter.rect_filled(rect, 0.0, self.row_colour(row, rect));
+        if row.now() {
+            let stripe = Rect::from_min_size(rect.min, Vec2::new(4.0, rect.height()));
+            painter.rect_filled(stripe, 0.0, AMBER);
+        }
     }
 
     /// The open/closed arrow (or Go for the playing scene) and the icon of what the row
@@ -266,7 +264,7 @@ impl Chart<'_> {
 
     /// A double tap renames the block in Studio (Zyad, 24 Dec; the play button plays),
     /// and on the console plays a song.
-    fn double_tapped(&mut self, row: &Row) {
+    pub(super) fn double_tapped(&mut self, row: &Row) {
         if self.app.studio {
             self.taps.select = Some(row.sel);
             self.taps.rename = Some(row.sel);
@@ -290,128 +288,14 @@ impl Chart<'_> {
             let at = resp
                 .interact_pointer_pos()
                 .map_or(0.0, |pos| pos.x - rect.left());
-            if let Some((action, _)) = plus.filter(|_| at > NAME_W - 28.0) {
+            if let Some((action, _)) = plus.filter(|_| at > NAME_W - PLUS_WIDTH) {
                 self.taps.select = Some(row.sel);
                 self.taps.action = Some(action);
-            } else if row.key.is_some() && at < indent(row) + 16.0 {
+            } else if row.key.is_some() && at < indent(row) + ARROW_WIDTH {
                 self.taps.toggle.clone_from(&row.key);
             } else {
                 self.taps.select = Some(row.sel);
             }
-        }
-    }
-
-    /// The times above the bars: hours into the night, from 0 h (D119), not the clock.
-    fn time_heading(&self, ui: &mut Ui) -> Rect {
-        let axis = self.axis;
-        let (rect, _) = ui.allocate_exact_size(Vec2::new(axis.width(), ROW_H), Sense::hover());
-        let painter = ui.painter().with_clip_rect(rect);
-        let mut time = axis.start;
-        while time <= axis.end {
-            painter.text(
-                egui::pos2(rect.left() + axis.x(time), rect.center().y),
-                egui::Align2::LEFT_CENTER,
-                hours_in(time - axis.start),
-                egui::FontId::monospace(11.0),
-                theme::DIM,
-            );
-            time += axis.label_step();
-        }
-        rect
-    }
-
-    /// One row of bars; gives its bottom edge.
-    fn bar_row(&mut self, ui: &mut Ui, row_index: usize, row: &Row) -> f32 {
-        let (row_rect, _) =
-            ui.allocate_exact_size(Vec2::new(self.axis.width(), ROW_H), Sense::hover());
-        let painter = ui.painter().with_clip_rect(row_rect);
-        if row.now() {
-            painter.rect_filled(row_rect, 0.0, AMBER.gamma_multiply(0.12));
-        } else if row.sel == self.app.lineup.sel {
-            painter.rect_filled(row_rect, 0.0, BRAND.gamma_multiply(0.10));
-        }
-        painter.hline(
-            row_rect.x_range(),
-            row_rect.bottom(),
-            Stroke::new(1.0, LINE),
-        );
-        for (bar_index, bar) in row.bars.iter().enumerate() {
-            let id = ui.scope_id().with(("gb", row_index, bar_index));
-            self.bar(ui, row, bar, (row_rect, id));
-        }
-        row_rect.bottom()
-    }
-
-    /// One bar: drawn where its times are (moved along while it is dragged), tapped to
-    /// select its row, dragged to move it.
-    fn bar(&mut self, ui: &Ui, row: &Row, bar: &Bar, (row_rect, id): (Rect, egui::Id)) {
-        let axis = self.axis;
-        let dragged_by = match (bar.drag, self.app.lineup.drag) {
-            (Some(drag), Some((dragging, offset))) if drag == dragging => offset,
-            _ => 0.0,
-        };
-        let bar_rect = Rect::from_min_max(
-            egui::pos2(
-                row_rect.left() + axis.x(bar.t0) + dragged_by,
-                row_rect.top() + 5.0,
-            ),
-            egui::pos2(
-                row_rect.left() + axis.x(bar.t1).max(axis.x(bar.t0) + 4.0) + dragged_by,
-                row_rect.bottom() - 5.0,
-            ),
-        );
-        let sense = if bar.drag.is_some() {
-            Sense::click_and_drag()
-        } else {
-            Sense::click()
-        };
-        let resp = ui.interact(bar_rect, id, sense);
-        paint_bar(&ui.painter().with_clip_rect(row_rect), row, bar, bar_rect);
-        if resp.double_clicked() {
-            self.double_tapped(row);
-        } else if resp.clicked() {
-            self.taps.select = Some(row.sel);
-        }
-        if let Some(drag) = bar.drag {
-            self.drag_bar(drag, resp);
-        }
-    }
-
-    /// Dragging a bar moves it along; letting go puts it at its new time.
-    fn drag_bar(&mut self, drag: Drag, resp: egui::Response) {
-        let resp = resp.on_hover_text(match drag {
-            Drag::Artist(_) => tr("Drag to move the start time (5 minutes)"),
-            Drag::Scene(..) => tr("Drag to move it in the song"),
-        });
-        let lineup = &mut self.app.lineup;
-        if resp.dragged() {
-            let offset = lineup
-                .drag
-                .filter(|dragging| dragging.0 == drag)
-                .map_or(0.0, |dragging| dragging.1);
-            lineup.drag = Some((drag, offset + resp.drag_delta().x));
-        }
-        if resp.drag_stopped() {
-            let offset = lineup.drag.take().map_or(0.0, |dragging| dragging.1);
-            let seconds = f64::from(offset / self.axis.points_per_second());
-            drop_bar(self.engine, drag, seconds);
-        }
-    }
-
-    /// A line where the playing song is now.
-    fn song_playhead(&self, ui: &Ui, plan: &[lc_engine::Plan], height: RangeInclusive<f32>) {
-        if let Some(play) = self
-            .engine
-            .lineup
-            .play
-            .as_ref()
-            .filter(|play| matches!(play.phase, Phase::Song))
-            && let Some(timing) = plan
-                .get(play.artist)
-                .and_then(|artist_plan| artist_plan.songs.get(play.song))
-        {
-            let x = ui.min_rect().left() + self.axis.x(timing.0 + play.sec);
-            ui.painter().vline(x, height, Stroke::new(2.0, AMBER));
         }
     }
 }
@@ -421,7 +305,7 @@ impl Chart<'_> {
 fn paint_after_name(ui: &Ui, row: &Row, rect: Rect, name: Rect) {
     if let Some(summary) = &row.sum {
         let left = name.right() + 6.0;
-        let right = rect.right() - 4.0;
+        let right = rect.right() - 8.0;
         if right - left > 15.0 {
             icons::scene_summary_in(
                 ui,
@@ -442,30 +326,6 @@ fn paint_after_name(ui: &Ui, row: &Row, rect: Rect, name: Rect) {
             "!",
             theme::head(15.0),
             PROG,
-        );
-    }
-}
-
-/// The bar itself: its colour, an amber edge when it plays now, and its text when it fits.
-fn paint_bar(painter: &egui::Painter, row: &Row, bar: &Bar, bar_rect: Rect) {
-    let fill = if row.lvl == 0 {
-        bar.fill
-    } else {
-        bar.fill.gamma_multiply(0.8)
-    };
-    let edge = if bar.now {
-        Stroke::new(2.0, AMBER)
-    } else {
-        Stroke::new(0.0, Color32::TRANSPARENT)
-    };
-    painter.rect(bar_rect, 4.0, fill, edge, egui::StrokeKind::Inside);
-    if !bar.text.is_empty() && bar_rect.width() > 24.0 {
-        painter.with_clip_rect(bar_rect).text(
-            bar_rect.left_center() + Vec2::new(5.0, 0.0),
-            egui::Align2::LEFT_CENTER,
-            &bar.text,
-            egui::FontId::proportional(11.0),
-            theme::BG,
         );
     }
 }

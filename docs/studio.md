@@ -18,6 +18,10 @@ Zcenery Live: from the console's USB stick, or on the same computer with **Play 
 - **Line-up and tools** in a wide strip under the stage (the calm layout, on by default):
   what screen 2 shows on the console. The selection bar (dimmer, pan, tilt…) shows only once
   fixtures are picked or a scene is edited, and the Cmd line only while a command is typed.
+  In the line-up, the chart is on the left and the picked block beside it. A scene's bar has
+  the scene's colour; |↔| makes the picked block fill the time line, Ctrl and the wheel zoom
+  around the pointer, and a dragged bar says where it lands. An artist or song clicked in the
+  project tree scrolls into view.
   View › "Calm" off puts the tools on the right again, with the Line-up tab and Problems back.
 - **Problems** as a badge in the status bar ("✓ No problems" or the count); a click opens the
   list: DMX channels that overlap, a fixture past channel 512, a line-up

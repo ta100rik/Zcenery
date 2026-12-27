@@ -80,7 +80,8 @@ pub fn scene_summary_in(
 }
 
 /// The colour of a beam at full: `hue`, `sat` as on the console.
-fn beam(hue: f64, sat: f64) -> Color32 {
+#[must_use]
+pub fn beam(hue: f64, sat: f64) -> Color32 {
     crate::theme::light(
         &lc_model::FixtureLook {
             dim: 100.0,

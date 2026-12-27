@@ -14,11 +14,15 @@ use lc_model::lineup::clock_text;
 use crate::App;
 use lc_widgets::theme::{self};
 
+mod axis;
 mod bars;
-use bars::drop_bar;
 mod chart;
 mod detail;
+mod drag;
 mod rows;
+mod status;
+mod timeline;
+use drag::Drag;
 
 /// The level of a building block in the chart.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -39,6 +43,8 @@ pub(crate) enum Act {
     Stop,
     Release,
     Zoom(bool),
+    /// The picked block fills the time line.
+    Fit,
     Store,
     Artist,
     Song(usize),
@@ -71,8 +77,10 @@ pub(crate) struct LineupUi {
     pub sel: FSel,
     /// Rows that are open ("f", "a0", "a0s1").
     pub open: HashSet<String>,
-    /// Pixels per minute.
-    pub zoom: f32,
+    /// The part of the night on the chart.
+    view: axis::TimeView,
+    /// The block last scrolled to, so a new pick comes into view once.
+    revealed: FSel,
     /// A bar being dragged and how far.
     drag: Option<(Drag, f32)>,
     /// The file list is open; with `upd`, a .zinger replaces the artist of its name.
@@ -90,7 +98,8 @@ impl Default for LineupUi {
         Self {
             sel: FSel::default(),
             open: ["f", "a0", "a0s0"].map(String::from).into(),
-            zoom: 24.0,
+            view: axis::TimeView::default(),
+            revealed: FSel::default(),
             drag: None,
             files: false,
             upd: false,
@@ -101,14 +110,11 @@ impl Default for LineupUi {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Drag {
-    Artist(usize),
-    Scene(usize, usize, usize),
-}
-
 const NAME_W: f32 = 250.0;
-const ROW_H: f32 = 28.0;
+/// How high a row with only text is; rows with buttons are higher.
+const TEXT_ROW: f32 = 22.0;
+/// From this width the picked block shows beside the chart instead of under it.
+const SIDE_BY_SIDE: f32 = 1100.0;
 
 /// Which song of which artist a row or a panel is about.
 #[derive(Clone, Copy)]
@@ -142,6 +148,8 @@ struct Bar {
     t1: f64,
     fill: Color32,
     text: String,
+    /// More text, for a bar with room for it.
+    more: String,
     drag: Option<Drag>,
     now: bool,
 }
@@ -222,19 +230,67 @@ impl App {
                 ] {
                     self.lineup.open.insert(key);
                 }
+                let place = SongPlace { artist, song };
+                self.reveal(engine, place.picked(Lv::Song, 0));
             }
             self.lineup.shown = playing;
         }
+        if self.lineup.revealed != sel {
+            self.lineup.revealed = sel;
+            self.reveal(engine, sel);
+        }
         self.lineup_bar(ui, engine);
         ui.add_space(4.0);
+        if ui.available_width() >= SIDE_BY_SIDE {
+            egui::Panel::right("lineup-detail")
+                .resizable(true)
+                .default_size(ui.available_width() * 0.42)
+                .frame(egui::Frame::new().inner_margin(egui::Margin::symmetric(12, 0)))
+                .show(ui, |ui| self.lineup_detail_scroll(ui, engine));
+            self.lineup_chart(ui, engine, ui.available_height());
+        } else {
+            let chart_height = (ui.available_height() * 0.55).max(180.0);
+            self.lineup_chart(ui, engine, chart_height);
+            ui.separator();
+            self.lineup_detail_scroll(ui, engine);
+        }
+    }
+
+    /// Scrolls the time line to a block that is out of view.
+    fn reveal(&mut self, engine: &Engine, block: FSel) {
+        if let Some(times) = times_of(engine, block) {
+            self.lineup.view.reveal(times);
+        }
+    }
+
+    fn lineup_chart(&mut self, ui: &mut Ui, engine: &mut Engine, height: f32) {
         let rows = self.lineup_rows(engine);
         egui::ScrollArea::vertical()
             .id_salt("gantt")
-            .max_height((ui.available_height() * 0.5).max(180.0))
-            .show(ui, |ui| self.gantt(ui, engine, &rows));
-        ui.separator();
+            .max_height(height)
+            .show(ui, |ui| {
+                self.gantt(ui, engine, &rows);
+                if engine.show.lineup.artists.is_empty() {
+                    self.first_artist_hint(ui, engine);
+                }
+            });
+    }
+
+    /// An empty line-up says how to start.
+    fn first_artist_hint(&mut self, ui: &mut Ui, engine: &mut Engine) {
+        ui.add_space(12.0);
+        ui.horizontal(|ui| {
+            ui.label(theme::dim(tr("No artists yet. Who plays first?")));
+            if theme::btn(ui, tr("Add an artist"), true, theme::BRAND).clicked() {
+                self.act(engine, Act::Artist);
+            }
+        });
+    }
+
+    fn lineup_detail_scroll(&mut self, ui: &mut Ui, engine: &mut Engine) {
         egui::ScrollArea::vertical()
             .id_salt("gdet")
+            .auto_shrink([false, true])
             .show(ui, |ui| self.lineup_detail(ui, engine));
     }
 
@@ -255,13 +311,15 @@ impl App {
             Act::Next => engine.next_song(sl.artist, sl.song),
             Act::Stop => engine.lineup_stop(),
             Act::Release => engine.lineup_release(),
-            Act::Zoom(i) => {
-                let z = self.lineup.zoom;
-                self.lineup.zoom = if i {
-                    (z * 1.5).min(90.0)
-                } else {
-                    (z / 1.5).max(2.0)
-                };
+            Act::Zoom(closer) => {
+                let factor = if closer { 1.5 } else { 1.0 / 1.5 };
+                let picked = times_of(engine, sl);
+                self.lineup.view.zoom_around(factor, picked);
+            }
+            Act::Fit => {
+                if let Some(times) = times_of(engine, sl) {
+                    self.lineup.view.fit(times);
+                }
             }
             Act::Store => {
                 if matches!(sl.level, Lv::Zhow | Lv::Artist) {
@@ -338,4 +396,26 @@ fn span(plan: &[lc_engine::Plan]) -> (f64, f64) {
         .map(|entry| entry.t1)
         .fold(t0 + 3600.0, f64::max);
     (t0, t1)
+}
+
+/// When a block starts and ends, in seconds from the start of the night.
+fn times_of(engine: &Engine, block: FSel) -> Option<(f64, f64)> {
+    let plan = engine.plan();
+    let (night_start, night_end) = span(&plan);
+    let artist = plan.get(block.artist);
+    let song = || artist?.songs.get(block.song).copied();
+    let (start, end) = match block.level {
+        Lv::Zhow => (night_start, night_end),
+        Lv::Artist => artist.map(|artist| (artist.t0, artist.t1))?,
+        Lv::Song => song().map(|(start, end, _)| (start, end))?,
+        Lv::Interlude => song().map(|(_, end, interlude)| (end, end + interlude))?,
+        Lv::Scene => {
+            let song_start = song()?.0;
+            let artist = engine.show.lineup.artists.get(block.artist)?;
+            let scenes = Engine::cue_times(artist.songs.get(block.song)?);
+            let (start, end) = *scenes.get(block.scene)?;
+            (song_start + start, song_start + end)
+        }
+    };
+    Some((start - night_start, end - night_start))
 }
