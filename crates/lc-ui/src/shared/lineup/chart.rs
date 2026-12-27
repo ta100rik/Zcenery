@@ -89,12 +89,12 @@ pub(super) struct Chart<'a> {
 }
 
 /// The + on the right of the event, an artist and a song: add an artist, a song, or
-/// store the programmer as a scene in that song.
+/// a scene.
 fn plus_of(row: &Row) -> Option<(Act, &'static str)> {
     match row.sel.level {
         Lv::Zhow => Some((Act::Artist, tr("Add an artist"))),
         Lv::Artist => Some((Act::Song(row.sel.artist), tr("Add a song"))),
-        Lv::Song => Some((Act::Store, tr("Store the programmer as a scene here"))),
+        Lv::Song => Some((Act::Store, tr("Add a scene"))),
         _ => None,
     }
 }

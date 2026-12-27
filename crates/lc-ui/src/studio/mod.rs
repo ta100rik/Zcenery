@@ -255,13 +255,13 @@ impl App {
                         if theme::btn(ui, tr("Set up Zcenery Live…"), true, BRAND).clicked() {
                             self.open_stick_maker();
                         }
-                        if theme::btn(ui, tr("Play live"), true, PROG)
+                        if icons::tab(ui, Icon::Go, tr("Play live"), true, PROG)
                             .on_hover_text(tr("Plays this show on this computer, in Zcenery Live"))
                             .clicked()
                         {
                             self.play_live(engine);
                         }
-                        if icons::button(ui, Icon::Rotate, tr("Undo"), false, DIM)
+                        if icons::button(ui, Icon::Undo, tr("Undo"), false, DIM)
                             .on_hover_text(tr("Undo (Ctrl+Z)"))
                             .clicked()
                         {

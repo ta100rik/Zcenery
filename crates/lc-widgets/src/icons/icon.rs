@@ -77,6 +77,19 @@ pub enum Icon {
     OneHanded,
     /// The keys smaller or bigger.
     KeySize,
+    /// The parts of a scene: which lights, and their colour and position (effects: `Wave`).
+    Lights,
+    Colour,
+    Position,
+    /// The parts of a show: the room, its trusses, the 3D stage, DMX, outputs and power.
+    Room,
+    Truss,
+    Stage,
+    Dmx,
+    Outputs,
+    Power,
+    /// Done.
+    Check,
 }
 
 impl Icon {
@@ -129,6 +142,16 @@ impl Icon {
             Self::Sweep => svg!("spc-sweep"),
             Self::Chase => svg!("spc-chase"),
             Self::Burst => svg!("spc-burst"),
+            Self::Lights => svg!("step-lights"),
+            Self::Colour => svg!("attr-hue"),
+            Self::Position => svg!("attr-pan"),
+            Self::Room => svg!("step-room"),
+            Self::Truss => svg!("step-truss"),
+            Self::Stage => svg!("step-stage"),
+            Self::Dmx => svg!("set-dmx"),
+            Self::Outputs => svg!("set-net"),
+            Self::Power => svg!("step-power"),
+            Self::Check => svg!("step-check"),
             Self::Prev
             | Self::Next
             | Self::FixPrev

@@ -22,6 +22,9 @@ Zcenery Live: from the console's USB stick, or on the same computer with **Play 
   the scene's colour; |↔| makes the picked block fill the time line, Ctrl and the wheel zoom
   around the pointer, and a dragged bar says where it lands. An artist or song clicked in the
   project tree scrolls into view.
+  **New scene** (or + on a song) opens the scene editor: lights on the left, their colour,
+  position or effect on the right, then Save scene. A light that gets a colour goes on at
+  full, unless its brightness is set.
   View › "Calm" off puts the tools on the right again, with the Line-up tab and Problems back.
 - **Problems** as a badge in the status bar ("✓ No problems" or the count); a click opens the
   list: DMX channels that overlap, a fixture past channel 512, a line-up
@@ -234,7 +237,7 @@ searches by maker and model. Studio only; the console stays offline.
 
 ## Effect shapes on a group (D224)
 
-Scene editing, page 4 Effects, has "Shape on a group": pick a group from the list, a shape
+The **Effects** page of the scene editor has "Shape on a group": pick a group from the list, a shape
 (chase, sine wave, fan, random), what it moves (brightness, colour, movement), the speed in
 beats (it follows the tempo) and the size, then Add to scene. The 3D view runs it at once,
 and Save keeps it in the scene; "This scene" lists it with its own Stop. It is the same

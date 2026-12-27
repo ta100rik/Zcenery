@@ -21,5 +21,6 @@ pub use pictures::{attr, fixture, key, named, piece};
 pub use rig_map::{beam, scene_summary_in, stage_map};
 pub use shapes::paint;
 pub use widgets::{
-    button, delete_button, delete_item, dot, draw, labelled, picture, row_delete_button, show, tile,
+    button, delete_button, delete_item, dot, draw, labelled, picture, picture_tab,
+    row_delete_button, show, tab, tile,
 };

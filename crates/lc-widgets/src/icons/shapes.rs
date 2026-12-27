@@ -8,7 +8,13 @@ use eframe::egui::{self, Color32, Pos2, Rect, Shape, Stroke, Ui, Vec2};
 pub fn paint(ui: &Ui, centre: Pos2, size: f32, icon: Icon, col: Color32) {
     let rect = Rect::from_center_size(centre, Vec2::splat(size * 2.0));
     if let Some(src) = icon.source() {
-        draw(ui, rect, src, col);
+        // The colour wheel is the one icon that keeps its own colours.
+        let tint = if icon == Icon::Colour {
+            Color32::WHITE
+        } else {
+            col
+        };
+        draw(ui, rect, src, tint);
         return;
     }
     let painter = ui.painter();

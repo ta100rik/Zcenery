@@ -24,7 +24,7 @@ impl App {
             ui.horizontal_wrapped(|ui| self.scene_line(ui, engine, scene_index, &mut taps));
         }
         ui.horizontal(|ui| {
-            if new_scene_button(ui, scene_count) {
+            if icons::tab(ui, Icon::Add, tr("New scene"), scene_count == 0, CUE).clicked() {
                 taps.edit = Some(None);
             }
             taps.changed |= paste_scene_button(ui, engine, place);
@@ -41,7 +41,7 @@ impl App {
         taps.changed
     }
 
-    /// One scene: pencil, its settings, copy and take out.
+    /// One scene: its picture (a tap edits it), its settings, copy and take out.
     fn scene_line(
         &self,
         ui: &mut Ui,
@@ -50,8 +50,7 @@ impl App {
         taps: &mut SceneTaps,
     ) {
         let place = SongPlace::of(self.lineup.sel);
-        let edit = format!("Edit scene {}", scene_index + 1);
-        if icons::button(ui, Icon::Edit, &edit, false, BRAND).clicked() {
+        if scene_picture(ui, engine, place, scene_index, ROW_PICTURE).clicked() {
             taps.edit = Some(Some(scene_index));
         }
         taps.changed |= self.scene_row(ui, engine, scene_index);
@@ -77,7 +76,7 @@ impl App {
         let mut changed = ui
             .add(
                 theme::text_field(&mut scene.name)
-                    .desired_width(150.0)
+                    .desired_width(128.0)
                     .char_limit(40),
             )
             .changed();
@@ -96,7 +95,7 @@ impl App {
         changed
     }
 
-    /// Edit a scene (D113): to page 1 Groups, to build it with the four pages.
+    /// Edit a scene (D113): first its lights, then their look.
     pub(crate) fn edit_scene(
         &mut self,
         engine: &mut Engine,
@@ -106,6 +105,8 @@ impl App {
     ) {
         engine.scene_edit(artist_index, song_index, scene_index);
         self.btab = crate::BTab::Groups;
+        // The editor is on screen 2; a console with one screen goes there.
+        self.scr = 2;
     }
 
     /// Save or cancel the scene being edited, and back to the line-up with it picked.
@@ -133,12 +134,35 @@ impl App {
     }
 }
 
-fn new_scene_button(ui: &mut Ui, scene_count: usize) -> bool {
-    let hint = format!(
-        "New scene {}: build it with 1 Groups, 2 Colour, 3 Position, 4 Effects",
-        scene_count + 1
-    );
-    icons::button(ui, Icon::Add, &hint, false, BRAND).clicked()
+/// How big a scene's picture is in the list of a song.
+const ROW_PICTURE: egui::Vec2 = egui::vec2(56.0, 40.0);
+
+/// What the stage looks like in this scene, with a pencil: a tap edits the scene.
+pub(in crate::shared::lineup::detail) fn scene_picture(
+    ui: &mut Ui,
+    engine: &Engine,
+    place: SongPlace,
+    scene_index: usize,
+    size: egui::Vec2,
+) -> egui::Response {
+    let (rect, response) = ui.allocate_exact_size(size, egui::Sense::click());
+    if let Some(scene) = engine.scene(place.artist, place.song, scene_index) {
+        let rig = engine.scene_summary(place.artist, scene).rig;
+        icons::stage_map(ui, rect, &rig);
+    }
+    let edge = if response.hovered() {
+        BRAND
+    } else {
+        theme::LINE
+    };
+    let stroke = egui::Stroke::new(1.0, edge);
+    ui.painter()
+        .rect_stroke(rect, 5.0, stroke, egui::StrokeKind::Inside);
+    let pencil = rect.right_top() + egui::vec2(-10.0, 10.0);
+    icons::paint(ui, pencil, 6.0, Icon::Edit, BRAND);
+    response
+        .on_hover_cursor(egui::CursorIcon::PointingHand)
+        .on_hover_text(tr("Edit this scene"))
 }
 
 /// Shown only while a scene is copied; pastes it at the end of the song.
@@ -156,7 +180,7 @@ fn trigger_picker(ui: &mut Ui, scene: &mut Scene, scene_index: usize) -> bool {
     let before = scene.trig;
     egui::ComboBox::from_id_salt(("trig", scene_index))
         .selected_text(scene.trig.name())
-        .width(90.0)
+        .width(80.0)
         .show_ui(ui, |ui| {
             for trigger in Trigger::ALL {
                 ui.selectable_value(&mut scene.trig, trigger, trigger.name());
@@ -173,10 +197,7 @@ fn trigger_picker(ui: &mut Ui, scene: &mut Scene, scene_index: usize) -> bool {
 fn trigger_moment(ui: &mut Ui, scene: &mut Scene) -> bool {
     let moment = egui::DragValue::new(&mut scene.at);
     let (label, moment) = match scene.trig {
-        Trigger::Go => {
-            ui.label(dim(tr("waits for Go")));
-            return false;
-        }
+        Trigger::Go => return false,
         Trigger::Bar => (
             tr("bar"),
             moment.range(1.0..=999.0).speed(0.2).fixed_decimals(0),

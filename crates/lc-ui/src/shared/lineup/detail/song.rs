@@ -4,7 +4,7 @@ use lc_model::{Scene, Song};
 
 use super::*;
 
-mod scenes;
+pub(super) mod scenes;
 mod settings;
 mod smoke;
 
@@ -32,19 +32,18 @@ impl App {
             &song.name,
             tr("Everything this song needs"),
         );
+        let scene_count = song.scenes.len();
         let mut changed = settings::settings_row(ui, engine, place);
+        changed |= self.scene_list(ui, engine, scene_count);
+        if self.studio {
+            self.suggest_row(ui, engine, place);
+        }
+        ui.separator();
+        self.song_buttons(ui, engine, place);
         if self.studio {
             changed |= notes_for_the_operator(ui, engine, place);
             changed |= smoke::smoke_row(ui, engine, place);
-            self.suggest_row(ui, engine, place);
         }
-        self.song_buttons(ui, engine, place);
-        let Some(song) = place.song(engine) else {
-            // The song was deleted just now.
-            return true;
-        };
-        let scene_count = song.scenes.len();
-        changed |= self.scene_list(ui, engine, scene_count);
         changed
     }
 

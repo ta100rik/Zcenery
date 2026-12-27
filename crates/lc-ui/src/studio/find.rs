@@ -64,7 +64,7 @@ fn actions() -> Vec<Hit> {
         action(tr("My shared files…"), Jump::Library(LibTab::Mine)),
         action(tr("Find fixtures online…"), Jump::Dialog(Dialog::Online)),
     ];
-    for (view, text) in crate::shared::screen1::VIEWS {
+    for (view, text, _) in crate::shared::screen1::VIEWS {
         out.push(action(tr(text), Jump::View(view)));
     }
     for (layout, text, _) in super::menu::LAYOUTS {

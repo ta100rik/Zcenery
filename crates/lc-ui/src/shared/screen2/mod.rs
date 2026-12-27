@@ -16,14 +16,17 @@ use lc_widgets::theme::{
 
 mod add_fixture;
 mod build;
+mod lights;
 mod patch_card;
 mod piece_card;
+mod scene_editor;
 mod scenery;
 mod selection;
 mod wing;
 mod wing_strips;
 
-pub(crate) use build::{colours, groups};
+pub(crate) use build::colours;
+pub(crate) use lights::groups;
 use selection::*;
 use wing::*;
 use wing_strips::*;

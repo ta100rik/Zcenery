@@ -21,13 +21,13 @@ use now::{check_panel, cmd_line, now};
 
 /// The tabs of screen 1. A show is scenes in the line-up (D111); the
 /// Fixtures tab only in Scenery, where the rig is made.
-pub(crate) const VIEWS: [(View, &str); 6] = [
-    (View::Stage, tx("3D stage")),
-    (View::Lineup, tx("Line-up")),
-    (View::Fixtures, tx("Fixtures")),
-    (View::Outputs, tx("Outputs")),
-    (View::Plan, tx("Power & DMX")),
-    (View::Palettes, tx("Palettes")),
+pub(crate) const VIEWS: [(View, &str, Icon); 6] = [
+    (View::Stage, tx("3D stage"), Icon::Stage),
+    (View::Lineup, tx("Line-up"), Icon::Artist),
+    (View::Fixtures, tx("Fixtures"), Icon::Lights),
+    (View::Outputs, tx("Outputs"), Icon::Outputs),
+    (View::Plan, tx("Power & DMX"), Icon::Power),
+    (View::Palettes, tx("Palettes"), Icon::Colour),
 ];
 
 impl App {
@@ -89,11 +89,11 @@ impl App {
             .inner_margin(Margin::symmetric(10, 8));
         egui::Panel::top("tabs").frame(frame).show(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
-                for (view, name) in VIEWS {
+                for (view, name, icon) in VIEWS {
                     if self.view_is_hidden(view) {
                         continue;
                     }
-                    if btn(ui, tr(name), self.view == view, BRAND).clicked() {
+                    if icons::tab(ui, icon, tr(name), self.view == view, BRAND).clicked() {
                         self.view = view;
                     }
                 }

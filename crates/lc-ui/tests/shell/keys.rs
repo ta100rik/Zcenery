@@ -4,7 +4,7 @@ use super::*;
 fn f2_to_f6_are_screen_1s_tabs_in_their_order() {
     let tabs: Vec<View> = crate::shared::screen1::VIEWS
         .iter()
-        .map(|(view, _)| *view)
+        .map(|(view, _, _)| *view)
         .collect();
     let keys: Vec<View> = VIEW_KEYS.iter().map(|(_, view)| *view).collect();
     // Power & DMX (D183) and Live's Palettes (D214) come after them, without a key: F7

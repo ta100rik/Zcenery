@@ -2,13 +2,14 @@
 //! the next one lit, a click goes there. The same steps for everyone (Zyad, 24 Dec 2026:
 //! the role question at first start is gone).
 
-use eframe::egui::Ui;
+use eframe::egui::{Rect, Ui, Vec2};
 use lc_engine::{Engine, tr};
 use lc_model::Show;
 
 use super::problems::{Target, problems};
 use crate::{App, Mode, View};
-use lc_widgets::theme::{self, BRAND, CUE, DIM};
+use lc_widgets::icons::{self, Icon};
+use lc_widgets::theme::{BG, BRAND, CUE, DIM};
 
 /// A step towards a finished show, shown in the toolbar.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -35,6 +36,17 @@ impl Step {
             Self::Lineup => tr("Line-up"),
             Self::Scenes => tr("Scenes"),
             Self::Check => tr("Check"),
+        }
+    }
+
+    const fn icon(self) -> Icon {
+        match self {
+            Self::Stage => Icon::Truss,
+            Self::Fixtures => Icon::Lights,
+            Self::Patch => Icon::Dmx,
+            Self::Lineup => Icon::Artist,
+            Self::Scenes => Icon::Scene,
+            Self::Check => Icon::Eye,
         }
     }
 }
@@ -97,26 +109,23 @@ impl App {
         let progress = Progress::of(&engine.show);
         let next = progress.next();
         let mut go = None;
-        for (index, step) in STEPS.iter().enumerate() {
-            let done = progress.is_done(*step);
-            let text = format!(
-                "{} {} {}",
-                if done { "✓" } else { " " },
-                index + 1,
-                step.name()
-            );
-            let colour = if done {
+        for step in STEPS {
+            let is_done = progress.is_done(step);
+            let is_next = next == Some(step);
+            let colour = if is_done {
                 CUE
-            } else if next == Some(*step) {
+            } else if is_next {
                 BRAND
             } else {
                 DIM
             };
-            if theme::btn(ui, text, next == Some(*step), colour)
-                .on_hover_text(tr("Go to this step"))
-                .clicked()
-            {
-                go = Some(*step);
+            let button = icons::tab(ui, step.icon(), step.name(), is_next, colour)
+                .on_hover_text(tr("Go to this step"));
+            if is_done {
+                paint_done_mark(ui, button.rect);
+            }
+            if button.clicked() {
+                go = Some(step);
             }
         }
         if let Some(step) = go {
@@ -155,6 +164,13 @@ impl App {
             Step::Check => self.show_problems(true),
         }
     }
+}
+
+/// A small green tick on the corner of a step that is done.
+fn paint_done_mark(ui: &Ui, button: Rect) {
+    let corner = button.right_top() + Vec2::new(-5.0, 5.0);
+    ui.painter().circle_filled(corner, 7.0, CUE);
+    icons::paint(ui, corner, 4.0, Icon::Check, BG);
 }
 
 #[cfg(test)]

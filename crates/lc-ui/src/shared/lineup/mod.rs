@@ -323,9 +323,9 @@ impl App {
             }
             Act::Store => {
                 if matches!(sl.level, Lv::Zhow | Lv::Artist) {
-                    engine.warn(tr(
-                        "Pick a song in the chart first, then store the scene into it",
-                    ));
+                    engine.warn(tr("Pick a song first: the new scene goes into it"));
+                } else if !engine.has_look() {
+                    self.edit_scene(engine, sl.artist, sl.song, None);
                 } else if let Some(scene) = engine.scene_store(sl.artist, sl.song) {
                     self.lineup.sel = FSel {
                         level: Lv::Scene,
