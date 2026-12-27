@@ -7,6 +7,7 @@ mod dialogs;
 pub mod history;
 pub mod keys;
 pub mod log;
+mod pace;
 pub mod resume;
 pub mod run;
 pub mod saving;
