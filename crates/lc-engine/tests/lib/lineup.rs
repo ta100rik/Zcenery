@@ -295,6 +295,22 @@ fn the_keys_store_scenes() {
     assert_eq!(engine.wing_scenes().len(), n);
 }
 
+/// A stored scene says in words which lights it uses and what they do.
+#[test]
+fn a_stored_scene_says_what_its_lights_do() {
+    let mut engine = Engine::new(crate::generic_example());
+    let spots = engine.group_fixture_ids("Spots", None);
+    engine.scene_edit(0, 0, None);
+    engine.apply_block(Block::Colour(0), &spots);
+    engine.light_coloured(&spots);
+    let scene_index = engine.scene_done(true).expect("the scene is stored");
+    let scene = engine.scene(0, 0, scene_index).expect("a scene").clone();
+    let parts = engine.scene_part_views(&scene, engine.show.lineup.artists.first());
+    assert_eq!(parts.len(), 1);
+    assert_eq!(parts[0].ids, spots);
+    assert_eq!(parts[0].what, "brightness · colour");
+}
+
 /// A scene tells what is in it (D123): its colour, that it moves, and the fixtures it lights.
 #[test]
 fn a_scene_tells_what_is_in_it() {

@@ -109,6 +109,21 @@ impl App {
         self.scr = 2;
     }
 
+    /// Saves the scene being edited and opens the next one of its song: the one after it, or
+    /// a new one after the last.
+    pub(crate) fn save_and_edit_next(&mut self, engine: &mut Engine) {
+        self.edit_done(engine, true);
+        let FSel {
+            artist,
+            song,
+            scene,
+            ..
+        } = self.lineup.sel;
+        let after = scene + 1;
+        let next = engine.scene(artist, song, after).map(|_| after);
+        self.edit_scene(engine, artist, song, next);
+    }
+
     /// Save or cancel the scene being edited, and back to the line-up with it picked.
     pub(crate) fn edit_done(&mut self, engine: &mut Engine, keep: bool) {
         let editing = engine.lineup.editing;

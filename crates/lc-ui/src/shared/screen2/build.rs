@@ -73,8 +73,9 @@ impl App {
     }
 }
 
-/// The Colour page: colours, then intensities.
+/// The Colour page: colours, then how bright.
 pub(crate) fn colours(ui: &mut Ui, engine: &mut Engine, ids: &[u32]) {
+    let colour_now = (held(engine, Attribute::Hue), held(engine, Attribute::Sat));
     ui.horizontal_wrapped(|ui| {
         for (colour_index, (hue, sat, n)) in COLOURS.iter().enumerate() {
             let colour = theme::light(
@@ -86,12 +87,14 @@ pub(crate) fn colours(ui: &mut Ui, engine: &mut Engine, ids: &[u32]) {
                 },
                 1.0,
             );
-            if block(ui, n, Pic::Colour(colour)).clicked() {
+            let chosen = colour_now == (Some(*hue), Some(*sat));
+            if choice(ui, n, Pic::Colour(colour), chosen).clicked() {
                 engine.apply_block(Block::Colour(colour_index), ids);
             }
         }
     });
-    section(ui, SEL, tr("Intensity"));
+    section(ui, SEL, tr("Brightness"));
+    let level_now = held(engine, Attribute::Dim);
     ui.horizontal_wrapped(|ui| {
         for (level_index, (n, level)) in INTENSITIES.iter().enumerate() {
             let look = [FixtureLook {
@@ -100,11 +103,14 @@ pub(crate) fn colours(ui: &mut Ui, engine: &mut Engine, ids: &[u32]) {
                 sat: 30.0,
                 ..FixtureLook::default()
             }];
-            if block(ui, n, Pic::Look(&look)).clicked() {
+            if choice(ui, n, Pic::Look(&look), level_now == Some(*level)).clicked() {
                 engine.apply_block(Block::Intensity(level_index), ids);
             }
         }
     });
+    if !ids.is_empty() {
+        slider(ui, engine, Attribute::Dim.info());
+    }
 }
 
 /// The operator's own colours or positions: tap to use, tap and hold to rename or delete.

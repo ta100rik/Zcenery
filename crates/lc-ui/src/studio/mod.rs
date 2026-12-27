@@ -175,9 +175,12 @@ impl App {
         }
         if calm && layout.tools {
             // The line-up and the tools as a wide strip under the stage (Zyad, 21 Dec).
-            egui::Panel::bottom("studio-strip")
+            // Making a scene takes more room than the line-up; each keeps its own height.
+            let editing = engine.lineup.editing.is_some();
+            let share = if editing { 0.55 } else { 0.4 };
+            egui::Panel::bottom(("studio-strip", editing))
                 .resizable(true)
-                .default_size(ui.available_height() * 0.4)
+                .default_size(ui.available_height() * share)
                 .min_size(160.0)
                 .frame(
                     Frame::new()

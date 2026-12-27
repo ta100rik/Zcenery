@@ -98,7 +98,12 @@ impl App {
                     }
                 }
             });
-            if matches!(self.view, View::Stage | View::Fixtures | View::Palettes) {
+            // The scene editor under the stage has every group already.
+            let groups_in_the_editor =
+                self.lineup_has_its_own_strip() && engine.lineup.editing.is_some();
+            if matches!(self.view, View::Stage | View::Fixtures | View::Palettes)
+                && !groups_in_the_editor
+            {
                 self.groups(ui, engine);
             }
         });

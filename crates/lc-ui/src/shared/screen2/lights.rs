@@ -18,8 +18,18 @@ pub(super) fn groups_named(
     engine: &mut Engine,
     studio: bool,
 ) -> Option<lc_engine::Named> {
-    let mut selected = engine.programmer.selection.clone();
-    selected.sort_unstable();
+    let to_name = group_sections(ui, engine, studio);
+    fixtures_by_type(ui, engine);
+    to_name
+}
+
+/// The groups under their categories, and a new one of the selection; gives the one to name.
+pub(super) fn group_sections(
+    ui: &mut Ui,
+    engine: &mut Engine,
+    studio: bool,
+) -> Option<lc_engine::Named> {
+    let selected = sorted_selection(engine);
     let mut to_name = None;
     // Sorted in the categories of the groups bar (D111).
     let all = engine.show.all_groups();
@@ -39,8 +49,13 @@ pub(super) fn groups_named(
         });
     }
     let made = group_of_the_selection(ui, engine).filter(|_| studio);
-    fixtures_by_type(ui, engine, &selected);
     made.or(to_name)
+}
+
+fn sorted_selection(engine: &Engine) -> Vec<u32> {
+    let mut selected = engine.programmer.selection.clone();
+    selected.sort_unstable();
+    selected
 }
 
 /// One group; gives it back to be named when it is held or right-clicked.
@@ -80,7 +95,8 @@ fn group_of_the_selection(ui: &mut Ui, engine: &mut Engine) -> Option<lc_engine:
 }
 
 /// Every fixture under its type, numbered as on the stage; tap to add or take out.
-fn fixtures_by_type(ui: &mut Ui, engine: &mut Engine, selected: &[u32]) {
+pub(super) fn fixtures_by_type(ui: &mut Ui, engine: &mut Engine) {
+    let selected = sorted_selection(engine);
     let mut fixtures: Vec<(String, u32, String)> = engine
         .show
         .fixtures
@@ -122,7 +138,7 @@ fn add_or_take_out(engine: &mut Engine, id: u32) {
 }
 
 /// The picture of these fixtures: that of the first one.
-pub(super) fn picture_of(engine: &Engine, ids: &[u32]) -> ImageSource<'static> {
+pub(crate) fn picture_of(engine: &Engine, ids: &[u32]) -> ImageSource<'static> {
     let first = ids.first().and_then(|id| engine.show.fixture(*id));
     let look = first.and_then(|fixture| {
         let kind = engine.show.fixture_type(&fixture.kind)?;

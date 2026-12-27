@@ -25,6 +25,7 @@ Zcenery Live: from the console's USB stick, or on the same computer with **Play 
   **New scene** (or + on a song) opens the scene editor: lights on the left, their colour,
   position or effect on the right, then Save scene. A light that gets a colour goes on at
   full, unless its brightness is set.
+  **Save and next** saves and opens the next scene of the song, or a new one after the last.
   View › "Calm" off puts the tools on the right again, with the Line-up tab and Problems back.
 - **Problems** as a badge in the status bar ("✓ No problems" or the count); a click opens the
   list: DMX channels that overlap, a fixture past channel 512, a line-up

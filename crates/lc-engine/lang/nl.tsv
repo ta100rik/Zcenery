@@ -105,7 +105,6 @@ High	High
 Hold: how long it stays before the next scene	Vasthouden: hoe lang hij blijft voor de volgende scène
 Import	Importeren
 In the scene being made: Store keeps it	In de scène die je maakt: Store bewaart hem
-Intensity	Intensiteit
 Keeps the colour or position of the selection as your own block	Bewaart de kleur of positie van de selectie als je eigen blok
 Language	Taal
 Last scene of this song: tap Next song	Laatste scène van dit nummer: tik Volgend nummer
@@ -1113,5 +1112,7 @@ Pick lights first: a group, or tap them on the stage	Kies eerst lampen: een groe
 Pick none	Niets kiezen
 Position	Positie
 Save scene	Scène bewaren
+Save and next	Bewaren en verder
+Saves this scene and opens the next one of the song, or a new one	Bewaart deze scène en opent de volgende van het nummer, of een nieuwe
 Trusses & scenery	Truss & decor
 {} picked	{} gekozen

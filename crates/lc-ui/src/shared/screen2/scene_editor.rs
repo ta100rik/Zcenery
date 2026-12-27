@@ -6,6 +6,9 @@ use super::*;
 /// From this width the lights stay in view beside their look.
 const SIDE_BY_SIDE: f32 = 1100.0;
 
+/// From this width "Save and next" stands in words beside its icon.
+const WORDS_FIT: f32 = 1220.0;
+
 /// The pages of a scene, in the order a lighting tech works: who, then colour, where, and
 /// movement.
 const PAGES: [(BTab, &str, Icon, Color32); 4] = [
@@ -70,9 +73,7 @@ impl App {
                 if icons::button(ui, Icon::Close, cancel, false, PROG).clicked() {
                     self.edit_done(engine, false);
                 }
-                if icons::tab(ui, Icon::Check, tr("Save scene"), true, CUE).clicked() {
-                    self.edit_done(engine, true);
-                }
+                self.save_buttons(ui, engine);
                 if with_pages {
                     ui.add_space(12.0);
                     selection_buttons(ui, engine);
@@ -86,6 +87,23 @@ impl App {
                 });
             },
         );
+    }
+
+    /// Save, and save to go on with the next scene (drawn from the right).
+    fn save_buttons(&mut self, ui: &mut Ui, engine: &mut Engine) {
+        let words_fit = ui.available_width() >= WORDS_FIT;
+        if icons::tab(ui, Icon::Check, tr("Save scene"), true, CUE).clicked() {
+            self.edit_done(engine, true);
+        }
+        let tip = tr("Saves this scene and opens the next one of the song, or a new one");
+        let save_and_next = if words_fit {
+            icons::tab(ui, Icon::FixNext, tr("Save and next"), false, CUE).on_hover_text(tip)
+        } else {
+            icons::button(ui, Icon::FixNext, tip, false, CUE)
+        };
+        if save_and_next.clicked() {
+            self.save_and_edit_next(engine);
+        }
     }
 
     /// The name stands above the lights, and the pages above the look they change.
@@ -107,7 +125,7 @@ impl App {
         }
     }
 
-    /// Which lights: what is in the scene already, then the groups and every fixture.
+    /// Which lights: what is in the scene already, the groups, and every fixture.
     fn lights_column(&self, ui: &mut Ui, engine: &mut Engine) -> Option<lc_engine::Named> {
         egui::Panel::left("scene-lights")
             .resizable(false)
@@ -121,8 +139,21 @@ impl App {
                     .id_salt("lights")
                     .auto_shrink([false, true])
                     .show(ui, |ui| {
-                        this_scene(ui, engine);
-                        lights::groups_named(ui, engine, self.studio)
+                        // A stored scene starts with what it has. A new one with the groups,
+                        // so they stay in place while the scene grows.
+                        let stored = engine
+                            .lineup
+                            .editing
+                            .is_some_and(|edit| edit.scene.is_some());
+                        if stored {
+                            this_scene(ui, engine);
+                        }
+                        let to_rename = lights::group_sections(ui, engine, self.studio);
+                        if !stored {
+                            this_scene(ui, engine);
+                        }
+                        lights::fixtures_by_type(ui, engine);
+                        to_rename
                     })
                     .inner
             })

@@ -4,9 +4,13 @@ use lc_model::Scene;
 
 use super::song::scenes::scene_picture;
 use super::*;
+use crate::shared::screen2::picture_of;
 
 /// How big the scene's picture is on its own panel.
 const PICTURE: egui::Vec2 = egui::vec2(200.0, 96.0);
+
+/// How big the picture of a kind of light is before its line.
+const PART_PICTURE: egui::Vec2 = egui::vec2(24.0, 20.0);
 
 impl App {
     pub(crate) fn scene_detail(&mut self, ui: &mut Ui, engine: &mut Engine) -> bool {
@@ -33,7 +37,7 @@ impl App {
             }
             ui.vertical(|ui| {
                 self.scene_buttons(ui, engine, &scene);
-                ui.label(dim(what_is_in(&scene)));
+                lights_in(ui, engine, SongPlace::of(picked), &scene);
             });
         });
         crate::shared::tools::beat::specials_sum(ui, &scene.specials);
@@ -62,34 +66,16 @@ impl App {
     }
 }
 
-/// What the scene sets, in words: "Washes: Dimmer 80, Hue 30 · effects on Spots".
-fn what_is_in(scene: &Scene) -> String {
-    let mut parts: Vec<String> = scene
-        .group_values
-        .iter()
-        .map(|(group, values)| {
-            let values: Vec<String> = values
-                .iter()
-                .map(|(attr, value)| format!("{} {value:.0}", attr.info().name))
-                .collect();
-            format!("{group}: {}", values.join(", "))
-        })
-        .collect();
-    if !scene.fixture_values.is_empty() {
-        parts.push(format!("{} single fixtures", scene.fixture_values.len()));
+/// Which lights the scene uses and what they do: "6 Spots · brightness · colour".
+fn lights_in(ui: &mut Ui, engine: &Engine, place: SongPlace, scene: &Scene) {
+    // Lines to read, not to tap: no need for the touch height.
+    ui.spacing_mut().interact_size.y = PART_PICTURE.y;
+    let artist = engine.show.lineup.artists.get(place.artist);
+    for part in engine.scene_part_views(scene, artist) {
+        ui.horizontal(|ui| {
+            let (rect, _) = ui.allocate_exact_size(PART_PICTURE, egui::Sense::hover());
+            icons::picture(ui, rect, picture_of(engine, &part.ids));
+            ui.label(dim(format!("{} · {}", part.name, part.what)));
+        });
     }
-    if !scene.fx.is_empty() {
-        let on: Vec<String> = scene
-            .fx
-            .iter()
-            .map(|effect| {
-                effect
-                    .grp
-                    .clone()
-                    .unwrap_or_else(|| format!("{} fixtures", effect.ids.len()))
-            })
-            .collect();
-        parts.push(format!("effects on {}", on.join(", ")));
-    }
-    parts.join(" · ")
 }
