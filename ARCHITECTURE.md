@@ -54,6 +54,9 @@ The domain and `lc-core` run anywhere, without a screen, disk, clock or hardware
 - The **engine** runs in its own thread at a fixed 44 Hz behind one mutex. Each tick:
   playback of the scenes, programmer, effects, grand master, then DMX frames per universe.
 - The **screens** lock the engine once per frame to send a command and read what to draw.
+  They draw 30 pictures a second. Studio rests at 4 a second once nothing has moved for a
+  second (no key, mouse or finger, the stage stands still, no song plays); Live never rests
+  (`lc-ui` `shell/pace.rs`).
 - The **output thread** sends the last frames about 40 times a second. If the screens freeze,
   output keeps going: a frozen screen never means a blackout.
 - Merging per attribute: intensity is highest-takes-precedence (HTP), everything else is
@@ -88,4 +91,6 @@ same sub-folders as `src/`. The tests of `src/stage/plan.rs` are in `tests/stage
 `mod.rs`: `tests/stage.rs`; of `lib.rs`: `tests/lib.rs` or `tests/lib/`). The code file ends with
 `#[cfg(test)] #[path = "../../tests/stage/plan.rs"] mod tests;`, so the tests still see its private
 parts. `autotests = false` in the crate's Cargo.toml keeps cargo from treating these as separate
-test programs. `cargo machete` must find no unused library.
+test programs. `cargo machete` must find no unused library. No crate has examples in its doc
+comments, so `doctest = false` keeps `cargo test` from starting rustdoc nine times; the two apps
+have `test = false` because `main()` only starts `lc-ui`.

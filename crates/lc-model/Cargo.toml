@@ -9,6 +9,10 @@ publish.workspace = true
 # not as separate test programs.
 autotests = false
 
+# No examples in the doc comments, so `cargo test` need not start rustdoc for them.
+[lib]
+doctest = false
+
 [lints]
 workspace = true
 
@@ -17,4 +21,4 @@ serde.workspace = true
 serde_json.workspace = true
 # GDTF fixture files (zip with description.xml), pure Rust.
 roxmltree = "0.21.3"
-zip = { version = "9", default-features = false, features = ["deflate"] }
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }

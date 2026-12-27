@@ -20,6 +20,7 @@ pub const TITLE_1: &str = "Zcenery";
 pub const TITLE_2: &str = "Zcenery screen 2";
 
 use super::desktop::Monitors;
+use super::pace::{self, Pace};
 use super::run::{icon, start_mode};
 use super::views::{BTab, Dialog, FxTab, Mode, S2Tab, View};
 use lc_core::Shared;
@@ -88,8 +89,8 @@ pub(crate) struct App {
     pub(crate) close_is_sure: bool,
     /// The last app message and file message written to the log.
     pub(crate) logged: (String, String),
-    /// When the picture on screen was due, to keep an even pace.
-    pub(crate) picture_due: Instant,
+    /// When the next picture on screen is due.
+    pub(crate) pace: Pace,
     /// The on-screen keyboard of each window (D164).
     pub(crate) keyboards: [keyboard::OnScreenKeyboard; 2],
     /// Zcenery Studio on a computer, not the console (D181): its own layouts, no Live.
@@ -169,7 +170,7 @@ impl App {
             monitors,
             full_screen: false,
             close_is_sure: false,
-            picture_due: Instant::now(),
+            pace: Pace::starting(Instant::now()),
             wing: None,
             wing_port: None,
             wing_update: None,
@@ -411,8 +412,8 @@ impl eframe::App for App {
             ctx.set_zoom_factor(z);
         }
         self.log_messages();
-        let wait;
-        (self.picture_due, wait) = next_picture(self.picture_due, Instant::now());
+        let is_moving = pace::has_input(&ctx) || self.pace.sees_movement(&lock(&eng));
+        let wait = self.pace.wait(Instant::now(), is_moving, self.studio);
         ctx.request_repaint_after(wait);
     }
 
@@ -424,15 +425,6 @@ impl eframe::App for App {
         self.save_now(&mut lock(&eng));
         self.forget_resume();
     }
-}
-
-/// When the next picture is due and how long to wait for it. The pace counts from when the last
-/// one was due, not from when it was finished, so work on a picture doesn't slow the next down.
-/// After a slow picture it starts counting again instead of catching up.
-fn next_picture(last_due: Instant, now: Instant) -> (Instant, Duration) {
-    const PACE: Duration = Duration::from_millis(33);
-    let due = (last_due + PACE).clamp(now, now + PACE);
-    (due, due - now)
 }
 
 impl App {
@@ -484,7 +476,3 @@ pub(crate) fn fit(ctx: &egui::Context) -> f32 {
     let size = ctx.content_rect().size() * ctx.zoom_factor();
     ((size.x / 1280.0).min(size.y / 800.0).clamp(0.5, 3.0) * 20.0).floor() / 20.0
 }
-
-#[cfg(test)]
-#[path = "../../tests/shell/app.rs"]
-mod tests;

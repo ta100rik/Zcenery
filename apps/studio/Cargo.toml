@@ -20,6 +20,8 @@ winresource = "0.1"
 [[bin]]
 name = "zcenery-studio"
 path = "src/main.rs"
+# main() only starts lc-ui: no tests here, so no test program to build and link.
+test = false
 
 # Zcenery Studio (D175): the desktop program for preparing shows, packed per system with
 # `make studio` (cargo-packager). Mac and Windows builds are not code signed for the beta.
