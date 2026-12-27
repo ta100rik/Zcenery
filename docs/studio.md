@@ -76,8 +76,9 @@ program of its own, so the lights keep playing when Studio closes or crashes.
   Studio opens the show again with what changed in Live. `live.lock` in the data folder is how
   they know (`lc_store::live_lock`); Windows lets go of it when Live crashes. A second Live ends at
   once.
-- **After a crash** or a restart of the computer, start Live again: it comes back at the same song
-  and scene for 30 minutes, as the console does (D200).
+- **After a crash** or a restart of the computer, start Live again: it comes back in the same song
+  for 30 minutes, as the console does (D200). The song goes on where the music is by now: the time
+  that Live was away is added, and scenes that start on time or on a bar are caught up.
 - **Two monitors:** screen 2 fills the second monitor; with one monitor there is the Screen 1/2
   switch. Settings › Screens & wing changes it. F11 makes the main window full screen.
 - **USB DMX:** Settings › DMX outputs › Find USB interfaces. Windows doesn't always say which kind

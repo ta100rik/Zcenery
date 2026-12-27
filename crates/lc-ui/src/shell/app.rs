@@ -113,8 +113,7 @@ pub(crate) struct App {
     pub(crate) selfcheck: Option<crate::console::selfcheck::SelfCheck>,
     /// The Restore button after the start, and restore mode (D220).
     pub(crate) restore: crate::console::restore::RestoreUi,
-    /// When the resume file was last written, and what it holds (D200).
-    pub(crate) resume: (Instant, Option<lc_engine::resume::Resume>),
+    pub(crate) resume: crate::shell::resume::Kept,
     /// An RDM scan of a USB DMX line and what it found (D211).
     pub(crate) rdm: Option<(lc_io::UsbOut, Arc<Mutex<lc_io::rdm::Scan>>)>,
 }
@@ -181,7 +180,7 @@ impl App {
             } else {
                 crate::console::selfcheck::take()
             },
-            resume: (Instant::now(), None),
+            resume: crate::shell::resume::Kept::new(),
             rdm: None,
             sui: studio::StudioUi::default(),
             pui: profile::ProfileUi::default(),

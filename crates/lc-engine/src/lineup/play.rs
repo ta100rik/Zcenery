@@ -5,7 +5,24 @@ use super::lineup::{Layer, LineupPlay, Phase};
 use crate::tr;
 use crate::trf;
 use crate::{Engine, Values};
-use lc_model::{PartialLook, Scene, Trigger};
+use lc_model::{PartialLook, Scene, Song, Trigger};
+
+/// Beats in a bar.
+const BAR: f64 = 4.0;
+
+/// The bar a song is in after so many beats; the first one is 1.
+fn bar_at(beats: f64) -> u32 {
+    (beats / BAR) as u32 + 1
+}
+
+/// Whether a scene starts by itself at this point of its song.
+fn is_due(scene: &Scene, sec: f64, bar: u32) -> bool {
+    match scene.trig {
+        Trigger::Go => false,
+        Trigger::Time => sec >= scene.at,
+        Trigger::Bar => f64::from(bar) >= scene.at,
+    }
+}
 
 impl Engine {
     /// The line-up's values on top of the rest: fading from where it was to the scene. A
@@ -109,6 +126,40 @@ impl Engine {
         }
         self.wing.playing_level = 1.0;
         self.lineup_fire(&sc, artist_index, time);
+    }
+
+    /// The tempo a song plays at: a live song follows the tapped tempo (D157).
+    pub(super) fn song_bpm(&self, song: &Song) -> f64 {
+        if song.live && self.tempo.tap_bpm > 0.0 {
+            self.tempo.tap_bpm
+        } else {
+            song.bpm
+        }
+    }
+
+    /// Moves the playing song to a point further on: its clock, its bar, and `scene` or the
+    /// last scene after it that started by itself before that point.
+    pub(super) fn song_go_on(&mut self, scene: usize, sec: f64, beats: f64) {
+        let now = self.now;
+        let Some(play) = &mut self.lineup.play else {
+            return;
+        };
+        play.started_at = now - sec;
+        play.sec = sec;
+        play.beats = beats;
+        play.bar = bar_at(beats);
+        let (artist, song, bar) = (play.artist, play.song, play.bar);
+        let mut reached = scene;
+        while self
+            .scene(artist, song, reached + 1)
+            .is_some_and(|next| is_due(next, sec, bar))
+        {
+            reached += 1;
+        }
+        // The song started with its first scene, so only a later one has to be fired.
+        if reached > 0 {
+            self.scene_fire(reached, now);
+        }
     }
 
     /// Go in the line-up: the next scene of the song, or play song `s` of artist `a`.
@@ -226,6 +277,12 @@ impl Engine {
     /// Every tick: scenes on time or on a bar; the mini .zong's holds; the next
     /// song by itself where the artist wants that.
     pub(crate) fn lineup_tick(&mut self, time: f64) {
+        let bpm = self
+            .lineup
+            .play
+            .as_ref()
+            .and_then(|play| self.artist(play.artist)?.songs.get(play.song))
+            .map_or(0.0, |song| self.song_bpm(song));
         let Some(play) = &mut self.lineup.play else {
             return;
         };
@@ -259,22 +316,15 @@ impl Engine {
             self.lineup.play = None;
             return;
         };
-        // A live song follows the tapped tempo (D157).
-        let bpm = if song.live && self.tempo.tap_bpm > 0.0 {
-            self.tempo.tap_bpm
-        } else {
-            song.bpm
-        };
         play.beats += elapsed * bpm / 60.0;
         play.sec = time - play.started_at;
-        let bar = (play.beats / 4.0) as u32 + 1;
+        let bar = bar_at(play.beats);
         play.bar = bar;
         let next = play.scene.map_or(0, |scene_index| scene_index + 1);
-        let due = song.scenes.get(next).is_some_and(|scene| match scene.trig {
-            Trigger::Go => false,
-            Trigger::Time => play.sec >= scene.at,
-            Trigger::Bar => f64::from(bar) >= scene.at,
-        });
+        let due = song
+            .scenes
+            .get(next)
+            .is_some_and(|scene| is_due(scene, play.sec, bar));
         let over = play.sec >= song.len && !play.end;
         let name = song.name.clone();
         if over {
