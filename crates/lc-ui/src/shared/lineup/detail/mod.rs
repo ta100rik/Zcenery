@@ -24,6 +24,18 @@ mod zhow;
 
 use interlude::interlude_steps;
 
+/// The first line of a panel: what is picked, by name, and what this panel is for.
+fn title(ui: &mut Ui, kind: Option<(Icon, egui::Color32)>, name: &str, about: &str) {
+    ui.horizontal_wrapped(|ui| {
+        ui.spacing_mut().interact_size.y = TEXT_ROW;
+        if let Some((icon, colour)) = kind {
+            icons::show(ui, icon, colour);
+        }
+        ui.label(head(name));
+        ui.label(dim(about));
+    });
+}
+
 impl App {
     /// What the picked block holds, to change it.
     pub(super) fn lineup_detail(&mut self, ui: &mut Ui, engine: &mut Engine) {

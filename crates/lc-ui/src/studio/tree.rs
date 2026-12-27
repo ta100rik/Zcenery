@@ -6,7 +6,7 @@ use eframe::egui::{self, RichText, Sense, Ui, collapsing_header::CollapsingState
 use lc_engine::{Engine, Named, tr, trf};
 
 use super::problems::Target;
-use crate::shared::lineup::FSel;
+use crate::shared::lineup::{FSel, Lv};
 use crate::{App, Mode, View};
 use lc_widgets::icons::{self, Icon};
 use lc_widgets::theme::{self, BRAND, CUE, DIM, FX, GRP, INK, KEYHI, SEL};
@@ -133,7 +133,8 @@ fn drawn_row(
     response.on_hover_cursor(egui::CursorIcon::PointingHand)
 }
 
-/// A section of the tree with its icon, title, count and fold arrow.
+/// A section of the tree with its icon, title, count and fold arrow. Gives its title row,
+/// for a section that is something to pick itself.
 pub(super) fn section(
     ui: &mut Ui,
     id: impl std::hash::Hash + std::fmt::Debug,
@@ -142,9 +143,9 @@ pub(super) fn section(
     title: &str,
     count: Option<usize>,
     body: impl FnOnce(&mut Ui),
-) {
+) -> egui::Response {
     let id = ui.make_persistent_id(id);
-    CollapsingState::load_with_default_open(ui.ctx(), id, open)
+    let (_, title_row, _) = CollapsingState::load_with_default_open(ui.ctx(), id, open)
         .show_header(ui, |ui| {
             icons::show(ui, icon, col);
             ui.label(RichText::new(title).font(theme::head(15.0)).color(INK));
@@ -158,6 +159,12 @@ pub(super) fn section(
             }
         })
         .body(body);
+    // On top of the title, so a click on the words counts too.
+    ui.interact(
+        title_row.response.rect,
+        id.with("title"),
+        egui::Sense::click(),
+    )
 }
 
 /// What was tapped in the groups of the tree.
@@ -194,7 +201,7 @@ impl App {
                     taps.rename = Some(named);
                 }
                 ui.add_space(4.0);
-                let picked_song = (self.view == View::Lineup).then_some(self.lineup.sel);
+                let picked_song = self.picked_song_in_view();
                 let open_artist = self.lineup.sel.artist;
                 lineup_branch(ui, engine, open_artist, picked_song, &mut taps);
             });
@@ -208,6 +215,13 @@ impl App {
             }
             self.go(engine, target);
         }
+    }
+
+    /// The song (or a scene in it) that is picked in the line-up, while the line-up shows.
+    fn picked_song_in_view(&self) -> Option<FSel> {
+        let shows = self.view == View::Lineup || self.lineup_has_its_own_strip();
+        let picks_a_song = matches!(self.lineup.sel.level, Lv::Song | Lv::Scene);
+        (shows && picks_a_song).then_some(self.lineup.sel)
     }
 
     /// Selects a group's fixtures, or makes a group of the selection. Gives back the group
@@ -330,7 +344,7 @@ fn lineup_branch(
                 let id = ("tree-artist", artist_index);
                 let title = format!("{}  {}", artist.slot, artist.name);
                 let starts_open = artist_index == open_artist;
-                section(ui, id, starts_open, artist_mark, &title, None, |ui| {
+                let title_row = section(ui, id, starts_open, artist_mark, &title, None, |ui| {
                     for (song_index, song) in artist.songs.iter().enumerate() {
                         let is_picked = picked_song.is_some_and(|sel| {
                             sel.artist == artist_index && sel.song == song_index
@@ -341,6 +355,12 @@ fn lineup_branch(
                         taps.row(&response, Target::Song(at.0, at.1), Named::Song(at.0, at.1));
                     }
                 });
+                let title_row = title_row.on_hover_cursor(egui::CursorIcon::PointingHand);
+                taps.row(
+                    &title_row,
+                    Target::Artist(artist_index),
+                    Named::Artist(artist_index),
+                );
             }
         },
     );

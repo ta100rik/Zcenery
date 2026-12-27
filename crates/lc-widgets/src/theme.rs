@@ -128,6 +128,17 @@ pub fn light(look: &FixtureLook, min: f32) -> Color32 {
     Color32::from_rgb(channel(red), channel(green), channel(blue))
 }
 
+/// Text that reads well on a filled shape: dark on light colours, light on dark ones.
+#[must_use]
+pub fn ink_on(fill: Color32) -> Color32 {
+    if fill.intensity() > 0.35 { BG } else { INK }
+}
+
+/// A one-line text field with its text in the middle of its height, like the buttons beside it.
+pub fn text_field(text: &mut String) -> egui::TextEdit<'_> {
+    egui::TextEdit::singleline(text).align(egui::Align2::LEFT_CENTER)
+}
+
 /// A key-like button; `on` draws it lit in `accent`.
 pub fn btn(ui: &mut Ui, text: impl Into<String>, on: bool, accent: Color32) -> Response {
     let label = RichText::new(text.into()).family(head(0.0).family);

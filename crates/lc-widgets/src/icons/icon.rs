@@ -28,6 +28,8 @@ pub enum Icon {
     Down,
     ZoomIn,
     ZoomOut,
+    /// Two edges with an arrow between them: fit to the view.
+    ZoomFit,
     Beat,
     Skip,
     /// A pencil: edit (D113).
@@ -135,6 +137,7 @@ impl Icon {
             | Self::Stop
             | Self::Down
             | Self::ZoomIn
+            | Self::ZoomFit
             | Self::ZoomOut
             | Self::Beat
             | Self::Skip

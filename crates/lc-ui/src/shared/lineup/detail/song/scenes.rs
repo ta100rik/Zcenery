@@ -76,7 +76,7 @@ impl App {
         ui.label(RichText::new(format!("{}", scene_index + 1)).strong());
         let mut changed = ui
             .add(
-                egui::TextEdit::singleline(&mut scene.name)
+                theme::text_field(&mut scene.name)
                     .desired_width(150.0)
                     .char_limit(40),
             )

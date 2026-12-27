@@ -68,7 +68,7 @@ impl App {
     }
 
     /// In Studio's calm workspace the line-up has its own strip under the stage.
-    fn lineup_has_its_own_strip(&self) -> bool {
+    pub(crate) fn lineup_has_its_own_strip(&self) -> bool {
         self.calm_on() && self.settings.studio.tools
     }
 

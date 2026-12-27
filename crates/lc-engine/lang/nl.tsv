@@ -82,7 +82,6 @@ Effects on the selection	Effecten op de selectie
 Effects: tap to turn them on or off on the selection	Effecten: tik om ze aan of uit te zetten op de selectie
 Empty floor: add a truss and fixtures with + on the stage, or the blocks on screen 2	Lege vloer: voeg een truss en armaturen toe met + op het podium, of de blokken op scherm 2
 Enter	Enter
-Event	Evenement
 Example show	Voorbeeldshow
 Example shows	Voorbeeldshows
 Faders	Faders
@@ -273,7 +272,7 @@ Tap the stage to place it · Esc cancels	Tik op het podium om hem te plaatsen ·
 Tap to select fixtures	Tik om armaturen te selecteren
 That was the last song of the night	Dat was het laatste nummer van de avond
 The console port and USB DMX interfaces in the laptop. Each sends one universe.	De poort van de console en USB-DMX-interfaces in de laptop. Elk verzendt één universe.
-The event: the stage of Scenery, the artists below, and the transitions to copy from	Het evenement: het podium uit Decor, de artiesten hieronder, en de overgangen om van te kopiëren
+The stage of Scenery, the artists below, and the transitions to copy from	Het podium uit Decor, de artiesten hieronder, en de overgangen om van te kopiëren
 The line-up let go of the stage	De line-up heeft het podium losgelaten
 The line-up stopped: the lights stay as they are	De line-up is gestopt: het licht blijft zoals het is
 The programmer is empty: set colours, positions or effects first	De programmer is leeg: zet eerst kleuren, posities of effecten
@@ -1108,3 +1107,13 @@ Keep playing	Doorspelen
 Close and stop the lights	Sluiten en het licht stoppen
 Comes with Zcenery Studio: Help › Check for updates…	Komt mee met Zcenery Studio: Help › Naar updates kijken…
 Not this kind of interface? Click to change it	Niet dit soort interface? Klik om het te wijzigen
+The event	Het evenement
+Their own fixtures and songs	Hun eigen armaturen en nummers
+Everything this song needs	Alles wat dit nummer nodig heeft
+Stored per group, so it works on any venue	Opgeslagen per groep, dus het werkt op elke locatie
+Fit: what you picked fills the time line	Passend: wat je koos vult de tijdlijn
+No artists yet. Who plays first?	Nog geen artiesten. Wie speelt er als eerste?
+Transition	Overgang
+{} BPM tapped	{} BPM getikt
+bar {} · {} · scene {} of {}	maat {} · {} · scène {} van {}
+ · next: {} {}	 · volgende: {} {}

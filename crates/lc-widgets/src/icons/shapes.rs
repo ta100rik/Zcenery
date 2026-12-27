@@ -63,6 +63,14 @@ pub fn paint(ui: &Ui, centre: Pos2, size: f32, icon: Icon, col: Color32) {
                 painter.line_segment([at(-0.15, -0.45), at(-0.15, 0.15)], st);
             }
         }
+        Icon::ZoomFit => {
+            painter.line_segment([at(-0.4, 0.0), at(0.4, 0.0)], st);
+            for side in [-1.0, 1.0] {
+                painter.line_segment([at(side * 0.9, -0.7), at(side * 0.9, 0.7)], st);
+                painter.line_segment([at(side * 0.25, -0.3), at(side * 0.55, 0.0)], st);
+                painter.line_segment([at(side * 0.55, 0.0), at(side * 0.25, 0.3)], st);
+            }
+        }
         Icon::Skip => {
             painter.add(Shape::convex_polygon(
                 vec![at(-0.8, -0.8), at(0.4, 0.0), at(-0.8, 0.8)],

@@ -19,7 +19,7 @@ pub(super) fn settings_row(ui: &mut Ui, engine: &mut Engine, place: SongPlace) -
 
 fn name_field(ui: &mut Ui, song: &mut Song) -> bool {
     ui.add(
-        egui::TextEdit::singleline(&mut song.name)
+        theme::text_field(&mut song.name)
             .desired_width(170.0)
             .char_limit(40),
     )
