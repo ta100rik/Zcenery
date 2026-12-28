@@ -40,7 +40,7 @@ fn cards_and_arrows(
             number: index + 1,
             beats: effect.step_beats(index),
             lights: lights_in_step(engine, effect, index),
-            is_open: maker.open == Open::Step(index),
+            is_open: maker.open == Open::Step && maker.step == index,
             is_on_now: maker.is_playing && plays == Some(index),
         };
         let response = card.show(ui);
@@ -49,7 +49,7 @@ fn cards_and_arrows(
         }
         cards.push(response);
         let next = (index + 1) % count;
-        let is_open = maker.open == Open::ChangeTo(next);
+        let is_open = maker.open == Open::Change && maker.step == next;
         if arrow(ui, effect.fade_to(next), is_open)
             .on_hover_text(trf(
                 "How the lights go from step {} to step {}",
@@ -65,7 +65,7 @@ fn cards_and_arrows(
 
 /// One step more, after the open one, or one less.
 fn add_and_take_out(ui: &mut Ui, effect: &mut Effect, maker: &mut Maker) {
-    let step = maker.step();
+    let step = maker.step;
     let has_room = effect.steps.len() < MAX_STEPS;
     let add = |ui: &mut Ui| icons::tab(ui, Icon::Add, tr("Step"), false, FX);
     if ui.add_enabled_ui(has_room, add).inner.clicked() {
@@ -77,6 +77,13 @@ fn add_and_take_out(ui: &mut Ui, effect: &mut Effect, maker: &mut Maker) {
     {
         effect.remove_step(step);
         maker.open_step(step.saturating_sub(1));
+    }
+    let is_order = maker.open == Open::Order;
+    if icons::tab(ui, Icon::Lights, tr("Order of the lights"), is_order, FX)
+        .on_hover_text(tr("All lights together, or one after another"))
+        .clicked()
+    {
+        maker.open_order();
     }
 }
 
@@ -94,7 +101,7 @@ fn move_what_is_dragged(cards: &[Response], effect: &mut Effect, maker: &mut Mak
         maker.open_step(from);
         from
     } else {
-        maker.step()
+        maker.step
     };
     if let Some(to) = over.filter(|to| *to != moving) {
         effect.move_step(moving, to);

@@ -5,9 +5,10 @@ use eframe::egui::{self, Color32, Response, Sense, Slider, Stroke, StrokeKind, U
 use lc_engine::{Block, Engine, INTENSITIES, POSITIONS, tr, tx};
 use lc_model::{Attribute, Effect, Figure, FixtureLook, Ingredient, PartialLook, Step};
 use lc_widgets::icons::{self, Icon};
+use lc_widgets::stage::Company;
 use lc_widgets::theme::{AMBER, BRAND, FX, GRP, INK, LINE, PROG, SEL, btn, chip};
 
-use super::{Asked, aim, label};
+use super::{Asked, Maker, aim, label};
 use crate::shared::screen2::{BEAMS, Pic, choice};
 
 const GENRES: [(Ingredient, &str, Icon, Color32); 4] = [
@@ -23,9 +24,30 @@ const FIGURES: [(Figure, &str); 3] = [
     (Figure::Circle, tx("Circle")),
     (Figure::Eight, "8"),
 ];
+/// What the other lights do while one is dragged on the stage.
+const COMPANY: [(Company, &str, &str); 3] = [
+    (
+        Company::Together,
+        tx("All together"),
+        tx("Drag one light on the stage and all lights move along"),
+    ),
+    (
+        Company::Mirrored,
+        tx("Mirrored"),
+        tx("Drag one light and the other side moves the other way"),
+    ),
+    (
+        Company::Alone,
+        tx("One light"),
+        tx("Only the light you drag moves"),
+    ),
+];
+
 /// How far a figure goes to each side, in degrees.
 const FIGURE_SIZE: f64 = 30.0;
 
+/// How wide the colour field is.
+const COLOUR_FIELD: f32 = 150.0;
 /// How wide and high a colour one tap away is.
 const SWATCH: f32 = 34.0;
 /// Colours one tap away: hue and saturation.
@@ -44,17 +66,17 @@ const SWATCHES: [(f64, f64); 12] = [
     (320.0, 100.0),
 ];
 
-/// The genres, and the options of the open one for step `index`.
+/// The genres, and the options of the open one for the open step.
 pub(super) fn show(
     ui: &mut Ui,
     engine: &Engine,
     effect: &mut Effect,
-    index: usize,
-    genre: &mut Ingredient,
+    maker: &mut Maker,
 ) -> Option<Asked> {
-    genres(ui, engine, effect, genre);
-    let asked = match *genre {
-        Ingredient::Movement => positions(ui, engine, effect, index),
+    genres(ui, engine, effect, &mut maker.genre);
+    let (index, genre) = (maker.step, maker.genre);
+    let asked = match genre {
+        Ingredient::Movement => positions(ui, engine, effect, maker),
         Ingredient::Colour => {
             colours(ui, &mut effect.steps[index]);
             None
@@ -68,7 +90,7 @@ pub(super) fn show(
             None
         }
     };
-    if effect.can_lose(*genre) {
+    if effect.can_lose(genre) {
         let tip = tr("The lights then keep what the scene gives them");
         if icons::tab(
             ui,
@@ -80,7 +102,7 @@ pub(super) fn show(
         .on_hover_text(tip)
         .clicked()
         {
-            effect.take_out(*genre);
+            effect.take_out(genre);
         }
     }
     asked
@@ -104,55 +126,67 @@ fn genres(ui: &mut Ui, engine: &Engine, effect: &Effect, open: &mut Ingredient) 
     });
 }
 
-/// Ready positions, the operator's own, and a pad to make new ones.
-fn positions(ui: &mut Ui, engine: &Engine, effect: &mut Effect, index: usize) -> Option<Asked> {
+/// Ready positions and the operator's own to tap, and how to make a new one on the stage.
+fn positions(
+    ui: &mut Ui,
+    engine: &Engine,
+    effect: &mut Effect,
+    maker: &mut Maker,
+) -> Option<Asked> {
+    let index = maker.step;
     let mut asked = None;
-    ui.horizontal_top(|ui| {
-        ui.vertical(|ui| {
-            ui.set_width(aim::PAD);
-            aim::pad(ui, engine, effect, index);
-        });
-        ui.vertical(|ui| {
-            let mut tapped = position_tiles(ui, engine, effect, index);
-            ui.horizontal_wrapped(|ui| {
-                tapped = own_positions(ui, engine, effect, index).or(tapped);
-                let tip = tr("Keeps where the lights point now, to use again");
-                if btn(ui, tr("+ My position"), false, BRAND)
-                    .on_hover_text(tip)
-                    .clicked()
-                {
-                    asked = Some(Asked::KeepPosition);
-                }
-                for (figure, name) in FIGURES {
-                    let tip = tr("Fills all steps with this movement");
-                    if chip(ui, tr(name), false, GRP).on_hover_text(tip).clicked() {
-                        effect.follow(figure, FIGURE_SIZE);
-                    }
-                }
-            });
-            if let Some(block) = tapped {
-                let aims = engine.aims_for(block, &effect.ids);
-                aim::point(&mut effect.steps[index], aims);
+    ui.horizontal_wrapped(|ui| {
+        ui.spacing_mut().item_spacing = Vec2::splat(6.0);
+        if let Some(block) = position_tiles(ui, engine, effect, index) {
+            let aims = engine.aims_for(block, &effect.ids);
+            aim::point(&mut effect.steps[index], aims);
+        }
+        let tip = tr("Keeps where the lights point now, to use again");
+        if btn(ui, tr("+ My position"), false, BRAND)
+            .on_hover_text(tip)
+            .clicked()
+        {
+            asked = Some(Asked::KeepPosition);
+        }
+    });
+    ui.horizontal_wrapped(|ui| {
+        company_chips(ui, &mut maker.company);
+        aim::fan(ui, engine, effect, index);
+        ui.add_space(12.0);
+        for (figure, name) in FIGURES {
+            let tip = tr("Fills all steps with this movement");
+            if chip(ui, tr(name), false, GRP).on_hover_text(tip).clicked() {
+                effect.follow(figure, FIGURE_SIZE);
             }
-        });
+        }
     });
     asked
 }
 
-/// The ready positions, with a ring around the one this step has. Gives the tapped one.
+fn company_chips(ui: &mut Ui, now: &mut Company) {
+    label(ui, tr("On the stage"));
+    for (company, name, tip) in COMPANY {
+        if chip(ui, tr(name), *now == company, SEL)
+            .on_hover_text(tr(tip))
+            .clicked()
+        {
+            *now = company;
+        }
+    }
+}
+
+/// The ready positions and the operator's own, with a ring around the one this step has. Gives
+/// the tapped one.
 fn position_tiles(ui: &mut Ui, engine: &Engine, effect: &Effect, index: usize) -> Option<Block> {
     let mut tapped = None;
-    ui.horizontal_wrapped(|ui| {
-        ui.spacing_mut().item_spacing = Vec2::splat(6.0);
-        for (position, name) in POSITIONS.iter().enumerate() {
-            let block = Block::Position(position);
-            let picture = Pic::Beams(BEAMS[position]);
-            if choice(ui, name, picture, stands_in(engine, effect, index, block)).clicked() {
-                tapped = Some(block);
-            }
+    for (position, name) in POSITIONS.iter().enumerate() {
+        let block = Block::Position(position);
+        let picture = Pic::Beams(BEAMS[position]);
+        if choice(ui, name, picture, stands_in(engine, effect, index, block)).clicked() {
+            tapped = Some(block);
         }
-    });
-    tapped
+    }
+    own_positions(ui, engine, effect, index).or(tapped)
 }
 
 /// The positions the operator kept. Gives the tapped one.
@@ -179,7 +213,7 @@ fn colours(ui: &mut Ui, step: &mut Step) {
     let now = step.look.hue.zip(step.look.sat);
     let mut picked = None;
     ui.horizontal_top(|ui| {
-        picked = lc_widgets::colour::field(ui, now, aim::PAD);
+        picked = lc_widgets::colour::field(ui, now, COLOUR_FIELD);
         egui::Grid::new("swatches")
             .spacing(Vec2::splat(6.0))
             .min_row_height(SWATCH)

@@ -1,23 +1,13 @@
 use super::*;
 
 #[test]
-fn a_place_on_the_pad_gives_its_lean_back() {
-    let pad = Rect::from_min_size(Pos2::new(10.0, 20.0), Vec2::splat(PAD));
-    for lean in [(0.0, 0.0), (30.0, -45.0), (-75.0, 75.0)] {
-        assert_eq!(lean_at(pad, spot(pad, lean)), lean);
-    }
-    assert_eq!(lean_at(pad, Pos2::new(9999.0, 20.0)), (75.0, -75.0));
-}
-
-#[test]
-fn dragging_keeps_the_fan() {
-    let fan = fanned(&[(0.0, 10.0); 5], 40.0);
-    assert_eq!(fan[0], (-40.0, 10.0));
-    let moved = moved_to(&fan, (10.0, 30.0));
-    assert_eq!(moved[0], (-30.0, 30.0));
-    assert!((fan_of(&moved) - 40.0).abs() < 1e-9);
-    let crossed = fanned(&moved, -20.0);
-    assert_eq!((crossed[0].0, crossed[4].0), (30.0, -10.0));
+fn a_fan_spreads_and_crosses_around_the_middle() {
+    let leans = |aims: Vec<Aim>| -> Vec<(f64, f64)> { aims.into_iter().map(lean).collect() };
+    let fan = leans(fanned(&[(10.0, 20.0); 5], 40.0));
+    assert!((fan_of(&fan) - 40.0).abs() < 0.02);
+    assert!((fan[0].0 + 30.0).abs() < 0.02 && (fan[0].1 - 20.0).abs() < 0.02);
+    let crossed = leans(fanned(&fan, -20.0));
+    assert!((fan_of(&crossed) + 20.0).abs() < 0.02);
 }
 
 #[test]

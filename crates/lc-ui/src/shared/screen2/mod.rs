@@ -38,8 +38,8 @@ impl App {
         // Studio's calm layout: the selection bar only once fixtures are picked or a
         // scene is edited; the strip under the stage stays quiet until then.
         let quiet = self.calm_on()
-            && engine.programmer.selection.is_empty()
-            && engine.lineup.editing.is_none();
+            && (self.is_making_an_effect(engine)
+                || engine.programmer.selection.is_empty() && engine.lineup.editing.is_none());
         if !quiet {
             self.selection_bar(ui, engine);
         }

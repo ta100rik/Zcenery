@@ -1148,7 +1148,6 @@ Last light to first	Van de laatste lamp naar de eerste
 From the middle out	Van het midden naar buiten
 From both ends to the middle	Van beide kanten naar het midden
 + My position	+ Mijn positie
-Drag to point the lights: down is to the audience	Sleep om de lampen te richten: omlaag is naar het publiek
 Fills all steps with this movement	Vult alle stappen met deze beweging
 From step {} to step {}	Van stap {} naar stap {}
 Halfway	Halverwege
@@ -1172,3 +1171,12 @@ The same between all steps	Hetzelfde tussen alle stappen
 These lights can't do this	Deze lampen kunnen dit niet
 Throw this effect away	Gooi dit effect weg
 beats	tellen
+All lights together, or one after another	Alle lampen samen, of één voor één
+Drag a dot or a beam to point the lights	Sleep een stip of een bundel om de lampen te richten
+Drag one light and the other side moves the other way	Sleep één lamp en de andere kant beweegt de andere kant op
+Drag one light on the stage and all lights move along	Sleep één lamp op het podium en alle lampen bewegen mee
+Mirrored	Gespiegeld
+On the stage	Op het podium
+One light	Eén lamp
+Only the light you drag moves	Alleen de lamp die je sleept beweegt
+Order of the lights	Volgorde van de lampen

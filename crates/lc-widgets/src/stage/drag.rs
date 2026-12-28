@@ -111,7 +111,7 @@ impl Press<'_> {
 }
 
 /// Where the finger went down, not where the drag was noticed a few pixels on.
-fn press_point(ui: &Ui, resp: &Response) -> Pos2 {
+pub(super) fn press_point(ui: &Ui, resp: &Response) -> Pos2 {
     ui.input(|input| input.pointer.press_origin())
         .or_else(|| resp.interact_pointer_pos())
         .or(resp.hover_pos())

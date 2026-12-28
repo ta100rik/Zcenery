@@ -9,21 +9,26 @@ mod options;
 mod run;
 mod steps;
 
-use eframe::egui::{RichText, Ui};
+use eframe::egui::{RichText, Ui, Vec2};
 use lc_engine::{BeatOf, Engine, Named, tr};
 use lc_model::{Effect, Ingredient};
 use lc_widgets::icons::{self, Icon};
+use lc_widgets::stage::{Aiming, Company};
 use lc_widgets::theme::{self, BRAND, CUE, DIM, FX, INK, PROG, SEL};
 
 use super::rhythm::{beats_stepper, follow_button, own_tap};
-use crate::App;
+use crate::{App, BTab};
 
 /// The effect that is being made, and what is open of it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) struct Maker {
     part_index: usize,
+    /// The step that is open, or that the open change goes to.
+    step: usize,
     open: Open,
     genre: Ingredient,
+    /// What the other lights do while one is dragged on the stage.
+    company: Company,
     /// The effect runs; else the open step stands still on stage.
     is_playing: bool,
 }
@@ -31,35 +36,41 @@ pub(crate) struct Maker {
 /// What the operator changes now.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Open {
-    Step(usize),
-    /// How the lights get to this step.
-    ChangeTo(usize),
+    Step,
+    /// How the lights get to the step.
+    Change,
+    /// How the lights follow each other, in every step.
+    Order,
 }
 
 impl Maker {
     fn open_step(&mut self, index: usize) {
-        self.open = Open::Step(index);
+        self.step = index;
+        self.open = Open::Step;
         self.is_playing = false;
     }
 
     /// A change only shows while the effect runs.
     fn open_change_to(&mut self, index: usize) {
-        self.open = Open::ChangeTo(index);
+        self.step = index;
+        self.open = Open::Change;
         self.is_playing = true;
     }
 
-    /// The step the open thing is about.
-    const fn step(&self) -> usize {
-        match self.open {
-            Open::Step(index) | Open::ChangeTo(index) => index,
-        }
+    /// So does the order of the lights.
+    fn open_order(&mut self) {
+        self.open = Open::Order;
+        self.is_playing = true;
     }
 
     /// Undo can take steps away: what is open stays one there is.
     fn stay_within(&mut self, count: usize) {
-        if self.step() >= count {
-            self.open = Open::Step(count.saturating_sub(1));
-        }
+        self.step = self.step.min(count.saturating_sub(1));
+    }
+
+    /// The open step stands still, to be given a position.
+    fn is_making_a_position(&self) -> bool {
+        self.open == Open::Step && self.genre == Ingredient::Movement && !self.is_playing
     }
 }
 
@@ -72,12 +83,16 @@ enum Asked {
     Stop,
 }
 
-/// From this width how the effect runs stands beside its steps.
-const SIDE_BY_SIDE: f32 = 900.0;
-/// How wide the options of a step are when they stand beside how the effect runs.
-const OPTIONS_WIDTH: f32 = 500.0;
+/// The least and the most height of the stage under the maker.
+const STAGE_BELOW: std::ops::RangeInclusive<f32> = 250.0..=600.0;
 
 impl App {
+    /// An effect of the open scene is being made: it then has the screen, without the tools of
+    /// the scene around it.
+    pub(crate) fn is_making_an_effect(&self, engine: &Engine) -> bool {
+        engine.lineup.editing.is_some() && self.maker.is_some() && self.btab == BTab::Effects
+    }
+
     /// "Make your own effect": starts one on the selection.
     pub(crate) fn make_effect_button(&mut self, ui: &mut Ui, engine: &mut Engine) {
         let tip = tr("Step by step: positions, colours and brightness");
@@ -107,8 +122,10 @@ impl App {
         if let Some(effect) = engine.effect_of(part_index) {
             self.maker = Some(Maker {
                 part_index,
-                open: Open::Step(0),
+                step: 0,
+                open: Open::Step,
                 genre: first_genre(engine, effect),
+                company: Company::Together,
                 is_playing: false,
             });
         }
@@ -124,13 +141,24 @@ impl App {
             // Stopped, undone, or another scene is open.
             return false;
         }
+        self.take_what_was_aimed(engine, maker);
         let mut asked = top_row(ui, engine, &mut maker);
         if let Some(before) = engine.effect_of(part_index).cloned() {
             let mut effect = before.clone();
             asked = page(ui, engine, &mut effect, &mut maker).or(asked);
+            if maker.is_making_a_position() && !effect.steps.is_empty() {
+                let aims = engine.step_aims(&effect, maker.step);
+                self.stage.aiming = Some(Aiming {
+                    lights: effect.ids.iter().copied().zip(aims).collect(),
+                    company: maker.company,
+                });
+            }
             if effect != before {
                 engine.change_effect(part_index, effect);
             }
+        }
+        if self.one && !self.studio {
+            self.stage_below(ui, engine);
         }
         stand_still_or_play(ui, engine, maker);
         self.maker = Some(maker);
@@ -138,6 +166,32 @@ impl App {
             self.do_what_is_asked(asked, maker, engine);
         }
         true
+    }
+
+    /// With one screen the stage is not beside the maker, so it comes under it.
+    fn stage_below(&mut self, ui: &mut Ui, engine: &mut Engine) {
+        ui.add_space(6.0);
+        let in_sight = ui.clip_rect().bottom() - ui.cursor().top();
+        let height = in_sight.clamp(*STAGE_BELOW.start(), *STAGE_BELOW.end());
+        let size = Vec2::new(ui.available_width(), height);
+        ui.allocate_ui(size, |ui| self.stage.show(ui, engine, false));
+    }
+
+    /// Gives the open step where the lights were dragged to on the stage.
+    fn take_what_was_aimed(&mut self, engine: &mut Engine, maker: Maker) {
+        let Some(aims) = self.stage.aimed.take() else {
+            return;
+        };
+        let Some(mut effect) = engine.effect_of(maker.part_index).cloned() else {
+            return;
+        };
+        if maker.is_making_a_position()
+            && aims.len() == effect.ids.len()
+            && let Some(step) = effect.steps.get_mut(maker.step)
+        {
+            aim::point(step, aims);
+            engine.change_effect(maker.part_index, effect);
+        }
     }
 
     fn do_what_is_asked(&mut self, asked: Asked, maker: Maker, engine: &mut Engine) {
@@ -150,7 +204,7 @@ impl App {
             }
             Asked::KeepPosition => {
                 let effect = engine.effect_of(maker.part_index);
-                let aims = effect.map(|effect| engine.step_aims(effect, maker.step()));
+                let aims = effect.map(|effect| engine.step_aims(effect, maker.step));
                 if let Some(position) = aims.and_then(|aims| engine.keep_position(aims)) {
                     self.open_rename(Named::Palette(position), engine);
                 }
@@ -181,7 +235,7 @@ fn stand_still_or_play(ui: &Ui, engine: &mut Engine, maker: Maker) {
         engine.play_steps();
         return;
     }
-    engine.hold_step(maker.part_index, maker.step());
+    engine.hold_step(maker.part_index, maker.step);
     // A step only stands still while the screen keeps asking.
     let soon = std::time::Duration::from_millis(200);
     ui.ctx().request_repaint_after(soon);
@@ -255,39 +309,15 @@ fn page(ui: &mut Ui, engine: &Engine, effect: &mut Effect, maker: &mut Maker) ->
     steps::row(ui, engine, effect, maker);
     maker.stay_within(effect.steps.len());
     ui.add_space(6.0);
-    if ui.available_width() < SIDE_BY_SIDE {
-        let asked = open_panel(ui, engine, effect, maker);
-        run::over_the_lights(ui, effect);
-        return asked;
-    }
-    let columns = ui.horizontal_top(|ui| {
-        let left = ui.vertical(|ui| {
-            ui.set_width(OPTIONS_WIDTH);
-            open_panel(ui, engine, effect, maker)
-        });
-        ui.vertical(|ui| {
+    match maker.open {
+        Open::Step => return options::show(ui, engine, effect, maker),
+        Open::Change => change::show(ui, effect, maker.step),
+        Open::Order => {
             heading(ui, tr("How the lights follow each other"));
             run::over_the_lights(ui, effect);
-        });
-        left.inner
-    });
-    columns.inner
-}
-
-/// The options of the open step, or how the lights get to it.
-fn open_panel(
-    ui: &mut Ui,
-    engine: &Engine,
-    effect: &mut Effect,
-    maker: &mut Maker,
-) -> Option<Asked> {
-    match maker.open {
-        Open::Step(index) => options::show(ui, engine, effect, index, &mut maker.genre),
-        Open::ChangeTo(index) => {
-            change::show(ui, effect, index);
-            None
         }
     }
+    None
 }
 
 fn heading(ui: &mut Ui, text: &str) {

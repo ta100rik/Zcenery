@@ -114,7 +114,10 @@ impl App {
             ui.set_min_width(LIGHTS_WIDTH);
             scene_name(ui, engine);
         });
-        self.page_tabs(ui, &PAGES[1..]);
+        // An effect has its own colours and positions: twice the same names confuses.
+        if !self.is_making_an_effect(engine) {
+            self.page_tabs(ui, &PAGES[1..]);
+        }
     }
 
     fn page_tabs(&mut self, ui: &mut Ui, pages: &[(BTab, &'static str, Icon, Color32)]) {
@@ -164,11 +167,12 @@ impl App {
     fn look_page(&mut self, ui: &mut Ui, engine: &mut Engine) {
         let ids = engine.programmer.selection.clone();
         let colours_before = colours_of(engine, &ids);
+        let is_making_an_effect = self.is_making_an_effect(engine);
         let to_rename = egui::ScrollArea::vertical()
             .id_salt("look")
             .auto_shrink([false, true])
             .show(ui, |ui| {
-                if ids.is_empty() && self.btab != BTab::Groups {
+                if ids.is_empty() && self.btab != BTab::Groups && !is_making_an_effect {
                     pick_lights_first(ui);
                 }
                 if self.btab == BTab::Effects {
