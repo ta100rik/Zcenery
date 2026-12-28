@@ -133,13 +133,34 @@ impl Engine {
             )
             .collect();
         // Blind (D126): the stage keeps playing without the programmer, the screens show it.
-        let out = self.mix(&live, &fxs, true, time);
-        self.output.blind_stage = self
-            .output
-            .blind
-            .then(|| self.mix(&live, &fxs, false, time));
+        // A previewed scene is on the screens only, too.
+        let preview = self.preview_layer();
+        let real_stage_differs = self.output.blind || preview.is_some();
+        self.output.blind_stage =
+            real_stage_differs.then(|| self.mix(&live, &fxs, !self.output.blind, time));
+        let mut on_screen = fxs;
+        if let Some((values, effects)) = &preview {
+            live.push((1.0, time, values.clone()));
+            on_screen.extend(effects.iter().map(|effect| (1.0, effect)));
+        }
+        let out = self.mix(&live, &on_screen, true, time);
         self.output.fixtures = out;
         self.smoke_count(elapsed);
+    }
+
+    /// What the previewed scene sets, and its effects. Nothing while a scene is edited or the
+    /// line-up plays: then those are what to look at.
+    fn preview_layer(&self) -> Option<(Values, Vec<Effect>)> {
+        if self.lineup.editing.is_some() || self.lineup.play.is_some() {
+            return None;
+        }
+        let (artist, song, scene) = self.lineup.preview?;
+        let scene = self.scene(artist, song, scene)?;
+        let artist = self.show.lineup.artists.get(artist);
+        Some((
+            self.scene_values(scene, artist),
+            self.scene_effects(scene, artist),
+        ))
     }
 
     /// Every fixture's output from the scenes `live`, the effects `fxs` (the programmer's
@@ -197,7 +218,7 @@ impl Engine {
                         effect,
                         index,
                         effect.ids.len(),
-                        self.tempo.effects_clock,
+                        self.clock_of(effect),
                         *level,
                     );
                 }

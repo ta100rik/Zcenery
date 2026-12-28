@@ -218,6 +218,7 @@ impl Engine {
         for effect in self.scene_effects(&scene, artist.as_ref()) {
             let part_index = self.claim(&effect.ids);
             let ids = self.programmer.parts[part_index].ids.clone();
+            self.programmer.parts[part_index].effect = effect.plain_name();
             self.programmer.parts[part_index].fx = Some(Effect { ids, ..effect });
         }
         self.programmer.selection = self.programmer.values.keys().copied().collect();

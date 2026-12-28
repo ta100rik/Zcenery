@@ -1,6 +1,6 @@
 //! Specials: effect faders, special scenes and blackout except the door.
 
-use crate::PartialLook;
+use crate::{OwnBeat, PartialLook};
 
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -44,6 +44,9 @@ pub struct Special {
     pub kind: SpecialKind,
     #[serde(default = "four")]
     pub beats: u32,
+    /// Its own beat; none: it follows the beat of the show.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub own_beat: Option<OwnBeat>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub grp: Option<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -69,6 +72,7 @@ impl Special {
         Self {
             kind,
             beats: 4,
+            own_beat: None,
             grp: None,
             ids: vec![],
             go: false,

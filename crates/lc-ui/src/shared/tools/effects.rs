@@ -1,14 +1,15 @@
 //! Effects, all on screen 2 (the operation screen): select fixtures, pick a kind, tap a preset.
-//! The new effect runs at once and opens below the presets, ready to change or keep as your own.
+//! The new effect runs at once and shows above the presets, with its own rhythm and Stop
+//! ([`super::rhythm`]).
 
-use eframe::egui::{self, Color32, RichText, Sense, Stroke, Ui, Vec2};
+use eframe::egui::{self, Color32, Sense, Stroke, Ui, Vec2};
 use lc_engine::tr;
 use lc_engine::{Engine, Named};
 use lc_model::{Attribute, Effect, EffectKind, effect_library};
 
 use crate::{App, FxTab};
 use lc_widgets::icons;
-use lc_widgets::theme::{self, BRAND, DIM, FX, INK, LINE, PROG, btn, dim};
+use lc_widgets::theme::{self, BRAND, DIM, FX, INK, LINE, dim};
 
 impl App {
     /// The Effects page of Build mode. Returns a preset to rename or delete (tap and hold).
@@ -79,43 +80,8 @@ impl App {
             }
         });
 
-        // 3. What the programmer runs now (D99): Stop takes any of them out.
-        let running = engine.effects_now();
-        section(ui, tr("Running now"));
-        ui.horizontal_wrapped(|ui| {
-            if running.is_empty() {
-                ui.label(dim(tr(
-                    "Nothing runs. Select fixtures, then tap an effect above.",
-                )));
-            }
-            for effect in &running {
-                let text = format!("{} · {}", effect.name, effect.on);
-                btn(ui, text, true, FX)
-                    .on_hover_text(tr("In the scene being made: Store keeps it"));
-                if btn(ui, tr("Stop"), false, PROG)
-                    .on_hover_text(tr("Stop it"))
-                    .clicked()
-                {
-                    engine.stop_effect(effect.part_index);
-                }
-                ui.add_space(8.0);
-            }
-            if running.len() > 1 && btn(ui, tr("All effects off"), false, PROG).clicked() {
-                engine.all_effects_off();
-            }
-        });
-
         ren
     }
-}
-
-fn section(ui: &mut Ui, name: &str) {
-    ui.add_space(8.0);
-    ui.horizontal(|ui| {
-        let (rect, _) = ui.allocate_exact_size(Vec2::new(4.0, 16.0), Sense::hover());
-        ui.painter().rect_filled(rect, 2.0, FX);
-        ui.label(RichText::new(name).color(DIM));
-    });
 }
 
 /// A kind of effect: its picture and name, lit when chosen.

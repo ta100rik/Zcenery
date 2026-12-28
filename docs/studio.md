@@ -238,6 +238,11 @@ searches by maker and model. Studio only; the console stays offline.
 
 ## Effect shapes on a group (D224)
 
+Every running effect and every special on this page has its own small **Tap**: tapped, it
+keeps that beat, whatever the Tap of the show says, and the scene keeps it. **Own beat**
+lets it follow the show again; − and + under Every make a cycle half or twice as long.
+A scene picked in the line-up shows on the 3D stage; the real lights don't follow it.
+
 The **Effects** page of the scene editor has "Shape on a group": pick a group from the list, a shape
 (chase, sine wave, fan, random), what it moves (brightness, colour, movement), the speed in
 beats (it follows the tempo) and the size, then Add to scene. The 3D view runs it at once,

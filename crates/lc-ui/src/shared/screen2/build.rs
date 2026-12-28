@@ -62,6 +62,7 @@ impl App {
             ui.label(RichText::new(tr("Select fixtures first: tap Selection")).color(PROG));
         }
         let ids = engine.programmer.selection.clone();
+        crate::shared::tools::rhythm::running_effects(ui, engine);
         let ren = egui::ScrollArea::vertical()
             .max_height(340.0)
             .min_scrolled_height(300.0)

@@ -318,6 +318,7 @@ impl eframe::App for App {
         }
         // Studio's own keys first, so Ctrl+K is its own (D189).
         if self.studio {
+            engine.lineup.preview = self.picked_scene();
             self.studio_keys(&ctx);
             self.copy_paste_keys(&ctx, &mut engine);
             self.fixtures_dropped(&ctx, &mut engine);

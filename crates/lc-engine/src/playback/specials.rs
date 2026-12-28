@@ -174,7 +174,9 @@ impl Engine {
         Hit {
             kind: special.kind,
             beats: f64::from(special.beats.max(1)),
-            bpm: self.bpm(),
+            bpm: special
+                .own_beat
+                .map_or_else(|| self.bpm(), |beat| beat.bpm()),
             t0: started_at,
             ids: self.special_ids(special, artist),
             level,

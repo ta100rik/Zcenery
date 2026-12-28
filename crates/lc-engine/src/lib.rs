@@ -22,6 +22,7 @@ pub use lineup::resume;
 pub use playback::beat::Tempo;
 pub use playback::effects::FxNow;
 pub use playback::keys::Key;
+pub use playback::own_beat::{BeatNow, BeatOf, OwnTaps};
 pub use playback::playback::Output;
 pub use playback::programmer::{Block, COLOURS, INTENSITIES, POSITIONS, PartView, Programmer};
 pub use playback::specials::{Specials, special_label, special_name};
@@ -169,6 +170,8 @@ pub struct Engine {
     pub programmer: Programmer,
     /// The tempo.
     pub tempo: Tempo,
+    /// The taps on one effect or special alone.
+    pub(crate) own_taps: OwnTaps,
     /// The line-up.
     pub lineup: Lineup,
     /// The specials.
@@ -196,6 +199,7 @@ impl Engine {
                 ..Output::default()
             },
             tempo: Tempo::default(),
+            own_taps: OwnTaps::default(),
             specials: Specials::default(),
             lineup: Lineup::default(),
             wing: Wing {

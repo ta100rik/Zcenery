@@ -146,6 +146,7 @@ impl Engine {
                     ids: vec![],
                     grp: group.clone(),
                     beats: None,
+                    own_beat: None,
                 },
             });
         }

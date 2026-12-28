@@ -1,65 +1,68 @@
 //! The big Tap button (D157) and the editor for a scene's specials (D160).
 
 use eframe::egui::{self, Color32, Response, Sense, Stroke, Ui, Vec2};
-use lc_engine::{Engine, special_name, tr, trf};
+use lc_engine::{BeatNow, BeatOf, Engine, special_name, tr, trf};
 use lc_model::{SPECIALS, Special};
 
+use super::rhythm::{follow_button, own_tap};
 use lc_widgets::icons::{self, Icon};
 use lc_widgets::theme::{self, AMBER, BG, DIM, FX, INK, KEY};
 
-/// Tap on the beat: counts on the press, not the release, so it is on time. Its light
-/// flashes on every beat of the tempo; the tempo is under the word.
+/// Tap on the beat of the show; the tempo is under the word.
 pub(crate) fn tap(ui: &mut Ui, engine: &mut Engine, size: Vec2) -> Response {
-    let (rect, resp) = ui.allocate_exact_size(size, Sense::click());
-    let resp = resp.on_hover_text(tr(
-        "Tap on the beat: the tempo for effects and specials (/)",
-    ));
-    if resp.contains_pointer() && ui.input(|i| i.pointer.primary_pressed()) {
+    let beat = BeatNow {
+        bpm: engine.bpm(),
+        phase: engine.beat_phase(),
+        own: engine.tempo.tap_bpm > 0.0,
+    };
+    let tip = tr("Tap on the beat: the tempo for effects and specials (/)");
+    let (tapped, response) = tap_pad(ui, size, beat, tip);
+    if tapped {
         engine.tap_beat();
     }
-    let tapped = engine.tempo.tap_bpm > 0.0;
-    let glow = if tapped {
-        (1.0 - engine.beat_phase() as f32).powi(3)
+    response
+}
+
+/// A pad to tap `beat` on. It counts on the press, not the release, so it is on time. Its
+/// light flashes on every beat once one is tapped (`beat.own`). True when it was tapped.
+pub(crate) fn tap_pad(ui: &mut Ui, size: Vec2, beat: BeatNow, tip: &str) -> (bool, Response) {
+    let (rect, response) = ui.allocate_exact_size(size, Sense::click());
+    let response = response.on_hover_text(tip);
+    let tapped = response.contains_pointer() && ui.input(|i| i.pointer.primary_pressed());
+    let glow = if beat.own {
+        ui.ctx().request_repaint();
+        (1.0 - beat.phase as f32).powi(3)
     } else {
         0.0
     };
+    let edge = Stroke::new(2.0, AMBER);
     let fill = lerp(KEY, AMBER, glow);
-    let ink = if glow > 0.5 { BG } else { INK };
-    let painter = ui.painter();
-    painter.rect(
-        rect,
-        8.0,
-        fill,
-        Stroke::new(2.0, AMBER),
-        egui::StrokeKind::Inside,
-    );
-    let big = (size.y * 0.3).clamp(14.0, 30.0);
+    ui.painter()
+        .rect(rect, 8.0, fill, edge, egui::StrokeKind::Inside);
+    tap_text(ui, rect, beat, if glow > 0.5 { BG } else { INK });
+    (tapped, response)
+}
+
+/// The icon, the word Tap and the tempo.
+fn tap_text(ui: &Ui, rect: egui::Rect, beat: BeatNow, ink: Color32) {
+    let big = (rect.height() * 0.3).clamp(14.0, 30.0);
+    let line = Vec2::new(0.0, big * 0.95);
     let centre = rect.center();
-    icons::paint(
-        ui,
-        centre - Vec2::new(0.0, big * 0.95),
-        big * 0.35,
-        Icon::Beat,
-        ink,
-    );
-    painter.text(
+    icons::paint(ui, centre - line, big * 0.35, Icon::Beat, ink);
+    ui.painter().text(
         centre,
         egui::Align2::CENTER_CENTER,
         tr("Tap"),
         theme::head(big),
         ink,
     );
-    painter.text(
-        centre + Vec2::new(0.0, big * 0.95),
+    ui.painter().text(
+        centre + line,
         egui::Align2::CENTER_CENTER,
-        format!("{:.0} BPM", engine.bpm()),
-        egui::FontId::proportional(big * 0.5),
-        if tapped { ink } else { DIM },
+        format!("{:.0} BPM", beat.bpm),
+        egui::FontId::proportional((big * 0.5).max(10.0)),
+        if beat.own { ink } else { DIM },
     );
-    if tapped {
-        ui.ctx().request_repaint();
-    }
-    resp
 }
 
 fn lerp(from: Color32, to: Color32, amount: f32) -> Color32 {
@@ -136,6 +139,9 @@ pub(crate) fn specials_editor(ui: &mut Ui, engine: &mut Engine) {
         .enumerate()
     {
         ui.horizontal(|ui| {
+            if !sp.is_look() {
+                own_tap(ui, engine, BeatOf::Special(i));
+            }
             icons::show(ui, Icon::of(sp.kind), FX);
             ui.label(egui::RichText::new(lc_engine::special_label(&sp)).color(INK));
             if ui
@@ -159,6 +165,9 @@ pub(crate) fn specials_editor(ui: &mut Ui, engine: &mut Engine) {
                         ..sp.clone()
                     }),
                 );
+            }
+            if !sp.is_look() {
+                follow_button(ui, engine, BeatOf::Special(i));
             }
             if icons::button(ui, Icon::Go, tr("Also on the scene's Go"), sp.go, FX).clicked() {
                 engine.special_set(

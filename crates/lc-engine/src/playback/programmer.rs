@@ -553,8 +553,8 @@ impl Engine {
             .map(|effect| lc_model::ScenePart {
                 name: String::new(),
                 ids: effect.ids.clone(),
+                effect: effect.shape_name().to_owned(),
                 fx: Some(effect),
-                effect: "effect".to_owned(),
             })
             .collect();
         self.part_views(&self.scene_values(scene, artist), &parts)

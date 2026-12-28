@@ -29,6 +29,7 @@ pub fn effect_library() -> Vec<(&'static str, Effect)> {
         ids: vec![],
         grp: String::new(),
         beats: None,
+        own_beat: None,
     };
     let circle = |rate, size, spread| Effect {
         with: Some(Attribute::Tilt),

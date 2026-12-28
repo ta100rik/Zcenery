@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::{Attribute, PartialLook, Shape};
+use crate::{Attribute, OwnBeat, PartialLook, SHAPES, Shape};
 
 pub(crate) fn is_zero(value: &f64) -> bool {
     *value == 0.0
@@ -32,6 +32,9 @@ pub struct Effect {
     /// Speed as beats per cycle, following the tempo (D224); when set it wins over `rate`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub beats: Option<f64>,
+    /// Its own beat; none: it follows the beat of the show.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub own_beat: Option<OwnBeat>,
 }
 
 /// The tempo the effect clock counts in: at it, one beat is half a second (D224).
@@ -93,6 +96,7 @@ impl Effect {
             ids: vec![],
             grp: String::new(),
             beats: Some(beats),
+            own_beat: None,
         }
     }
 
@@ -102,6 +106,31 @@ impl Effect {
         self.beats
             .filter(|beats| *beats > 0.0)
             .map_or(self.rate, |beats| EFFECT_BPM / 60.0 / beats)
+    }
+
+    /// Beats one cycle takes.
+    #[must_use]
+    pub fn beats_per_cycle(&self) -> f64 {
+        EFFECT_BPM / 60.0 / self.cycles_per_sec()
+    }
+
+    /// What to call it when nobody gave it a name: "Fan · Movement".
+    #[must_use]
+    pub fn plain_name(&self) -> String {
+        let moves = match self.kind() {
+            EffectKind::Intensity => "Brightness",
+            kind => kind.name(),
+        };
+        format!("{} · {moves}", self.shape_name())
+    }
+
+    /// The name of its shape; "Effect" for one the shape editor does not offer.
+    #[must_use]
+    pub fn shape_name(&self) -> &'static str {
+        SHAPES
+            .iter()
+            .find(|(shape, _)| *shape == self.shape)
+            .map_or("Effect", |(_, name)| *name)
     }
 
     #[must_use]
