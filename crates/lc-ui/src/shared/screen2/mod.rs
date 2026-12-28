@@ -5,7 +5,7 @@ use eframe::egui::{self, Color32, Frame, Margin, RichText, Sense, Stroke, Ui, Ve
 use lc_engine::tr;
 use lc_engine::tx;
 use lc_engine::{Block, COLOURS, Engine, INTENSITIES, Key, POSITIONS, Place, STRIPS};
-use lc_model::{ATTRIBUTES, FixtureLook, PieceKind};
+use lc_model::{ATTRIBUTES, Attribute, FixtureLook, PieceKind};
 use lc_widgets::keyboard::NumberField;
 
 use crate::{App, BTab, Mode};
@@ -16,14 +16,17 @@ use lc_widgets::theme::{
 
 mod add_fixture;
 mod build;
+mod lights;
 mod patch_card;
 mod piece_card;
+mod scene_editor;
 mod scenery;
 mod selection;
 mod wing;
 mod wing_strips;
 
-pub(crate) use build::{colours, groups};
+pub(crate) use build::colours;
+pub(crate) use lights::{groups, picture_of};
 use selection::*;
 use wing::*;
 use wing_strips::*;
@@ -285,6 +288,23 @@ fn block(ui: &mut Ui, name: &str, pic: Pic<'_>) -> egui::Response {
         INK,
     );
     resp
+}
+
+/// A [`block`] with a ring around it while the picked lights have what it sets.
+fn choice(ui: &mut Ui, name: &str, pic: Pic<'_>, chosen: bool) -> egui::Response {
+    let response = block(ui, name, pic);
+    if chosen {
+        let ring = Stroke::new(2.0, INK);
+        ui.painter()
+            .rect_stroke(response.rect, 8.0, ring, egui::StrokeKind::Inside);
+    }
+    response
+}
+
+/// What the programmer holds for the first picked light.
+fn held(engine: &Engine, attribute: Attribute) -> Option<f64> {
+    let first = engine.programmer.selection.first()?;
+    engine.programmer.values.get(first)?.get(attribute)
 }
 
 /// The value of an attribute for the first selected fixture, and whether the programmer holds it.

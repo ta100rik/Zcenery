@@ -3,24 +3,19 @@
  · live	 · live
 "{}" is over: tap Next song	"{}" is afgelopen: tik Volgend nummer
 + Add fixture	+ Armatuur toevoegen
-+ Group of the selection	+ Groep van de selectie
 + Store colour	+ Kleur opslaan
 + Store position	+ Positie opslaan
 . {} got a new DMX address	. {} kregen een nieuw DMX-adres
 /media/…/fixture.gdtf	/media/…/fixture.gdtf
-1 Groups	1 Groepen
 1 Scenery	1 Decor
 1 Scenery: build the stage and hang the fixtures	1 Decor: bouw het podium en hang de armaturen
 1 fixture	1 armatuur
 1 fixture selected · double-press to add	1 armatuur geselecteerd · dubbeltik om toe te voegen
 2 Build	2 Bouwen
 2 Build: make the scenes of each song in the line-up	2 Bouwen: maak de scènes van elk nummer in de line-up
-2 Colour	2 Kleur
 3 Live	3 Live
 3 Live: pick a song; its scenes are on the faders	3 Live: kies een nummer; zijn scènes staan op de faders
-3 Position	3 Positie
 3D stage	3D-podium
-4 Effects	4 Effecten
 90 own colours and positions is the most	90 eigen kleuren en posities is het maximum
 A show holds at most {} fixtures	Een show heeft hooguit {} armaturen
 A {} stands on the floor, not on a truss	Een {} staat op de vloer, niet aan een truss
@@ -76,7 +71,6 @@ Drag: move · drag empty floor: orbit · scroll: zoom	Slepen: verplaatsen · leg
 Drag: select	Slepen: selecteren
 Drag: turn	Slepen: draaien
 Editing stopped: the scene stays as it was	Bewerken gestopt: de scène blijft zoals hij was
-Editing {} of {}: build it with 1 Groups, 2 Colour, 3 Position, 4 Effects, then save	Bewerkt {} van {}: bouw hem met 1 Groepen, 2 Kleur, 3 Positie, 4 Effecten, en bewaar
 Effects	Effecten
 Effects on the selection	Effecten op de selectie
 Effects: tap to turn them on or off on the selection	Effecten: tik om ze aan of uit te zetten op de selectie
@@ -108,11 +102,9 @@ Height	Hoogte
 Height on the leg	Hoogte aan de poot
 Hide the faders	De faders verbergen
 High	High
-Highlight	Highlight
 Hold: how long it stays before the next scene	Vasthouden: hoe lang hij blijft voor de volgende scène
 Import	Importeren
 In the scene being made: Store keeps it	In de scène die je maakt: Store bewaart hem
-Intensity	Intensiteit
 Keeps the colour or position of the selection as your own block	Bewaart de kleur of positie van de selectie als je eigen blok
 Language	Taal
 Last scene of this song: tap Next song	Laatste scène van dit nummer: tik Volgend nummer
@@ -183,7 +175,7 @@ Page {}	Pagina {}
 Patch	Patch
 Pick a fixture type first	Kies eerst een armatuurtype
 Pick a song first, then load the scene file into it	Kies eerst een nummer en laad het scènebestand daarin
-Pick a song in the chart first, then store the scene into it	Kies eerst een nummer in de grafiek en sla de scène daarin op
+Pick a song first: the new scene goes into it	Kies eerst een nummer: de nieuwe scène komt daarin
 Pick a song in the line-up first	Kies eerst een nummer in de line-up
 Pick a song in the line-up first, then Store	Kies eerst een nummer in de line-up, dan Store
 Pick an artist first	Kies eerst een artiest
@@ -210,7 +202,6 @@ Same numbers and places, so every scene still works (D93)	Zelfde nummers en plaa
 Save	Bewaren
 Save on this console	Op deze console bewaren
 Save the artist as a file	De artiest als bestand bewaren
-Save the scene	De scène bewaren
 Save the scene as a file	De scène als bestand bewaren
 Save the song as a file	Het nummer als bestand bewaren
 Save the transition as a file	De overgang als bestand bewaren
@@ -227,7 +218,6 @@ Select fixtures first	Selecteer eerst armaturen
 Select fixtures first, or drop the block on a fixture	Selecteer eerst armaturen, of zet het blok op een armatuur
 Select fixtures first, then make the group	Selecteer eerst armaturen en maak dan de groep
 Select fixtures first, then tap an effect	Selecteer eerst armaturen en tik dan een effect
-Select fixtures first: a group on page 1, the stage, or the keypad	Selecteer eerst armaturen: een groep op pagina 1, het podium of het toetsenbord
 Select fixtures first: tap Selection	Selecteer eerst armaturen: tik Selectie
 Select fixtures that are not {} yet	Selecteer armaturen die nog geen {} zijn
 Selection	Selectie
@@ -245,13 +235,10 @@ Start from scratch	Leeg beginnen
 Start screen	Startscherm
 Status	Status
 Stop	Stop
-Stop effect	Effect stoppen
 Stop it	Stoppen
 Stop the check	De controle stoppen
 Stop: the line-up stops; the lights stay as they are	Stop: de line-up stopt; het licht blijft zoals het is
 Store	Store
-Store scene: the programmer becomes a scene in the picked song, stored per group	Scène opslaan: de programmer wordt een scène in het gekozen nummer, per groep
-Store the programmer as a scene here	De programmer hier als scène opslaan
 Store: press a scene's Go key, or type its number and Enter (Enter alone: a new scene)	Store: druk de Go-toets van een scène, of typ het nummer en Enter (alleen Enter: een nieuwe scène)
 Stored {}. Tap and hold it to rename	{} opgeslagen. Tik en houd vast om te hernoemen
 Straight into the next song.	Meteen door naar het volgende nummer.
@@ -282,7 +269,6 @@ Their own fixtures: on top of the venue's, you place them	Hun eigen armaturen: b
 This console	Deze console
 This is not an Open Fixture Library fixture file	Dit is geen armatuurbestand van de Open Fixture Library
 This is the first song of the night	Dit is het eerste nummer van de avond
-This scene:	Deze scène:
 This song has no scene {}	Dit nummer heeft geen scène {}
 This song is full	Dit nummer is vol
 This truss holds {} fixtures. Move or delete them first	Aan deze truss hangen {} armaturen. Verplaats of verwijder ze eerst
@@ -334,7 +320,6 @@ straight into the next song	meteen door naar het volgende nummer
 straight on	meteen door
 the floor	de vloer
 then	dan
-waits for Go	wacht op Go
 {} added	{} toegevoegd
 {} added to the fixture library	{} toegevoegd aan de armatuurbibliotheek
 {} copied: paste it into any song	{} gekopieerd: plak hem in elk nummer
@@ -424,9 +409,6 @@ Select its fixtures	Kies zijn fixtures
 Specials	Specials
 tap: once, hold: on	tik: één keer, vasthouden: aan
 Tap to type the size in metres	Tik om de maat in meters te typen
-1 Room	1 Ruimte
-2 Trusses & scenery	2 Truss & decor
-3 Fixtures	3 Armaturen
 Big	Groot
 Copy beside it	Kopie ernaast
 Four views: 3D, top, front and side	Vier beelden: 3D, boven, voor en zij
@@ -1117,3 +1099,20 @@ Transition	Overgang
 {} BPM tapped	{} BPM getikt
 bar {} · {} · scene {} of {}	maat {} · {} · scène {} van {}
  · next: {} {}	 · volgende: {} {}
+A new scene in the picked song: with what is lit in the programmer now, or empty to build it	Een nieuwe scène in het gekozen nummer: met wat nu in de programmer aan staat, of leeg om hem te bouwen
+Add a scene	Een scène toevoegen
+Edit this scene	Deze scène bewerken
+Editing {} of {}: pick lights, give them a look, then save	Bewerkt {} van {}: kies lampen, geef ze een look, en bewaar
+Group of the selection	Groep van de selectie
+Highlight: the picked lights at full, to find them	Highlight: de gekozen lampen op vol, om ze te vinden
+In this scene	In deze scène
+Lights	Lampen
+New scene	Nieuwe scène
+Pick lights first: a group, or tap them on the stage	Kies eerst lampen: een groep, of tik ze aan op het podium
+Pick none	Niets kiezen
+Position	Positie
+Save scene	Scène bewaren
+Save and next	Bewaren en verder
+Saves this scene and opens the next one of the song, or a new one	Bewaart deze scène en opent de volgende van het nummer, of een nieuwe
+Trusses & scenery	Truss & decor
+{} picked	{} gekozen

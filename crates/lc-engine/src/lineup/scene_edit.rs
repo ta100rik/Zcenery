@@ -11,7 +11,9 @@ impl Engine {
         self.show.lineup.artists.get(artist_index)
     }
 
-    pub(super) fn has_look(&self) -> bool {
+    /// The programmer lights something, so there is a scene to store.
+    #[must_use]
+    pub fn has_look(&self) -> bool {
         !self.programmer.values.is_empty()
             || self.programmer.parts.iter().any(|part| part.fx.is_some())
     }
@@ -73,9 +75,22 @@ impl Engine {
             scene: scene_index,
         });
         self.say(&trf(
-            "Editing {} of {}: build it with 1 Groups, 2 Colour, 3 Position, 4 Effects, then save",
+            "Editing {} of {}: pick lights, give them a look, then save",
             &[&what, &song],
         ));
+    }
+
+    /// Lights that get a colour in the scene being edited also go on, or the colour would not
+    /// show: at full, unless their brightness is set already (Off stays off).
+    pub fn light_coloured(&mut self, ids: &[u32]) {
+        for id in ids {
+            if let Some(values) = self.programmer.values.get_mut(id)
+                && values.hue.is_some()
+                && values.dim.is_none()
+            {
+                values.dim = Some(100.0);
+            }
+        }
     }
 
     /// "Scene 2 · Song 1 · Artist 1" for the scene being edited.

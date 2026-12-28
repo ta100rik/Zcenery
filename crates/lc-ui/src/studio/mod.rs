@@ -175,9 +175,12 @@ impl App {
         }
         if calm && layout.tools {
             // The line-up and the tools as a wide strip under the stage (Zyad, 21 Dec).
-            egui::Panel::bottom("studio-strip")
+            // Making a scene takes more room than the line-up; each keeps its own height.
+            let editing = engine.lineup.editing.is_some();
+            let share = if editing { 0.55 } else { 0.4 };
+            egui::Panel::bottom(("studio-strip", editing))
                 .resizable(true)
-                .default_size(ui.available_height() * 0.4)
+                .default_size(ui.available_height() * share)
                 .min_size(160.0)
                 .frame(
                     Frame::new()
@@ -255,13 +258,13 @@ impl App {
                         if theme::btn(ui, tr("Set up Zcenery Live…"), true, BRAND).clicked() {
                             self.open_stick_maker();
                         }
-                        if theme::btn(ui, tr("Play live"), true, PROG)
+                        if icons::tab(ui, Icon::Go, tr("Play live"), true, PROG)
                             .on_hover_text(tr("Plays this show on this computer, in Zcenery Live"))
                             .clicked()
                         {
                             self.play_live(engine);
                         }
-                        if icons::button(ui, Icon::Rotate, tr("Undo"), false, DIM)
+                        if icons::button(ui, Icon::Undo, tr("Undo"), false, DIM)
                             .on_hover_text(tr("Undo (Ctrl+Z)"))
                             .clicked()
                         {

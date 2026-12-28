@@ -191,6 +191,20 @@ fn a_scene_is_edited_from_the_line_up_and_plays_as_built() {
     engine.scene_done(false);
 }
 
+/// A colour in the scene editor lights the fixture too, unless its brightness is set.
+#[test]
+fn a_coloured_light_goes_on_unless_it_was_set_dark() {
+    let mut engine = bare();
+    let spots = engine.group_fixture_ids("Spots", None);
+    engine.scene_edit(0, 0, None);
+    engine.set_attr(&spots[..1], Attribute::Dim, 0.0);
+    engine.set_attr(&spots, Attribute::Hue, 225.0);
+    engine.light_coloured(&spots);
+    let dim_of = |id: u32| engine.programmer.values[&id].dim;
+    assert_eq!(dim_of(spots[0]), Some(0.0));
+    assert_eq!(dim_of(spots[1]), Some(100.0));
+}
+
 /// The wing plays the current song's scenes (D119): Go fires one, Flash and the fader add
 /// one on top, the master strip moves between songs.
 #[test]
@@ -279,6 +293,22 @@ fn the_keys_store_scenes() {
     engine.key(Key::Digit(1));
     engine.key(Key::Enter);
     assert_eq!(engine.wing_scenes().len(), n);
+}
+
+/// A stored scene says in words which lights it uses and what they do.
+#[test]
+fn a_stored_scene_says_what_its_lights_do() {
+    let mut engine = Engine::new(crate::generic_example());
+    let spots = engine.group_fixture_ids("Spots", None);
+    engine.scene_edit(0, 0, None);
+    engine.apply_block(Block::Colour(0), &spots);
+    engine.light_coloured(&spots);
+    let scene_index = engine.scene_done(true).expect("the scene is stored");
+    let scene = engine.scene(0, 0, scene_index).expect("a scene").clone();
+    let parts = engine.scene_part_views(&scene, engine.show.lineup.artists.first());
+    assert_eq!(parts.len(), 1);
+    assert_eq!(parts[0].ids, spots);
+    assert_eq!(parts[0].what, "brightness · colour");
 }
 
 /// A scene tells what is in it (D123): its colour, that it moves, and the fixtures it lights.

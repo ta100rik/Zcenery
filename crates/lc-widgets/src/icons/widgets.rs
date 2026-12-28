@@ -45,6 +45,70 @@ pub fn button(ui: &mut Ui, icon: Icon, tip: &str, on: bool, accent: Color32) -> 
     response
 }
 
+/// A button with an icon before its text, as high as the other buttons; `on` fills it with
+/// `accent`, else only the icon has that colour.
+pub fn tab(ui: &mut Ui, icon: Icon, text: &str, on: bool, accent: Color32) -> Response {
+    let (icon_colour, ink) = if on { (BG, BG) } else { (accent, INK) };
+    let (response, icon_at) = text_with_mark(ui, text, on, accent, ink);
+    paint(ui, icon_at, 8.0, icon, icon_colour);
+    response
+}
+
+/// A [`tab`] with a picture in its own colours instead of an icon.
+pub fn picture_tab(
+    ui: &mut Ui,
+    src: ImageSource<'static>,
+    text: &str,
+    on: bool,
+    accent: Color32,
+) -> Response {
+    let ink = if on { BG } else { INK };
+    let (response, picture_at) = text_with_mark(ui, text, on, accent, ink);
+    let size = Vec2::new(26.0, 22.0);
+    picture(ui, Rect::from_center_size(picture_at, size), src);
+    response
+}
+
+/// A button with room for an icon or a small picture on its left; gives the middle of it.
+/// A text wider than the panel ends in "…".
+fn text_with_mark(
+    ui: &mut Ui,
+    text: &str,
+    on: bool,
+    accent: Color32,
+    ink: Color32,
+) -> (Response, egui::Pos2) {
+    const MARGIN: f32 = 12.0;
+    const MARK: f32 = 20.0;
+    const GAP: f32 = 8.0;
+    const AROUND_TEXT: f32 = MARGIN + MARK + GAP + MARGIN;
+    let room = ui.max_rect().width() - AROUND_TEXT;
+    let label = ui.painter().layout_job(one_line(text, ink, room));
+    let width = AROUND_TEXT + label.size().x;
+    let (rect, response) = ui.allocate_exact_size(Vec2::new(width, 44.0), Sense::click());
+    response
+        .widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, ui.is_enabled(), on, text));
+    let look = ui.style().interact(&response);
+    let fill = if on { accent } else { look.weak_bg_fill };
+    let edge = egui::StrokeKind::Inside;
+    ui.painter()
+        .rect(rect, look.corner_radius, fill, look.bg_stroke, edge);
+    let text_at = egui::pos2(
+        rect.left() + MARGIN + MARK + GAP,
+        rect.center().y - label.size().y / 2.0,
+    );
+    ui.painter().galley(text_at, label, ink);
+    let mark_at = egui::pos2(rect.left() + MARGIN + MARK / 2.0, rect.center().y);
+    (response, mark_at)
+}
+
+/// A button's text on one line, cut short where it is wider than `room`.
+fn one_line(text: &str, ink: Color32, room: f32) -> egui::text::LayoutJob {
+    let mut job = egui::text::LayoutJob::simple_singleline(text.to_owned(), head(15.0), ink);
+    job.wrap = egui::text::TextWrapping::truncate_at_width(room);
+    job
+}
+
 /// The delete button, the same everywhere (Zyad, 24 Dec: "delete function should be a
 /// icon of a bin"): a red bin, `tip` (such as "Delete") on hover, and how many it deletes
 /// beside the bin when that is more than one.

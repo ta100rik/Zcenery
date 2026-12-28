@@ -8,12 +8,17 @@ impl App {
     /// the fixtures. What is tapped on the stage shows its card in every step.
     pub(super) fn scenery(&mut self, ui: &mut Ui, engine: &mut Engine) {
         ui.horizontal(|ui| {
-            for (step, name, colour) in [
-                (SceneryStep::Room, tr("1 Room"), SEL),
-                (SceneryStep::Pieces, tr("2 Trusses & scenery"), GRP),
-                (SceneryStep::Fixtures, tr("3 Fixtures"), BRAND),
+            for (step, icon, name, colour) in [
+                (SceneryStep::Room, Icon::Room, tr("Room"), SEL),
+                (
+                    SceneryStep::Pieces,
+                    Icon::Truss,
+                    tr("Trusses & scenery"),
+                    GRP,
+                ),
+                (SceneryStep::Fixtures, Icon::Lights, tr("Fixtures"), BRAND),
             ] {
-                if btn(ui, name, self.scenery_step == step, colour).clicked() {
+                if icons::tab(ui, icon, name, self.scenery_step == step, colour).clicked() {
                     self.scenery_step = step;
                 }
             }

@@ -370,7 +370,7 @@ impl App {
             }
         }
         ui.separator();
-        for (view, text) in crate::shared::screen1::VIEWS {
+        for (view, text, _) in crate::shared::screen1::VIEWS {
             if view == View::Fixtures && self.mode != Mode::Scenery {
                 continue;
             }

@@ -540,6 +540,26 @@ impl Engine {
         out
     }
 
+    /// What a stored scene does, part by part, as [`Self::part_views`].
+    #[must_use]
+    pub fn scene_part_views(
+        &self,
+        scene: &lc_model::Scene,
+        artist: Option<&lc_model::Artist>,
+    ) -> Vec<PartView> {
+        let parts: Vec<lc_model::ScenePart> = self
+            .scene_effects(scene, artist)
+            .into_iter()
+            .map(|effect| lc_model::ScenePart {
+                name: String::new(),
+                ids: effect.ids.clone(),
+                fx: Some(effect),
+                effect: "effect".to_owned(),
+            })
+            .collect();
+        self.part_views(&self.scene_values(scene, artist), &parts)
+    }
+
     fn what(values: &Values, ids: &[u32], effect: &str) -> String {
         let has = |test: fn(&lc_model::PartialLook) -> bool| {
             ids.iter().any(|id| values.get(id).is_some_and(test))

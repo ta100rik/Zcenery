@@ -6,7 +6,7 @@ use eframe::egui::{self, RichText, Ui};
 use lc_engine::Engine;
 use lc_engine::tr;
 use lc_widgets::icons::{self, Icon};
-use lc_widgets::theme::{self, BRAND, CUE, INK};
+use lc_widgets::theme::{self, CUE, INK};
 
 impl App {
     /// What plays, and the keys that play it.
@@ -72,14 +72,12 @@ impl App {
             self.act(engine, Act::Zoom(true));
         }
         ui.add_space(8.0);
-        if icons::button(
-            ui,
-            Icon::Store,
-            tr("Store scene: the programmer becomes a scene in the picked song, stored per group"),
-            false,
-            BRAND,
-        )
-        .clicked()
+        let new_scene = tr(
+            "A new scene in the picked song: with what is lit in the programmer now, or empty to build it",
+        );
+        if icons::tab(ui, Icon::Add, tr("New scene"), false, CUE)
+            .on_hover_text(new_scene)
+            .clicked()
         {
             self.act(engine, Act::Store);
         }
