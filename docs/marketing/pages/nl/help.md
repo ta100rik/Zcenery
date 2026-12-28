@@ -86,6 +86,31 @@ Nog steeds donker? [Mail ons](#mail) het model van de lamp, de interface en een 
 </details>
 
 <details class="help-item" markdown="1">
+<summary>Hoe maak of verander ik een scène?</summary>
+
+1. Ga in Studio naar **2 Build**, klik op een nummer in de line-up en klik op **New scene**.
+2. Kies links de lampen: een groep, of klik ze aan op het 3D-podium.
+3. Kies rechts **Colour**, **Position** of **Effects**. Een lamp die een kleur krijgt, gaat vanzelf aan.
+4. Klik op **Save scene**, of op **Save and next** om door te gaan met de volgende scène.
+
+Een scène veranderen? Klik op zijn plaatje. Alleen bekijken? Klik hem aan in de line-up: hij staat dan op het 3D-podium, niet op je echte lampen.
+
+**Moet een effect een andere beat volgen?** Elk effect heeft een eigen **Tap**. Zonder eigen Tap volgt het de show.
+
+</details>
+
+<details class="help-item" markdown="1">
+<summary>Kan ik een show op Windows spelen, zonder USB-stick?</summary>
+
+Ja, vanaf Studio 0.2.8. De installer van Studio brengt **Zcenery Live** ook mee als Windows-programma. Klik op **Play live** in de werkbalk van Studio, of start Zcenery Live vanuit het Startmenu. Studio wacht zolang Live draait, en neemt de wijzigingen over als je het sluit.
+
+Voor een show: zet Windows Update op pauze, zet Niet storen aan, sluit andere programma's en sluit de lader aan.
+
+Dit is nieuw: het heeft nog niet met een echte DMX-interface of een tweede monitor gedraaid. De USB-stick blijft de veiligste manier om een show te spelen.
+
+</details>
+
+<details class="help-item" markdown="1">
 <summary>Hoe werken updates?</summary>
 
 **Studio** kijkt zelf of er een nieuwe versie is, laat zien wat er nieuw is en installeert pas als jij ja zegt. Elke update is ondertekend door Zcenery; Studio weigert een bestand dat dat niet is.
