@@ -122,7 +122,7 @@ fn kind_chip(ui: &mut Ui, name: &str, attr: Option<Attribute>, on: bool) -> egui
 }
 
 /// A preset: its kind's picture, the wave it makes on a row of lights, and its name.
-pub(super) fn effect_tile(
+fn effect_tile(
     ui: &mut Ui,
     name: &str,
     fx: &Effect,

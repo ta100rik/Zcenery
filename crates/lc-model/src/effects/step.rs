@@ -3,17 +3,25 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::{Attribute, Effect, FixtureLook, PartialLook, Shape};
+use crate::{Aim, Attribute, Effect, FixtureLook, PartialLook, Shape};
 
 /// The most steps one effect can have.
 pub const MAX_STEPS: usize = 16;
+/// The most directions one step keeps.
+const MOST_AIMS: usize = 512;
 
 /// One step. Brightness, colour and zoom are how the light is; pan and tilt are how far it
-/// turns from where the scene points it.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+/// turns from where it points.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Step {
     #[serde(default, skip_serializing_if = "PartialLook::is_empty")]
     pub look: PartialLook,
+    /// Where the lights point, spread over them; empty = where the scene points them.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub aims: Vec<Aim>,
+    /// How much of its time goes to getting here, 0 to 1; `None` = as the effect says.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fade: Option<f64>,
     /// How long it lasts, against the other steps.
     #[serde(default = "one")]
     pub length: f64,
@@ -26,7 +34,12 @@ const fn one() -> f64 {
 impl Step {
     #[must_use]
     pub const fn new(look: PartialLook) -> Self {
-        Self { look, length: 1.0 }
+        Self {
+            look,
+            aims: vec![],
+            fade: None,
+            length: 1.0,
+        }
     }
 }
 
@@ -89,7 +102,44 @@ impl Effect {
     /// True when one of its steps sets `attr`.
     #[must_use]
     pub fn changes(&self, attr: Attribute) -> bool {
-        self.steps.iter().any(|step| step.look.get(attr).is_some())
+        let turns = matches!(attr, Attribute::Pan | Attribute::Tilt);
+        self.steps
+            .iter()
+            .any(|step| step.look.get(attr).is_some() || (turns && !step.aims.is_empty()))
+    }
+
+    /// How much of step `index` goes to getting there: 0 snaps, 1 never stands still.
+    #[must_use]
+    pub fn fade_to(&self, index: usize) -> f64 {
+        let own = self.steps.get(index).and_then(|step| step.fade);
+        own.unwrap_or(self.fade)
+    }
+
+    /// How many beats step `index` takes.
+    #[must_use]
+    pub fn step_beats(&self, index: usize) -> f64 {
+        let total: f64 = self.steps.iter().map(|step| step.length).sum();
+        self.beats_per_cycle() * self.steps[index].length / total
+    }
+
+    /// Lets step `index` take `beats`; the other steps keep their time.
+    pub fn set_step_beats(&mut self, index: usize, beats: f64) {
+        let all: Vec<f64> = (0..self.steps.len())
+            .map(|at| self.step_beats(at))
+            .collect();
+        for (step, now) in self.steps.iter_mut().zip(all) {
+            step.length = now;
+        }
+        self.steps[index].length = beats;
+        self.beats = Some(self.steps.iter().map(|step| step.length).sum());
+    }
+
+    /// Takes step `from` out of the row and puts it back at place `to`.
+    pub fn move_step(&mut self, from: usize, to: usize) {
+        if from < self.steps.len() && to < self.steps.len() {
+            let step = self.steps.remove(from);
+            self.steps.insert(to, step);
+        }
     }
 
     /// Where an effect with steps is at `phase` (0 to 1) of its cycle.
@@ -101,8 +151,9 @@ impl Effect {
         for (to, step) in self.steps.iter().enumerate() {
             if left < step.length || to == last {
                 let share = (left / step.length).clamp(0.0, 1.0);
-                let done = if self.fade > 0.0 {
-                    (share / self.fade).min(1.0)
+                let fade = self.fade_to(to);
+                let done = if fade > 0.0 {
+                    (share / fade).min(1.0)
                 } else {
                     1.0
                 };
@@ -121,7 +172,7 @@ impl Effect {
             return;
         }
         self.keep_step_time(count + 1);
-        self.steps.insert(index + 1, self.steps[index]);
+        self.steps.insert(index + 1, self.steps[index].clone());
     }
 
     /// Takes step `index` out; an effect keeps at least two.
@@ -139,6 +190,30 @@ impl Effect {
         self.beats = Some(beats * new_count as f64 / self.steps.len() as f64);
     }
 
+    /// Lets the lights follow `figure` around where the scene points them, `size` degrees to
+    /// each side, with more steps when it needs them.
+    pub fn follow(&mut self, figure: Figure, size: f64) {
+        self.stretch_to(figure.steps());
+        let count = self.steps.len() as f64;
+        for (index, step) in self.steps.iter_mut().enumerate() {
+            let (pan, tilt) = figure.point(index as f64 / count);
+            step.look.pan = Some((pan * size).round());
+            step.look.tilt = Some((tilt * size).round());
+            step.aims.clear();
+        }
+    }
+
+    /// Spreads its looks over at least `count` steps; each step keeps its time.
+    fn stretch_to(&mut self, count: usize) {
+        let before = self.steps.len();
+        if count > before {
+            self.keep_step_time(count);
+            self.steps = (0..count)
+                .map(|index| self.steps[index * before / count].clone())
+                .collect();
+        }
+    }
+
     /// The same effect in steps, to change it by hand, for `count` lights. `None` for one no
     /// steps can make: random values, and a fan.
     #[must_use]
@@ -150,8 +225,8 @@ impl Effect {
         let steps = waves
             .iter()
             .map(|(wave, length)| Step {
-                look: self.look_at(*wave),
                 length: *length,
+                ..Step::new(self.look_at(*wave))
             })
             .collect();
         Some(Self {
@@ -226,6 +301,8 @@ impl Effect {
         self.steps.truncate(MAX_STEPS);
         for step in &mut self.steps {
             step.length = step.length.clamp(0.01, 64.0);
+            step.fade = step.fade.map(|fade| fade.clamp(0.0, 1.0));
+            step.aims.truncate(MOST_AIMS);
         }
         self.fade = self.fade.clamp(0.0, 1.0);
         self

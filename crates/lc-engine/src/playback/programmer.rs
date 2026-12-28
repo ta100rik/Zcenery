@@ -26,6 +26,8 @@ pub struct Programmer {
     pub highlight: bool,
     /// When an effect was last changed by hand, for one undo step per drag.
     pub(crate) effect_changed_at: f64,
+    /// The step of an effect that stands still on stage while the operator makes it.
+    pub(crate) held_step: Option<super::steps::HeldStep>,
 }
 
 /// Look blocks in Build mode.
@@ -50,6 +52,19 @@ pub const COLOURS: [(f64, f64, &str); 8] = [
 ];
 
 pub const POSITIONS: [&str; 6] = ["Down", "Front", "Left", "Right", "Cross", "Fan"];
+
+/// The pan and tilt of position `index` of [`POSITIONS`] for a light that hangs `across`
+/// metres from the middle.
+pub(crate) fn position_aim(index: usize, across: f64) -> lc_model::Aim {
+    match index {
+        0 => (0.0, 0.0),
+        1 => (0.0, 45.0),
+        2 => (-90.0, 35.0),
+        3 => (90.0, 35.0),
+        4 => (90.0, if across < 0.0 { 35.0 } else { -35.0 }),
+        _ => (90.0, (across / 7.0 * 45.0).round()),
+    }
+}
 
 pub const INTENSITIES: [(&str, f64); 3] = [("Off", 0.0), ("Half", 50.0), ("Full", 100.0)];
 
@@ -460,6 +475,12 @@ impl Engine {
             .join(" · ")
     }
 
+    /// How far a light hangs from the middle of the stage, in metres to the right.
+    pub(crate) fn across(&self, id: u32) -> f64 {
+        let fixture = self.show.fixture(id);
+        fixture.map_or(0.0, |fixture| self.show.position(fixture)[0])
+    }
+
     /// Applies a colour, position or intensity block to fixtures (into the programmer).
     pub fn apply_block(&mut self, block: Block, ids: &[u32]) {
         if ids.is_empty() {
@@ -467,11 +488,8 @@ impl Engine {
         }
         self.undo_push();
         self.claim(ids);
-        for id in ids {
-            let x_pos = self
-                .show
-                .fixture(*id)
-                .map_or(0.0, |fixture| self.show.position(fixture)[0]);
+        for (at, id) in ids.iter().enumerate() {
+            let x_pos = self.across(*id);
             let values = self.programmer.values.entry(*id).or_default();
             match block {
                 Block::Colour(index) => {
@@ -480,14 +498,7 @@ impl Engine {
                     values.sat = Some(sat);
                 }
                 Block::Position(index) => {
-                    let (pan, tilt) = match index {
-                        0 => (0.0, 0.0),
-                        1 => (0.0, 45.0),
-                        2 => (-90.0, 35.0),
-                        3 => (90.0, 35.0),
-                        4 => (90.0, if x_pos < 0.0 { 35.0 } else { -35.0 }),
-                        _ => (90.0, (x_pos / 7.0 * 45.0).round()),
-                    };
+                    let (pan, tilt) = position_aim(index, x_pos);
                     values.pan = Some(pan);
                     values.tilt = Some(tilt);
                 }
@@ -495,6 +506,10 @@ impl Engine {
                 Block::Palette(index) => {
                     if let Some(pal) = self.show.palettes.get(index) {
                         values.merge(&pal.values);
+                        if let Some((pan, tilt)) = lc_model::aim_of(&pal.aims, at, ids.len()) {
+                            values.pan = Some(pan);
+                            values.tilt = Some(tilt);
+                        }
                     }
                 }
             }

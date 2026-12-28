@@ -192,7 +192,7 @@ fn pic_tile(ui: &mut Ui, name: &str, src: egui::ImageSource<'static>) -> egui::R
 }
 
 /// What a block shows above its name.
-enum Pic<'a> {
+pub(crate) enum Pic<'a> {
     /// Light dots: what it looks like.
     Look(&'a [FixtureLook]),
     /// Beams from the top: (across 0..1, angle in degrees); none = straight at you.
@@ -202,7 +202,7 @@ enum Pic<'a> {
 }
 
 /// The pictures of the position blocks, in the order of POSITIONS (as on the prototype).
-const BEAMS: [&[(f32, f32)]; 6] = [
+pub(crate) const BEAMS: [&[(f32, f32)]; 6] = [
     &[(0.5, 0.0)],
     &[],
     &[(0.5, -35.0)],
@@ -291,7 +291,7 @@ fn block(ui: &mut Ui, name: &str, pic: Pic<'_>) -> egui::Response {
 }
 
 /// A [`block`] with a ring around it while the picked lights have what it sets.
-fn choice(ui: &mut Ui, name: &str, pic: Pic<'_>, chosen: bool) -> egui::Response {
+pub(crate) fn choice(ui: &mut Ui, name: &str, pic: Pic<'_>, chosen: bool) -> egui::Response {
     let response = block(ui, name, pic);
     if chosen {
         let ring = Stroke::new(2.0, INK);

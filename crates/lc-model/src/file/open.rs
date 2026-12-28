@@ -122,6 +122,7 @@ impl Show {
                 .map(|palette: Palette| Palette {
                     name: palette.name.chars().take(30).collect(),
                     values: palette.values,
+                    aims: palette.aims.into_iter().take(512).collect(),
                 })
                 .filter(|palette| !palette.values.is_empty())
                 .collect();

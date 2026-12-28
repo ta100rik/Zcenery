@@ -1,67 +1,86 @@
-//! The effect maker: an effect as steps on a timeline. Each step is a look (brightness,
-//! colour, movement, zoom), and the effect goes from one to the next over the lights. It plays on
-//! stage while it is made, and can be kept as the operator's own preset.
+//! The effect maker. Pick lights, then say step by step what they do: a position, a colour, a
+//! brightness or a zoom. Between two steps stands how the lights go from one to the other.
+//! A step that is open stands still on stage, so the operator sees what they make; Play lets
+//! the effect run.
 
-mod path;
+mod aim;
+mod change;
+mod options;
 mod run;
-mod start;
 mod steps;
-mod timeline;
 
-use eframe::egui::{RichText, Ui, Vec2};
+use eframe::egui::{RichText, Ui};
 use lc_engine::{BeatOf, Engine, Named, tr};
-use lc_model::Effect;
+use lc_model::{Effect, Ingredient};
 use lc_widgets::icons::{self, Icon};
-use lc_widgets::theme::{self, BRAND, CUE, DIM, FX, PROG, SEL};
+use lc_widgets::theme::{self, BRAND, CUE, DIM, FX, INK, PROG, SEL};
 
 use super::rhythm::{beats_stepper, follow_button, own_tap};
 use crate::App;
 
-/// The effect that is being made: its part of the programmer, and the step that is open.
-#[derive(Clone, Debug, PartialEq)]
+/// The effect that is being made, and what is open of it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) struct Maker {
     part_index: usize,
-    step: usize,
-    grab: Grab,
-    /// True when the next drag on the movement pad draws a path.
-    is_drawing: bool,
+    open: Open,
+    genre: Ingredient,
+    /// The effect runs; else the open step stands still on stage.
+    is_playing: bool,
 }
 
-/// What a finger holds while it drags.
-#[derive(Clone, Debug, Default, PartialEq)]
-enum Grab {
-    #[default]
-    Nothing,
-    /// The edge after this step on the timeline.
-    Edge(usize),
-    /// The open step on the timeline.
-    Block,
-    /// The brightness on the timeline.
-    Curve,
-    /// The point of this step on the movement pad.
-    Point(usize),
-    WholePath,
-    /// The path so far, in degrees of pan and tilt.
-    Drawing(Vec<(f64, f64)>),
+/// What the operator changes now.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Open {
+    Step(usize),
+    /// How the lights get to this step.
+    ChangeTo(usize),
+}
+
+impl Maker {
+    fn open_step(&mut self, index: usize) {
+        self.open = Open::Step(index);
+        self.is_playing = false;
+    }
+
+    /// A change only shows while the effect runs.
+    fn open_change_to(&mut self, index: usize) {
+        self.open = Open::ChangeTo(index);
+        self.is_playing = true;
+    }
+
+    /// The step the open thing is about.
+    const fn step(&self) -> usize {
+        match self.open {
+            Open::Step(index) | Open::ChangeTo(index) => index,
+        }
+    }
+
+    /// Undo can take steps away: what is open stays one there is.
+    fn stay_within(&mut self, count: usize) {
+        if self.step() >= count {
+            self.open = Open::Step(count.saturating_sub(1));
+        }
+    }
 }
 
 /// What the buttons of the maker ask for.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Asked {
     Done,
-    Keep,
+    KeepEffect,
+    KeepPosition,
     Stop,
 }
 
-/// From this width the steps stand beside how the effect runs.
+/// From this width how the effect runs stands beside its steps.
 const SIDE_BY_SIDE: f32 = 900.0;
-/// How wide the look of a step is when it stands beside how the effect runs.
-const LOOK_WIDTH: f32 = 500.0;
+/// How wide the options of a step are when they stand beside how the effect runs.
+const OPTIONS_WIDTH: f32 = 500.0;
 
 impl App {
     /// "Make your own effect": starts one on the selection.
     pub(crate) fn make_effect_button(&mut self, ui: &mut Ui, engine: &mut Engine) {
-        let tip = tr("Build an effect from steps: colours, brightness and movement");
+        let tip = tr("Step by step: positions, colours and brightness");
         let has_lights = !engine.programmer.selection.is_empty();
         ui.horizontal(|ui| {
             let button =
@@ -81,13 +100,16 @@ impl App {
 
     /// Opens the effect of this part in the maker.
     pub(crate) fn change_effect(&mut self, part_index: Option<usize>, engine: &mut Engine) {
-        if let Some(part_index) = part_index {
-            engine.open_effect(part_index);
+        let Some(part_index) = part_index else {
+            return;
+        };
+        engine.open_effect(part_index);
+        if let Some(effect) = engine.effect_of(part_index) {
             self.maker = Some(Maker {
                 part_index,
-                step: 0,
-                grab: Grab::Nothing,
-                is_drawing: false,
+                open: Open::Step(0),
+                genre: first_genre(engine, effect),
+                is_playing: false,
             });
         }
     }
@@ -102,65 +124,115 @@ impl App {
             // Stopped, undone, or another scene is open.
             return false;
         }
-        let asked = top_row(ui, engine, part_index);
+        let mut asked = top_row(ui, engine, &mut maker);
         if let Some(before) = engine.effect_of(part_index).cloned() {
             let mut effect = before.clone();
-            page(ui, engine, &mut effect, &mut maker);
+            asked = page(ui, engine, &mut effect, &mut maker).or(asked);
             if effect != before {
                 engine.change_effect(part_index, effect);
             }
         }
+        stand_still_or_play(ui, engine, maker);
         self.maker = Some(maker);
         if let Some(asked) = asked {
-            self.do_what_is_asked(asked, part_index, engine);
+            self.do_what_is_asked(asked, maker, engine);
         }
         true
     }
 
-    fn do_what_is_asked(&mut self, asked: Asked, part_index: usize, engine: &mut Engine) {
+    fn do_what_is_asked(&mut self, asked: Asked, maker: Maker, engine: &mut Engine) {
         match asked {
             Asked::Done => self.maker = None,
-            Asked::Keep => {
-                if let Some(preset) = engine.keep_effect(part_index) {
+            Asked::KeepEffect => {
+                if let Some(preset) = engine.keep_effect(maker.part_index) {
                     self.open_rename(Named::Preset(preset), engine);
+                }
+            }
+            Asked::KeepPosition => {
+                let effect = engine.effect_of(maker.part_index);
+                let aims = effect.map(|effect| engine.step_aims(effect, maker.step()));
+                if let Some(position) = aims.and_then(|aims| engine.keep_position(aims)) {
+                    self.open_rename(Named::Palette(position), engine);
                 }
             }
             Asked::Stop => {
                 self.maker = None;
-                engine.stop_effect(part_index);
+                engine.stop_effect(maker.part_index);
             }
         }
     }
 }
 
-/// The lights as they go now, the rhythm, another start, and the end buttons.
-fn top_row(ui: &mut Ui, engine: &mut Engine, part_index: usize) -> Option<Asked> {
+/// The genre to start with: what the effect moves most, else what stands out most of what its
+/// lights can do.
+fn first_genre(engine: &Engine, effect: &Effect) -> Ingredient {
+    const MOST_STRIKING_FIRST: [Ingredient; 3] =
+        [Ingredient::Movement, Ingredient::Colour, Ingredient::Zoom];
+    let can = engine.ingredients_of(&effect.ids);
+    let used = MOST_STRIKING_FIRST.into_iter().find(|one| effect.has(*one));
+    let possible = MOST_STRIKING_FIRST
+        .into_iter()
+        .find(|one| can.contains(one));
+    used.or(possible).unwrap_or(Ingredient::Brightness)
+}
+
+fn stand_still_or_play(ui: &Ui, engine: &mut Engine, maker: Maker) {
+    if maker.is_playing {
+        engine.play_steps();
+        return;
+    }
+    engine.hold_step(maker.part_index, maker.step());
+    // A step only stands still while the screen keeps asking.
+    let soon = std::time::Duration::from_millis(200);
+    ui.ctx().request_repaint_after(soon);
+}
+
+/// Play, the rhythm, and the end buttons.
+fn top_row(ui: &mut Ui, engine: &mut Engine, maker: &mut Maker) -> Option<Asked> {
+    let part_index = maker.part_index;
     let of = BeatOf::Effect(part_index);
-    let asked = ui.horizontal_wrapped(|ui| {
-        lights_now(ui, engine, part_index);
+    let row = ui.horizontal_wrapped(|ui| {
+        play_button(ui, maker);
         own_tap(ui, engine, of);
         beats_stepper(ui, engine, part_index);
         if engine.beat_of(of).own {
             follow_button(ui, engine, of);
         }
-        start::menu(ui, engine, part_index);
         end_buttons(ui)
     });
-    ui.add_space(2.0);
-    asked.inner
+    row.inner
+}
+
+/// Play the effect, or let the open step stand still.
+fn play_button(ui: &mut Ui, maker: &mut Maker) {
+    let (icon, name, tip) = if maker.is_playing {
+        (
+            Icon::Stop,
+            tr("Stand still"),
+            tr("Shows one step on the stage"),
+        )
+    } else {
+        (Icon::Go, tr("Play"), tr("Runs the effect on the stage"))
+    };
+    if icons::tab(ui, icon, name, !maker.is_playing, CUE)
+        .on_hover_text(tip)
+        .clicked()
+    {
+        maker.is_playing = !maker.is_playing;
+    }
 }
 
 /// Keeping it, stopping it, and done.
 fn end_buttons(ui: &mut Ui) -> Option<Asked> {
     let mut asked = None;
     let tip = tr("Keeps this effect in My presets, to use in every scene of this show");
-    if icons::tab(ui, Icon::Store, tr("Keep"), false, BRAND)
+    if icons::tab(ui, Icon::Store, tr("Keep as my preset"), false, BRAND)
         .on_hover_text(tip)
         .clicked()
     {
-        asked = Some(Asked::Keep);
+        asked = Some(Asked::KeepEffect);
     }
-    if icons::button(ui, Icon::Stop, tr("Stop it"), false, PROG).clicked() {
+    if icons::button(ui, Icon::Delete, tr("Throw this effect away"), false, PROG).clicked() {
         asked = Some(Asked::Stop);
     }
     if icons::tab(ui, Icon::Check, tr("Done"), true, CUE).clicked() {
@@ -169,57 +241,57 @@ fn end_buttons(ui: &mut Ui) -> Option<Asked> {
     asked
 }
 
-/// The effect on its first lights, moving as on stage.
-fn lights_now(ui: &mut Ui, engine: &Engine, part_index: usize) {
-    const LIGHT: f32 = 22.0;
-    const MOST_LIGHTS: usize = 8;
-    let Some(effect) = engine.effect_of(part_index) else {
-        return;
-    };
-    let lights = effect.ids.iter().take(MOST_LIGHTS);
-    let look: Vec<_> = lights
-        .filter_map(|id| engine.output.fixtures.get(id).copied())
-        .collect();
-    let size = Vec2::new(theme::mini_width(&look, LIGHT), 44.0);
-    let (rect, _) = ui.allocate_exact_size(size, eframe::egui::Sense::hover());
-    theme::mini_at(ui.painter(), rect.left_center(), &look, LIGHT);
-}
-
-fn page(ui: &mut Ui, engine: &Engine, effect: &mut Effect, maker: &mut Maker) {
+fn page(ui: &mut Ui, engine: &Engine, effect: &mut Effect, maker: &mut Maker) -> Option<Asked> {
     if effect.steps.is_empty() {
+        maker.is_playing = true;
         ui.label(theme::dim(tr(
             "This effect makes up its own values, so it has no steps. You can still change how it runs.",
         )));
         run::over_the_lights(ui, effect);
-        return;
+        return None;
     }
-    let last = effect.steps.len() - 1;
-    maker.step = maker.step.min(last);
-    if matches!(maker.grab, Grab::Point(index) if index > last) {
-        // Undo took the step away during a drag.
-        maker.grab = Grab::Nothing;
-    }
-    timeline::show(ui, engine, effect, maker);
-    ui.add_space(4.0);
+    maker.stay_within(effect.steps.len());
+    ui.add_space(2.0);
+    steps::row(ui, engine, effect, maker);
+    maker.stay_within(effect.steps.len());
+    ui.add_space(6.0);
     if ui.available_width() < SIDE_BY_SIDE {
-        steps::look(ui, engine, effect, maker);
-        controls(ui, engine, effect, maker);
-        return;
+        let asked = open_panel(ui, engine, effect, maker);
+        run::over_the_lights(ui, effect);
+        return asked;
     }
-    ui.horizontal_top(|ui| {
-        ui.vertical(|ui| {
-            ui.set_width(LOOK_WIDTH);
-            steps::look(ui, engine, effect, maker);
+    let columns = ui.horizontal_top(|ui| {
+        let left = ui.vertical(|ui| {
+            ui.set_width(OPTIONS_WIDTH);
+            open_panel(ui, engine, effect, maker)
         });
-        ui.vertical(|ui| controls(ui, engine, effect, maker));
+        ui.vertical(|ui| {
+            heading(ui, tr("How the lights follow each other"));
+            run::over_the_lights(ui, effect);
+        });
+        left.inner
     });
+    columns.inner
 }
 
-/// The buttons for the steps, and how the effect runs over the lights.
-fn controls(ui: &mut Ui, engine: &Engine, effect: &mut Effect, maker: &mut Maker) {
-    steps::step_buttons(ui, engine, effect, maker);
-    run::over_the_lights(ui, effect);
-    steps::zoom_row(ui, effect, maker.step);
+/// The options of the open step, or how the lights get to it.
+fn open_panel(
+    ui: &mut Ui,
+    engine: &Engine,
+    effect: &mut Effect,
+    maker: &mut Maker,
+) -> Option<Asked> {
+    match maker.open {
+        Open::Step(index) => options::show(ui, engine, effect, index, &mut maker.genre),
+        Open::ChangeTo(index) => {
+            change::show(ui, effect, index);
+            None
+        }
+    }
+}
+
+fn heading(ui: &mut Ui, text: &str) {
+    ui.label(RichText::new(text).font(theme::head(16.0)).color(INK));
 }
 
 /// A row's name, in a fixed width so the controls line up.
@@ -227,3 +299,7 @@ fn label(ui: &mut Ui, text: &str) {
     let text = eframe::egui::Label::new(RichText::new(text).color(DIM));
     ui.add_sized([96.0, 32.0], text);
 }
+
+#[cfg(test)]
+#[path = "../../../../tests/shared/tools/maker/mod.rs"]
+mod tests;

@@ -1121,13 +1121,12 @@ Saves this scene and opens the next one of the song, or a new one	Bewaart deze s
 Trusses & scenery	Truss & decor
 {} picked	{} gekozen
 All together	Alles tegelijk
-Build an effect from steps: colours, brightness and movement	Bouw een effect uit stappen: kleuren, helderheid en beweging
 Change this effect	Dit effect aanpassen
 Change	Overgang
 Circle	Cirkel
 Direction	Richting
 Groups of	Groepjes van
-In the effect or not, for all its steps	Wel of niet in het effect, voor alle stappen
+Keep as my preset	Bewaar als mijn preset
 Keeps this effect in My presets, to use in every scene of this show	Bewaart dit effect in Mijn presets, voor elke scène van deze show
 Line	Lijn
 Make your own effect	Maak je eigen effect
@@ -1148,12 +1147,28 @@ First light to last	Van de eerste lamp naar de laatste
 Last light to first	Van de laatste lamp naar de eerste
 From the middle out	Van het midden naar buiten
 From both ends to the middle	Van beide kanten naar het midden
-Another effect by chance: tap until you like one, then change it	Een ander effect op goed geluk: tik tot je er een mooi vindt en pas het dan aan
-Drag a point, or drag beside the points to grow and turn the whole path	Sleep een punt, of sleep naast de punten om het hele pad te vergroten en te draaien
-Draw	Teken
-Draw how bright each step is. Drag a step to move it, or its edge to make it longer	Teken hoe fel elke stap is. Sleep een stap om hem te verplaatsen, of zijn rand om hem langer te maken
-Draw the path with your finger	Teken het pad met je vinger
-Keep	Bewaar
-Start from…	Begin met…
-Surprise me	Verras me
++ My position	+ Mijn positie
+Drag to point the lights: down is to the audience	Sleep om de lampen te richten: omlaag is naar het publiek
+Fills all steps with this movement	Vult alle stappen met deze beweging
+From step {} to step {}	Van stap {} naar stap {}
+Halfway	Halverwege
+How much of the step goes to getting there; then it stands	Hoeveel van de stap opgaat aan erheen gaan; daarna staat het stil
+How the lights follow each other	Hoe de lampen elkaar volgen
+How the lights go from step {} to step {}	Hoe de lampen van stap {} naar stap {} gaan
+Keeps where the lights point now, to use again	Bewaart waar de lampen nu heen wijzen, om weer te gebruiken
+Leave this out of the effect	Laat dit uit het effect
+Play	Afspelen
+Quick	Vlot
+Runs the effect on the stage	Laat het effect op het podium lopen
+Shows one step on the stage	Toont één stap op het podium
+Spreads the lights out, or crosses them	Spreidt de lampen, of kruist ze
+Stand still	Stilstaan
+Step by step: positions, colours and brightness	Stap voor stap: posities, kleuren en helderheid
+Step {}	Stap {}
+Step {} takes	Stap {} duurt
+Tap to change this step, drag to move it	Tik om deze stap te veranderen, sleep om hem te verplaatsen
+The lights then keep what the scene gives them	De lampen houden dan wat de scène ze geeft
+The same between all steps	Hetzelfde tussen alle stappen
 These lights can't do this	Deze lampen kunnen dit niet
+Throw this effect away	Gooi dit effect weg
+beats	tellen

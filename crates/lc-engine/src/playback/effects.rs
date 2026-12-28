@@ -1,7 +1,7 @@
 //! Effects: the wave each one makes, and starting, stopping and changing them.
 
 use crate::Engine;
-use crate::playback::steps::apply_steps;
+use crate::playback::steps::{Turn, apply_steps};
 use crate::trf;
 use lc_model::{Attribute, Effect, FixtureLook, FixtureType, Place, Shape};
 
@@ -35,7 +35,7 @@ pub(crate) const fn can_change(kind: &FixtureType, attr: Attribute) -> bool {
 }
 
 /// Cycles since the start for a light with this turn: the later its turn, the further behind.
-pub(crate) fn cycles_at(effect: &Effect, place: Place, sec: f64) -> f64 {
+fn cycles_at(effect: &Effect, place: Place, sec: f64) -> f64 {
     let behind = place.turn as f64 / place.turns as f64 * effect.spread / 360.0;
     sec * effect.cycles_per_sec() - behind
 }
@@ -98,7 +98,13 @@ pub(crate) fn apply_effect(
     let side = effect.order.side(index, count);
     if !effect.steps.is_empty() {
         let phase = cycles_at(effect, effect.order.place(index, count), sec);
-        return apply_steps(look, effect, (phase, side), level);
+        let turn = Turn {
+            phase,
+            side,
+            index,
+            count,
+        };
+        return apply_steps(look, effect, turn, level);
     }
     let moves = [(effect.attr, 0.0)]
         .into_iter()

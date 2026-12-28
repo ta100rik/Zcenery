@@ -121,11 +121,16 @@ impl Engine {
             })
             .collect();
         // Effects: the programmer's (D83), the line-up's and the wing's scenes'.
+        let standing = self.standing_effect();
         let fxs: Vec<(f64, &Effect)> = self
             .programmer
             .parts
             .iter()
-            .filter_map(|part| part.fx.as_ref().map(|effect| (1.0, effect)))
+            .enumerate()
+            .filter_map(|(index, part)| match &standing {
+                Some((held, still)) if *held == index => Some((1.0, still)),
+                _ => part.fx.as_ref().map(|effect| (1.0, effect)),
+            })
             .chain(self.lineup.layer.fx.iter().map(|effect| (1.0, effect)))
             .chain(
                 wing.iter()
