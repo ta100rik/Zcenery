@@ -22,3 +22,5 @@ winresource = "0.1"
 [[bin]]
 name = "zcenery"
 path = "src/main.rs"
+# main() only starts lc-ui: no tests here, so no test program to build and link.
+test = false

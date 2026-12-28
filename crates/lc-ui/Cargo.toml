@@ -9,6 +9,10 @@ publish.workspace = true
 # not as separate test programs.
 autotests = false
 
+# No examples in the doc comments, so `cargo test` need not start rustdoc for them.
+[lib]
+doctest = false
+
 [lints]
 workspace = true
 

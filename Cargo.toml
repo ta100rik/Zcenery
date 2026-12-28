@@ -40,7 +40,7 @@ eframe = { version = "0.38", default-features = false, features = ["wgpu", "glow
 egui_extras = { version = "0.38", default-features = false, features = ["svg"] }
 # For the realistic 3D stage (lc-stage3d): vector maths, WebP textures, plain numbers for the
 # graphics card, and waiting for its answer while loading.
-glam = "0.34"
+glam = { version = "0.34", default-features = false, features = ["std"] }
 image = { version = "0.25", default-features = false, features = ["webp"] }
 bytemuck = "1.25"
 pollster = "1.0"
