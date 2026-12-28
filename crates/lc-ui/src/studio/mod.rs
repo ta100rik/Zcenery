@@ -263,8 +263,6 @@ impl App {
                         self.set_mode(mode, engine);
                     }
                     ui.add_space(12.0);
-                    // The steps to a finished show (D185).
-                    self.steps_bar(ui, engine);
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         self.gear(ui);
                         // The step after the show is ready: the stick (D186).
@@ -283,6 +281,10 @@ impl App {
                         {
                             engine.key(lc_engine::Key::Undo);
                         }
+                        // The steps to a finished show (D185), in the room that is left.
+                        ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                            self.steps_bar(ui, engine);
+                        });
                     });
                 });
             });
