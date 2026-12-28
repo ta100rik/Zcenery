@@ -1,6 +1,7 @@
 //! Live › Effects (D224): pick a group, a shape, a speed in beats and a size, then Run.
 //! The effect goes in the programmer, so Store keeps it in the scene.
 
+use crate::shared::tools::rhythm::{beats_text, running_effects};
 use eframe::egui::{RichText, Ui};
 use lc_engine::{Engine, tr, trf};
 use lc_model::{Attribute, Effect, SHAPES, Shape};
@@ -65,42 +66,31 @@ const BEATS: [(f64, &str); 6] = [
 const SIZES: [f64; 4] = [0.25, 0.5, 0.75, 1.0];
 
 impl Pick {
-    /// The effect this pick makes, and its name on screen ("Chase · Brightness · 1 beat").
+    /// The effect this pick makes, and its name on screen ("Chase · Brightness"). Its speed
+    /// is not in the name: that can change while it runs.
     #[must_use]
     pub(crate) fn effect(&self) -> (String, Effect) {
         let full = ATTRS
             .iter()
             .find(|(attr, _)| *attr == self.attr)
             .map_or(100.0, |(_, full)| *full);
-        let beats = BEATS
-            .iter()
-            .find(|(beats, _)| (*beats - self.beats).abs() < 1e-9)
-            .map_or_else(|| self.beats.to_string(), |(_, label)| (*label).to_owned());
-        let speed = if (self.beats - 1.0).abs() < 1e-9 {
-            tr("1 beat").to_owned()
-        } else {
-            trf("{} beats", &[&beats])
-        };
-        let name = format!(
-            "{} · {} · {speed}",
-            shape_name(self.shape),
-            attr_name(self.attr)
-        );
         (
-            name,
+            format!("{} · {}", shape_name(self.shape), attr_name(self.attr)),
             Effect::shaped(self.attr, self.shape, self.beats, full * self.size),
         )
     }
 }
 
-/// The Effects tab on screen 2 in Live.
-pub(crate) fn tab(ui: &mut Ui, engine: &mut Engine, pick: &mut Pick) {
-    editor(ui, engine, pick, false);
-}
-
 /// The shape editor: the console's Live Effects tab, and Studio's scene editor (page 4,
-/// `studio`), where Run is "Add to scene" and Save keeps it.
-pub(crate) fn editor(ui: &mut Ui, engine: &mut Engine, pick: &mut Pick, studio: bool) {
+/// `studio`), where Run is "Add to scene" and Save keeps it. Gives the part of the running
+/// effect to change.
+pub(crate) fn editor(
+    ui: &mut Ui,
+    engine: &mut Engine,
+    pick: &mut Pick,
+    studio: bool,
+) -> Option<usize> {
+    let mut to_change = None;
     let ids = engine.programmer.selection.clone();
     // Run first, so it stays in reach when the faders take half the screen.
     ui.horizontal(|ui| {
@@ -117,7 +107,12 @@ pub(crate) fn editor(ui: &mut Ui, engine: &mut Engine, pick: &mut Pick, studio: 
         if !studio && btn(ui, tr("Stop all effects"), false, PROG).clicked() {
             engine.all_effects_off();
         }
-        ui.label(RichText::new(name).font(theme::head(16.0)).color(FX));
+        let speed = beats_text(pick.beats);
+        ui.label(
+            RichText::new(format!("{name} · {speed}"))
+                .font(theme::head(16.0))
+                .color(FX),
+        );
     });
     let mut sel = ids.clone();
     sel.sort_unstable();
@@ -164,27 +159,12 @@ pub(crate) fn editor(ui: &mut Ui, engine: &mut Engine, pick: &mut Pick, studio: 
     if studio {
         ui.horizontal_wrapped(|ui| sizes(ui, pick));
     }
-    let now = engine.effects_now();
-    if !studio && !now.is_empty() {
+    if !studio && !engine.effects_now().is_empty() {
         ui.add_space(4.0);
-        ui.horizontal_wrapped(|ui| {
-            label(ui, tr("Running now"));
-            for running in now {
-                if chip(
-                    ui,
-                    format!("■ {} · {}", running.name, running.on),
-                    true,
-                    PROG,
-                )
-                .on_hover_text(tr("Stop"))
-                .clicked()
-                {
-                    engine.stop_effect(running.part_index);
-                }
-            }
-            ui.label(RichText::new(tr("Store keeps them in the scene")).color(theme::DIM));
-        });
+        to_change = running_effects(ui, engine);
+        ui.label(RichText::new(tr("Store keeps them in the scene")).color(theme::DIM));
     }
+    to_change
 }
 
 /// The groups as chips (the console's touch screen).

@@ -56,6 +56,18 @@ fn at(centre: Pos2, radius: f32, point: Pos2) -> (f64, f64) {
 
 /// The round colour field for the selection, `size` across.
 pub fn picker(ui: &mut Ui, engine: &mut Engine, size: f32) {
+    let ids = engine.programmer.selection.clone();
+    if let Some((hue, sat)) = field(ui, now(engine), size)
+        && !ids.is_empty()
+    {
+        engine.set_attr(&ids, Attribute::Hue, hue);
+        engine.set_attr(&ids, Attribute::Sat, sat);
+    }
+}
+
+/// The round colour field with a marker on `chosen` (hue, saturation). Gives the colour
+/// picked now.
+pub fn field(ui: &mut Ui, chosen: Option<(f64, f64)>, size: f32) -> Option<(f64, f64)> {
     let (rect, resp) = ui.allocate_exact_size(Vec2::splat(size), Sense::click_and_drag());
     let resp = resp.on_hover_text(tr("Colour: round for the colour, out for the saturation"));
     let centre = rect.center();
@@ -98,21 +110,14 @@ pub fn picker(ui: &mut Ui, engine: &mut Engine, size: f32) {
     let painter = ui.painter();
     painter.add(mesh);
     painter.circle_stroke(centre, radius, Stroke::new(1.0, LINE));
-    if let Some((hue, sat)) = now(engine) {
+    if let Some((hue, sat)) = chosen {
         let marker = spot(centre, radius, hue, sat);
         painter.circle(marker, 9.0, of(hue, sat), Stroke::new(3.0, INK));
         painter.circle_stroke(marker, 11.0, Stroke::new(1.5, Color32::BLACK));
     }
-    if let Some(pos) = resp
-        .interact_pointer_pos()
+    resp.interact_pointer_pos()
         .filter(|_| resp.dragged() || resp.clicked())
-        && !engine.programmer.selection.is_empty()
-    {
-        let (hue, sat) = at(centre, radius, pos);
-        let ids = engine.programmer.selection.clone();
-        engine.set_attr(&ids, Attribute::Hue, hue);
-        engine.set_attr(&ids, Attribute::Sat, sat);
-    }
+        .map(|pos| at(centre, radius, pos))
 }
 
 #[cfg(test)]

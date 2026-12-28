@@ -4,7 +4,7 @@ use super::lineup::{Layer, SceneEdit};
 use crate::Engine;
 use crate::tr;
 use crate::trf;
-use lc_model::{Artist, Effect, Scene};
+use lc_model::{Artist, Attribute, Effect, Scene};
 
 impl Engine {
     pub(crate) fn artist(&self, artist_index: usize) -> Option<&Artist> {
@@ -81,9 +81,18 @@ impl Engine {
     }
 
     /// Lights that get a colour in the scene being edited also go on, or the colour would not
-    /// show: at full, unless their brightness is set already (Off stays off).
+    /// show: at full, unless their brightness is set already (Off stays off) or an effect
+    /// makes it.
     pub fn light_coloured(&mut self, ids: &[u32]) {
-        for id in ids {
+        let lit_by_effects: Vec<u32> = self
+            .programmer
+            .parts
+            .iter()
+            .filter_map(|part| part.fx.as_ref())
+            .filter(|effect| effect.attributes().contains(&Attribute::Dim))
+            .flat_map(|effect| effect.ids.iter().copied())
+            .collect();
+        for id in ids.iter().filter(|id| !lit_by_effects.contains(id)) {
             if let Some(values) = self.programmer.values.get_mut(id)
                 && values.hue.is_some()
                 && values.dim.is_none()
@@ -218,6 +227,7 @@ impl Engine {
         for effect in self.scene_effects(&scene, artist.as_ref()) {
             let part_index = self.claim(&effect.ids);
             let ids = self.programmer.parts[part_index].ids.clone();
+            self.programmer.parts[part_index].effect = effect.plain_name();
             self.programmer.parts[part_index].fx = Some(Effect { ids, ..effect });
         }
         self.programmer.selection = self.programmer.values.keys().copied().collect();

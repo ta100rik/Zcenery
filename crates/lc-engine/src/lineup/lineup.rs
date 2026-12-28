@@ -20,6 +20,9 @@ pub struct Lineup {
     pub cued_song: Option<(usize, usize)>,
     /// A copied scene, to paste into any song (D121).
     pub copied_scene: Option<lc_model::Scene>,
+    /// The scene (artist, song, scene) the screens show on the stage because it is picked in
+    /// the line-up. Only on the screens: the real lights don't follow it.
+    pub preview: Option<(usize, usize, usize)>,
 }
 
 /// Where the line-up is.

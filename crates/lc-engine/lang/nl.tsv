@@ -104,7 +104,6 @@ Hide the faders	De faders verbergen
 High	High
 Hold: how long it stays before the next scene	Vasthouden: hoe lang hij blijft voor de volgende scène
 Import	Importeren
-In the scene being made: Store keeps it	In de scène die je maakt: Store bewaart hem
 Keeps the colour or position of the selection as your own block	Bewaart de kleur of positie van de selectie als je eigen blok
 Language	Taal
 Last scene of this song: tap Next song	Laatste scène van dit nummer: tik Volgend nummer
@@ -154,7 +153,6 @@ Nothing	Niets
 Nothing found. Try the brand alone, or fewer words	Niets gevonden. Probeer alleen het merk, of minder woorden
 Nothing plays · pick a song and tap Go, or tap Next song to start the night	Er speelt niets · kies een nummer en tik Go, of tik Volgend nummer om de avond te starten
 Nothing plays. Pick a song in the line-up.	Er speelt niets. Kies een nummer in de line-up.
-Nothing runs. Select fixtures, then tap an effect above.	Er loopt niets. Selecteer armaturen en tik dan een effect hierboven.
 Nothing to rename there	Daar valt niets te hernoemen
 Nothing to undo	Niets om ongedaan te maken
 Now	Nu
@@ -234,7 +232,6 @@ Song before	Vorig nummer
 Start from scratch	Leeg beginnen
 Start screen	Startscherm
 Status	Status
-Stop	Stop
 Stop it	Stoppen
 Stop the check	De controle stoppen
 Stop: the line-up stops; the lights stay as they are	Stop: de line-up stopt; het licht blijft zoals het is
@@ -397,6 +394,13 @@ Tap	Tik
 Tap again on the beat	Tik nog eens op de tel
 Tap on the beat: the tempo for effects and specials (/)	Tik op de tel: het tempo voor effecten en specials (/)
 Tap the beat	Tik de tel
+Tap the beat for this effect only; the others keep theirs	Tik de tel voor alleen dit effect; de andere houden hun eigen tel
+Tap to follow the beat of the show again	Tik om de tel van de show weer te volgen
+{} BPM for this effect only	{} BPM voor alleen dit effect
+This effect follows the beat of the show	Dit effect volgt de tel van de show
+follows the show	volgt de show
+Own beat	Eigen tel
+Every	Elke
 Tempo {} BPM	Tempo {} BPM
 colour wheel	kleurenwiel
 Also on the scene's Go	Ook bij de Go van de scène
@@ -1116,3 +1120,37 @@ Save and next	Bewaren en verder
 Saves this scene and opens the next one of the song, or a new one	Bewaart deze scène en opent de volgende van het nummer, of een nieuwe
 Trusses & scenery	Truss & decor
 {} picked	{} gekozen
+Your own effect	Je eigen effect
+All together	Alles tegelijk
+Build an effect from steps: colours, brightness and movement	Bouw een effect uit stappen: kleuren, helderheid en beweging
+Change this effect	Dit effect aanpassen
+Change	Overgang
+Circle	Cirkel
+Direction	Richting
+Drag to turn the lights in this step	Sleep om de lampen in deze stap te draaien
+Groups of	Groepjes van
+How long this step lasts, against the other steps	Hoe lang deze stap duurt, vergeleken met de andere stappen
+In the effect or not, for all its steps	Wel of niet in het effect, voor alle stappen
+Keep as my preset	Bewaar als mijn preset
+Keeps this effect in My presets, to use in every scene of this show	Bewaart dit effect in Mijn presets, voor elke scène van deze show
+Line	Lijn
+Make your own effect	Maak je eigen effect
+Mixed up	Door elkaar
+My effect {}	Mijn effect {}
+My effect	Mijn effect
+One by one	Eén voor één
+Smooth	Vloeiend
+Snap	Direct
+Step {}: tap to change it	Stap {}: tik om aan te passen
+Step	Stap
+Take this step out	Deze stap weghalen
+The second half of the lights turns the other way	De tweede helft van de lampen draait de andere kant op
+There is no room for more presets: delete one first	Er is geen plek voor meer presets: verwijder er eerst een
+This effect makes up its own values, so it has no steps. You can still change how it runs.	Dit effect bedenkt zijn eigen waarden en heeft dus geen stappen. Je kunt nog wel aanpassen hoe het loopt.
+Zoom	Zoom
+{} is in My presets	{} staat in Mijn presets
+Step {} lasts	Stap {} duurt
+First light to last	Van de eerste lamp naar de laatste
+Last light to first	Van de laatste lamp naar de eerste
+From the middle out	Van het midden naar buiten
+From both ends to the middle	Van beide kanten naar het midden

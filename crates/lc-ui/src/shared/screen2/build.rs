@@ -63,9 +63,17 @@ impl App {
         }
         let ids = engine.programmer.selection.clone();
         let ren = egui::ScrollArea::vertical()
-            .max_height(340.0)
+            .max_height(420.0)
             .min_scrolled_height(300.0)
-            .show(ui, |ui| self.effect_blocks(ui, engine, &ids))
+            .show(ui, |ui| {
+                if self.effect_maker(ui, engine) {
+                    return None;
+                }
+                self.make_effect_button(ui, engine);
+                let to_change = crate::shared::tools::rhythm::running_effects(ui, engine);
+                self.change_effect(to_change, engine);
+                self.effect_blocks(ui, engine, &ids)
+            })
             .inner;
         if let Some(n) = ren {
             self.open_rename(n, engine);

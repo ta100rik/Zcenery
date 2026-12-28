@@ -26,6 +26,7 @@ pub(crate) mod venues;
 use eframe::egui::{self, Frame, Margin, RichText, Stroke, Ui};
 use lc_engine::{Engine, tr, trf};
 
+use crate::shared::lineup::Lv;
 use crate::shell::store::{Layout, StudioLayout};
 use crate::{App, Mode};
 use lc_widgets::icons::{self, Icon};
@@ -79,6 +80,13 @@ impl App {
     /// The calm workspace (see [`StudioLayout::calm`]) is on.
     pub(crate) fn calm_on(&self) -> bool {
         self.studio && self.settings.studio.layout == Layout::Workspace && self.settings.studio.calm
+    }
+
+    /// The scene picked in the line-up while building: the 3D stage shows it.
+    pub(crate) fn picked_scene(&self) -> Option<(usize, usize, usize)> {
+        let picked = self.lineup.sel;
+        let is_scene = self.mode == Mode::Build && picked.level == Lv::Scene;
+        is_scene.then_some((picked.artist, picked.song, picked.scene))
     }
 
     pub(crate) fn set_layout(&mut self, layout: StudioLayout) {
@@ -177,8 +185,13 @@ impl App {
             // The line-up and the tools as a wide strip under the stage (Zyad, 21 Dec).
             // Making a scene takes more room than the line-up; each keeps its own height.
             let editing = engine.lineup.editing.is_some();
-            let share = if editing { 0.55 } else { 0.4 };
-            egui::Panel::bottom(("studio-strip", editing))
+            let making_an_effect = editing && self.maker.is_some();
+            let share = match (editing, making_an_effect) {
+                (_, true) => 0.68,
+                (true, _) => 0.55,
+                _ => 0.4,
+            };
+            egui::Panel::bottom(("studio-strip", editing, making_an_effect))
                 .resizable(true)
                 .default_size(ui.available_height() * share)
                 .min_size(160.0)

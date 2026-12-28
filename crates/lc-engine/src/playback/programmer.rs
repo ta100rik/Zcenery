@@ -24,6 +24,8 @@ pub struct Programmer {
     pub command_line: String,
     pub armed: Option<crate::Arm>,
     pub highlight: bool,
+    /// When an effect was last changed by hand, for one undo step per drag.
+    pub(crate) effect_changed_at: f64,
 }
 
 /// Look blocks in Build mode.
@@ -379,7 +381,10 @@ impl Engine {
         if self.effect_fits(effect, ids) == 0 {
             return self.warn(&trf(
                 "None of these fixtures can do {}: it needs {}",
-                &[&name, &crate::playback::effects::need(effect.attr)],
+                &[
+                    &name,
+                    &crate::playback::effects::need(effect.main_attribute()),
+                ],
             ));
         }
         self.undo_push();
@@ -391,8 +396,24 @@ impl Engine {
             ..effect.clone()
         });
         part.effect = name.to_owned();
+        if effect.steps.is_empty() && effect.attr == Attribute::Dim {
+            self.make_room_for_a_wave(ids);
+        }
+        let part = &self.programmer.parts[part_index];
         let message = format!("{name} on {}: Store keeps it in the scene", part.name);
         self.say(&message);
+    }
+
+    /// A brightness wave only lifts a light, so on one held at full it would not show. Such
+    /// a light lets go of its brightness; it is lit again when the effect stops.
+    fn make_room_for_a_wave(&mut self, ids: &[u32]) {
+        for id in ids {
+            if let Some(values) = self.programmer.values.get_mut(id)
+                && values.dim.is_some_and(|dim| dim >= 100.0)
+            {
+                values.dim = None;
+            }
+        }
     }
 
     /// Takes the effect off part `k` of the programmer.
@@ -553,8 +574,8 @@ impl Engine {
             .map(|effect| lc_model::ScenePart {
                 name: String::new(),
                 ids: effect.ids.clone(),
+                effect: effect.shape_name().to_owned(),
                 fx: Some(effect),
-                effect: "effect".to_owned(),
             })
             .collect();
         self.part_views(&self.scene_values(scene, artist), &parts)

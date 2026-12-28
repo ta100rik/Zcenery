@@ -191,6 +191,28 @@ fn a_scene_is_edited_from_the_line_up_and_plays_as_built() {
     engine.scene_done(false);
 }
 
+/// A scene picked in Studio shows on the 3D stage; the real lights keep what they had.
+#[test]
+fn a_previewed_scene_is_on_the_screens_only() {
+    let mut engine = Engine::new(crate::generic_example());
+    let spots = engine.group_fixture_ids("Spots", None);
+    engine.scene_edit(0, 0, None);
+    engine.set_attr(&spots, Attribute::Dim, 70.0);
+    let index = engine.scene_done(true).expect("the scene is stored");
+    engine.tick(1.0);
+    let real_before = engine.on_stage()[&spots[0]];
+    engine.lineup.preview = Some((0, 0, index));
+    engine.tick(2.0);
+    assert!((engine.output.fixtures[&spots[0]].dim - 70.0).abs() < 1e-9);
+    assert_eq!(engine.on_stage()[&spots[0]], real_before);
+    engine.scene_edit(0, 0, None);
+    engine.tick(3.0);
+    assert!(
+        engine.output.fixtures[&spots[0]].dim < 1.0,
+        "a new scene starts dark, not from the preview"
+    );
+}
+
 /// A colour in the scene editor lights the fixture too, unless its brightness is set.
 #[test]
 fn a_coloured_light_goes_on_unless_it_was_set_dark() {

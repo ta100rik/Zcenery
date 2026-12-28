@@ -28,13 +28,21 @@ impl App {
             S2Tab::Look => busk(ui, engine),
             S2Tab::Exec => scene_tiles(ui, engine),
             S2Tab::Effects => {
-                egui::ScrollArea::vertical()
-                    .show(ui, |ui| {
-                        super::shapes::tab(ui, engine, &mut self.shape_pick)
-                    })
-                    .inner
+                egui::ScrollArea::vertical().show(ui, |ui| self.effects_tab(ui, engine));
             }
         }
+    }
+}
+
+impl App {
+    /// The Effects tab: shapes on a group, or the effect that is being made.
+    fn effects_tab(&mut self, ui: &mut Ui, engine: &mut Engine) {
+        if self.effect_maker(ui, engine) {
+            return;
+        }
+        self.make_effect_button(ui, engine);
+        let to_change = super::shapes::editor(ui, engine, &mut self.shape_pick, false);
+        self.change_effect(to_change, engine);
     }
 }
 

@@ -37,6 +37,8 @@ pub(crate) struct App {
     pub(crate) fxtab: FxTab,
     /// What the Live Effects tab has picked (D224).
     pub(crate) shape_pick: crate::console::shapes::Pick,
+    /// The effect that is being made, with its open step.
+    pub(crate) maker: Option<crate::shared::tools::maker::Maker>,
     /// The category open in the groups bar (D111).
     pub(crate) gcat: usize,
     /// What a tap on screen 2's top bar opened: the selection or one attribute (D82).
@@ -197,6 +199,7 @@ impl App {
             btab: BTab::Lineup,
             fxtab: FxTab::All,
             shape_pick: crate::console::shapes::Pick::default(),
+            maker: None,
             gcat: 0,
             pad: None,
             stage: stage::Stage::default(),
@@ -318,6 +321,7 @@ impl eframe::App for App {
         }
         // Studio's own keys first, so Ctrl+K is its own (D189).
         if self.studio {
+            engine.lineup.preview = self.picked_scene();
             self.studio_keys(&ctx);
             self.copy_paste_keys(&ctx, &mut engine);
             self.fixtures_dropped(&ctx, &mut engine);

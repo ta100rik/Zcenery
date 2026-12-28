@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::{Attribute, PartialLook, Shape};
+use crate::{Attribute, Order, OwnBeat, PartialLook, SHAPES, Shape, Step};
 
 pub(crate) fn is_zero(value: &f64) -> bool {
     *value == 0.0
@@ -32,6 +32,18 @@ pub struct Effect {
     /// Speed as beats per cycle, following the tempo (D224); when set it wins over `rate`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub beats: Option<f64>,
+    /// Its own beat; none: it follows the beat of the show.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub own_beat: Option<OwnBeat>,
+    /// The looks it goes between; with steps, the shape and the size do nothing.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub steps: Vec<Step>,
+    /// How much of each step goes to getting there: 0 snaps, 1 never stands still.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub fade: f64,
+    /// How it runs over its lights.
+    #[serde(default, skip_serializing_if = "Order::is_plain")]
+    pub order: Order,
 }
 
 /// The tempo the effect clock counts in: at it, one beat is half a second (D224).
@@ -93,6 +105,10 @@ impl Effect {
             ids: vec![],
             grp: String::new(),
             beats: Some(beats),
+            own_beat: None,
+            steps: vec![],
+            fade: 0.0,
+            order: Order::default(),
         }
     }
 
@@ -104,9 +120,57 @@ impl Effect {
             .map_or(self.rate, |beats| EFFECT_BPM / 60.0 / beats)
     }
 
+    /// The attribute it is about, for its picture: movement stands out most, then colour.
     #[must_use]
-    pub const fn kind(&self) -> EffectKind {
-        match self.attr {
+    pub fn main_attribute(&self) -> Attribute {
+        const MOST_STRIKING_FIRST: [Attribute; 6] = [
+            Attribute::Pan,
+            Attribute::Tilt,
+            Attribute::Hue,
+            Attribute::Sat,
+            Attribute::Zoom,
+            Attribute::Dim,
+        ];
+        MOST_STRIKING_FIRST
+            .into_iter()
+            .find(|attr| self.changes(*attr))
+            .unwrap_or(self.attr)
+    }
+
+    /// Beats one cycle takes.
+    #[must_use]
+    pub fn beats_per_cycle(&self) -> f64 {
+        EFFECT_BPM / 60.0 / self.cycles_per_sec()
+    }
+
+    /// What to call it when nobody gave it a name: "Fan · Movement".
+    #[must_use]
+    pub fn plain_name(&self) -> String {
+        if !self.steps.is_empty() {
+            return "My effect".to_owned();
+        }
+        let moves = match self.kind() {
+            EffectKind::Intensity => "Brightness",
+            kind => kind.name(),
+        };
+        format!("{} · {moves}", self.shape_name())
+    }
+
+    /// The name of its shape; "Effect" for one the shape editor does not offer.
+    #[must_use]
+    pub fn shape_name(&self) -> &'static str {
+        if !self.steps.is_empty() {
+            return "My effect";
+        }
+        SHAPES
+            .iter()
+            .find(|(shape, _)| *shape == self.shape)
+            .map_or("Effect", |(_, name)| *name)
+    }
+
+    #[must_use]
+    pub fn kind(&self) -> EffectKind {
+        match self.main_attribute() {
             Attribute::Dim => EffectKind::Intensity,
             Attribute::Hue | Attribute::Sat => EffectKind::Colour,
             Attribute::Pan | Attribute::Tilt => EffectKind::Movement,

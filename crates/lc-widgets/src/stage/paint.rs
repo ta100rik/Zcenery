@@ -19,6 +19,19 @@ pub(super) struct Scene {
     pub(super) floor: Vec<Shape>,
 }
 
+/// True for a face that is thinner than a quarter of a pixel. It would not show, but its sharp
+/// corners would draw a line right across the stage.
+fn is_seen_edge_on(corners: &[Pos2]) -> bool {
+    let next = |index: usize| corners[(index + 1) % corners.len()];
+    let (mut twice_area, mut around) = (0.0, 0.0);
+    for (index, corner) in corners.iter().enumerate() {
+        let next = next(index);
+        twice_area += corner.x * next.y - next.x * corner.y;
+        around += corner.distance(next);
+    }
+    twice_area.abs() < 0.25 * around
+}
+
 impl Scene {
     pub(super) fn poly(&mut self, cam: &Cam, pts: &[V3], fill: Color32, stroke: Stroke) {
         let mut out = Vec::with_capacity(pts.len());
@@ -29,6 +42,9 @@ impl Scene {
             };
             out.push(screen);
             depth += z;
+        }
+        if is_seen_edge_on(&out) {
+            return;
         }
         let mean_depth = depth / pts.len() as f64;
         self.items
@@ -326,3 +342,7 @@ pub(super) fn piece_colour(kind: PieceKind) -> Color32 {
         PieceKind::Person => Color32::from_rgb(0x8A, 0x94, 0xA8),
     }
 }
+
+#[cfg(test)]
+#[path = "../../tests/stage/paint.rs"]
+mod tests;

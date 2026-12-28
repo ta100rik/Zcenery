@@ -3,5 +3,7 @@
 
 pub mod beat;
 pub mod effects;
+pub mod maker;
 pub mod plan;
+pub mod rhythm;
 pub mod settings;

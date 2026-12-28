@@ -172,6 +172,12 @@ impl App {
                     pick_lights_first(ui);
                 }
                 if self.btab == BTab::Effects {
+                    if self.effect_maker(ui, engine) {
+                        return None;
+                    }
+                    self.make_effect_button(ui, engine);
+                    let to_change = crate::shared::tools::rhythm::running_effects(ui, engine);
+                    self.change_effect(to_change, engine);
                     crate::shared::tools::beat::specials_editor(ui, engine);
                 }
                 self.block_page(ui, engine, &ids)
