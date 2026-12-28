@@ -30,6 +30,9 @@ pub fn effect_library() -> Vec<(&'static str, Effect)> {
         grp: String::new(),
         beats: None,
         own_beat: None,
+        steps: vec![],
+        fade: 0.0,
+        order: crate::Order::default(),
     };
     let circle = |rate, size, spread| Effect {
         with: Some(Attribute::Tilt),
@@ -93,7 +96,7 @@ pub fn effect_library() -> Vec<(&'static str, Effect)> {
         ),
         (
             "Colour chase",
-            fx(Attribute::Hue, Shape::Square, 0.5, 180.0, 360.0, Some(sat)),
+            fx(Attribute::Hue, Shape::Square, 0.5, 90.0, 360.0, Some(sat)),
         ),
         (
             "Pastel",

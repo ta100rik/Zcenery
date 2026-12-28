@@ -81,14 +81,16 @@ impl Pick {
     }
 }
 
-/// The Effects tab on screen 2 in Live.
-pub(crate) fn tab(ui: &mut Ui, engine: &mut Engine, pick: &mut Pick) {
-    editor(ui, engine, pick, false);
-}
-
 /// The shape editor: the console's Live Effects tab, and Studio's scene editor (page 4,
-/// `studio`), where Run is "Add to scene" and Save keeps it.
-pub(crate) fn editor(ui: &mut Ui, engine: &mut Engine, pick: &mut Pick, studio: bool) {
+/// `studio`), where Run is "Add to scene" and Save keeps it. Gives the part of the running
+/// effect to change.
+pub(crate) fn editor(
+    ui: &mut Ui,
+    engine: &mut Engine,
+    pick: &mut Pick,
+    studio: bool,
+) -> Option<usize> {
+    let mut to_change = None;
     let ids = engine.programmer.selection.clone();
     // Run first, so it stays in reach when the faders take half the screen.
     ui.horizontal(|ui| {
@@ -159,9 +161,10 @@ pub(crate) fn editor(ui: &mut Ui, engine: &mut Engine, pick: &mut Pick, studio: 
     }
     if !studio && !engine.effects_now().is_empty() {
         ui.add_space(4.0);
-        running_effects(ui, engine);
+        to_change = running_effects(ui, engine);
         ui.label(RichText::new(tr("Store keeps them in the scene")).color(theme::DIM));
     }
+    to_change
 }
 
 /// The groups as chips (the console's touch screen).

@@ -146,7 +146,7 @@ fn effect_tile(
     );
     let tint = if fits { FX } else { DIM };
     let icon = egui::Rect::from_min_size(rect.left_top() + Vec2::new(8.0, 8.0), Vec2::splat(16.0));
-    icons::draw(ui, icon, icons::attr(fx.attr), tint);
+    icons::draw(ui, icon, icons::attr(fx.main_attribute()), tint);
     let look = Engine::effect_look(fx, now);
     let w = theme::mini_width(&look, 9.0);
     theme::mini_at(

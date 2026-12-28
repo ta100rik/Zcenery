@@ -49,6 +49,11 @@ impl PartialLook {
         *self.slot(attr) = Some(value);
     }
 
+    /// Leaves `attr` as it is on the light.
+    pub const fn clear(&mut self, attr: Attribute) {
+        *self.slot(attr) = None;
+    }
+
     #[must_use]
     pub fn is_empty(&self) -> bool {
         Attribute::ALL.iter().all(|&attr| self.get(attr).is_none())

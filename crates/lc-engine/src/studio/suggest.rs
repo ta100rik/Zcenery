@@ -147,6 +147,9 @@ impl Engine {
                     grp: group.clone(),
                     beats: None,
                     own_beat: None,
+                    steps: vec![],
+                    fade: 0.0,
+                    order: lc_model::Order::default(),
                 },
             });
         }

@@ -281,14 +281,14 @@ impl Engine {
             .map(|index| {
                 let mut look = FixtureLook {
                     dim: 85.0,
-                    sat: if effect.attr == Attribute::Hue {
+                    sat: if effect.main_attribute() == Attribute::Hue {
                         100.0
                     } else {
                         0.0
                     },
                     ..FixtureLook::default()
                 };
-                if effect.attr == Attribute::Dim {
+                if effect.main_attribute() == Attribute::Dim {
                     look.dim = 0.0;
                 }
                 apply_effect(&mut look, effect, index, count, time, 1.0);

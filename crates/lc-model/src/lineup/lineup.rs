@@ -187,6 +187,9 @@ pub(super) fn clean_scene(z: &mut Scene) {
             .into_iter()
             .all(f64::is_finite)
     });
+    for x in &mut z.fx {
+        x.fx = x.fx.clone().cleaned();
+    }
 }
 
 #[cfg(test)]

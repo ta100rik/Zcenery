@@ -140,7 +140,7 @@ impl Show {
                     fx: Effect {
                         ids: vec![],
                         grp: String::new(),
-                        ..preset.fx
+                        ..preset.fx.cleaned()
                     },
                 })
                 .collect();

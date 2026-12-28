@@ -236,6 +236,27 @@ searches by maker and model. Studio only; the console stays offline.
   it, change it with the pencil, or take it out. Show › Suggest scenes for songs without
   scenes does this for every empty song.
 
+## Make your own effect
+
+On the **Effects** page (and the console's Effects tab and top bar), pick lights and tap
+**Make your own effect**, or the pencil on an effect that runs. An effect is a row of **steps**,
+up to 16. Each step is a look: brightness, colour, movement and zoom, each on or off for the
+whole effect. The lights go from step to step and round again, on stage while you build.
+
+- **Movement** is around where the scene points the light. Drag the points on the pad, or tap
+  Line, Circle or 8.
+- **Step lasts** makes one step longer or shorter than the others. **Change** goes from Snap to
+  Smooth, **Lights** from All together to One by one.
+- **Direction**: first to last, last to first, from the middle, from both ends, or mixed up.
+  **Groups of** lets lights beside each other do the same; **Mirror** turns the second half the
+  other way.
+- **Keep as my preset** puts it in My presets, for every scene of this show. Saving the scene
+  keeps it in that scene.
+
+Twinkle-like and fan effects make up their own values and have no steps; how they run can still
+change. Code: `lc-model` `effects/step.rs`, `ingredient.rs` and `order.rs`, `lc-engine`
+`playback/steps.rs`, `lc-ui` `shared/tools/maker/`.
+
 ## Effect shapes on a group (D224)
 
 Every running effect and every special on this page has its own small **Tap**: tapped, it

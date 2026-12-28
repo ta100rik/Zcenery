@@ -11,11 +11,12 @@ use super::beat::tap_pad;
 /// How big the Tap of one effect is: under a finger, on one line with its name.
 const OWN_TAP: Vec2 = Vec2::new(76.0, 48.0);
 
-/// The effects that run now, one line each: its Tap, its name, its speed and Stop.
-pub(crate) fn running_effects(ui: &mut Ui, engine: &mut Engine) {
+/// The effects that run now, one line each: its Tap, its name, its speed, Change and Stop.
+/// Gives the part of the effect to change.
+pub(crate) fn running_effects(ui: &mut Ui, engine: &mut Engine) -> Option<usize> {
     let running = engine.effects_now();
     if running.is_empty() {
-        return;
+        return None;
     }
     ui.horizontal(|ui| {
         icons::show(ui, Icon::Wave, FX);
@@ -24,25 +25,38 @@ pub(crate) fn running_effects(ui: &mut Ui, engine: &mut Engine) {
             engine.all_effects_off();
         }
     });
+    let mut to_change = None;
     for effect in &running {
-        ui.horizontal_wrapped(|ui| effect_line(ui, engine, effect));
+        let is_picked = ui.horizontal_wrapped(|ui| effect_line(ui, engine, effect));
+        if is_picked.inner {
+            to_change = Some(effect.part_index);
+        }
     }
     ui.add_space(6.0);
+    to_change
 }
 
-fn effect_line(ui: &mut Ui, engine: &mut Engine, effect: &FxNow) {
+/// One running effect. True when it is to be changed.
+fn effect_line(ui: &mut Ui, engine: &mut Engine, effect: &FxNow) -> bool {
     let of = BeatOf::Effect(effect.part_index);
     own_tap(ui, engine, of);
     ui.label(format!("{} · {}", effect.name, effect.on));
-    if let Some(beats) = engine.effect_beats(effect.part_index) {
-        let step = theme::stepper(ui, tr("Every"), &beats_text(beats));
-        if step != 0 {
-            engine.effect_slower(effect.part_index, step > 0);
-        }
-    }
+    beats_stepper(ui, engine, effect.part_index);
     follow_button(ui, engine, of);
+    let to_change = icons::button(ui, Icon::Edit, tr("Change this effect"), false, FX).clicked();
     if icons::button(ui, Icon::Delete, tr("Stop it"), false, PROG).clicked() {
         engine.stop_effect(effect.part_index);
+    }
+    to_change
+}
+
+/// How many beats one round of an effect takes.
+pub(crate) fn beats_stepper(ui: &mut Ui, engine: &mut Engine, part_index: usize) {
+    if let Some(beats) = engine.effect_beats(part_index) {
+        let step = theme::stepper(ui, tr("Every"), &beats_text(beats));
+        if step != 0 {
+            engine.effect_slower(part_index, step > 0);
+        }
     }
 }
 
