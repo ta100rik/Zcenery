@@ -42,7 +42,7 @@ impl Stage {
     /// Draws the stage and handles taps, drags and the 3D tools. `scenery` = editing allowed:
     /// then four views at once unless turned off (D163).
     pub fn show(&mut self, ui: &mut Ui, engine: &mut Engine, scenery: bool) {
-        let size = ui.available_size().max(Vec2::new(200.0, 200.0));
+        let size = ui.available_size().max(Vec2::new(200.0, 120.0));
         let (full, _) = ui.allocate_exact_size(size, Sense::hover());
         if self.grab.is_none() && !ui.rect_contains_pointer(full) {
             self.hot = None;

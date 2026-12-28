@@ -3,7 +3,7 @@
 use crate::Engine;
 use crate::playback::steps::apply_steps;
 use crate::trf;
-use lc_model::{Attribute, Effect, FixtureLook, Place, Shape};
+use lc_model::{Attribute, Effect, FixtureLook, FixtureType, Place, Shape};
 
 /// One effect the programmer runs now (D99): its part, its name, and what it runs on.
 /// Effects stored in a scene belong to the scene: they stop with it.
@@ -24,8 +24,18 @@ pub(crate) const fn need(attr: Attribute) -> &'static str {
     }
 }
 
+/// True when this type of light has `attr`.
+pub(crate) const fn can_change(kind: &FixtureType, attr: Attribute) -> bool {
+    match attr {
+        Attribute::Dim => true,
+        Attribute::Pan | Attribute::Tilt => kind.pan_tilt,
+        Attribute::Hue | Attribute::Sat => kind.col,
+        Attribute::Zoom => kind.zoom,
+    }
+}
+
 /// Cycles since the start for a light with this turn: the later its turn, the further behind.
-fn cycles_at(effect: &Effect, place: Place, sec: f64) -> f64 {
+pub(crate) fn cycles_at(effect: &Effect, place: Place, sec: f64) -> f64 {
     let behind = place.turn as f64 / place.turns as f64 * effect.spread / 360.0;
     sec * effect.cycles_per_sec() - behind
 }
@@ -120,12 +130,10 @@ impl Engine {
                 };
                 // One attribute it can do is enough: a par joins in with the colours of an
                 // effect that also moves.
-                effect.attributes().into_iter().any(|attr| match attr {
-                    Attribute::Dim => true,
-                    Attribute::Pan | Attribute::Tilt => kind.pan_tilt,
-                    Attribute::Hue | Attribute::Sat => kind.col,
-                    Attribute::Zoom => kind.zoom,
-                })
+                effect
+                    .attributes()
+                    .into_iter()
+                    .any(|attr| can_change(kind, attr))
             })
             .count()
     }

@@ -139,20 +139,6 @@ impl Effect {
         self.beats = Some(beats * new_count as f64 / self.steps.len() as f64);
     }
 
-    /// Lets the lights follow `figure`, `size` degrees to each side, with more steps when it
-    /// needs them.
-    pub fn follow(&mut self, figure: Figure, size: f64) {
-        for index in 0..figure.steps().saturating_sub(self.steps.len()) {
-            self.copy_step(index * 2);
-        }
-        let count = self.steps.len() as f64;
-        for (index, step) in self.steps.iter_mut().enumerate() {
-            let (pan, tilt) = figure.point(index as f64 / count);
-            step.look.pan = Some((pan * size).round());
-            step.look.tilt = Some((tilt * size).round());
-        }
-    }
-
     /// The same effect in steps, to change it by hand, for `count` lights. `None` for one no
     /// steps can make: random values, and a fan.
     #[must_use]

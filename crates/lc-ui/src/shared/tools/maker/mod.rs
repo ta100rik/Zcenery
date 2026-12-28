@@ -1,25 +1,48 @@
-//! The effect maker: an effect as a row of steps. Each step is a look (brightness, colour,
-//! movement, zoom), and the effect goes from one to the next over the lights. It plays on
+//! The effect maker: an effect as steps on a timeline. Each step is a look (brightness,
+//! colour, movement, zoom), and the effect goes from one to the next over the lights. It plays on
 //! stage while it is made, and can be kept as the operator's own preset.
 
 mod path;
 mod run;
+mod start;
 mod steps;
+mod timeline;
 
 use eframe::egui::{RichText, Ui, Vec2};
 use lc_engine::{BeatOf, Engine, Named, tr};
 use lc_model::Effect;
 use lc_widgets::icons::{self, Icon};
-use lc_widgets::theme::{self, BRAND, CUE, DIM, FX, INK, PROG, SEL};
+use lc_widgets::theme::{self, BRAND, CUE, DIM, FX, PROG, SEL};
 
 use super::rhythm::{beats_stepper, follow_button, own_tap};
 use crate::App;
 
 /// The effect that is being made: its part of the programmer, and the step that is open.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq)]
 pub(crate) struct Maker {
     part_index: usize,
     step: usize,
+    grab: Grab,
+    /// True when the next drag on the movement pad draws a path.
+    is_drawing: bool,
+}
+
+/// What a finger holds while it drags.
+#[derive(Clone, Debug, Default, PartialEq)]
+enum Grab {
+    #[default]
+    Nothing,
+    /// The edge after this step on the timeline.
+    Edge(usize),
+    /// The open step on the timeline.
+    Block,
+    /// The brightness on the timeline.
+    Curve,
+    /// The point of this step on the movement pad.
+    Point(usize),
+    WholePath,
+    /// The path so far, in degrees of pan and tilt.
+    Drawing(Vec<(f64, f64)>),
 }
 
 /// What the buttons of the maker ask for.
@@ -63,32 +86,33 @@ impl App {
             self.maker = Some(Maker {
                 part_index,
                 step: 0,
+                grab: Grab::Nothing,
+                is_drawing: false,
             });
         }
     }
 
     /// The maker, while an effect is being made. False when there is none.
     pub(crate) fn effect_maker(&mut self, ui: &mut Ui, engine: &mut Engine) -> bool {
-        let Some(mut maker) = self.maker else {
+        let Some(mut maker) = self.maker.take() else {
             return false;
         };
-        if engine.effect_of(maker.part_index).is_none() {
+        let part_index = maker.part_index;
+        if engine.effect_of(part_index).is_none() {
             // Stopped, undone, or another scene is open.
-            self.maker = None;
             return false;
         }
-        rhythm_row(ui, engine, maker.part_index);
-        let mut asked = None;
-        if let Some(before) = engine.effect_of(maker.part_index).cloned() {
+        let asked = top_row(ui, engine, part_index);
+        if let Some(before) = engine.effect_of(part_index).cloned() {
             let mut effect = before.clone();
-            asked = page(ui, engine, &mut effect, &mut maker);
+            page(ui, engine, &mut effect, &mut maker);
             if effect != before {
-                engine.change_effect(maker.part_index, effect);
+                engine.change_effect(part_index, effect);
             }
         }
         self.maker = Some(maker);
         if let Some(asked) = asked {
-            self.do_what_is_asked(asked, maker.part_index, engine);
+            self.do_what_is_asked(asked, part_index, engine);
         }
         true
     }
@@ -109,23 +133,28 @@ impl App {
     }
 }
 
-/// The lights as they go now, and the rhythm.
-fn rhythm_row(ui: &mut Ui, engine: &mut Engine, part_index: usize) {
-    ui.horizontal_wrapped(|ui| {
-        heading(ui, tr("Your own effect"));
+/// The lights as they go now, the rhythm, another start, and the end buttons.
+fn top_row(ui: &mut Ui, engine: &mut Engine, part_index: usize) -> Option<Asked> {
+    let of = BeatOf::Effect(part_index);
+    let asked = ui.horizontal_wrapped(|ui| {
         lights_now(ui, engine, part_index);
-        own_tap(ui, engine, BeatOf::Effect(part_index));
+        own_tap(ui, engine, of);
         beats_stepper(ui, engine, part_index);
-        follow_button(ui, engine, BeatOf::Effect(part_index));
+        if engine.beat_of(of).own {
+            follow_button(ui, engine, of);
+        }
+        start::menu(ui, engine, part_index);
+        end_buttons(ui)
     });
-    ui.add_space(4.0);
+    ui.add_space(2.0);
+    asked.inner
 }
 
-/// Done, keeping it, and stopping it: after the steps.
+/// Keeping it, stopping it, and done.
 fn end_buttons(ui: &mut Ui) -> Option<Asked> {
     let mut asked = None;
     let tip = tr("Keeps this effect in My presets, to use in every scene of this show");
-    if icons::tab(ui, Icon::Store, tr("Keep as my preset"), false, BRAND)
+    if icons::tab(ui, Icon::Store, tr("Keep"), false, BRAND)
         .on_hover_text(tip)
         .clicked()
     {
@@ -156,43 +185,41 @@ fn lights_now(ui: &mut Ui, engine: &Engine, part_index: usize) {
     theme::mini_at(ui.painter(), rect.left_center(), &look, LIGHT);
 }
 
-fn page(ui: &mut Ui, engine: &Engine, effect: &mut Effect, maker: &mut Maker) -> Option<Asked> {
+fn page(ui: &mut Ui, engine: &Engine, effect: &mut Effect, maker: &mut Maker) {
     if effect.steps.is_empty() {
         ui.label(theme::dim(tr(
             "This effect makes up its own values, so it has no steps. You can still change how it runs.",
         )));
         run::over_the_lights(ui, effect);
-        return ui.horizontal(end_buttons).inner;
+        return;
     }
-    let asked = ui
-        .horizontal_wrapped(|ui| {
-            steps::row(ui, engine, effect, maker);
-            ui.add_space(12.0);
-            end_buttons(ui)
-        })
-        .inner;
-    ui.add_space(6.0);
+    let last = effect.steps.len() - 1;
+    maker.step = maker.step.min(last);
+    if matches!(maker.grab, Grab::Point(index) if index > last) {
+        // Undo took the step away during a drag.
+        maker.grab = Grab::Nothing;
+    }
+    timeline::show(ui, engine, effect, maker);
+    ui.add_space(4.0);
     if ui.available_width() < SIDE_BY_SIDE {
-        steps::look(ui, engine, effect, maker.step);
-        steps::length_row(ui, effect, maker.step);
-        run::over_the_lights(ui, effect);
-        return asked;
+        steps::look(ui, engine, effect, maker);
+        controls(ui, engine, effect, maker);
+        return;
     }
     ui.horizontal_top(|ui| {
         ui.vertical(|ui| {
             ui.set_width(LOOK_WIDTH);
-            steps::look(ui, engine, effect, maker.step);
+            steps::look(ui, engine, effect, maker);
         });
-        ui.vertical(|ui| {
-            steps::length_row(ui, effect, maker.step);
-            run::over_the_lights(ui, effect);
-        });
+        ui.vertical(|ui| controls(ui, engine, effect, maker));
     });
-    asked
 }
 
-fn heading(ui: &mut Ui, text: &str) {
-    ui.label(RichText::new(text).font(theme::head(16.0)).color(INK));
+/// The buttons for the steps, and how the effect runs over the lights.
+fn controls(ui: &mut Ui, engine: &Engine, effect: &mut Effect, maker: &mut Maker) {
+    steps::step_buttons(ui, engine, effect, maker);
+    run::over_the_lights(ui, effect);
+    steps::zoom_row(ui, effect, maker.step);
 }
 
 /// A row's name, in a fixed width so the controls line up.

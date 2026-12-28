@@ -187,7 +187,7 @@ impl App {
             let editing = engine.lineup.editing.is_some();
             let making_an_effect = editing && self.maker.is_some();
             let share = match (editing, making_an_effect) {
-                (_, true) => 0.68,
+                (_, true) => 0.73,
                 (true, _) => 0.55,
                 _ => 0.4,
             };

@@ -243,18 +243,22 @@ On the **Effects** page (and the console's Effects tab and top bar), pick lights
 up to 16. Each step is a look: brightness, colour, movement and zoom, each on or off for the
 whole effect. The lights go from step to step and round again, on stage while you build.
 
-- **Movement** is around where the scene points the light. Drag the points on the pad, or tap
-  Line, Circle or 8.
-- **Step lasts** makes one step longer or shorter than the others. **Change** goes from Snap to
-  Smooth, **Lights** from All together to One by one.
+- **The timeline** is one round of the effect. Draw in it to set how bright each step is. Drag
+  a step to another place, or its edge to make it longer. The dots are the lights, where they
+  are now.
+- **Movement** is around where the scene points the light. Drag a point on the pad, or drag
+  beside the points to grow and turn the whole path. Tap Line, Circle or 8, or **Draw** your own.
+- **Start from** takes any effect of the library or My presets as the start. **Surprise me**
+  makes one by chance, of what the lights can do. Undo goes back.
+- **Change** goes from Snap to Smooth, **Lights** from All together to One by one.
 - **Direction**: first to last, last to first, from the middle, from both ends, or mixed up.
   **Groups of** lets lights beside each other do the same; **Mirror** turns the second half the
   other way.
-- **Keep as my preset** puts it in My presets, for every scene of this show. Saving the scene
-  keeps it in that scene.
+- **Keep** puts it in My presets, for every scene of this show. Saving the scene keeps it in
+  that scene.
 
 Twinkle-like and fan effects make up their own values and have no steps; how they run can still
-change. Code: `lc-model` `effects/step.rs`, `ingredient.rs` and `order.rs`, `lc-engine`
+change. Code: `lc-model` `effects/step.rs`, `reshape.rs`, `surprise.rs`, `ingredient.rs` and `order.rs`, `lc-engine`
 `playback/steps.rs`, `lc-ui` `shared/tools/maker/`.
 
 ## Effect shapes on a group (D224)

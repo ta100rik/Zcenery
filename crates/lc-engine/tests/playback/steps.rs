@@ -120,3 +120,30 @@ fn a_brightness_effect_shows_on_lights_that_are_full() {
     engine.tick(7.0);
     assert!(engine.output.fixtures[&spots[0]].dim > 99.0, "lit again");
 }
+
+#[test]
+fn a_library_effect_starts_again_on_the_same_lights() {
+    let mut engine = Engine::new(crate::generic_example());
+    engine.scene_edit(0, 0, None);
+    engine.select(engine.group_fixture_ids("Spots", None));
+    engine.tick(10.0);
+    let part = engine.new_effect().expect("an effect on the spots");
+    let lights = engine.effect_of(part).unwrap().ids.clone();
+    let circle = lc_model::effect_library()
+        .into_iter()
+        .find(|(name, _)| *name == "Circle")
+        .expect("in the library");
+    engine.start_from(part, &circle.1);
+    let now = engine.effect_of(part).unwrap();
+    assert_eq!(now.ids, lights);
+    assert!(now.has(Ingredient::Movement) && !now.has(Ingredient::Brightness));
+    let phases = engine.phases_now(now);
+    assert_eq!(phases.len(), lights.len());
+    assert!(phases.iter().all(|phase| (0.0..1.0).contains(phase)));
+    let washes = engine.group_fixture_ids("Front pars", None);
+    assert!(
+        !engine
+            .ingredients_of(&washes)
+            .contains(&Ingredient::Movement)
+    );
+}

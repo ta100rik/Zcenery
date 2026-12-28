@@ -64,7 +64,7 @@ fn share_row(ui: &mut Ui, name: &str, (start, end): (&str, &str), share: &mut f6
         if chip(ui, start, *share <= 0.0, FX).clicked() {
             *share = 0.0;
         }
-        ui.spacing_mut().slider_width = (ui.available_width() - 130.0).clamp(80.0, 220.0);
+        ui.spacing_mut().slider_width = (ui.available_width() - 130.0).clamp(60.0, 220.0);
         ui.add(Slider::new(share, 0.0..=1.0).show_value(false));
         if chip(ui, end, *share >= 1.0, FX).clicked() {
             *share = 1.0;

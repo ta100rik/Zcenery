@@ -26,7 +26,7 @@ pub use playback::own_beat::{BeatNow, BeatOf, OwnTaps};
 pub use playback::playback::Output;
 pub use playback::programmer::{Block, COLOURS, INTENSITIES, POSITIONS, PartView, Programmer};
 pub use playback::specials::{Specials, special_label, special_name};
-pub use playback::steps::path_of;
+pub use playback::steps::{look_at, path_of};
 pub use stage::building::{StageWarning, ready_stage_name};
 pub use stage::check::Check;
 pub use stage::plan::{

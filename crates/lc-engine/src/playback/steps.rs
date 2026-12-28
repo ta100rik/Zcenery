@@ -1,7 +1,8 @@
 //! Plays effects made of steps, and changes the one that runs while the operator builds it.
 
+use crate::playback::effects::{can_change, cycles_at};
 use crate::{Engine, tr, trf};
-use lc_model::{Attribute, Effect, FixtureLook, PartialLook, Preset, Step};
+use lc_model::{Attribute, Effect, FixtureLook, Ingredient, PartialLook, Preset, Step};
 
 /// Changes this close together are one undo step (a slider, a dragged point).
 const ONE_CHANGE: f64 = 1.0;
@@ -97,6 +98,14 @@ fn hue_between(effect: &Effect, between: lc_model::Between, own: &FixtureLook, d
     }
 }
 
+/// The light `own` at `phase` (0 to 1) of an effect with steps.
+#[must_use]
+pub fn look_at(effect: &Effect, own: FixtureLook, phase: f64) -> FixtureLook {
+    let mut look = own;
+    apply_steps(&mut look, effect, (phase, 1.0), 1.0);
+    look
+}
+
 /// The path the lights follow, as `count` points of pan and tilt around where they stand.
 #[must_use]
 pub fn path_of(effect: &Effect, count: usize) -> Vec<(f64, f64)> {
@@ -107,8 +116,7 @@ pub fn path_of(effect: &Effect, count: usize) -> Vec<(f64, f64)> {
     };
     (0..count)
         .map(|index| {
-            let mut look = still;
-            apply_steps(&mut look, effect, (index as f64 / count as f64, 1.0), 1.0);
+            let look = look_at(effect, still, index as f64 / count as f64);
             (look.pan, look.tilt)
         })
         .collect()
@@ -192,12 +200,44 @@ impl Engine {
         Self::effect_look(effect, self.clock_of(effect))
     }
 
-    /// The step the first light of part `part_index` is in now, for the screens.
+    /// Where each of its lights is in the cycle now (0 to 1), for the screens.
     #[must_use]
-    pub fn step_now(&self, part_index: usize) -> Option<usize> {
-        let effect = self.effect_of(part_index)?;
-        let phase = self.clock_of(effect) * effect.cycles_per_sec();
-        effect.between(phase).map(|between| between.to)
+    pub fn phases_now(&self, effect: &Effect) -> Vec<f64> {
+        let (now, count) = (self.clock_of(effect), effect.ids.len());
+        (0..count)
+            .map(|index| cycles_at(effect, effect.order.place(index, count), now).rem_euclid(1.0))
+            .collect()
+    }
+
+    /// Starts again from `other` (a preset) in part `part_index`, on the same lights.
+    pub fn start_from(&mut self, part_index: usize, other: &Effect) {
+        let Some(now) = self.effect_of(part_index) else {
+            return;
+        };
+        let Some(in_steps) = other.in_steps(now.ids.len()) else {
+            return;
+        };
+        let changed = Effect {
+            ids: now.ids.clone(),
+            grp: now.grp.clone(),
+            own_beat: now.own_beat,
+            ..in_steps
+        };
+        self.change_effect(part_index, changed);
+    }
+
+    /// What at least one of these lights can do.
+    #[must_use]
+    pub fn ingredients_of(&self, ids: &[u32]) -> Vec<Ingredient> {
+        let fixtures = ids.iter().filter_map(|id| self.show.fixture(*id));
+        let kinds: Vec<_> = fixtures
+            .filter_map(|fixture| self.show.fixture_type(&fixture.kind))
+            .collect();
+        let can = |one: &Ingredient| {
+            let attr = one.attributes()[0];
+            kinds.iter().any(|kind| can_change(kind, attr))
+        };
+        Ingredient::ALL.into_iter().filter(can).collect()
     }
 }
 
