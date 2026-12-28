@@ -54,6 +54,12 @@ pub fn tab(ui: &mut Ui, icon: Icon, text: &str, on: bool, accent: Color32) -> Re
     response
 }
 
+/// How wide a [`tab`] with `text` is when nothing has to be cut short.
+pub fn tab_width(ui: &Ui, text: &str) -> f32 {
+    let label = ui.painter().layout_job(one_line(text, INK, f32::INFINITY));
+    AROUND_TEXT + label.size().x
+}
+
 /// A [`tab`] with a picture in its own colours instead of an icon.
 pub fn picture_tab(
     ui: &mut Ui,
@@ -69,6 +75,12 @@ pub fn picture_tab(
     response
 }
 
+/// The parts of a [`tab`] beside its text: the edges, the mark and the gap after it.
+const MARGIN: f32 = 12.0;
+const MARK: f32 = 20.0;
+const GAP: f32 = 8.0;
+const AROUND_TEXT: f32 = MARGIN + MARK + GAP + MARGIN;
+
 /// A button with room for an icon or a small picture on its left; gives the middle of it.
 /// A text wider than the panel ends in "…".
 fn text_with_mark(
@@ -78,10 +90,6 @@ fn text_with_mark(
     accent: Color32,
     ink: Color32,
 ) -> (Response, egui::Pos2) {
-    const MARGIN: f32 = 12.0;
-    const MARK: f32 = 20.0;
-    const GAP: f32 = 8.0;
-    const AROUND_TEXT: f32 = MARGIN + MARK + GAP + MARGIN;
     let room = ui.max_rect().width() - AROUND_TEXT;
     let label = ui.painter().layout_job(one_line(text, ink, room));
     let width = AROUND_TEXT + label.size().x;

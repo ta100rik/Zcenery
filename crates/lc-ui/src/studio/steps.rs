@@ -105,9 +105,11 @@ impl Progress {
 
 impl App {
     /// The steps in the toolbar: done in green, the next one lit; a click goes there.
+    /// Only their icons where the names don't fit.
     pub(crate) fn steps_bar(&mut self, ui: &mut Ui, engine: &mut Engine) {
         let progress = Progress::of(&engine.show);
         let next = progress.next();
+        let has_room_for_names = names_width(ui) <= ui.available_width();
         let mut go = None;
         for step in STEPS {
             let is_done = progress.is_done(step);
@@ -119,8 +121,12 @@ impl App {
             } else {
                 DIM
             };
-            let button = icons::tab(ui, step.icon(), step.name(), is_next, colour)
-                .on_hover_text(tr("Go to this step"));
+            let button = if has_room_for_names {
+                icons::tab(ui, step.icon(), step.name(), is_next, colour)
+                    .on_hover_text(tr("Go to this step"))
+            } else {
+                icons::button(ui, step.icon(), step.name(), is_next, colour)
+            };
             if is_done {
                 paint_done_mark(ui, button.rect);
             }
@@ -164,6 +170,16 @@ impl App {
             Step::Check => self.show_problems(true),
         }
     }
+}
+
+/// How wide all steps are together with their names.
+fn names_width(ui: &Ui) -> f32 {
+    let gaps = ui.spacing().item_spacing.x * (STEPS.len() - 1) as f32;
+    let names: f32 = STEPS
+        .map(|step| icons::tab_width(ui, step.name()))
+        .iter()
+        .sum();
+    names + gaps
 }
 
 /// A small green tick on the corner of a step that is done.
