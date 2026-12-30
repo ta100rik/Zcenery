@@ -1,21 +1,24 @@
 //! Plays effects made of steps, and changes the one that runs while the operator builds it.
 
+use crate::playback::effects::can_change;
+use crate::playback::programmer::{Block, position_aim};
 use crate::{Engine, tr, trf};
-use lc_model::{Attribute, Effect, FixtureLook, PartialLook, Preset, Step};
+use lc_model::{
+    Aim, Attribute, Effect, FixtureLook, Ingredient, Palette, PartialLook, Preset, Step, aim_of,
+    lean, leaning,
+};
 
 /// Changes this close together are one undo step (a slider, a dragged point).
 const ONE_CHANGE: f64 = 1.0;
-/// The most presets a show keeps.
+/// How many seconds a step stands still after the screen last asked for it.
+const HELD_FOR: f64 = 0.6;
+/// The most presets, and the most own colours and positions, a show keeps.
 const MAX_PRESETS: usize = 90;
 
 /// The value of `attr` in step `index`; a step that leaves it alone keeps the light's own.
 fn step_value(effect: &Effect, index: usize, attr: Attribute, own: &FixtureLook) -> f64 {
     let set = effect.steps[index].look.get(attr);
-    set.unwrap_or(if is_turn(attr) { 0.0 } else { own.get(attr) })
-}
-
-const fn is_turn(attr: Attribute) -> bool {
-    matches!(attr, Attribute::Pan | Attribute::Tilt)
+    set.unwrap_or_else(|| own.get(attr))
 }
 
 /// Starts and stops gently.
@@ -45,44 +48,75 @@ fn curve(points: [f64; 4], done: f64) -> f64 {
         + (cube - square) * arriving
 }
 
-/// What the steps of `effect` do to a light at `phase` of the cycle, at `level`; `side` is
-/// -1 for a light that moves mirrored.
-pub(crate) fn apply_steps(
-    look: &mut FixtureLook,
-    effect: &Effect,
-    (phase, side): (f64, f64),
-    level: f64,
-) {
-    let Some(between) = effect.between(phase) else {
+/// Which light of the effect, and where it is in the cycle.
+#[derive(Clone, Copy)]
+pub(crate) struct Turn {
+    /// 0 to 1.
+    pub phase: f64,
+    /// -1 for a light that moves mirrored, else 1.
+    pub side: f64,
+    pub index: usize,
+    pub count: usize,
+}
+
+/// What the steps of `effect` do to a light at its `turn`, at `level`.
+pub(crate) fn apply_steps(look: &mut FixtureLook, effect: &Effect, turn: Turn, level: f64) {
+    let Some(between) = effect.between(turn.phase) else {
         return;
     };
     let own = *look;
-    let count = effect.steps.len();
-    let value = |index: usize, attr| step_value(effect, index % count, attr, &own);
     let done = eased(between.done);
     for attr in effect.attributes() {
-        let (from, to) = (value(between.from, attr), value(between.to, attr));
         let new = match attr {
-            Attribute::Pan | Attribute::Tilt => {
-                let turned = if effect.fade >= 1.0 {
-                    let around = [
-                        value(between.from + count - 1, attr),
-                        from,
-                        to,
-                        value(between.to + 1, attr),
-                    ];
-                    curve(around, between.done)
-                } else {
-                    mix(from, to, done)
-                };
-                let side = if attr == Attribute::Pan { side } else { 1.0 };
-                (turned * side).mul_add(level, own.get(attr))
+            Attribute::Pan | Attribute::Tilt => turned(effect, attr, turn, own.get(attr)),
+            Attribute::Hue => hue_between(effect, between, &own, done),
+            _ => {
+                let value = |index| step_value(effect, index, attr, &own);
+                mix(value(between.from), value(between.to), done)
             }
-            Attribute::Hue => mix_hue(own.hue, hue_between(effect, between, &own, done), level),
-            _ => mix(own.get(attr), mix(from, to, done), level),
+        };
+        let new = if attr == Attribute::Hue {
+            mix_hue(own.hue, new, level)
+        } else {
+            mix(own.get(attr), new, level)
         };
         look.set(attr, new);
     }
+}
+
+/// The pan or tilt of a light at its `turn`; `own` is where the scene has it.
+fn turned(effect: &Effect, attr: Attribute, turn: Turn, own: f64) -> f64 {
+    let Some(between) = effect.between(turn.phase) else {
+        return own;
+    };
+    let count = effect.steps.len();
+    let value = |index: usize| {
+        let step = &effect.steps[index % count];
+        let aim = aim_of(&step.aims, turn.index, turn.count);
+        let is_pan = attr == Attribute::Pan;
+        let from = aim.map_or(own, |(pan, tilt)| if is_pan { pan } else { tilt });
+        let side = if is_pan { turn.side } else { 1.0 };
+        step.look.get(attr).unwrap_or(0.0).mul_add(side, from)
+    };
+    let (from, to) = (value(between.from), value(between.to));
+    if is_one_flow(effect) {
+        let around = [
+            value(between.from + count - 1),
+            from,
+            to,
+            value(between.to + 1),
+        ];
+        return curve(around, between.done);
+    }
+    mix(from, to, eased(between.done))
+}
+
+/// True when a movement never stands still: it then goes round its points. Between positions
+/// the light goes straight, and arrives.
+fn is_one_flow(effect: &Effect) -> bool {
+    let steps = effect.steps.iter().enumerate();
+    let mut flows = steps.map(|(index, step)| step.aims.is_empty() && effect.fade_to(index) >= 1.0);
+    flows.all(|flows| flows)
 }
 
 /// The hue between two steps. White has no hue: it takes that of the other step.
@@ -97,37 +131,27 @@ fn hue_between(effect: &Effect, between: lc_model::Between, own: &FixtureLook, d
     }
 }
 
-/// The path the lights follow, as `count` points of pan and tilt around where they stand.
-#[must_use]
-pub fn path_of(effect: &Effect, count: usize) -> Vec<(f64, f64)> {
-    let still = FixtureLook {
-        pan: 0.0,
-        tilt: 0.0,
-        ..FixtureLook::default()
-    };
-    (0..count)
-        .map(|index| {
-            let mut look = still;
-            apply_steps(&mut look, effect, (index as f64 / count as f64, 1.0), 1.0);
-            (look.pan, look.tilt)
-        })
-        .collect()
+/// A step that stands still on stage, and since when the screen asked for it.
+#[derive(Clone, Copy, Debug)]
+pub struct HeldStep {
+    part_index: usize,
+    step: usize,
+    asked_at: f64,
 }
 
 impl Engine {
-    /// Puts a new effect of two steps, bright and dark, on the selection, to build on. Gives
-    /// its part.
+    /// Puts a new effect of two steps on the selection, both at full, to build on. Gives its
+    /// part.
     pub fn new_effect(&mut self) -> Option<usize> {
         let ids = self.programmer.selection.clone();
-        let step = |dim| {
-            Step::new(PartialLook {
-                dim: Some(dim),
-                ..PartialLook::default()
-            })
-        };
+        let step = Step::new(PartialLook {
+            dim: Some(100.0),
+            ..PartialLook::default()
+        });
         let effect = Effect {
-            steps: vec![step(100.0), step(0.0)],
-            fade: 1.0,
+            steps: vec![step.clone(), step],
+            fade: 0.5,
+            spread: 0.0,
             ..Effect::shaped(Attribute::Dim, lc_model::Shape::Sine, 2.0, 0.0)
         };
         self.programmer_effect(tr("My effect"), &effect, &ids);
@@ -186,10 +210,113 @@ impl Engine {
         Some(self.show.presets.len() - 1)
     }
 
-    /// Its lights as they are at this moment, for the screens.
+    /// Shows step `step` of part `part_index` standing still, to look at it while making it.
+    /// The screen asks this again and again; once it stops, the effect plays on.
+    pub const fn hold_step(&mut self, part_index: usize, step: usize) {
+        self.programmer.held_step = Some(HeldStep {
+            part_index,
+            step,
+            asked_at: self.now,
+        });
+    }
+
+    /// Lets the effect play again.
+    pub const fn play_steps(&mut self) {
+        self.programmer.held_step = None;
+    }
+
+    /// The held step as an effect of its own, and its part.
+    pub(crate) fn standing_effect(&self) -> Option<(usize, Effect)> {
+        let held = self.programmer.held_step?;
+        if self.now - held.asked_at > HELD_FOR {
+            return None;
+        }
+        let effect = self.effect_of(held.part_index)?;
+        let step = effect.steps.get(held.step)?.clone();
+        let still = Effect {
+            steps: vec![step],
+            ..effect.clone()
+        };
+        Some((held.part_index, still))
+    }
+
+    /// Where each of these lights points for a position block.
     #[must_use]
-    pub fn effect_look_now(&self, effect: &Effect) -> Vec<FixtureLook> {
-        Self::effect_look(effect, self.clock_of(effect))
+    pub fn aims_for(&self, block: Block, ids: &[u32]) -> Vec<Aim> {
+        let aim = |index: usize, id: &u32| match block {
+            Block::Position(position) => Some(position_aim(position, self.across(*id))),
+            Block::Palette(palette) => {
+                let palette = self.show.palettes.get(palette)?;
+                let same = palette.values.pan.zip(palette.values.tilt);
+                aim_of(&palette.aims, index, ids.len()).or(same)
+            }
+            _ => None,
+        };
+        let aims = ids.iter().enumerate();
+        aims.filter_map(|(index, id)| aim(index, id))
+            .map(|aim| {
+                let (right, front) = lean(aim);
+                leaning(right, front)
+            })
+            .collect()
+    }
+
+    /// Where each light of `effect` points in step `index`.
+    #[must_use]
+    pub fn step_aims(&self, effect: &Effect, index: usize) -> Vec<Aim> {
+        let count = effect.ids.len();
+        let Some(step) = effect.steps.get(index) else {
+            return vec![];
+        };
+        let own = |id: &u32| {
+            let set = self.programmer.values.get(id);
+            set.map_or((0.0, 0.0), |set| {
+                (set.pan.unwrap_or(0.0), set.tilt.unwrap_or(0.0))
+            })
+        };
+        let aim = |(at, id): (usize, &u32)| {
+            let (pan, tilt) = aim_of(&step.aims, at, count).unwrap_or_else(|| own(id));
+            let side = effect.order.side(at, count);
+            (
+                step.look.pan.unwrap_or(0.0).mul_add(side, pan),
+                tilt + step.look.tilt.unwrap_or(0.0),
+            )
+        };
+        effect.ids.iter().enumerate().map(aim).collect()
+    }
+
+    /// Keeps `aims` as the operator's own position; gives its number.
+    pub fn keep_position(&mut self, aims: Vec<Aim>) -> Option<usize> {
+        let (pan, tilt) = *aims.first()?;
+        if self.show.palettes.len() >= MAX_PRESETS {
+            self.warn(tr("90 own colours and positions is the most"));
+            return None;
+        }
+        self.undo_push();
+        let positions = self.show.palettes.iter().filter(|one| !one.is_colour());
+        let name = format!("My position {}", positions.count() + 1);
+        let values = PartialLook {
+            pan: Some(pan),
+            tilt: Some(tilt),
+            ..PartialLook::default()
+        };
+        self.show.palettes.push(Palette { name, values, aims });
+        self.changed();
+        Some(self.show.palettes.len() - 1)
+    }
+
+    /// What at least one of these lights can do.
+    #[must_use]
+    pub fn ingredients_of(&self, ids: &[u32]) -> Vec<Ingredient> {
+        let fixtures = ids.iter().filter_map(|id| self.show.fixture(*id));
+        let kinds: Vec<_> = fixtures
+            .filter_map(|fixture| self.show.fixture_type(&fixture.kind))
+            .collect();
+        let can = |one: &Ingredient| {
+            let attr = one.attributes()[0];
+            kinds.iter().any(|kind| can_change(kind, attr))
+        };
+        Ingredient::ALL.into_iter().filter(can).collect()
     }
 
     /// The step the first light of part `part_index` is in now, for the screens.

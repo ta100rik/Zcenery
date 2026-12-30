@@ -18,12 +18,21 @@ fn effect(steps: &[PartialLook], fade: f64) -> Effect {
     }
 }
 
+fn turn(phase: f64, side: f64) -> Turn {
+    Turn {
+        phase,
+        side,
+        index: 0,
+        count: 1,
+    }
+}
+
 fn at(effect: &Effect, phase: f64) -> FixtureLook {
     let mut look = FixtureLook {
         dim: 100.0,
         ..FixtureLook::default()
     };
-    apply_steps(&mut look, effect, (phase, 1.0), 1.0);
+    apply_steps(&mut look, effect, turn(phase, 1.0), 1.0);
     look
 }
 
@@ -57,7 +66,7 @@ fn a_circle_is_round_and_its_mirror_turns_the_other_way() {
         assert!((26.0..=30.5).contains(&distance), "{distance}");
     }
     let mut mirrored = FixtureLook::default();
-    apply_steps(&mut mirrored, &circle, (0.1, -1.0), 1.0);
+    apply_steps(&mut mirrored, &circle, turn(0.1, -1.0), 1.0);
     let plain = at(&circle, 0.1);
     assert!((mirrored.pan + plain.pan).abs() < 1e-9);
     assert!((mirrored.tilt - plain.tilt).abs() < 1e-9);
@@ -119,4 +128,73 @@ fn a_brightness_effect_shows_on_lights_that_are_full() {
     engine.stop_effect(0);
     engine.tick(7.0);
     assert!(engine.output.fixtures[&spots[0]].dim > 99.0, "lit again");
+}
+
+/// An engine that edits a scene, with a new effect on the spots.
+fn making_an_effect() -> (Engine, usize) {
+    let mut engine = Engine::new(crate::generic_example());
+    engine.scene_edit(0, 0, None);
+    engine.select(engine.group_fixture_ids("Spots", None));
+    engine.tick(10.0);
+    let part = engine.new_effect().expect("an effect on the spots");
+    (engine, part)
+}
+
+#[test]
+fn lights_go_from_position_to_position() {
+    let (mut engine, part) = making_an_effect();
+    let mut effect = engine.effect_of(part).unwrap().clone();
+    effect.steps[0].aims = engine.aims_for(Block::Position(2), &effect.ids);
+    effect.steps[1].aims = engine.aims_for(Block::Position(3), &effect.ids);
+    effect.fade = 0.0;
+    effect.spread = 0.0;
+    engine.change_effect(part, effect.clone());
+    let mut tilts = vec![];
+    for tick in 0..40 {
+        engine.tick(f64::from(tick).mul_add(0.05, 11.0));
+        let look = engine.output.fixtures[&effect.ids[0]];
+        assert!((look.pan - 90.0).abs() < 1e-6, "swings, does not turn");
+        tilts.push(look.tilt.round());
+    }
+    assert!(tilts.contains(&-35.0) && tilts.contains(&35.0), "{tilts:?}");
+}
+
+#[test]
+fn a_held_step_stands_still_until_the_screen_lets_go() {
+    let (mut engine, part) = making_an_effect();
+    let mut effect = engine.effect_of(part).unwrap().clone();
+    effect.steps[1].look.dim = Some(0.0);
+    engine.change_effect(part, effect.clone());
+    let mut dims = |hold: bool, from: f64| -> Vec<f64> {
+        let tick = |tick: i32| {
+            if hold {
+                engine.hold_step(part, 1);
+            }
+            engine.tick(f64::from(tick).mul_add(0.1, from));
+            engine.output.fixtures[&effect.ids[0]].dim
+        };
+        (0..20).map(tick).collect()
+    };
+    assert!(dims(true, 11.0).iter().all(|dim| *dim < 1e-9), "step 2");
+    assert!(dims(false, 14.0).iter().any(|dim| *dim > 90.0), "plays on");
+}
+
+#[test]
+fn an_own_position_keeps_the_direction_of_every_light() {
+    let (mut engine, part) = making_an_effect();
+    let ids = engine.effect_of(part).unwrap().ids.clone();
+    let fan = engine.aims_for(Block::Position(5), &ids);
+    assert_ne!(fan.first(), fan.last());
+    let kept = engine.keep_position(fan.clone()).expect("kept");
+    assert_eq!(engine.aims_for(Block::Palette(kept), &ids), fan);
+    engine.apply_block(Block::Palette(kept), &ids);
+    let last = engine.programmer.values[ids.last().unwrap()];
+    assert_eq!(last.pan.zip(last.tilt), fan.last().copied());
+}
+
+#[test]
+fn front_pars_cannot_move() {
+    let engine = Engine::new(crate::generic_example());
+    let pars = engine.group_fixture_ids("Front pars", None);
+    assert!(!engine.ingredients_of(&pars).contains(&Ingredient::Movement));
 }

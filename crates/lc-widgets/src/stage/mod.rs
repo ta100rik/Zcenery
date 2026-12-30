@@ -11,11 +11,12 @@ use eframe::egui::{
 use lc_engine::tr;
 use lc_engine::tx;
 use lc_engine::{Engine, Place};
-use lc_model::{Fixture, FixtureLook, PieceKind};
+use lc_model::{Aim, Fixture, FixtureLook, PieceKind};
 
 use crate::icons::{self, Icon};
 use crate::theme::{self, BRAND, DIM, LINE, SEL};
 
+mod aiming;
 mod camera;
 mod controls;
 mod delete;
@@ -31,6 +32,7 @@ mod rig;
 mod room;
 mod toolbar;
 
+pub use aiming::{Aiming, Company};
 use camera::*;
 use controls::blind_frame;
 pub use magic::{magic, on_what};
@@ -95,7 +97,10 @@ impl Stage {
             fixture_numbers(&painter, &cam, engine);
         }
         self.paint_guides(&painter, &cam);
-        self.input(ui, &resp, &cam, engine, scenery, view);
+        let is_aiming = view == View::Persp && self.aim_lights(ui, &resp, &cam, engine);
+        if !is_aiming {
+            self.input(ui, &resp, &cam, engine, scenery, view);
+        }
         if scenery {
             self.paint_handles(&painter, &cam, engine, resp.hover_pos());
         }
@@ -275,6 +280,8 @@ impl Carried {
 #[derive(Clone)]
 enum Grab {
     Orbit,
+    /// The spot of a light that is being aimed.
+    Spot(aiming::Held),
     Fixture {
         id: u32,
         carried: Carried,
@@ -322,6 +329,10 @@ pub struct Stage {
     pub add_menu: bool,
     pub piece: Option<String>,
     pub work: bool,
+    /// The lights a drag on the stage points, while a position is being made.
+    pub aiming: Option<Aiming>,
+    /// Where that drag points them, for whoever makes the position to take.
+    pub aimed: Option<Vec<Aim>>,
     grab: Option<Grab>,
     /// The points tapped with the measure tool, one or two (D166).
     measure: Vec<V3>,
@@ -370,6 +381,8 @@ impl Default for Stage {
             want_rename: None,
             piece: None,
             work: false,
+            aiming: None,
+            aimed: None,
             grab: None,
             hot: None,
             boxes: true,
