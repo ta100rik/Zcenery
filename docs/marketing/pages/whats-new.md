@@ -6,6 +6,25 @@ description: What's new in Zcenery, the free lighting console, every week in pla
 
 Every week, the new things in Zcenery in plain words, newest week first. Everything here is built and passes our automated tests. Things marked *coming* are not ready yet. The fader wing works in software but hasn't been tested on real hardware yet: that comes when the parts arrive. New here? Start with [Getting started](start.html).
 
+## Week of 28 December 2026 to 3 January 2027
+
+### Studio 0.2.8
+
+- **Make a scene on one screen.** The lights are on the left, their colour, position or effect on the right. **New scene** starts one, a click on a scene's picture edits it, and **Save and next** goes on with the next scene. A light that gets a colour goes on by itself.
+- **Make your own effects.** Build an effect from up to 16 steps. In each step you pick the position, colour, brightness or zoom, and on the arrow between two steps how the lights get there. Point moving lights by dragging their beam on the 3D stage, and keep the position or the whole effect for later. Not run on real lights yet.
+- **Tap per effect.** Every effect can keep its own beat, so a strobe can follow another beat than a wave.
+- **See a scene before you play it.** Click a scene in the line-up and it shows on the 3D stage. Your real lights stay as they are.
+- **A line-up that is easier to read.** Scene bars have the colour of the scene, one button fits the picked song to the screen, and a bar you drag says where it lands.
+- **A realistic 3D stage.** Detailed people, trusses and lights, soft shadows and beams in the haze, in Studio and in Zcenery Live. Studio picks a quality that fits your graphics card; without one you get the simple drawing.
+- **Icons on every step,** and a green check when a step is done. On a small screen the steps show only their icons.
+- **Studio rests** when nothing moves, so it asks much less of your computer.
+- **Your own group names** in scenes: a scene names the group you made, not an automatic one with the same lights.
+
+### Zcenery Live
+
+- **Also as a Windows program.** Studio's installer now brings Zcenery Live along. **Play live** in Studio opens your show in it, and it also has its own line in the Start menu. Not tried with a real DMX interface or a second monitor yet, so the USB stick stays the safest way to play a show.
+- **After a crash the song goes on where the music is.** Live counts the time it was away and catches up with the scenes it missed. Tested on Linux; not on Windows or from the USB stick yet.
+
 ## Week of 21 to 27 December 2026
 
 ### The console

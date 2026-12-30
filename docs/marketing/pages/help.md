@@ -86,6 +86,31 @@ Still dark? [Mail us](#mail) the fixture model, the interface and a photo of the
 </details>
 
 <details class="help-item" markdown="1">
+<summary>How do I make or change a scene?</summary>
+
+1. In Studio, go to **2 Build**, click a song in the line-up and click **New scene**.
+2. Pick lights on the left: a group, or click them on the 3D stage.
+3. On the right, choose **Colour**, **Position** or **Effects**. A light that gets a colour goes on by itself.
+4. Click **Save scene**, or **Save and next** to go on with the next scene.
+
+To change a scene, click its picture. To only look at it, click it in the line-up: it shows on the 3D stage, not on your real lights.
+
+**An effect should follow another beat?** Every effect has its own **Tap**. Without one it follows the show.
+
+</details>
+
+<details class="help-item" markdown="1">
+<summary>Can I play a show on Windows, without a USB stick?</summary>
+
+Yes, from Studio 0.2.8. Studio's installer also brings **Zcenery Live** as a Windows program. Click **Play live** in Studio's toolbar, or start Zcenery Live from the Start menu. Studio waits while Live runs, and takes over the changes when you close it.
+
+Before a show: pause Windows Update, switch on Do not disturb, close other programs and plug in the charger.
+
+This is new: it hasn't run with a real DMX interface or a second monitor yet. The USB stick stays the safest way to play a show.
+
+</details>
+
+<details class="help-item" markdown="1">
 <summary>How do updates work?</summary>
 
 **Studio** checks for a new version by itself, shows what's new, and installs only after you say yes. Every update is signed by Zcenery; Studio refuses a file that isn't.

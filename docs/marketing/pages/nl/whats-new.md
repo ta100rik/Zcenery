@@ -6,6 +6,25 @@ description: Wat er nieuw is in Zcenery, de gratis lichttafel, elke week in gewo
 
 Elke week het nieuwe in Zcenery in gewone woorden, de nieuwste week bovenaan. Alles hier is gebouwd en slaagt voor onze automatische tests. Wat *binnenkort* heet, is nog niet klaar. De faderwing werkt in de software maar is nog niet op echte hardware getest: dat volgt als de onderdelen er zijn. Nieuw hier? Begin bij [Aan de slag](start.html).
 
+## Week van 28 december 2026 tot 3 januari 2027
+
+### Studio 0.2.8
+
+- **Maak een scène op één scherm.** Links staan de lampen, rechts hun kleur, positie of effect. **New scene** begint er een, een klik op het plaatje van een scène bewerkt hem, en **Save and next** gaat door met de volgende. Een lamp die een kleur krijgt, gaat vanzelf aan.
+- **Maak je eigen effecten.** Bouw een effect uit maximaal 16 stappen. Per stap kies je de positie, kleur, helderheid of zoom, en op de pijl tussen twee stappen hoe de lampen daar komen. Richt bewegende lampen door hun bundel over het 3D-podium te slepen, en bewaar de positie of het hele effect voor later. Nog niet op echte lampen gedraaid.
+- **Tik per effect.** Elk effect kan zijn eigen beat houden, dus een strobe kan een andere beat volgen dan een golf.
+- **Zie een scène voordat je hem speelt.** Klik op een scène in de line-up en hij staat op het 3D-podium. Je echte lampen blijven zoals ze zijn.
+- **Een line-up die makkelijker leest.** Scènebalken hebben de kleur van de scène, met één knop vult het gekozen nummer het scherm, en een balk die je sleept zegt waar hij terechtkomt.
+- **Een realistisch 3D-podium.** Gedetailleerde mensen, trussen en lampen, zachte schaduwen en bundels in de haze, in Studio en in Zcenery Live. Studio kiest een kwaliteit die bij je videokaart past; zonder videokaart krijg je de eenvoudige tekening.
+- **Iconen op elke stap,** en een groen vinkje als een stap klaar is. Op een klein scherm tonen de stappen alleen hun icoon.
+- **Studio rust uit** als er niets beweegt, en vraagt dan veel minder van je computer.
+- **Je eigen groepsnamen** in scènes: een scène noemt de groep die jij maakte, niet een automatische met dezelfde lampen.
+
+### Zcenery Live
+
+- **Ook als Windows-programma.** De installer van Studio brengt Zcenery Live nu mee. **Play live** in Studio opent je show erin, en het heeft ook een eigen regel in het Startmenu. Nog niet geprobeerd met een echte DMX-interface of een tweede monitor, dus de USB-stick blijft de veiligste manier om een show te spelen.
+- **Na een crash gaat het nummer verder waar de muziek is.** Live telt de tijd dat het weg was mee en haalt de gemiste scènes in. Getest op Linux; nog niet op Windows of vanaf de USB-stick.
+
 ## Week van 21 tot 27 december 2026
 
 ### De lichttafel
