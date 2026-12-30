@@ -1,3 +1,5 @@
+use std::sync::atomic::{AtomicUsize, Ordering};
+
 use super::*;
 
 fn release() -> Release {
@@ -16,8 +18,11 @@ fn release() -> Release {
     }
 }
 
+/// A new key, in a folder of its own: tests that run side by side would wipe each other's.
 fn key() -> AuthorKey {
-    let dir = std::env::temp_dir().join(format!("zc-release-{}", std::process::id()));
+    static MADE: AtomicUsize = AtomicUsize::new(0);
+    let count = MADE.fetch_add(1, Ordering::Relaxed);
+    let dir = std::env::temp_dir().join(format!("zc-release-{}-{count}", std::process::id()));
     std::fs::remove_dir_all(&dir).ok();
     keys::make(&dir, "Zcenery releases").unwrap()
 }
