@@ -1120,17 +1120,12 @@ Save and next	Bewaren en verder
 Saves this scene and opens the next one of the song, or a new one	Bewaart deze scène en opent de volgende van het nummer, of een nieuwe
 Trusses & scenery	Truss & decor
 {} picked	{} gekozen
-Your own effect	Je eigen effect
 All together	Alles tegelijk
-Build an effect from steps: colours, brightness and movement	Bouw een effect uit stappen: kleuren, helderheid en beweging
 Change this effect	Dit effect aanpassen
 Change	Overgang
 Circle	Cirkel
 Direction	Richting
-Drag to turn the lights in this step	Sleep om de lampen in deze stap te draaien
 Groups of	Groepjes van
-How long this step lasts, against the other steps	Hoe lang deze stap duurt, vergeleken met de andere stappen
-In the effect or not, for all its steps	Wel of niet in het effect, voor alle stappen
 Keep as my preset	Bewaar als mijn preset
 Keeps this effect in My presets, to use in every scene of this show	Bewaart dit effect in Mijn presets, voor elke scène van deze show
 Line	Lijn
@@ -1141,7 +1136,6 @@ My effect	Mijn effect
 One by one	Eén voor één
 Smooth	Vloeiend
 Snap	Direct
-Step {}: tap to change it	Stap {}: tik om aan te passen
 Step	Stap
 Take this step out	Deze stap weghalen
 The second half of the lights turns the other way	De tweede helft van de lampen draait de andere kant op
@@ -1149,8 +1143,40 @@ There is no room for more presets: delete one first	Er is geen plek voor meer pr
 This effect makes up its own values, so it has no steps. You can still change how it runs.	Dit effect bedenkt zijn eigen waarden en heeft dus geen stappen. Je kunt nog wel aanpassen hoe het loopt.
 Zoom	Zoom
 {} is in My presets	{} staat in Mijn presets
-Step {} lasts	Stap {} duurt
 First light to last	Van de eerste lamp naar de laatste
 Last light to first	Van de laatste lamp naar de eerste
 From the middle out	Van het midden naar buiten
 From both ends to the middle	Van beide kanten naar het midden
++ My position	+ Mijn positie
+Fills all steps with this movement	Vult alle stappen met deze beweging
+From step {} to step {}	Van stap {} naar stap {}
+Halfway	Halverwege
+How much of the step goes to getting there; then it stands	Hoeveel van de stap opgaat aan erheen gaan; daarna staat het stil
+How the lights follow each other	Hoe de lampen elkaar volgen
+How the lights go from step {} to step {}	Hoe de lampen van stap {} naar stap {} gaan
+Keeps where the lights point now, to use again	Bewaart waar de lampen nu heen wijzen, om weer te gebruiken
+Leave this out of the effect	Laat dit uit het effect
+Play	Afspelen
+Quick	Vlot
+Runs the effect on the stage	Laat het effect op het podium lopen
+Shows one step on the stage	Toont één stap op het podium
+Spreads the lights out, or crosses them	Spreidt de lampen, of kruist ze
+Stand still	Stilstaan
+Step by step: positions, colours and brightness	Stap voor stap: posities, kleuren en helderheid
+Step {}	Stap {}
+Step {} takes	Stap {} duurt
+Tap to change this step, drag to move it	Tik om deze stap te veranderen, sleep om hem te verplaatsen
+The lights then keep what the scene gives them	De lampen houden dan wat de scène ze geeft
+The same between all steps	Hetzelfde tussen alle stappen
+These lights can't do this	Deze lampen kunnen dit niet
+Throw this effect away	Gooi dit effect weg
+beats	tellen
+All lights together, or one after another	Alle lampen samen, of één voor één
+Drag a dot or a beam to point the lights	Sleep een stip of een bundel om de lampen te richten
+Drag one light and the other side moves the other way	Sleep één lamp en de andere kant beweegt de andere kant op
+Drag one light on the stage and all lights move along	Sleep één lamp op het podium en alle lampen bewegen mee
+Mirrored	Gespiegeld
+On the stage	Op het podium
+One light	Eén lamp
+Only the light you drag moves	Alleen de lamp die je sleept beweegt
+Order of the lights	Volgorde van de lampen

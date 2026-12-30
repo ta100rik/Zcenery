@@ -9,6 +9,9 @@ use crate::PartialLook;
 pub struct Palette {
     pub name: String,
     pub values: PartialLook,
+    /// A position where each light has its own direction, spread over the lights.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub aims: Vec<crate::Aim>,
 }
 
 impl Palette {

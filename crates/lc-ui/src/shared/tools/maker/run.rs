@@ -1,4 +1,4 @@
-//! How an effect runs over its lights: snap or smooth, together or one after another, from
+//! How an effect runs over its lights: together or one after another, from
 //! which side, and mirrored.
 
 use eframe::egui::{Slider, Ui};
@@ -20,10 +20,6 @@ const DIRECTIONS: [(Direction, &str, &str); 5] = [
 const MOST_TOGETHER: usize = 8;
 
 pub(super) fn over_the_lights(ui: &mut Ui, effect: &mut Effect) {
-    if !effect.steps.is_empty() {
-        let ends = (tr("Snap"), tr("Smooth"));
-        share_row(ui, tr("Change"), ends, &mut effect.fade);
-    }
     let mut apart = effect.spread / 360.0;
     let ends = (tr("All together"), tr("One by one"));
     share_row(ui, tr("Lights"), ends, &mut apart);
@@ -64,7 +60,7 @@ fn share_row(ui: &mut Ui, name: &str, (start, end): (&str, &str), share: &mut f6
         if chip(ui, start, *share <= 0.0, FX).clicked() {
             *share = 0.0;
         }
-        ui.spacing_mut().slider_width = (ui.available_width() - 130.0).clamp(80.0, 220.0);
+        ui.spacing_mut().slider_width = (ui.available_width() - 130.0).clamp(60.0, 220.0);
         ui.add(Slider::new(share, 0.0..=1.0).show_value(false));
         if chip(ui, end, *share >= 1.0, FX).clicked() {
             *share = 1.0;

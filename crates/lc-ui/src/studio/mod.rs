@@ -185,9 +185,9 @@ impl App {
             // The line-up and the tools as a wide strip under the stage (Zyad, 21 Dec).
             // Making a scene takes more room than the line-up; each keeps its own height.
             let editing = engine.lineup.editing.is_some();
-            let making_an_effect = editing && self.maker.is_some();
+            let making_an_effect = self.is_making_an_effect(engine);
             let share = match (editing, making_an_effect) {
-                (_, true) => 0.68,
+                (_, true) => 0.55,
                 (true, _) => 0.55,
                 _ => 0.4,
             };

@@ -1,9 +1,9 @@
 //! Effects: the wave each one makes, and starting, stopping and changing them.
 
 use crate::Engine;
-use crate::playback::steps::apply_steps;
+use crate::playback::steps::{Turn, apply_steps};
 use crate::trf;
-use lc_model::{Attribute, Effect, FixtureLook, Place, Shape};
+use lc_model::{Attribute, Effect, FixtureLook, FixtureType, Place, Shape};
 
 /// One effect the programmer runs now (D99): its part, its name, and what it runs on.
 /// Effects stored in a scene belong to the scene: they stop with it.
@@ -21,6 +21,16 @@ pub(crate) const fn need(attr: Attribute) -> &'static str {
         Attribute::Pan | Attribute::Tilt => "pan and tilt (moving heads)",
         Attribute::Hue | Attribute::Sat => "colour mixing",
         Attribute::Zoom => "a zoom",
+    }
+}
+
+/// True when this type of light has `attr`.
+pub(crate) const fn can_change(kind: &FixtureType, attr: Attribute) -> bool {
+    match attr {
+        Attribute::Dim => true,
+        Attribute::Pan | Attribute::Tilt => kind.pan_tilt,
+        Attribute::Hue | Attribute::Sat => kind.col,
+        Attribute::Zoom => kind.zoom,
     }
 }
 
@@ -88,7 +98,13 @@ pub(crate) fn apply_effect(
     let side = effect.order.side(index, count);
     if !effect.steps.is_empty() {
         let phase = cycles_at(effect, effect.order.place(index, count), sec);
-        return apply_steps(look, effect, (phase, side), level);
+        let turn = Turn {
+            phase,
+            side,
+            index,
+            count,
+        };
+        return apply_steps(look, effect, turn, level);
     }
     let moves = [(effect.attr, 0.0)]
         .into_iter()
@@ -120,12 +136,10 @@ impl Engine {
                 };
                 // One attribute it can do is enough: a par joins in with the colours of an
                 // effect that also moves.
-                effect.attributes().into_iter().any(|attr| match attr {
-                    Attribute::Dim => true,
-                    Attribute::Pan | Attribute::Tilt => kind.pan_tilt,
-                    Attribute::Hue | Attribute::Sat => kind.col,
-                    Attribute::Zoom => kind.zoom,
-                })
+                effect
+                    .attributes()
+                    .into_iter()
+                    .any(|attr| can_change(kind, attr))
             })
             .count()
     }

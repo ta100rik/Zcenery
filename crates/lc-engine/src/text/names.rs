@@ -155,6 +155,7 @@ impl Engine {
         self.show.palettes.push(lc_model::Palette {
             name: name.clone(),
             values,
+            aims: vec![],
         });
         self.changed();
         self.say(&trf("Stored {}. Tap and hold it to rename", &[&name]));

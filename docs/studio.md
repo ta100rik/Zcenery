@@ -240,22 +240,30 @@ searches by maker and model. Studio only; the console stays offline.
 
 On the **Effects** page (and the console's Effects tab and top bar), pick lights and tap
 **Make your own effect**, or the pencil on an effect that runs. An effect is a row of **steps**,
-up to 16. Each step is a look: brightness, colour, movement and zoom, each on or off for the
-whole effect. The lights go from step to step and round again, on stage while you build.
+up to 16.
 
-- **Movement** is around where the scene points the light. Drag the points on the pad, or tap
-  Line, Circle or 8.
-- **Step lasts** makes one step longer or shorter than the others. **Change** goes from Snap to
-  Smooth, **Lights** from All together to One by one.
-- **Direction**: first to last, last to first, from the middle, from both ends, or mixed up.
-  **Groups of** lets lights beside each other do the same; **Mirror** turns the second half the
-  other way.
+- Tap a step and it stands still on stage while you change it. Pick **Position**, **Colour**,
+  **Brightness** or **Zoom** and tap what the lights do in that step. What the picked lights
+  can't do is dim.
+- **Positions** for moving lights are made on the 3D stage: drag the dot or the beam of a light
+  to where it should shine. The others move along (**All together**), the other side goes the
+  other way (**Mirrored**), or they stay (**One light**). **Fan** spreads them. Down, Front,
+  Left, Right, Cross and Fan are ready to tap. **+ My position** keeps where the lights point,
+  for every effect and scene of this show. Line, Circle and 8 fill all steps with that movement.
+- Tap the **arrow** between two steps for how the lights get there: Snap, Quick, Halfway or
+  Smooth, and how many beats that step takes. **The same between all steps** copies it.
+- **+ Step** copies the open step; drag a step to another place; the bin takes it out.
+- **Play** runs the effect, **Stand still** shows one step.
+- **Order of the lights**: **Lights** goes from All together to One by one. **Direction**: first to last, last to first,
+  from the middle, from both ends, or mixed up. **Groups of** lets lights beside each other do
+  the same; **Mirror** turns the second half the other way.
 - **Keep as my preset** puts it in My presets, for every scene of this show. Saving the scene
   keeps it in that scene.
 
 Twinkle-like and fan effects make up their own values and have no steps; how they run can still
-change. Code: `lc-model` `effects/step.rs`, `ingredient.rs` and `order.rs`, `lc-engine`
-`playback/steps.rs`, `lc-ui` `shared/tools/maker/`.
+change. Code: `lc-model` `effects/step.rs`, `aim.rs`, `ingredient.rs` and `order.rs`, `lc-engine`
+`playback/steps.rs`, `lc-ui` `shared/tools/maker/`,
+`lc-widgets` `stage/aiming.rs`.
 
 ## Effect shapes on a group (D224)
 

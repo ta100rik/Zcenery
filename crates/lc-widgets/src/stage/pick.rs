@@ -55,7 +55,7 @@ impl Stage {
 }
 
 /// How far a point is from the line between two others.
-fn distance_to_line(point: Pos2, from: Pos2, to: Pos2) -> f32 {
+pub(super) fn distance_to_line(point: Pos2, from: Pos2, to: Pos2) -> f32 {
     let line = to - from;
     let along = (point - from).dot(line) / line.length_sq().max(f32::EPSILON);
     point.distance(from + line * along.clamp(0.0, 1.0))

@@ -40,8 +40,8 @@ fn every_library_effect_with_steps_changes_something() {
         let Some(steps) = effect.in_steps(6) else {
             continue;
         };
-        let first = steps.steps[0].look;
-        assert!(steps.steps.iter().any(|step| step.look != first), "{name}");
+        let first = &steps.steps[0].look;
+        assert!(steps.steps.iter().any(|step| step.look != *first), "{name}");
     }
 }
 
@@ -96,4 +96,23 @@ fn the_file_keeps_steps_and_stays_playable() {
         !plain.contains("steps") && !plain.contains("order"),
         "{plain}"
     );
+}
+
+#[test]
+fn each_step_has_its_own_change_and_its_own_time() {
+    let mut effect = from_the_library("Wave").in_steps(6).unwrap();
+    effect.steps[1].fade = Some(0.0);
+    assert!((effect.fade_to(0) - 1.0).abs() < 1e-9 && effect.fade_to(1) <= 0.0);
+    let just_after = effect.between(0.5).unwrap();
+    assert!((just_after.done - 1.0).abs() < 1e-9, "step 2 snaps");
+    effect.set_step_beats(1, 6.0);
+    assert!((effect.step_beats(0) - 2.0).abs() < 1e-9, "keeps its time");
+    assert!((effect.beats_per_cycle() - 8.0).abs() < 1e-9);
+}
+
+#[test]
+fn a_step_goes_to_another_place() {
+    let mut effect = from_the_library("Wave").in_steps(6).unwrap();
+    effect.move_step(0, 1);
+    assert_eq!(dims(&effect), [0.0, 100.0]);
 }

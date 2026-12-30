@@ -1,7 +1,6 @@
-//! What an effect with steps can change: brightness, colour, movement and zoom, each on or
-//! off for all its steps at once.
+//! What an effect with steps can change: brightness, colour, movement and zoom.
 
-use crate::{Attribute, Effect, Figure, Step};
+use crate::{Attribute, Effect};
 
 /// One thing an effect changes, as an operator names it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -11,9 +10,6 @@ pub enum Ingredient {
     Movement,
     Zoom,
 }
-
-/// How far a new movement goes to each side, in degrees.
-const NEW_SWING: f64 = 30.0;
 
 impl Ingredient {
     pub const ALL: [Self; 4] = [Self::Brightness, Self::Colour, Self::Movement, Self::Zoom];
@@ -38,52 +34,27 @@ impl Effect {
         attributes.iter().any(|attr| self.changes(*attr))
     }
 
-    /// Adds `ingredient` to every step, with a start that shows at once, or takes it out. The
-    /// last one stays: an effect of nothing does nothing.
-    pub fn switch(&mut self, ingredient: Ingredient) {
-        if !self.has(ingredient) {
-            self.add(ingredient);
-        } else if Ingredient::ALL.iter().filter(|one| self.has(**one)).count() > 1 {
-            self.take_out(ingredient);
-        }
-    }
-
-    fn add(&mut self, ingredient: Ingredient) {
-        if ingredient == Ingredient::Movement {
-            let figure = if self.steps.len() < Figure::Circle.steps() {
-                Figure::Line
-            } else {
-                Figure::Circle
-            };
-            self.follow(figure, NEW_SWING);
+    /// Takes `ingredient` out of every step. The last one stays: an effect of nothing does
+    /// nothing.
+    pub fn take_out(&mut self, ingredient: Ingredient) {
+        if !self.can_lose(ingredient) {
             return;
         }
-        let count = self.steps.len() as f64;
-        for (index, step) in self.steps.iter_mut().enumerate() {
-            start_with(step, ingredient, index, count);
-        }
-    }
-
-    fn take_out(&mut self, ingredient: Ingredient) {
         for step in &mut self.steps {
             for attr in ingredient.attributes() {
                 step.look.clear(*attr);
             }
+            if ingredient == Ingredient::Movement {
+                step.aims.clear();
+            }
         }
     }
-}
 
-/// Every other step dark or narrow, and the colours spread over the wheel.
-fn start_with(step: &mut Step, ingredient: Ingredient, index: usize, count: f64) {
-    let is_even = index.is_multiple_of(2);
-    match ingredient {
-        Ingredient::Brightness => step.look.dim = Some(if is_even { 100.0 } else { 0.0 }),
-        Ingredient::Colour => {
-            step.look.hue = Some((index as f64 * 360.0 / count).round());
-            step.look.sat = Some(100.0);
-        }
-        Ingredient::Zoom => step.look.zoom = Some(if is_even { 10.0 } else { 40.0 }),
-        Ingredient::Movement => {}
+    /// True when it has `ingredient` and something besides.
+    #[must_use]
+    pub fn can_lose(&self, ingredient: Ingredient) -> bool {
+        let all = Ingredient::ALL.iter().filter(|one| self.has(**one));
+        self.has(ingredient) && all.count() > 1
     }
 }
 
