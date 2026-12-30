@@ -2,6 +2,10 @@
 
 use super::*;
 
+/// The room between the parts of the wing: with more, the last keys of the keypad (Thru, @,
+/// Full, Store, Undo, Enter) fall off a 1920 px screen.
+const BETWEEN_PARTS: f32 = 4.0;
+
 /// The faders and keys (D119): one strip per scene of the current song, then the master.
 pub(super) fn wing(ui: &mut Ui, engine: &mut Engine) {
     let pages = engine.wing_pages();
@@ -19,6 +23,7 @@ pub(super) fn wing(ui: &mut Ui, engine: &mut Engine) {
     }
     // Everything starts at the top, as on the prototype's wing.
     ui.horizontal_top(|ui| {
+        ui.spacing_mut().item_spacing.x = BETWEEN_PARTS;
         ui.vertical(|ui| {
             ui.label(dim(tr("Page")));
             for page in 0..pages {
@@ -34,33 +39,32 @@ pub(super) fn wing(ui: &mut Ui, engine: &mut Engine) {
                 }
             }
             // Walk-in lamps (D138): on from start-up; the + makes the selection the lamps.
+            // It stands under the lamps: beside them it pushed the keypad off a 1920 px screen.
             ui.add_space(8.0);
-            ui.horizontal(|ui| {
-                if !engine.show.walk.is_empty()
-                    && icons::button(
-                        ui,
-                        Icon::WalkInLights,
-                        tr("Walk-in lamps: on from start-up"),
-                        engine.output.walk,
-                        theme::AMBER,
-                    )
-                    .clicked()
-                {
-                    engine.set_walk(!engine.output.walk);
-                }
-                if !engine.programmer.selection.is_empty()
-                    && icons::button(
-                        ui,
-                        Icon::Add,
-                        tr("Walk-in lamps: the selection"),
-                        false,
-                        theme::AMBER,
-                    )
-                    .clicked()
-                {
-                    engine.store_walk();
-                }
-            });
+            if !engine.show.walk.is_empty()
+                && icons::button(
+                    ui,
+                    Icon::WalkInLights,
+                    tr("Walk-in lamps: on from start-up"),
+                    engine.output.walk,
+                    theme::AMBER,
+                )
+                .clicked()
+            {
+                engine.set_walk(!engine.output.walk);
+            }
+            if !engine.programmer.selection.is_empty()
+                && icons::button(
+                    ui,
+                    Icon::Add,
+                    tr("Walk-in lamps: the selection"),
+                    false,
+                    theme::AMBER,
+                )
+                .clicked()
+            {
+                engine.store_walk();
+            }
         });
         ui.separator();
         let n = engine.wing_scenes().len();
