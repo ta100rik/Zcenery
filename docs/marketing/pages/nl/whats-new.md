@@ -11,7 +11,7 @@ Elke week het nieuwe in Zcenery in gewone woorden, de nieuwste week bovenaan. Al
 ### Studio 0.2.8
 
 - **Maak een scène op één scherm.** Links staan de lampen, rechts hun kleur, positie of effect. **New scene** begint er een, een klik op het plaatje van een scène bewerkt hem, en **Save and next** gaat door met de volgende. Een lamp die een kleur krijgt, gaat vanzelf aan.
-- **Maak je eigen effecten.** Bouw een effect uit maximaal 16 stappen van helderheid, kleur, beweging en zoom. Kies hoe de stappen in elkaar overgaan, welke kant ze op lopen en of ze spiegelen, en bewaar het voor later. Nog niet op echte lampen gedraaid.
+- **Maak je eigen effecten.** Bouw een effect uit maximaal 16 stappen. Per stap kies je de positie, kleur, helderheid of zoom, en op de pijl tussen twee stappen hoe de lampen daar komen. Richt bewegende lampen door hun bundel over het 3D-podium te slepen, en bewaar de positie of het hele effect voor later. Nog niet op echte lampen gedraaid.
 - **Tik per effect.** Elk effect kan zijn eigen beat houden, dus een strobe kan een andere beat volgen dan een golf.
 - **Zie een scène voordat je hem speelt.** Klik op een scène in de line-up en hij staat op het 3D-podium. Je echte lampen blijven zoals ze zijn.
 - **Een line-up die makkelijker leest.** Scènebalken hebben de kleur van de scène, met één knop vult het gekozen nummer het scherm, en een balk die je sleept zegt waar hij terechtkomt.

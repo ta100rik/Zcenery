@@ -11,7 +11,7 @@ Every week, the new things in Zcenery in plain words, newest week first. Everyth
 ### Studio 0.2.8
 
 - **Make a scene on one screen.** The lights are on the left, their colour, position or effect on the right. **New scene** starts one, a click on a scene's picture edits it, and **Save and next** goes on with the next scene. A light that gets a colour goes on by itself.
-- **Make your own effects.** Build an effect from up to 16 steps of brightness, colour, movement and zoom. Pick how the steps change, which way they run and whether they mirror, and keep it for later. Not run on real lights yet.
+- **Make your own effects.** Build an effect from up to 16 steps. In each step you pick the position, colour, brightness or zoom, and on the arrow between two steps how the lights get there. Point moving lights by dragging their beam on the 3D stage, and keep the position or the whole effect for later. Not run on real lights yet.
 - **Tap per effect.** Every effect can keep its own beat, so a strobe can follow another beat than a wave.
 - **See a scene before you play it.** Click a scene in the line-up and it shows on the 3D stage. Your real lights stay as they are.
 - **A line-up that is easier to read.** Scene bars have the colour of the scene, one button fits the picked song to the screen, and a bar you drag says where it lands.
